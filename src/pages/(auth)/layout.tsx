@@ -1,5 +1,10 @@
 import { AuthLayout } from '@src/layouts/authLayout/AuthLayout'
+import { PageTransition } from '@src/components/animations'
 
 export default function Layout() {
-  return <AuthLayout />
+  return (
+    <PageTransition>
+      <AuthLayout />
+    </PageTransition>
+  )
 }
