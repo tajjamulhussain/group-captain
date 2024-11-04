@@ -1,1 +1,2 @@
 export const CURRENT_THEME = 'CURRENT_THEME'
+export const ACCESS_TOKEN = 'USER_TOKEN'
