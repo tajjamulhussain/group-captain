@@ -1,7 +1,7 @@
 export default function HomePage() {
   return (
     <div>
-      <h1>hello prom home page</h1>
+      <h1>Dashboard Page</h1>
     </div>
   )
 }
