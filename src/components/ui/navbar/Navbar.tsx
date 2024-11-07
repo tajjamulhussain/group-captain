@@ -14,7 +14,7 @@ export const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
   const id = useId()
 
   return (
-    <nav className='flex items-center justify-between gap-4 px-2 py-3.5'>
+    <nav className='flex items-center justify-between gap-4 px-2 py-3.5 md:px-6'>
       <div className='w-full md:hidden'>
         <Button size='xs' onClick={() => setOpen(!open)} color='default'>
           <Icon name='menu' size={22} />

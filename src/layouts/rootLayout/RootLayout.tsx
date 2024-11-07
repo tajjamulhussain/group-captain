@@ -1,12 +1,12 @@
 import { useId, useState } from 'react'
 import { LayoutGroup, motion as M } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
+import { sidebarData } from '@src/layouts/rootLayout/sidebarData'
 import { PageTransition } from '@src/components/animations'
 import { Button } from '@src/components/ui/button'
 import { Icon } from '@src/components/ui/icon'
 import { Navbar } from '@src/components/ui/navbar'
 import { Sidebar, SidebarBody, SidebarLink } from '@src/components/ui/sidebar'
-import { sidebarData } from './sidebarData'
 
 export function RootLayout() {
   const id = useId()
@@ -23,7 +23,7 @@ export function RootLayout() {
           <div className='flex flex-1 flex-col overflow-hidden'>
             <Button size='xs' color='default' variant='flat' onClick={() => setOpen(!open)} className='w-fit max-md:hidden'>
               <Icon
-                size={22}
+                size={20}
                 name='panel-left-open'
                 className={`transition-all duration-300 ease-in-out ${open && 'rotate-180'}`}
               />
@@ -57,13 +57,13 @@ export function RootLayout() {
             width: open ? 'calc(100vw - 300px)' : 'calc(100vw - 60px)',
             right: 0,
           }}
-          className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden border-t border-divider-200 bg-background p-2 max-md:hidden md:overflow-y-scroll md:rounded-tl-xl md:border-l md:p-6 md:shadow-small'
+          className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden overflow-y-scroll rounded-tl-xl border-l border-t border-divider-200 bg-background p-6 shadow-small max-md:hidden'
         >
           <PageTransition>
             <Outlet />
           </PageTransition>
         </M.div>
-        <M.div className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden border-t border-divider-200 bg-background p-2 md:hidden md:overflow-y-scroll md:rounded-tl-xl md:border-l md:p-6 md:shadow-small'>
+        <M.div className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden border-t border-divider-200 bg-background p-2 md:hidden'>
           <PageTransition>
             <Outlet />
           </PageTransition>

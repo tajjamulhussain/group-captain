@@ -27,9 +27,7 @@ export const SidebarLink = ({
       className={cn(
         'group/sidebar flex items-center justify-start gap-2 rounded-md bg-bg-variant p-2.5 text-forground shadow-small transition-all duration-300 ease-in-out hover:bg-primary-accent-400',
         className,
-        active && open ? 'bg-primary text-primary-contrast hover:text-primary-accessible'
-        : active && !open ? 'bg-background-accent-200'
-        : '',
+        active && 'bg-primary text-primary-contrast hover:text-primary-accessible',
         open ? 'w-full' : 'w-fit',
       )}
       {...props}
