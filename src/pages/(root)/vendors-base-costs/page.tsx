@@ -19,7 +19,7 @@ export default function VandorBaseCosts() {
       total: number
     }
   } | null>(null)
-  const table = 'vendors_base'
+  const table = 'vendor_base_costs'
 
   useEffect(() => {
     const fetchdata = async () => {
