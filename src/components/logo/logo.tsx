@@ -1,6 +1,6 @@
 import { motion as M } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import logo from '../../../public/logo.svg'
+import logo from '/logo.svg'
 
 export const Logo = () => {
   return (
