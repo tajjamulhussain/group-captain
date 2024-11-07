@@ -6,6 +6,7 @@ import { Button } from '@src/components/ui/button'
 import { Icon } from '@src/components/ui/icon'
 import { Navbar } from '@src/components/ui/navbar'
 import { Sidebar, SidebarBody, SidebarLink } from '@src/components/ui/sidebar'
+import { sidebarData } from './sidebarData'
 
 export function RootLayout() {
   const id = useId()
@@ -31,30 +32,17 @@ export function RootLayout() {
             <aside className='flex h-full min-h-0 flex-col items-center pt-10'>
               <div className='scrollbar flex w-full flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden [&>[data-slot=section]+[data-slot=section]]:mt-8'>
                 <LayoutGroup id={id}>
-                  <SidebarLink
-                    link={{
-                      label: 'Customer Address',
-                      href: '/',
-                    }}
-                    icon='user'
-                    active={pathname === '/'}
-                  />
-                  <SidebarLink
-                    link={{
-                      label: 'Vendors',
-                      href: '/vendors',
-                    }}
-                    icon='notebook-tabs'
-                    active={pathname === '/vendors'}
-                  />
-                  <SidebarLink
-                    link={{
-                      label: 'Vendors Base Costs',
-                      href: '/vendors-base-costs',
-                    }}
-                    icon='chart-candlestick'
-                    active={pathname === '/vendors-base-costs'}
-                  />
+                  {sidebarData.map((item) => (
+                    <SidebarLink
+                      key={item.id}
+                      link={{
+                        label: item.lable,
+                        href: item.path,
+                      }}
+                      icon={item.icon}
+                      active={pathname === item.path}
+                    />
+                  ))}
                 </LayoutGroup>
               </div>
             </aside>
