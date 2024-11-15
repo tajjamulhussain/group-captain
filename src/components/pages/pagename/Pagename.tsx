@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getRecordsApi } from '@src/api/endpoints'
+import * as XLSX from 'xlsx'
 import { sidebarData } from '@src/layouts/rootLayout/sidebarData'
 import { PageTransition } from '@src/components/animations'
 import { NotFound } from '@src/components/pages/notFound/NotFound'
@@ -25,6 +26,7 @@ export const Pagename = ({ pagename }: { pagename: string | undefined }) => {
       total: number
     }
   } | null>(null)
+  const [searchQuery, setSearchQuery] = useState<string>('')
 
   const normalizedPagename = pagename ? `/${pagename}`.toLowerCase() : ''
 
@@ -80,6 +82,37 @@ export const Pagename = ({ pagename }: { pagename: string | undefined }) => {
       setLoading(false)
     }
   }
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value.toLowerCase())
+  }
+
+  const filteredData = data?.data.filter((item: any) =>
+    Object.values(item).some((val) => val !== null && val !== undefined && val.toString().toLowerCase().includes(searchQuery)),
+  )
+
+  const exportAllDataToExcel = async () => {
+    let allData: any[] = []
+    let page = 1
+
+    while (true) {
+      const res: any = await getRecordsApi(`/records/${table}`, { page, perPage: 100 })
+      if (res.code === 200) {
+        allData = allData.concat(res.result.data)
+        if (!res.result.meta.nextPageUrl) break
+        page += 1
+      } else {
+        console.error('Failed to fetch data:', res)
+        break
+      }
+    }
+
+    const workbook = XLSX.utils.book_new()
+    const worksheet = XLSX.utils.json_to_sheet(allData)
+
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Full Table Data')
+    XLSX.writeFile(workbook, 'full_table_data.xlsx')
+  }
+
   if (!table || data?.message === 'Failed to fetch data') {
     return (
       <PageTransition>
@@ -98,9 +131,26 @@ export const Pagename = ({ pagename }: { pagename: string | undefined }) => {
           <div className='space-y-4 font-primary text-2xl font-bold'>
             <h1>{table.label}</h1>
             <div>
+              <div className='flex items-center justify-between gap-4'>
+                <div className='relative'>
+                  <div className='pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3'>
+                    <Icon name='search' className='h-4 w-4 text-gray-500' />
+                  </div>
+                  <input
+                    type='search'
+                    id='default-search'
+                    placeholder='Search...'
+                    value={searchQuery}
+                    onChange={handleSearch}
+                    className='my-2 block w-full rounded-lg border border-gray-300 px-4 py-2 ps-10 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-blue-500'
+                    required
+                  />
+                </div>
+                <Button onClick={exportAllDataToExcel}>Export to Excel</Button>
+              </div>
               <Table>
                 <TableHead data={data?.data?.[0]} />
-                <TableRow data={data?.data} />
+                <TableRow data={filteredData || []} searchQuery={searchQuery} />
               </Table>
               {data.meta && (
                 <div className='flex w-full items-center justify-between bg-bg-variant'>

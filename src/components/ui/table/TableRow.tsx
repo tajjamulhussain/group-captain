@@ -1,8 +1,25 @@
 interface TableRowProps {
   data: { [key: string]: string }[]
+  searchQuery: string
 }
 
-export const TableRow: React.FC<TableRowProps> = ({ data }) => {
+export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery }) => {
+  const highlightText = (text: any) => {
+    if (!searchQuery) return text
+
+    const textStr = text ? text.toString() : ''
+    const regex = new RegExp(`(${searchQuery})`, 'gi')
+    const parts = textStr.split(regex)
+
+    return parts.map((part: any, index: any) =>
+      part.toLowerCase() === searchQuery ?
+        <span key={index} style={{ backgroundColor: 'yellow' }}>
+          {part}
+        </span>
+      : part,
+    )
+  }
+
   return (
     <tbody>
       {data?.map((item, idx) => (
@@ -19,7 +36,7 @@ export const TableRow: React.FC<TableRowProps> = ({ data }) => {
                 : ''
               }`}
             >
-              {value}
+              {highlightText(value)}
             </td>
           ))}
         </tr>

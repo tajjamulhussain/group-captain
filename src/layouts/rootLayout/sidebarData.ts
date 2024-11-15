@@ -3,7 +3,6 @@ import { type MainRoutes, generateRoutes } from '@src/layouts/rootLayout/generat
 const tables: string[] = [
   'vendors',
   'vendors_base_costs',
-  'daynamic_pages',
   'cust_users',
   'cust_addresses',
   'cust_companies',
