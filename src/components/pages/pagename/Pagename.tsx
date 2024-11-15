@@ -95,7 +95,7 @@ export const Pagename = ({ pagename }: { pagename: string | undefined }) => {
     let page = 1
 
     while (true) {
-      const res: any = await getRecordsApi(`/records/${table}`, { page, perPage: 100 })
+      const res: any = await getRecordsApi(`/records/${table?.table}`, { page, perPage: 100 })
       if (res.code === 200) {
         allData = allData.concat(res.result.data)
         if (!res.result.meta.nextPageUrl) break
