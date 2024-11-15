@@ -5,12 +5,12 @@ interface TableRowProps {
 export const TableRow: React.FC<TableRowProps> = ({ data }) => {
   return (
     <tbody>
-      {data.map((item, idx) => (
+      {data?.map((item, idx) => (
         <tr
           key={'table-row' + idx}
           className='group/tr border-b border-divider bg-bg-variant text-forground hover:bg-background-accent-400'
         >
-          {Object.entries(item).map(([key, value], i) => (
+          {Object.entries(item)?.map(([key, value], i) => (
             <td
               key={'table-data' + key + i}
               className={`whitespace-nowrap px-3 py-4 ${

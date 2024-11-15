@@ -2,7 +2,6 @@ import { useId, useState } from 'react'
 import { LayoutGroup, motion as M } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
 import { sidebarData } from '@src/layouts/rootLayout/sidebarData'
-import { PageTransition } from '@src/components/animations'
 import { Button } from '@src/components/ui/button'
 import { Icon } from '@src/components/ui/icon'
 import { Navbar } from '@src/components/ui/navbar'
@@ -32,11 +31,11 @@ export function RootLayout() {
             <aside className='flex h-full min-h-0 flex-col items-center pt-10'>
               <div className='scrollbar flex w-full flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden [&>[data-slot=section]+[data-slot=section]]:mt-8'>
                 <LayoutGroup id={id}>
-                  {sidebarData.map((item) => (
+                  {sidebarData?.map((item) => (
                     <SidebarLink
                       key={item.id}
                       link={{
-                        label: item.lable,
+                        label: item.label,
                         href: item.path,
                       }}
                       icon={item.icon}
@@ -59,14 +58,10 @@ export function RootLayout() {
           }}
           className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden overflow-y-scroll rounded-tl-xl border-l border-t border-divider-200 bg-background p-6 shadow-small max-md:hidden'
         >
-          <PageTransition>
-            <Outlet />
-          </PageTransition>
+          <Outlet />
         </M.div>
         <M.div className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden border-t border-divider-200 bg-background p-2 md:hidden'>
-          <PageTransition>
-            <Outlet />
-          </PageTransition>
+          <Outlet />
         </M.div>
       </div>
     </div>
