@@ -37,22 +37,29 @@ export const Pagename = ({ pagename }: { pagename: string | undefined }) => {
   )
 
   useEffect(() => {
-    const fetchTableData = async () => {
-      try {
-        const res: any = await getRecordsApi(`/records/${table?.table}`, { page: 1, perPage: 20 })
-        if (res.code === 200) {
-          setData({ message: res.message, data: res.result.data, meta: res.result.meta })
+    if (table) {
+      const fetchData = async () => {
+        setLoading(true)
+        try {
+          const res: any = await getRecordsApi(`/records/${table?.table}`, { page: 1, perPage: 20 })
+          if (res.code === 200) {
+            setData({ message: res.message, data: res.result.data, meta: res.result.meta })
 
-          const fieldsFromData = Object.keys(res.result.data?.[0] || {})
-          setFields(fieldsFromData.map((field) => field))
+            const fieldsFromData = Object.keys(res.result.data?.[0] || {})
+            setFields(fieldsFromData.map((field) => field))
+          } else {
+            setData({ message: 'Failed to fetch data (non-200 response)' })
+          }
+        } catch (error) {
+          console.error('Error fetching data:', error)
+          setData({ message: 'Failed to fetch data' })
+        } finally {
+          setLoading(false)
         }
-      } catch (error) {
-        console.error('Error fetching data:', error)
       }
+      fetchData()
     }
-
-    fetchTableData()
-  }, [])
+  }, [table])
 
   //search from full table
   const handleSearch = async () => {
