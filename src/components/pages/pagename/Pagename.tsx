@@ -26,7 +26,7 @@ export const Pagename = ({ pagename }: { pagename: string | undefined }) => {
       total: number
     }
   } | null>(null)
-  const [fields, setFields] = useState<string[]>([]) // List of fields for the dropdown
+  const [fields, setFields] = useState<string[]>([])
   const [searchField, setSearchField] = useState<string>('')
   const [searchQuery, setSearchQuery] = useState<string>('')
 
@@ -37,25 +37,31 @@ export const Pagename = ({ pagename }: { pagename: string | undefined }) => {
   )
 
   useEffect(() => {
-    const fetchTableData = async () => {
-      try {
-        const res: any = await getRecordsApi(`/records/${table?.table}`, { page: 1, perPage: 20 })
-        if (res.code === 200) {
-          setData({ message: res.message, data: res.result.data, meta: res.result.meta })
+    if (table) {
+      const fetchData = async () => {
+        setLoading(true)
+        try {
+          const res: any = await getRecordsApi(`/records/${table?.table}`, { page: 1, perPage: 20 })
+          if (res.code === 200) {
+            setData({ message: res.message, data: res.result.data, meta: res.result.meta })
 
-          // Extract fields dynamically using the TableHead logic
-          const fieldsFromData = Object.keys(res.result.data?.[0] || {})
-          setFields(fieldsFromData.map((field) => field))
+            const fieldsFromData = Object.keys(res.result.data?.[0] || {})
+            setFields(fieldsFromData.map((field) => field))
+          } else {
+            setData({ message: 'Failed to fetch data (non-200 response)' })
+          }
+        } catch (error) {
+          console.error('Error fetching data:', error)
+          setData({ message: 'Failed to fetch data' })
+        } finally {
+          setLoading(false)
         }
-      } catch (error) {
-        console.error('Error fetching data:', error)
       }
+      fetchData()
     }
+  }, [table])
 
-    fetchTableData()
-  }, [])
-
-  // Function to handle search
+  //search from full table
   const handleSearch = async () => {
     if (!searchField || !searchQuery) {
       alert('Please select a field and enter a search query.')
@@ -68,7 +74,7 @@ export const Pagename = ({ pagename }: { pagename: string | undefined }) => {
         setData({
           message: res.message || 'Search successful!',
           data: res.result,
-          meta: undefined, // Optional, as search might not return pagination metadata
+          meta: undefined,
         })
       } else {
         console.error('Search failed:', res.message)
