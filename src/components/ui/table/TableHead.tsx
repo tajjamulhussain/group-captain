@@ -6,7 +6,7 @@ export const TableHead: React.FC<TableHeadProps> = ({ data }) => {
   return (
     <thead className='bg-bg-variant-200 font-primary text-xs font-semibold uppercase text-forground'>
       <tr>
-        {Object.entries(data).map(([key], i) => (
+        {Object.entries(data)?.map(([key], i) => (
           <th
             key={'table-heading' + i}
             scope='col'
