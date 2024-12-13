@@ -8,11 +8,13 @@ const tables: string[] = [
   'cust_companies',
   'cust_departments',
   'custom_sku_stocked',
+  'custom_sku_header',
   'sku_grouping_master',
   'cart_orders_history_detail',
   'cart_orders_history_master',
-  'Purchase_orders',
-  'Purchase_orders_detail',
+  'purchase_orders',
+  'purchase_orders_detail',
+  'product_info',
 ]
 
 export const sidebarData: MainRoutes[] = generateRoutes(tables)
