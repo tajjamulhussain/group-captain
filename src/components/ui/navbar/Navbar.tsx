@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { LayoutGroup } from 'framer-motion'
-import { Logo } from '@src/components/logo/logo'
+// import { Logo } from '@src/components/logo/logo'
 import { ThemeToggler } from '@src/components/themeToggler/ThemeToggler'
 import { Button } from '@src/components/ui/button'
 import { Icon } from '@src/components/ui/icon'
@@ -20,9 +20,9 @@ export const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
           <Icon name='menu' size={22} />
         </Button>
       </div>
-      <div className='w-full'>
+      {/* <div className='w-full'>
         <Logo />
-      </div>
+      </div> */}
       <div aria-hidden='true' className='flex-1' />
       <LayoutGroup id={id}>
         <div className='flex items-center gap-3'></div>
