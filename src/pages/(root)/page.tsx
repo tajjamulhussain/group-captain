@@ -1,5 +1,3 @@
-import { Pagename } from '@src/components/pages/pagename/Pagename'
-
 export default function HomePage() {
-  return <Pagename pagename='/' />
+  return <div>Index page</div>
 }

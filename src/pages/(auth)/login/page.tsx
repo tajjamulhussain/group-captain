@@ -59,6 +59,10 @@ export default function Login() {
     <div className='flex h-dvh w-full items-center justify-between'>
       <div className='mx-auto w-full max-w-screen-sm rounded-md bg-background-accent-200 px-6 py-10 shadow-large'>
         <form className='space-y-8' onSubmit={handleSubmit}>
+          <div className='space-y-4'>
+            <h3 className='text-center text-2xl font-extrabold'> Welcome</h3>
+            <h6 className='text-center text-lg font-bold text-slate-700'> Mr Captain </h6>
+          </div>
           <div className='group relative z-0 w-full max-w-screen-sm'>
             <input
               id='email'
