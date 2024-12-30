@@ -5,6 +5,7 @@ import { useRouter } from '@src/hooks'
 import { Loader } from '@src/components/ui/loader'
 import { ErrorBoundary } from '@src/utils/shared/ErrorBoundary'
 import '@src/assets/styles/index.css'
+import { CheckinProvider } from './contexts/checkinContext/CheckinProvider'
 
 export const App = () => {
   const pagesRaw = import.meta.glob('./pages/**/!(*.test.[jt]sx)*.([jt]sx)', {
@@ -18,7 +19,9 @@ export const App = () => {
   return (
     <ErrorBoundary>
       <ThemeProvider>
-        <RouterProvider router={routerInstance} fallbackElement={<Loader />} />
+        <CheckinProvider>
+          <RouterProvider router={routerInstance} fallbackElement={<Loader />} />
+        </CheckinProvider>
       </ThemeProvider>
     </ErrorBoundary>
   )

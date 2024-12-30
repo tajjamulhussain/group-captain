@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { LayoutGroup, motion as M } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
+// import { useAuth } from '@src/hooks'
 import { sidebarData } from '@src/layouts/rootLayout/sidebarData'
 import { Button } from '@src/components/ui/button'
 import { Icon } from '@src/components/ui/icon'
@@ -11,7 +12,7 @@ export function RootLayout() {
   const id = useId()
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
-
+  // const { authenticatedUser } = useAuth()
   return (
     <div
       id={`root-layout-${id}`}

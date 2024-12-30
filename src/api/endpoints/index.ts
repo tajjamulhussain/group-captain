@@ -9,7 +9,7 @@ export const getRecordApi = (endpoint: string) => {
   return REQ.get(endpoint)
 }
 
-export const createRecordApi = (endpoint: string, data: any, config?: AxiosRequestConfig) => {
+export const createRecordApi = (endpoint: string, data?: any, config?: AxiosRequestConfig) => {
   return REQ.post(endpoint, { ...data }, config)
 }
 

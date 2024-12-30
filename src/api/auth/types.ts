@@ -1,40 +1,44 @@
-import { Dispatch, ReactNode } from 'react';
+import { Dispatch, ReactNode } from 'react'
 
 export interface AuthState {
-  token: string | null;
+  token: string | null
 }
 export interface AuthAction {
-  type: string;
-  payload: object;
+  type: string
+  payload: object
 }
 
 export type ProviderProps = {
-  children: ReactNode;
-};
+  children: ReactNode
+}
 
 export interface AuthContextType {
-  state: AuthState;
+  state: AuthState
   authenticatedUser: {
-    id: number | null;
-    status: boolean;
-    name?: string | null;
-  };
-  dispatch: Dispatch<AuthAction>;
-  handleLogin: (data: Login) => Promise<void>;
-  handleLogout: () => void;
-  handleAuthentication: () => Promise<void>;
+    firstName: string | null
+    lastName: string | null
+    email: string | null
+    role: null
+    id: number | null
+    status: boolean
+    // name?: string | null
+  }
+  dispatch: Dispatch<AuthAction>
+  handleLogin: (data: Login) => Promise<void>
+  handleLogout: () => void
+  handleAuthentication: () => Promise<void>
 }
 
 export interface Login {
-  email: string;
-  password: string;
+  email: string
+  password: string
 }
 
 export interface Profile {
-  first_name: string;
-  last_name: string;
-  street: string;
-  city: string;
-  state: string;
-  country: string;
+  first_name: string
+  last_name: string
+  street: string
+  city: string
+  state: string
+  country: string
 }
