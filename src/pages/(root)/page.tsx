@@ -1,22 +1,16 @@
-// import { useAuth } from '@src/hooks'
-// import { useCheckin } from '@src/hooks/useCheckin'
-// import { Button } from '@src/components/ui/button'
-// import dp from '@src/assets/images/profile pic.webp'
+import { useAuth } from '@src/hooks'
+import { Admin } from '@src/components/admin/Admin'
+import { Users } from '@src/components/user/User'
 
 export default function HomePage() {
-  // const { authenticatedUser, handleLogout } = useAuth()
-  // const { handleAddRecord } = useCheckin()
-  // const handleCheckin = () => {
-  //   handleAddRecord(`/users/check-in/${authenticatedUser.id}`)
-  //   console.log('check in')
-  // }
-  // const handleCheckout = () => {
-  //   handleAddRecord(`/users/check-out/${authenticatedUser.id}`)
-  // }
-
+  const { authenticatedUser } = useAuth()
   return (
     <>
-      <h3>home page</h3>
+      {authenticatedUser.role === 'employee' ?
+        <Users />
+      : authenticatedUser.role === 'admin' ?
+        <Admin />
+      : null}
     </>
   )
 }

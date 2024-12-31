@@ -3,8 +3,17 @@ import { ReactNode } from 'react'
 export interface CheckinData {
   data: any
 }
+export interface user {
+  email: string
+  firstName: string
+  lastName: string
+  role: string
+  isCheckInEnabled: boolean
+  id: number
+}
 export interface CheckinContextType {
   id: number | null
+  allUsers: user[]
   handleAddRecord: (endpoint: string) => void
   fetchSingleRecord: (endpoint: string) => void
   handleUpdateRecord: (endpoint: string, data: any) => void

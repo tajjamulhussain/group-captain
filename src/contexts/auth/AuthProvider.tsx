@@ -18,6 +18,7 @@ export const AuthProvider = ({ children }: ProviderProps) => {
     email: null,
     role: null,
     status: false,
+    // isCheckInEnabled: false,
   })
   console.log(authenticatedUser, 'authenticated user >>>>')
   // handle authentication
@@ -34,19 +35,44 @@ export const AuthProvider = ({ children }: ProviderProps) => {
               lastName: res.result.lastName,
               email: res.result.email,
               role: res.result.role,
+              // isCheckInEnabled: res.result.isCheckInEnabled,
               status: true,
             })
           } else {
             storage.remove(ACCESS_TOKEN)
-            setAuthenticatedUser({ id: null, status: false, firstName: null, lastName: null, email: null, role: null })
+            setAuthenticatedUser({
+              id: null,
+              status: false,
+              firstName: null,
+              lastName: null,
+              email: null,
+              role: null,
+              // isCheckInEnabled: false,
+            })
           }
         })
       } catch (error) {
         storage.remove(ACCESS_TOKEN)
-        setAuthenticatedUser({ id: null, status: false, firstName: null, lastName: null, email: null, role: null })
+        setAuthenticatedUser({
+          id: null,
+          status: false,
+          firstName: null,
+          lastName: null,
+          email: null,
+          role: null,
+          // isCheckInEnabled: false,
+        })
       }
     } else {
-      setAuthenticatedUser({ id: null, status: false, firstName: null, lastName: null, email: null, role: null })
+      setAuthenticatedUser({
+        id: null,
+        status: false,
+        firstName: null,
+        lastName: null,
+        email: null,
+        role: null,
+        // isCheckInEnabled: false,
+      })
     }
   }
 

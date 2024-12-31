@@ -1,34 +1,36 @@
 import { useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { CheckinContext } from '@src/contexts/checkinContext/CheckinContext'
-import { CheckinProviderProps } from '@src/contexts/checkinContext/CheckinContextType'
+import { CheckinProviderProps, user } from '@src/contexts/checkinContext/CheckinContextType'
 
-interface user {
-  email: string
-  firstName: string
-  lastName: string
-  role: string
-  isCheckInEnabled: boolean
-  id: number
-}
 export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const [id, setid] = useState<any>()
+  // const [idData, setIdData] = useState([])
   const [allUsers, setAllUsers] = useState<user[]>([])
 
   const fetchAllRecord = async (endpoint: string) => {
-    await getRecordsApi(endpoint).then((res: any) => {
+    try {
+      const res: any = await getRecordsApi(endpoint)
       setAllUsers(res.users)
-      console.log('getRecordsApi state response', allUsers)
       console.log('getRecordsApi response', res)
-      if (res.code === 200) {
-      }
-    })
+    } catch (error) {
+      console.error('Error fetching records:', error)
+    }
   }
 
+  //   const fetchAllRecord = async (endpoint: string) => {
+  //   await getRecordsApi(endpoint).then((res: any) => {
+  //     setAllUsers(res.users)
+  //     console.log('getRecordsApi state response', allUsers)
+  //     console.log('getRecordsApi response', res)
+  //     if (res.code === 200) {
+  //     }
+  //   })
+  // }
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      if (res.code === 200) {
-      }
+      // setIdData(res)
+      console.log(res, 'singleRecordApi data')
     })
   }
   const handleAddRecord = async (endpoint: string, data?: any) => {
@@ -59,6 +61,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   return (
     <CheckinContext.Provider
       value={{
+        allUsers,
         id,
         fetchSingleRecord,
         fetchAllRecord,
