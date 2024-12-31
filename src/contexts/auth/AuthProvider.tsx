@@ -18,7 +18,7 @@ export const AuthProvider = ({ children }: ProviderProps) => {
     email: null,
     role: null,
     status: false,
-    // isCheckInEnabled: false,
+    isCheckInEnabled: false,
   })
   console.log(authenticatedUser, 'authenticated user >>>>')
   // handle authentication
@@ -35,7 +35,7 @@ export const AuthProvider = ({ children }: ProviderProps) => {
               lastName: res.result.lastName,
               email: res.result.email,
               role: res.result.role,
-              // isCheckInEnabled: res.result.isCheckInEnabled,
+              isCheckInEnabled: res.result.isCheckInEnabled,
               status: true,
             })
           } else {
@@ -47,7 +47,7 @@ export const AuthProvider = ({ children }: ProviderProps) => {
               lastName: null,
               email: null,
               role: null,
-              // isCheckInEnabled: false,
+              isCheckInEnabled: false,
             })
           }
         })
@@ -60,7 +60,7 @@ export const AuthProvider = ({ children }: ProviderProps) => {
           lastName: null,
           email: null,
           role: null,
-          // isCheckInEnabled: false,
+          isCheckInEnabled: false,
         })
       }
     } else {
@@ -71,7 +71,7 @@ export const AuthProvider = ({ children }: ProviderProps) => {
         lastName: null,
         email: null,
         role: null,
-        // isCheckInEnabled: false,
+        isCheckInEnabled: false,
       })
     }
   }

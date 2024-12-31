@@ -21,7 +21,7 @@ export interface AuthContextType {
     role: null
     id: number | null
     status: boolean
-    // isCheckInEnabled: boolean
+    isCheckInEnabled: boolean
     // name?: string | null
   }
   dispatch: Dispatch<AuthAction>

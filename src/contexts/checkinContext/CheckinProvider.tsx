@@ -5,7 +5,9 @@ import { CheckinProviderProps, user } from '@src/contexts/checkinContext/Checkin
 
 export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const [id, setid] = useState<any>()
+  console.log(id, setid)
   // const [idData, setIdData] = useState([])
+
   const [allUsers, setAllUsers] = useState<user[]>([])
 
   const fetchAllRecord = async (endpoint: string) => {
@@ -18,15 +20,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     }
   }
 
-  //   const fetchAllRecord = async (endpoint: string) => {
-  //   await getRecordsApi(endpoint).then((res: any) => {
-  //     setAllUsers(res.users)
-  //     console.log('getRecordsApi state response', allUsers)
-  //     console.log('getRecordsApi response', res)
-  //     if (res.code === 200) {
-  //     }
-  //   })
-  // }
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       // setIdData(res)
@@ -44,10 +37,8 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
 
   const handleUpdateRecord = async (endpoint: string, data: any) => {
     await updateRecordApi(endpoint, data).then((res: any) => {
-      if (res.code === 200) {
-        setid(res.result)
-      }
-      fetchSingleRecord(endpoint)
+      setAllUsers()
+      console.log('update api res')
     })
   }
 
@@ -62,6 +53,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     <CheckinContext.Provider
       value={{
         allUsers,
+        setAllUsers,
         id,
         fetchSingleRecord,
         fetchAllRecord,

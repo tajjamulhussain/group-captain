@@ -15,7 +15,7 @@ export const AuthContext = createContext<AuthContextType>({
     lastName: null,
     email: null,
     role: null,
-    // isCheckInEnabled: false,
+    isCheckInEnabled: false,
   },
   handleLogin: async () => {},
   handleLogout: async () => {},

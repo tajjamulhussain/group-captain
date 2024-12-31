@@ -14,6 +14,7 @@ export interface user {
 export interface CheckinContextType {
   id: number | null
   allUsers: user[]
+  setAllUsers: React.Dispatch<React.SetStateAction<user[]>>
   handleAddRecord: (endpoint: string) => void
   fetchSingleRecord: (endpoint: string) => void
   handleUpdateRecord: (endpoint: string, data: any) => void

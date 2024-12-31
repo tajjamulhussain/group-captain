@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
+import dp from '@src/assets/images/dpp.webp'
 
 export const Admin = () => {
   const { handleLogout } = useAuth()
-  const { fetchAllRecord, allUsers } = useCheckin()
+  const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
 
-  const [id, setId] = useState<number | null>(null)
-  console.log(id)
+  // const [id, setId] = useState<number | null>(null)
+  const [isChecked, setIsChecked] = useState(false)
+
   useEffect(() => {
     fetchAllRecord('/users')
   }, [])
@@ -16,9 +18,15 @@ export const Admin = () => {
   useEffect(() => {
     console.log('Updated allUsers state:', allUsers)
   }, [allUsers])
-  const handleHistoryData = (id: number) => {
-    setId(id)
+  // const handleHistoryData = (id: number) => {
+  //   setId(id)
+  // }
+  const handleCheckboxChange = () => {
+    setIsChecked(!isChecked)
   }
+  useEffect(() => {
+    handleUpdateRecord(`/users/${2}`, isChecked)
+  }, [isChecked])
   return (
     <div className='font-primary'>
       <Button size='sm' onClick={handleLogout} className='ml-auto flex justify-end'>
@@ -29,21 +37,36 @@ export const Admin = () => {
         {allUsers.map((user) => (
           <div
             key={user.id}
-            onClick={() => handleHistoryData(user.id)}
-            className='rounded-lg border border-blue-100 p-3 md:w-5/12'
+            // onClick={() => handleHistoryData(user.id)}
+            className='rounded-lg border border-blue-100 bg-slate-100 p-3 shadow-md md:w-5/12'
           >
-            <p>
-              <span className='font-medium'> Id : </span> {user.id}
-            </p>
-            <p>
-              <span className='font-medium'> Name :</span> <span className='capitalize'> {user.firstName} </span> {user.lastName}
-            </p>
-            <p>
-              <span className='font-medium'> Email :</span> {user.email}
-            </p>
-            <p>
-              <span className='font-medium'> Role :</span> <span className='capitalize'> {user.role} </span>{' '}
-            </p>
+            <div className='flex justify-between'>
+              <div className='w-3/5'>
+                <p className='p-1'>
+                  <span className='font-semibold'> Id : </span> {user.id}
+                </p>
+                <p className='p-1'>
+                  <span className='font-semibold'> Name :</span> <span className='capitalize'> {user.firstName} </span>{' '}
+                  {user.lastName}
+                </p>
+                <p className='p-1'>
+                  <span className='font-semibold'> Email :</span> {user.email}
+                </p>
+                <p className='p-1'>
+                  <span className='font-semibold'> Role :</span> <span className='capitalize'> {user.role} </span>
+                </p>
+
+                <div>
+                  <label htmlFor='checkbox' className='flex space-x-3'>
+                    <p className='rounded-lg bg-primary p-2 text-sm text-white'> Enable/disable</p>
+                    <input type='checkbox' id='checkbox' onChange={handleCheckboxChange} />
+                  </label>
+                </div>
+              </div>
+              <div className='w-1/5 overflow-hidden rounded-full'>
+                <img src={dp} alt='' />
+              </div>
+            </div>
           </div>
         ))}
       </div>
