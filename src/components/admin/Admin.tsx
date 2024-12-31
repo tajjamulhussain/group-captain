@@ -5,7 +5,7 @@ import { Button } from '@src/components/ui/button'
 import dp from '@src/assets/images/dpp.webp'
 
 export const Admin = () => {
-  const { handleLogout } = useAuth()
+  const { handleLogout, authenticatedUser } = useAuth()
   const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
 
   // const [id, setId] = useState<number | null>(null)
@@ -13,20 +13,22 @@ export const Admin = () => {
 
   useEffect(() => {
     fetchAllRecord('/users')
-  }, [])
+  }, [isChecked])
 
   useEffect(() => {
+    authenticatedUser
     console.log('Updated allUsers state:', allUsers)
   }, [allUsers])
-  // const handleHistoryData = (id: number) => {
-  //   setId(id)
-  // }
-  const handleCheckboxChange = () => {
-    setIsChecked(!isChecked)
+  console.log(authenticatedUser, 'authenticate user')
+  const handleCheckboxChange = (userid: any) => {
+    console.log('checkbox change id', userid)
+    setIsChecked((prevChecked) => {
+      const newChecked = !prevChecked
+      handleUpdateRecord(`/users/${userid}`, { isCheckInEnabled: newChecked })
+      return newChecked
+    })
   }
-  useEffect(() => {
-    handleUpdateRecord(`/users/${2}`, isChecked)
-  }, [isChecked])
+  const employeesUser = allUsers?.filter((user) => user.role !== 'admin')
   return (
     <div className='font-primary'>
       <Button size='sm' onClick={handleLogout} className='ml-auto flex justify-end'>
@@ -34,7 +36,7 @@ export const Admin = () => {
       </Button>
       <h6 className='text-center font-bold'>Users Data</h6>
       <div className='mt-3 flex-wrap justify-center gap-3 space-y-3 md:flex md:space-y-0 lg:gap-5'>
-        {allUsers.map((user) => (
+        {employeesUser?.map((user) => (
           <div
             key={user.id}
             // onClick={() => handleHistoryData(user.id)}
@@ -57,9 +59,14 @@ export const Admin = () => {
                 </p>
 
                 <div>
-                  <label htmlFor='checkbox' className='flex space-x-3'>
+                  <label htmlFor={`checkbox-${user.id}`} className='flex space-x-3'>
                     <p className='rounded-lg bg-primary p-2 text-sm text-white'> Enable/disable</p>
-                    <input type='checkbox' id='checkbox' onChange={handleCheckboxChange} />
+                    <input
+                      defaultChecked={user.isCheckInEnabled}
+                      type='checkbox'
+                      id={`checkbox-${user.id}`}
+                      onChange={() => handleCheckboxChange(user.id)}
+                    />
                   </label>
                 </div>
               </div>
@@ -74,3 +81,8 @@ export const Admin = () => {
     </div>
   )
 }
+// const handleCheckboxChange = (userid: any) => {
+//   setIsChecked(!isChecked)
+//   handleUpdateRecord(`/users/${2}`, { isCheckInEnabled: !isChecked })
+//   console.log(userid)
+// }

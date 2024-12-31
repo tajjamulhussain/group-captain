@@ -48,6 +48,9 @@ export const REQ = {
   put: (url: string, data?: Record<string, unknown>, config?: AxiosRequestConfig) => {
     return instance.put(url, data, config)
   },
+  patch: (url: string, data?: Record<string, unknown>, config?: AxiosRequestConfig) => {
+    return instance.patch(url, data, config)
+  },
 
   destory: (url: string, params?: Record<string, unknown>, config?: AxiosRequestConfig) => {
     return instance.delete(url, { params, ...config })

@@ -9,6 +9,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   // const [idData, setIdData] = useState([])
 
   const [allUsers, setAllUsers] = useState<user[]>([])
+  //  const [userData , setUserData] = useState<user | null>(null)
 
   const fetchAllRecord = async (endpoint: string) => {
     try {
@@ -36,12 +37,20 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   }
 
   const handleUpdateRecord = async (endpoint: string, data: any) => {
+    console.log('update api res')
     await updateRecordApi(endpoint, data).then((res: any) => {
-      setAllUsers()
-      console.log('update api res')
+      console.log('update apiressss', res)
     })
   }
-
+  // const handleUpdateRecord = async (endpoint: string, data: any) => {
+  //   try {
+  //     console.log('update api res')
+  //     const res = await updateRecordApi(endpoint, data)
+  //     // Handle the response here if needed
+  //   } catch (error) {
+  //     console.error('Error updating record:', error)
+  //   }
+  // }
   const handleDeleteRecord = async (id: number) => {
     await deleteRecordApi(`/credit/${id}`).then((res: any) => {
       if (res.code === 200) {

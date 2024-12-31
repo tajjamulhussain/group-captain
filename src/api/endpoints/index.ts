@@ -14,7 +14,7 @@ export const createRecordApi = (endpoint: string, data?: any, config?: AxiosRequ
 }
 
 export const updateRecordApi = (endpoint: string, data: any) => {
-  return REQ.put(endpoint, {
+  return REQ.patch(endpoint, {
     ...data,
   })
 }
