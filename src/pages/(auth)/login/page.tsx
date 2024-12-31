@@ -56,12 +56,12 @@ export default function Login() {
   }
 
   return (
-    <div className='flex h-dvh w-full items-center justify-between'>
-      <div className='mx-auto w-full max-w-screen-sm rounded-md bg-background-accent-200 px-6 py-10 shadow-large'>
+    <div className='flex h-dvh w-full items-center justify-between bg-[#3657C3]/40'>
+      <div className='mx-auto w-full max-w-screen-sm rounded-md bg-white px-6 py-10 shadow-lg'>
         <form className='space-y-8' onSubmit={handleSubmit}>
           <div className='space-y-4'>
-            <h3 className='text-center text-2xl font-extrabold'> Welcome</h3>
-            <h6 className='text-center text-lg font-bold text-slate-700'> Mr Captain </h6>
+            <h3 className='text-center text-2xl font-extrabold text-black/80'>Welcome</h3>
+            <p className='text-center font-serif text-xl font-bold tracking-wide text-slate-700'> Sign in</p>
           </div>
           <div className='group relative z-0 w-full max-w-screen-sm'>
             <input

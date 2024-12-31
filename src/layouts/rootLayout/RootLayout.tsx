@@ -11,7 +11,11 @@ export function RootLayout() {
   const id = useId()
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
-
+  // const { authenticatedUser } = useAuth()
+  // const userType =
+  //   authenticatedUser.role === 'admin' ? sidebarData
+  //   : authenticatedUser.role === 'employee' ? sidebarDataUsers
+  //   : null
   return (
     <div
       id={`root-layout-${id}`}

@@ -13,32 +13,66 @@ export const AuthProvider = ({ children }: ProviderProps) => {
   const [state, dispatch] = useReducer(authReducer, initialState)
   const [authenticatedUser, setAuthenticatedUser] = useState({
     id: null,
-    name: null,
+    firstName: null,
+    lastName: null,
+    email: null,
+    role: null,
     status: false,
+    isCheckInEnabled: false,
   })
-
+  console.log(authenticatedUser, 'authenticated user >>>>')
   // handle authentication
   const handleAuthentication = async () => {
     if (storage.get(ACCESS_TOKEN) && storage.isAuthenticated(ACCESS_TOKEN)) {
+      console.log('check acess token', ACCESS_TOKEN)
       try {
-        await authenticationApi('/auth').then((res: any) => {
-          if (res.code === 200) {
+        await authenticationApi('/auth/profile').then((res: any) => {
+          console.log('res of auth user', res)
+          if (res.statusCode === 200) {
             setAuthenticatedUser({
               id: res.result.id,
-              name: res.result.name,
+              firstName: res.result.firstName,
+              lastName: res.result.lastName,
+              email: res.result.email,
+              role: res.result.role,
+              isCheckInEnabled: res.result.isCheckInEnabled,
               status: true,
             })
           } else {
             storage.remove(ACCESS_TOKEN)
-            setAuthenticatedUser({ id: null, status: false, name: null })
+            setAuthenticatedUser({
+              id: null,
+              status: false,
+              firstName: null,
+              lastName: null,
+              email: null,
+              role: null,
+              isCheckInEnabled: false,
+            })
           }
         })
       } catch (error) {
         storage.remove(ACCESS_TOKEN)
-        setAuthenticatedUser({ id: null, status: false, name: null })
+        setAuthenticatedUser({
+          id: null,
+          status: false,
+          firstName: null,
+          lastName: null,
+          email: null,
+          role: null,
+          isCheckInEnabled: false,
+        })
       }
     } else {
-      setAuthenticatedUser({ id: null, status: false, name: null })
+      setAuthenticatedUser({
+        id: null,
+        status: false,
+        firstName: null,
+        lastName: null,
+        email: null,
+        role: null,
+        isCheckInEnabled: false,
+      })
     }
   }
 
@@ -49,20 +83,19 @@ export const AuthProvider = ({ children }: ProviderProps) => {
   // handle login
   const handleLogin = async (data: Login) => {
     await authApi('/login', data).then((res: any) => {
-      try {
-        console.log('log in res ==>', res)
-        const token = res.result.token
+      console.log('log in res ==>', res)
+      if (res.statusCode === 200) {
+        const token = res.accessToken
+        console.log('token ==>', token)
         dispatch({
           type: auth_action.USER_LOGIN,
           payload: { token: token },
         })
-        storage.set(ACCESS_TOKEN, token)
-        // window.showToast('User Login Succssfully.', 'success');
 
+        storage.set(ACCESS_TOKEN, token)
         navigate('/')
-      } catch (err: any) {
-        // window.showToast(err, 'error');
       }
+      // window.showToast('User Login Succssfully.', 'success');
     })
   }
 

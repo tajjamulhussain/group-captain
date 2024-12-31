@@ -1,3 +1,16 @@
+import { useAuth } from '@src/hooks'
+import { Admin } from '@src/components/admin/Admin'
+import { Users } from '@src/components/user/User'
+
 export default function HomePage() {
-  return <div>Index page</div>
+  const { authenticatedUser } = useAuth()
+  return (
+    <>
+      {authenticatedUser.role === 'employee' ?
+        <Users />
+      : authenticatedUser.role === 'admin' ?
+        <Admin />
+      : null}
+    </>
+  )
 }
