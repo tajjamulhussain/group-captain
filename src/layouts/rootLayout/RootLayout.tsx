@@ -1,7 +1,9 @@
 import { useId, useState } from 'react'
 import { LayoutGroup, motion as M } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
-import { sidebarData } from '@src/layouts/rootLayout/sidebarData'
+import { useAuth } from '@src/hooks'
+import { type MainRoutes, generateRoutes } from '@src/layouts/rootLayout/generateRoutes'
+import { admin, user } from '@src/layouts/rootLayout/sidebarData'
 import { Button } from '@src/components/ui/button'
 import { Icon } from '@src/components/ui/icon'
 import { Navbar } from '@src/components/ui/navbar'
@@ -11,11 +13,9 @@ export function RootLayout() {
   const id = useId()
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
-  // const { authenticatedUser } = useAuth()
-  // const userType =
-  //   authenticatedUser.role === 'admin' ? sidebarData
-  //   : authenticatedUser.role === 'employee' ? sidebarDataUsers
-  //   : null
+  const { authenticatedUser } = useAuth()
+  const sidebarData: MainRoutes[] = generateRoutes(authenticatedUser?.role === 'admin' ? admin : user)
+
   return (
     <div
       id={`root-layout-${id}`}

@@ -1,39 +1,53 @@
 import { useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
+import { toast } from 'react-toastify'
 import { CheckinContext } from '@src/contexts/checkinContext/CheckinContext'
 import { CheckinProviderProps, user } from '@src/contexts/checkinContext/CheckinContextType'
 
 export const CheckinProvider = ({ children }: CheckinProviderProps) => {
-  const [id, setid] = useState<any>()
-  console.log(id, setid)
-  // const [idData, setIdData] = useState([])
-
   const [allUsers, setAllUsers] = useState<user[]>([])
-  //  const [userData , setUserData] = useState<user | null>(null)
 
   const fetchAllRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
       setAllUsers(res.users)
-      console.log('getRecordsApi response', res)
-    } catch (error) {
-      console.error('Error fetching records:', error)
-    }
+    } catch (error) {}
   }
 
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      // setIdData(res)
       console.log(res, 'singleRecordApi data')
     })
   }
   const handleAddRecord = async (endpoint: string, data?: any) => {
-    await createRecordApi(endpoint).then((res: any) => {
-      console.log('Check-in successful:', data)
-      if (res.code === 200) {
-        console.log('Check-in successful:', data)
+    console.log(data)
+    try {
+      await createRecordApi(endpoint).then((res: any) => {
+        if (res.statusCode === 200 && res.message === 'User checked in successfully') {
+          toast.success('User Checked in')
+        }
+        if (res.statusCode === 200 && res.message === 'User checked out successfully') {
+          toast.success('User Checked Out')
+        }
+      })
+    } catch (error: any) {
+      if (error?.statusCode === 400) {
+        toast.warning(error.message)
       }
-    })
+    }
+  }
+  const createUser = async (endpoint: string, data: any) => {
+    try {
+      await createRecordApi(endpoint, data).then((res: any) => {
+        if (res.statusCode === 201) {
+          toast.success('User created successfully')
+        }
+      })
+    } catch (error: any) {
+      if (error?.statusCode === 400) {
+        toast.warning(error.message)
+      }
+    }
   }
 
   const handleUpdateRecord = async (endpoint: string, data: any) => {
@@ -42,15 +56,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       console.log('update apiressss', res)
     })
   }
-  // const handleUpdateRecord = async (endpoint: string, data: any) => {
-  //   try {
-  //     console.log('update api res')
-  //     const res = await updateRecordApi(endpoint, data)
-  //     // Handle the response here if needed
-  //   } catch (error) {
-  //     console.error('Error updating record:', error)
-  //   }
-  // }
   const handleDeleteRecord = async (id: number) => {
     await deleteRecordApi(`/credit/${id}`).then((res: any) => {
       if (res.code === 200) {
@@ -63,10 +68,10 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       value={{
         allUsers,
         setAllUsers,
-        id,
         fetchSingleRecord,
         fetchAllRecord,
         handleAddRecord,
+        createUser,
         handleUpdateRecord,
         handleDeleteRecord,
       }}

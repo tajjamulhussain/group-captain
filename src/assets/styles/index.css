@@ -12,7 +12,7 @@
 /* ------------------------ GLOBAL-STYLES ------------------------ */
 
 body {
-  @apply text-forground bg-background font-body font-normal antialiased transition-all duration-150 ease-out;
+  @apply bg-background font-body font-normal text-forground antialiased transition-all duration-150 ease-out;
 }
 
 @layer utilities {

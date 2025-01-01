@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Pencil } from 'lucide-react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
@@ -17,72 +18,54 @@ export const Admin = () => {
 
   useEffect(() => {
     authenticatedUser
-    console.log('Updated allUsers state:', allUsers)
   }, [allUsers])
-  console.log(authenticatedUser, 'authenticate user')
-  const handleCheckboxChange = (userid: any) => {
-    console.log('checkbox change id', userid)
-    setIsChecked((prevChecked) => {
-      const newChecked = !prevChecked
-      handleUpdateRecord(`/users/${userid}`, { isCheckInEnabled: newChecked })
-      return newChecked
-    })
+
+  const handleCheckboxChange = (userId: any, e: any) => {
+    setIsChecked(e)
+    handleUpdateRecord(`/users/${userId}`, { isCheckInEnabled: e })
   }
+
   const employeesUser = allUsers?.filter((user) => user.role !== 'admin')
   return (
-    <div className='font-primary'>
+    <div className='px-3 font-primary'>
       <Button size='sm' onClick={handleLogout} className='ml-auto flex justify-end'>
         Log out
       </Button>
       <h6 className='text-center font-bold'>Users Data</h6>
-      <div className='mt-3 flex-wrap justify-center gap-3 space-y-3 md:flex md:space-y-0 lg:gap-5'>
+      <div className='mt-5 flex-wrap gap-8 lg:flex'>
         {employeesUser?.map((user) => (
-          <div
-            key={user.id}
-            // onClick={() => handleHistoryData(user.id)}
-            className='rounded-lg border border-blue-100 bg-slate-100 p-3 shadow-md md:w-5/12'
-          >
-            <div className='flex justify-between'>
-              <div className='w-3/5'>
-                <p className='p-1'>
-                  <span className='font-semibold'> Id : </span> {user.id}
-                </p>
-                <p className='p-1'>
-                  <span className='font-semibold'> Name :</span> <span className='capitalize'> {user.firstName} </span>{' '}
-                  {user.lastName}
-                </p>
-                <p className='p-1'>
-                  <span className='font-semibold'> Email :</span> {user.email}
-                </p>
-                <p className='p-1'>
-                  <span className='font-semibold'> Role :</span> <span className='capitalize'> {user.role} </span>
+          <div key={user.id} className='border-divider-200/50 relative rounded-md border p-3 shadow-md lg:w-[45%]'>
+            <Pencil className='absolute right-5 top-4' color='gray' size={15} />
+            <div className='flex gap-8 p-5'>
+              <div className='w-28'>
+                <img src={dp} className='rounded-full' />
+              </div>
+              <div className='space-y-2'>
+                <p className='text-lg font-bold'>
+                  <span className='capitalize'> {user.firstName} </span> {user.lastName}
                 </p>
 
+                <p className='font-medium'>{user.email}</p>
+
                 <div>
-                  <label htmlFor={`checkbox-${user.id}`} className='flex space-x-3'>
-                    <p className='rounded-lg bg-primary p-2 text-sm text-white'> Enable/disable</p>
+                  <label htmlFor={`checkbox-${user.id}`} className='inline-flex cursor-pointer items-center'>
                     <input
-                      defaultChecked={user.isCheckInEnabled}
                       type='checkbox'
+                      value=''
                       id={`checkbox-${user.id}`}
-                      onChange={() => handleCheckboxChange(user.id)}
+                      defaultChecked={user.isCheckInEnabled}
+                      className='peer sr-only'
+                      onChange={(e) => handleCheckboxChange(user.id, e.target.checked)}
                     />
+                    <div className="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"></div>
+                    <span className='ms-3 text-sm font-medium'>Enable</span>
                   </label>
                 </div>
-              </div>
-              <div className='w-1/5 overflow-hidden rounded-full'>
-                <img src={dp} alt='' />
               </div>
             </div>
           </div>
         ))}
       </div>
-      {/* <div>{id && <div> {id}</div>}</div> */}
     </div>
   )
 }
-// const handleCheckboxChange = (userid: any) => {
-//   setIsChecked(!isChecked)
-//   handleUpdateRecord(`/users/${2}`, { isCheckInEnabled: !isChecked })
-//   console.log(userid)
-// }

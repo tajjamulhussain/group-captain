@@ -5,24 +5,24 @@ export interface MainRoutes {
   label: string
   path: string
   icon: keyof typeof dynamicIconImports
-  table: string
+  route: string
 }
 
-export const generateRoutes = (tables: string[]): MainRoutes[] => {
-  return tables.map((table: string, index: number) => {
+export const generateRoutes = (routes: string[]): MainRoutes[] => {
+  return routes.map((route: string, index: number) => {
     const id: number = index + 1
-    const label: string = table
+    const label: string = route
       .replace(/_/g, ' ')
       .split(' ')
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' ')
-    const path: string = index === 0 ? '/' : `/${table.replace(/_/g, '-')}`
+    const path: string = index === 0 ? '/' : `/${route.replace(/_/g, '-')}`
     return {
       id,
       label,
       path,
       icon: 'database',
-      table,
+      route,
     }
   })
 }

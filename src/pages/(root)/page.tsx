@@ -9,7 +9,10 @@ export default function HomePage() {
       {authenticatedUser.role === 'employee' ?
         <Users />
       : authenticatedUser.role === 'admin' ?
-        <Admin />
+        <>
+          <Admin />
+          {/* <CreateUser /> */}
+        </>
       : null}
     </>
   )
