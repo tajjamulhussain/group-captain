@@ -6,7 +6,7 @@ import dp from '@src/assets/images/profile pic.webp'
 
 export const Users = () => {
   const { authenticatedUser, handleLogout } = useAuth()
-  const { handleAddRecord } = useCheckin()
+  const { handleAddRecord, allUsers } = useCheckin()
 
   const handleCheckin = () => {
     handleAddRecord(`/users/check-in/${authenticatedUser.id}`)
@@ -14,7 +14,8 @@ export const Users = () => {
   const handleCheckout = () => {
     handleAddRecord(`/users/check-out/${authenticatedUser.id}`)
   }
-  console.log(authenticatedUser, 'enable')
+  console.log(authenticatedUser, 'authenticate user')
+  console.log('all users', allUsers)
 
   return (
     <div>

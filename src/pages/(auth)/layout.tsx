@@ -15,6 +15,7 @@ export default function Layout() {
   if (authenticatedUser.status) {
     navigate('/')
   }
+  console.log(authenticatedUser.status, 'auth user status')
   return (
     <PageTransition>
       <AuthLayout />

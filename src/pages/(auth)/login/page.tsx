@@ -1,4 +1,5 @@
 import { ChangeEvent, FormEvent, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { Button } from '@src/components/ui/button'
 import { emailValidator } from '@src/utils/validations/emailValidation'
@@ -27,7 +28,6 @@ export default function Login() {
     }))
   }
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    console.log('first')
     e.preventDefault()
     const newForm = { ...form }
 
@@ -54,7 +54,8 @@ export default function Login() {
       })
     }
   }
-
+  const token = localStorage.getItem('USER_TOKEN')
+  console.log(token)
   return (
     <div className='flex h-dvh w-full items-center justify-between bg-[#3657C3]/40'>
       <div className='mx-auto w-full max-w-screen-sm rounded-md bg-white px-6 py-10 shadow-lg'>
@@ -105,10 +106,17 @@ export default function Login() {
               </p>
             )}
           </div>
-
-          <Button fullWidth shadow='sm' type='submit'>
-            Login
-          </Button>
+          <div className='space-y-3'>
+            <Button fullWidth shadow='sm' type='submit'>
+              Login
+            </Button>
+            <Link
+              to='/forget-password'
+              className='block text-center font-sans text-sm font-semibold tracking-wide text-blue-500 underline hover:text-blue-700'
+            >
+              Forget Your Password?
+            </Link>
+          </div>
         </form>
       </div>
     </div>
