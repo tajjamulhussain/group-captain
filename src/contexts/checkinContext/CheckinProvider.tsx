@@ -39,8 +39,10 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const createUser = async (endpoint: string, data: any) => {
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
+        console.log('res create api', res)
+        toast.success(res.message)
         if (res.statusCode === 201) {
-          toast.success('User created successfully')
+          toast.success(res.message)
         }
       })
     } catch (error: any) {
