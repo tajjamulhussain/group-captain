@@ -1,9 +1,9 @@
 import { useId } from 'react'
 import { LayoutGroup } from 'framer-motion'
-import { useAuth } from '@src/hooks'
 import { ThemeToggler } from '@src/components/themeToggler/ThemeToggler'
 import { Button } from '@src/components/ui/button'
 import { Icon } from '@src/components/ui/icon'
+import { Profile } from '@src/components/ui/profile'
 
 interface NavbarProps {
   open: boolean
@@ -12,8 +12,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
   const id = useId()
-  const { handleLogout } = useAuth()
-
   return (
     <nav className='flex items-center justify-between gap-4 px-2 py-3.5 md:pr-6'>
       <div className='w-full md:hidden'>
@@ -30,12 +28,10 @@ export const Navbar: React.FC<NavbarProps> = ({ open, setOpen }) => {
         className='w-fit p-1.5 max-md:hidden'
       />
       <div aria-hidden='true' className='flex-1' />
-      <Button onClick={handleLogout} shadow='sm' size='xs'>
-        Log Out
-      </Button>
       <LayoutGroup id={id}>
         <div className='flex items-center gap-3'></div>
         <ThemeToggler />
+        <Profile />
       </LayoutGroup>
     </nav>
   )
