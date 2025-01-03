@@ -29,7 +29,7 @@ export const Users = () => {
   console.log('filteredUserDataWithDate', filteredUserDataWithDate[0]?.status)
   return (
     <div>
-      <div className='flex w-fit flex-col align-middle'>
+      <div className='flex w-fit flex-col max-sm:mx-auto max-sm:space-y-2'>
         <div className='relative h-32 w-32'>
           <img src={dp} alt='Profile Picture' className='h-full w-full rounded-full object-cover' />
         </div>
@@ -40,7 +40,7 @@ export const Users = () => {
       </div>
 
       {/* checkout buttons */}
-      <div className='m-auto flex max-w-[50%] gap-6'>
+      <div className='m-auto flex max-w-[50%] gap-6 max-sm:mt-5'>
         <Button
           className={`${!authenticatedUser.isCheckInEnabled || filteredUserDataWithDate[0]?.status === 'checked-in' || filteredUserDataWithDate[0]?.status === 'checked-out' ? 'cursor-not-allowed border-0 disabled:bg-gray-300' : ''}`}
           fullWidth
