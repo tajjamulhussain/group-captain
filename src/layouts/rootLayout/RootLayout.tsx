@@ -4,6 +4,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { type MainRoutes, generateRoutes } from '@src/layouts/rootLayout/generateRoutes'
 import { admin, user } from '@src/layouts/rootLayout/sidebarData'
+import { Logo, LogoIcon } from '@src/components/logo/logo'
 import { Button } from '@src/components/ui/button'
 import { Icon } from '@src/components/ui/icon'
 import { Navbar } from '@src/components/ui/navbar'
@@ -24,13 +25,11 @@ export function RootLayout() {
       <Sidebar open={open} setOpen={setOpen} animate={false}>
         <SidebarBody>
           <div className='flex flex-1 flex-col overflow-hidden'>
-            <Button size='xs' color='default' variant='flat' onClick={() => setOpen(!open)} className='w-fit max-md:hidden'>
-              <Icon
-                size={20}
-                name='panel-left-open'
-                className={`transition-all duration-300 ease-in-out ${open && 'rotate-180'}`}
-              />
-            </Button>
+            <div className='w-full'>
+              {open ?
+                <Logo />
+              : <LogoIcon />}
+            </div>
 
             <aside className='flex h-full min-h-0 flex-col items-center pt-10'>
               <div className='scrollbar flex w-full flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden [&>[data-slot=section]+[data-slot=section]]:mt-8'>

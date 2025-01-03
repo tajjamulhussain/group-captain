@@ -26,7 +26,7 @@ declare interface GroupLayoutRoute {
 
 declare type Variant = 'solid' | 'outline' | 'flat'
 declare type ClassName = string
-declare type Color = 'primary' | 'secondary' | 'default' | 'success' | 'info' | 'warning' | 'danger' | 'accent'
+declare type Color = 'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'accent'
 
 declare interface Children {
   children: ReactNode
