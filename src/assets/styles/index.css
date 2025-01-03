@@ -1,9 +1,4 @@
-/* @import url('https://fonts.googleapis.com/css2?family=Catamaran:wght@100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap'); */
-
-/* @import './marquee.css';
-@import './scrollbar.css';
-@import './dark-colors.css';
-@import './light-colors.css'; */
+@import url('https://fonts.googleapis.com/css2?family=Catamaran:wght@100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -11,35 +6,6 @@
 
 /* ------------------------ GLOBAL-STYLES ------------------------ */
 
-/* body {
-  @apply bg-background font-body font-normal text-forground antialiased transition-all duration-150 ease-out;
-} */
-
-/* @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  .cs-transition {
-    @apply transition-all duration-200 ease-out before:transition-all before:duration-200 before:ease-out hover:transition-all hover:duration-200 hover:ease-out;
-  }
-  .cs-transition-colors {
-    @apply transition-colors duration-200 ease-out before:transition-colors before:duration-200 before:ease-out hover:transition-colors hover:duration-200 hover:ease-out;
-  }
-
-  #nprogress {
-    @apply pointer-events-none;
-  }
-
-  #nprogress .bar {
-    @apply bg-secondary fixed left-0 top-0 z-[9999999] h-0.5 w-full;
-  }
-
-  #nprogress .peg {
-    @apply absolute right-0 block h-full w-24 opacity-100;
-    box-shadow:
-      0 0 10px #7828c8,
-      0 0 5px #7828c8;
-    -webkit-transform: rotate(3deg) translate(0px, -4px);
-    transform: rotate(3deg) translate(0px, -4px);
-  }
-} */
+body {
+  @apply font-body font-normal antialiased transition-all duration-150 ease-out;
+}

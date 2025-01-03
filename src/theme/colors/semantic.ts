@@ -81,10 +81,15 @@ export const themeColorsLight: ThemeColors = {
     foreground: readableColor(common.zinc[300]),
     DEFAULT: common.zinc[300],
   },
-  primary: {
+  accent: {
     ...common.blue,
     foreground: readableColor(common.blue[500]),
     DEFAULT: common.blue[500],
+  },
+  primary: {
+    ...common.blue,
+    foreground: readableColor(common.nutral[50]),
+    DEFAULT: common.nutral[900],
   },
   secondary: {
     ...common.purple,
@@ -120,10 +125,15 @@ export const themeColorsDark: ThemeColors = {
     foreground: readableColor(common.zinc[700]),
     DEFAULT: common.zinc[700],
   },
-  primary: {
+  accent: {
     ...swapColorValues(common.blue),
     foreground: readableColor(common.blue[500]),
     DEFAULT: common.blue[500],
+  },
+  primary: {
+    ...swapColorValues(common.nutral),
+    foreground: readableColor(common.nutral[50]),
+    DEFAULT: common.nutral[900],
   },
   secondary: {
     ...swapColorValues(common.purple),

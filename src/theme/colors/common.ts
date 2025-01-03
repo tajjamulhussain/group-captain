@@ -1,11 +1,12 @@
-import { red } from "./red";
-import { pink } from "./pink";
-import { cyan } from "./cyan";
-import { blue } from "./blue";
-import { zinc } from "./zinc";
-import { green } from "./green";
-import { purple } from "./purple";
-import { yellow } from "./yellow";
+import { blue } from './blue'
+import { cyan } from './cyan'
+import { green } from './green'
+import { nutral } from './nutral'
+import { pink } from './pink'
+import { purple } from './purple'
+import { red } from './red'
+import { yellow } from './yellow'
+import { zinc } from './zinc'
 
 export const commonColors = {
   red,
@@ -16,8 +17,9 @@ export const commonColors = {
   green,
   purple,
   yellow,
-  white: "#ffffff",
-  black: "#000000",
-};
+  nutral,
+  white: '#ffffff',
+  black: '#000000',
+}
 
-export type CommonColors = typeof commonColors;
+export type CommonColors = typeof commonColors
