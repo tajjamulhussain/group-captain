@@ -87,7 +87,7 @@ export const themeColorsLight: ThemeColors = {
     DEFAULT: common.blue[500],
   },
   primary: {
-    ...common.blue,
+    ...common.nutral,
     foreground: readableColor(common.nutral[900]),
     DEFAULT: common.nutral[900],
   },

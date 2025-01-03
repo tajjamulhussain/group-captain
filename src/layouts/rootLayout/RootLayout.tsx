@@ -5,8 +5,6 @@ import { useAuth } from '@src/hooks'
 import { type MainRoutes, generateRoutes } from '@src/layouts/rootLayout/generateRoutes'
 import { admin, user } from '@src/layouts/rootLayout/sidebarData'
 import { Logo, LogoIcon } from '@src/components/logo/logo'
-import { Button } from '@src/components/ui/button'
-import { Icon } from '@src/components/ui/icon'
 import { Navbar } from '@src/components/ui/navbar'
 import { Sidebar, SidebarBody, SidebarLink } from '@src/components/ui/sidebar'
 
