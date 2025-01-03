@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { marqueeAnimation } from '@src/utils/styles'
 
 export const ScrollToTop = () => {
   const { pathname } = useLocation()
@@ -11,7 +10,6 @@ export const ScrollToTop = () => {
       left: 0,
       behavior: 'smooth',
     })
-    marqueeAnimation()
   }, [pathname])
 
   return <></>

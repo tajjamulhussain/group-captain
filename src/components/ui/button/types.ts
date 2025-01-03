@@ -35,7 +35,7 @@ export interface ButtonProps<T extends ElementType> {
   shadow?: Shadow
   rounded?: Rounded
   variant?: Variant
-  children: ReactNode
+  children?: ReactNode
   disabled?: Disabled
   fullWidth?: FullWidth
   className?: ClassName

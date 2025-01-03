@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useState } from 'react'
+import { DefaultThemeType } from '@src/theme/types'
 import { ThemeContext } from '@src/contexts/themeContext/ThemeContext'
 import { storage } from '@src/utils/storage'
 import { CURRENT_THEME } from '@src/utils/storage/variables'
@@ -8,23 +9,24 @@ interface ThemeProviderProps {
 }
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light')
+  const [theme, setTheme] = useState<DefaultThemeType>('light-theme')
 
   useEffect(() => {
-    const currentTheme = storage.get(CURRENT_THEME) as 'light' | 'dark' | null
+    const currentTheme = storage.get(CURRENT_THEME) as DefaultThemeType
     if (currentTheme) {
       setTheme(currentTheme)
     }
   }, [])
 
   useEffect(() => {
-    const body = document.getElementsByTagName('body')[0]
-    body.classList.remove('light', 'dark')
-    body.classList.add(theme)
+    const root = document.documentElement
+    root.classList.remove('light-theme', 'dark-theme')
+    root.classList.add(theme)
+    root.setAttribute('data-theme', theme)
   }, [theme])
 
   const themeToggler = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light'
+    const newTheme: DefaultThemeType = theme === 'light-theme' ? 'dark-theme' : 'light-theme'
     setTheme(newTheme)
     storage.set(CURRENT_THEME, newTheme)
   }

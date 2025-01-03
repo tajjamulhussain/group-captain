@@ -74,10 +74,10 @@ export const Button = <T extends ElementType = 'button'>({
       {...rest}
       className={cn(combinedClassNames, className)}
     >
-      {icon && iconPlacement === 'start' && <Icon name={icon} size={14} />}
+      {icon && iconPlacement === 'start' && <Icon name={icon} size={16} />}
       {isLoading && iconPlacement === 'start' && <Image src={loading} alt='loading...' className='w-4' />}
       {children}
-      {icon && iconPlacement === 'end' && <Icon name={icon} size={14} />}
+      {icon && iconPlacement === 'end' && <Icon name={icon} size={16} />}
       {isLoading && iconPlacement === 'end' && <Image src={loading} alt='loading...' className='w-4' />}
     </Component>
   )

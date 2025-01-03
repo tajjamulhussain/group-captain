@@ -1,0 +1,29 @@
+import { useRef, useState } from 'react'
+import { useAuth } from '@src/hooks'
+import { useOutsideClick } from '@src/hooks'
+import { Divider } from '@src/components/ui/divider'
+import { ProfileBody, ProfileButton, ProfileHead } from '@src/components/ui/profile'
+
+interface ProfileProps {}
+
+export const Profile: React.FC<ProfileProps> = () => {
+  const [open, setOpen] = useState<boolean>(false)
+  const { authenticatedUser, handleLogout } = useAuth()
+
+  const ref = useRef<HTMLDivElement>(null)
+  useOutsideClick(ref, () => setOpen(false))
+
+  return (
+    <div ref={ref} className='relative inline-flex'>
+      <ProfileHead name={`${authenticatedUser.firstName}`} open={open} setOpen={setOpen} />
+
+      <ProfileBody email={`${authenticatedUser.email}`} open={open}>
+        <ProfileButton icon='user'>My Profile</ProfileButton>
+        <Divider />
+        <ProfileButton icon='log-out' onClick={handleLogout}>
+          Sign Out
+        </ProfileButton>
+      </ProfileBody>
+    </div>
+  )
+}

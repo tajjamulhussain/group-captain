@@ -1,7 +1,8 @@
 import { createContext } from 'react'
+import { DefaultThemeType } from '@src/theme/types'
 
 type ThemeContextType = {
-  theme: Theme
+  theme: DefaultThemeType
   themeToggler: () => void
 }
 

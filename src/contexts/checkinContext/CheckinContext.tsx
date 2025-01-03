@@ -4,6 +4,7 @@ import { CheckinContextType } from '@src/contexts/checkinContext/CheckinContextT
 export const CheckinContext = createContext<CheckinContextType>({
   allUsers: [],
   setAllUsers: () => {},
+  userData: [],
   fetchSingleRecord: async () => {},
   fetchAllRecord: async () => {},
   handleAddRecord: async () => {},

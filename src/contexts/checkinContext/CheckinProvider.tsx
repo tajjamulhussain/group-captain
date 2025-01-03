@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { CheckinContext } from '@src/contexts/checkinContext/CheckinContext'
-import { CheckinProviderProps, user } from '@src/contexts/checkinContext/CheckinContextType'
+import { CheckinProviderProps, user, userDataType } from '@src/contexts/checkinContext/CheckinContextType'
 
 export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const [allUsers, setAllUsers] = useState<user[]>([])
+  const [userData, setUserData] = useState<userDataType[]>([])
 
   const fetchAllRecord = async (endpoint: string) => {
     try {
@@ -16,7 +17,9 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
 
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      console.log(res, 'singleRecordApi data')
+      setUserData(res)
+      console.log('single api res', res)
+      console.log(userData, 'singleRecordApi data')
     })
   }
   const handleAddRecord = async (endpoint: string, data?: any) => {
@@ -69,6 +72,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     <CheckinContext.Provider
       value={{
         allUsers,
+        userData,
         setAllUsers,
         fetchSingleRecord,
         fetchAllRecord,

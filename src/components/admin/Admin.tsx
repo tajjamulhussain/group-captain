@@ -6,10 +6,9 @@ import { Button } from '@src/components/ui/button'
 import dp from '@src/assets/images/dpp.webp'
 
 export const Admin = () => {
-  const { handleLogout, authenticatedUser } = useAuth()
-  const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
+  const { handleLogout } = useAuth()
+  const { fetchAllRecord, allUsers, handleUpdateRecord, fetchSingleRecord } = useCheckin()
 
-  // const [id, setId] = useState<number | null>(null)
   const [isChecked, setIsChecked] = useState(false)
 
   useEffect(() => {
@@ -17,8 +16,8 @@ export const Admin = () => {
   }, [isChecked])
 
   useEffect(() => {
-    authenticatedUser
-  }, [allUsers])
+    fetchSingleRecord('/users/history')
+  }, [])
 
   const handleCheckboxChange = (userId: any, e: any) => {
     setIsChecked(e)
