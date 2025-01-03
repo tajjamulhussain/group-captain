@@ -88,7 +88,7 @@ export const themeColorsLight: ThemeColors = {
   },
   primary: {
     ...common.blue,
-    foreground: readableColor(common.nutral[50]),
+    foreground: readableColor(common.nutral[900]),
     DEFAULT: common.nutral[900],
   },
   secondary: {
@@ -133,7 +133,7 @@ export const themeColorsDark: ThemeColors = {
   primary: {
     ...swapColorValues(common.nutral),
     foreground: readableColor(common.nutral[50]),
-    DEFAULT: common.nutral[900],
+    DEFAULT: common.nutral[50],
   },
   secondary: {
     ...swapColorValues(common.purple),
