@@ -28,7 +28,7 @@ export const Users = () => {
   console.log('filteredUserDataWithDate', filteredUserDataWithDate[0]?.status)
   return (
     <div className='m-auto flex gap-6 max-sm:mt-5'>
-      <Button shadow='sm' size='xs' onClick={handleCheckin} disabled={authenticatedUser.isCheckInEnabled}>
+      <Button shadow='sm' size='xs' onClick={handleCheckin} disabled={!authenticatedUser.isCheckInEnabled}>
         Check in
       </Button>
       <Button shadow='sm' size='xs' type='submit' onClick={handleCheckout} disabled={!authenticatedUser.isCheckInEnabled}>
