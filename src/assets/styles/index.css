@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Catamaran:wght@100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Catamaran:wght@100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap'); */
 
-@import './marquee.css';
+/* @import './marquee.css';
 @import './scrollbar.css';
 @import './dark-colors.css';
-@import './light-colors.css';
+@import './light-colors.css'; */
 
 @tailwind base;
 @tailwind components;
@@ -11,11 +11,11 @@
 
 /* ------------------------ GLOBAL-STYLES ------------------------ */
 
-body {
+/* body {
   @apply bg-background font-body font-normal text-forground antialiased transition-all duration-150 ease-out;
-}
+} */
 
-@layer utilities {
+/* @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
@@ -42,4 +42,4 @@ body {
     -webkit-transform: rotate(3deg) translate(0px, -4px);
     transform: rotate(3deg) translate(0px, -4px);
   }
-}
+} */

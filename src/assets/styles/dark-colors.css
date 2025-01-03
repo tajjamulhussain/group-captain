@@ -1,4 +1,4 @@
-.dark,
+/* .dark,
 :is(.dark) :where(.theme:not(.light)) {
   --black-1: #111;
   --black-2: #191919;
@@ -455,4 +455,4 @@
         0 16px 64px var(--black-a6), 0 16px 36px -20px var(--black-a11);
     }
   }
-}
+} */
