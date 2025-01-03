@@ -52,9 +52,9 @@ export function RootLayout() {
           </div>
         </SidebarBody>
       </Sidebar>
-
       <div className='flex flex-1 flex-col'>
         <Navbar open={open} setOpen={setOpen} />
+
         <M.div
           animate={{
             width: open ? 'calc(100vw - 300px)' : 'calc(100vw - 60px)',

@@ -11,8 +11,17 @@ export interface user {
   isCheckInEnabled: boolean
   id: number
 }
+export interface userDataType {
+  user_id: number
+  id: number
+  check_in_time: string
+  check_out_time: string
+  status: string
+  user: user
+}
 export interface CheckinContextType {
   allUsers: user[]
+  userData: userDataType[]
   setAllUsers: React.Dispatch<React.SetStateAction<user[]>>
   handleAddRecord: (endpoint: string) => void
   createUser: (endpoint: string, data: any) => void
