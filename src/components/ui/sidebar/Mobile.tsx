@@ -21,7 +21,7 @@ export const Mobile = ({ className, children, ...props }: React.ComponentProps<'
             }}
             className={cn('fixed inset-0 z-[100] flex h-full w-full flex-col justify-between bg-background p-10', className)}
           >
-            <Button size='xs' color='default' onClick={() => setOpen(!open)} className='absolute right-4 top-4 z-50'>
+            <Button size='xs' variant='flat' onClick={() => setOpen(!open)} className='absolute right-4 top-4 z-50'>
               <Icon name='x' size={22} />
             </Button>
             {children}

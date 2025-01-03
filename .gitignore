@@ -35,3 +35,4 @@ tsconfig.tsbuildinfo
 # Json
 package-lock.json
 !.vscode/extensions.json
+*.tsbuildinfo
