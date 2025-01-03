@@ -24,8 +24,6 @@ export const ProfileButton = ({
         className,
       )}
       {...rest}
-    >
-      My Profile
-    </Button>
+    />
   )
 }
