@@ -3,7 +3,6 @@ import 'react-toastify/dist/ReactToastify.css'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
-import dp from '@src/assets/images/profile pic.webp'
 
 export const Users = () => {
   const { authenticatedUser } = useAuth()
@@ -28,43 +27,13 @@ export const Users = () => {
 
   console.log('filteredUserDataWithDate', filteredUserDataWithDate[0]?.status)
   return (
-    <div>
-      <div className='flex w-fit flex-col max-sm:mx-auto max-sm:space-y-2'>
-        <div className='relative h-32 w-32'>
-          <img src={dp} alt='Profile Picture' className='h-full w-full rounded-full object-cover' />
-        </div>
-
-        <h3 className='mt-2 w-32 text-center font-serif text-lg font-bold capitalize text-black/80'>
-          {authenticatedUser.firstName}
-        </h3>
-      </div>
-
-      {/* checkout buttons */}
-      <div className='m-auto flex max-w-[50%] gap-6 max-sm:mt-5'>
-        <Button
-          className={`${!authenticatedUser.isCheckInEnabled || filteredUserDataWithDate[0]?.status === 'checked-in' || filteredUserDataWithDate[0]?.status === 'checked-out' ? 'cursor-not-allowed border-0 disabled:bg-gray-300' : ''}`}
-          fullWidth
-          shadow='sm'
-          onClick={handleCheckin}
-          disabled={
-            !authenticatedUser.isCheckInEnabled ||
-            filteredUserDataWithDate[0]?.status === 'checked-in' ||
-            filteredUserDataWithDate[0]?.status === 'checked-out'
-          }
-        >
-          Check in
-        </Button>
-        <Button
-          className={`${!authenticatedUser.isCheckInEnabled || filteredUserDataWithDate[0]?.status === 'checked-out' ? 'cursor-not-allowed border-0 disabled:bg-gray-300' : ''}`}
-          fullWidth
-          shadow='md'
-          type='submit'
-          onClick={handleCheckout}
-          disabled={!authenticatedUser.isCheckInEnabled || filteredUserDataWithDate[0]?.status === 'checked-out'}
-        >
-          Checkout
-        </Button>
-      </div>
+    <div className='m-auto flex gap-6 max-sm:mt-5'>
+      <Button shadow='sm' size='xs' onClick={handleCheckin} disabled={authenticatedUser.isCheckInEnabled}>
+        Check in
+      </Button>
+      <Button shadow='sm' size='xs' type='submit' onClick={handleCheckout} disabled={!authenticatedUser.isCheckInEnabled}>
+        Checkout
+      </Button>
     </div>
   )
 }

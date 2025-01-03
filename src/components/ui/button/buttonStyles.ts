@@ -37,7 +37,7 @@ export const buttonStyles = async ({
   fullWidth,
 }: ButtonStyleProps): Promise<ButtonStyles> => {
   const base =
-    'relative inline-flex border items-center disabled:cursor-not-allowed justify-center gap-1.5 hover:gap-0.5 font-primary min-w-max overflow-hidden font-semibold transition-all before:absolute before:inset-0 before:-z-10 before:rounded-[calc(theme(borderRadius.md)-1px)]'
+    'relative inline-flex border items-center disabled:opacity-50 disabled:text-opacity-50 disabled:cursor-not-allowed justify-center gap-1.5 hover:gap-0.5 font-primary min-w-max overflow-hidden font-semibold transition-all before:absolute before:inset-0 before:-z-10 before:rounded-[calc(theme(borderRadius.md)-1px)]'
   const sizeClass = sizeClasses[size]
   const roundedClass = roundedClasses[rounded]
   const shadowClass = shadowClasses[shadow]
