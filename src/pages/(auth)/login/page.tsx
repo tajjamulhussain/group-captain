@@ -58,7 +58,7 @@ export default function Login() {
 
   return (
     <div className='flex h-dvh w-full items-center justify-between bg-background'>
-      <div className='bg-content2 text-content2-foreground mx-auto w-full max-w-screen-sm rounded-md px-6 py-10 shadow-lg'>
+      <div className='bg-content2 text-content2-foreground mx-auto w-full max-w-screen-sm rounded-md border border-divider px-6 py-10 shadow-large'>
         <form className='space-y-8' onSubmit={handleSubmit}>
           <div className='space-y-4'>
             <div className='flex items-center justify-center'>
