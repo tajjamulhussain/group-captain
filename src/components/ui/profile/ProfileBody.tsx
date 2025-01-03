@@ -3,9 +3,9 @@ import { AnimatePresence, motion as M } from 'framer-motion'
 import { Divider } from '@src/components/ui/divider'
 
 interface ProfileBodyProps {
+  open: boolean
   email: string
   children: ReactNode
-  open: boolean
 }
 
 export const ProfileBody: React.FC<ProfileBodyProps> = ({ children, email, open }) => {

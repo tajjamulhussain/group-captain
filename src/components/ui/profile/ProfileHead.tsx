@@ -21,7 +21,7 @@ export const ProfileHead: React.FC<ProfileHeadProps> = ({ open, setOpen, image, 
       aria-expanded='false'
       aria-label='Dropdown'
       onClick={() => setOpen(!open)}
-      className='hover:bg-content2 hover:before:bg-content2 hover:border-content2 hover:text-content2-foreground active:before:bg-content2 active:bg-content2 active:border-content2 justify-start border-divider py-1 pe-3 ps-1 hover:shadow-small'
+      className='hover:bg-content2 hover:before:bg-content2 hover:border-content2 hover:text-content2-foreground active:before:bg-content2 active:bg-content2 active:border-content2 border-divider py-1 pe-3 ps-1 shadow-small'
     >
       {image ?
         <img alt={name} className='h-auto w-7 rounded-full' src={image} />
