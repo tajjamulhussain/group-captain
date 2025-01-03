@@ -57,11 +57,11 @@ export function RootLayout() {
             width: open ? 'calc(100vw - 300px)' : 'calc(100vw - 60px)',
             right: 0,
           }}
-          className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden overflow-y-scroll rounded-tl-xl border-l border-t border-divider-200 bg-background p-6 shadow-small max-md:hidden'
+          className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden overflow-y-scroll rounded-tl-xl border-l border-t border-divider bg-background p-6 shadow-medium max-md:hidden'
         >
           <Outlet />
         </M.div>
-        <M.div className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden border-t border-divider-200 bg-background p-2 md:hidden'>
+        <M.div className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden border-t border-divider bg-background p-2 md:hidden'>
           <Outlet />
         </M.div>
       </div>
