@@ -4,7 +4,7 @@ import { useAuth } from '@src/hooks'
 const page = () => {
   const { authenticatedUser } = useAuth()
   return (
-    <div className='flex min-h-screen items-center justify-center bg-gray-100'>
+    <div className='flex min-h-screen items-center justify-center bg-[#FFFAFA]'>
       <div className='w-full max-w-md rounded-lg bg-white p-8 shadow-lg'>
         <div className='mb-6 flex justify-center'>
           <img src='https://via.placeholder.com/150' alt='Profile' className='h-32 w-32 rounded-full bg-blue-200 object-cover' />
@@ -29,7 +29,7 @@ const page = () => {
           </div>
         </div>
         <div className='mt-6 text-center'>
-          <Link to='/reset-password' className='text-blue-500 underline hover:text-blue-700'>
+          <Link to='/password-reset' className='text-blue-500 underline hover:text-blue-700'>
             Reset Password
           </Link>
         </div>
