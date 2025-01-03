@@ -1,6 +1,5 @@
 export const animations = {
   animation: {
-    ripple: 'ripple-effect 0.6s ease-out',
     'drip-expand': 'drip-expand 420ms linear',
     'spinner-ease-spin': 'spinner-spin 0.8s ease infinite',
     'spinner-linear-spin': 'spinner-spin 0.8s linear infinite',
@@ -66,11 +65,6 @@ export const animations = {
       '100%': {
         transform: 'translateX(100%) scaleX(1)',
       },
-    },
-    'ripple-effect': {
-      '0%': { transform: 'scale(0)', opacity: '1' },
-      '90%': { transform: 'scale(4)', opacity: '0' },
-      '100%': { transform: 'scale(0)', opacity: '0' },
     },
   },
 }
