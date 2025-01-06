@@ -6,8 +6,8 @@ interface TableProps {
 
 export const Table: React.FC<TableProps> = ({ children }) => {
   return (
-    <div className='scrollbar relative w-full overflow-x-auto rounded-md shadow-medium'>
-      <table className='w-full text-left text-sm text-forground-100 rtl:text-right'>{children}</table>
+    <div className='relative w-full overflow-x-auto rounded-md shadow-medium scrollbar'>
+      <table className='text-forground-100 w-full text-left text-sm rtl:text-right'>{children}</table>
     </div>
   )
 }

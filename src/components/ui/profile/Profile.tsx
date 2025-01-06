@@ -23,6 +23,10 @@ export const Profile: React.FC<ProfileProps> = () => {
         <ProfileButton icon='log-out' onClick={handleLogout}>
           Sign Out
         </ProfileButton>
+        {/* <ProfileButton>Reset Password</ProfileButton> */}
+        {/* <Link to='/password-reset' className='text-center text-blue-500 underline hover:text-blue-700'>
+          Reset Password
+        </Link> */}
       </ProfileBody>
     </div>
   )

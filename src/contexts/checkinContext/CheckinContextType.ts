@@ -4,13 +4,14 @@ export interface CheckinData {
   data: any
 }
 export interface user {
-  email: string
-  firstName: string
-  lastName: string
-  role: string
-  isCheckInEnabled: boolean
-  id: number
+  id?: number | any
+  email?: string
+  firstName?: string
+  lastName?: string
+  role?: string
+  isCheckInEnabled?: boolean
 }
+
 export interface userDataType {
   user_id: number
   id: number
@@ -19,6 +20,7 @@ export interface userDataType {
   status: string
   user: user
 }
+
 export interface CheckinContextType {
   allUsers: user[]
   userData: userDataType[]

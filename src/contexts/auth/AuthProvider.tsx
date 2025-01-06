@@ -2,6 +2,7 @@ import { useEffect, useReducer, useState } from 'react'
 import { authApi, authenticationApi } from '@src/api/auth'
 import { Login, ProviderProps } from '@src/api/auth/types'
 import { useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
 import { AuthContext, initialState } from '@src/contexts/auth/AuthContext'
 import { auth_action } from '@src/contexts/auth/authActions'
 import { authReducer } from '@src/contexts/auth/authReducer'
@@ -79,26 +80,32 @@ export const AuthProvider = ({ children }: ProviderProps) => {
   useEffect(() => {
     handleAuthentication()
   }, [storage.isAuthenticated(ACCESS_TOKEN)])
-
   // handle login
   const handleLogin = async (data: Login) => {
-    await authApi('/login', data).then((res: any) => {
-      console.log('log in res ==>', res)
-      if (res.statusCode === 200) {
-        const token = res.accessToken
-        console.log('token ==>', token)
-        dispatch({
-          type: auth_action.USER_LOGIN,
-          payload: { token: token },
-        })
-
-        storage.set(ACCESS_TOKEN, token)
-        navigate('/')
-      }
-      // window.showToast('User Login Succssfully.', 'success');
-    })
+    await authApi('/login', data)
+      .then((res: any) => {
+        console.log('log in res ==>', res)
+        if (res.statusCode === 200) {
+          const token = res.accessToken
+          console.log('token ==>', token)
+          dispatch({
+            type: auth_action.USER_LOGIN,
+            payload: { token: token },
+          })
+          toast.success(res.message)
+          storage.set(ACCESS_TOKEN, token)
+          navigate('/')
+        } else {
+          toast.error(res.message || 'Login failed. Please try again.')
+        }
+      })
+      .catch((error) => {
+        toast.error(error.message)
+      })
   }
 
+  //
+  //
   // handle logout
   const handleLogout = async () => {
     storage.remove(ACCESS_TOKEN)
@@ -107,7 +114,6 @@ export const AuthProvider = ({ children }: ProviderProps) => {
       payload: { token: null },
     })
     handleAuthentication()
-    // window.showToast('User Logout Succssfully.', 'success');
   }
 
   return (
@@ -125,3 +131,20 @@ export const AuthProvider = ({ children }: ProviderProps) => {
     </AuthContext.Provider>
   )
 }
+// handle login
+// const handleLogin = async (data: Login) => {
+//   await authApi('/login', data).then((res: any) => {
+//     console.log('log in res ==>', res)
+//     if (res.statusCode === 200) {
+//       const token = res.accessToken
+//       console.log('token ==>', token)
+//       dispatch({
+//         type: auth_action.USER_LOGIN,
+//         payload: { token: token },
+//       })
+//       toast.success(res.message)
+//       storage.set(ACCESS_TOKEN, token)
+//       navigate('/')
+//     }
+//   })
+// }

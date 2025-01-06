@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { User } from 'lucide-react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { NotFound } from '@src/components/pages/notFound/NotFound'
+import { Button } from '@src/components/ui/button'
 
 export default function UsersPage() {
   const { authenticatedUser } = useAuth()
@@ -38,14 +40,17 @@ export default function UsersPage() {
   }
 
   return (
-    <div className='mx-auto w-[-webkit-fill-available] max-w-[50%]'>
+    <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {authenticatedUser.role === 'admin' ?
         <>
-          <div className=''>
-            <h3 className='text-center text-lg font-bold'> Create User </h3>
-            <form onSubmit={handleSubmit} className='space-y-4'>
-              <div>
-                <label htmlFor='firstName' className='block text-sm font-medium text-gray-700'>
+          <div className='space-y-7'>
+            <div className='flex items-center justify-center gap-3'>
+              <User />
+              <h3 className='text-center font-primary text-xl font-bold'>Create User</h3>
+            </div>
+            <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-x-1 gap-y-5'>
+              <div className='col-span-12 sm:col-span-6'>
+                <label htmlFor='firstName' className='block text-sm font-medium'>
                   First Name :
                 </label>
                 <input
@@ -54,13 +59,13 @@ export default function UsersPage() {
                   name='firstName'
                   value={formData.firstName}
                   onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500'
-                  placeholder='Enter your first name'
+                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  placeholder='First Name'
                 />
               </div>
 
-              <div>
-                <label htmlFor='lastName' className='block text-sm font-medium text-gray-700'>
+              <div className='col-span-12 sm:col-span-6'>
+                <label htmlFor='lastName' className='block text-sm font-medium'>
                   Last Name :
                 </label>
                 <input
@@ -69,13 +74,43 @@ export default function UsersPage() {
                   name='lastName'
                   value={formData.lastName}
                   onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500'
-                  placeholder='Enter your last name'
+                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  placeholder='Last Name'
                 />
               </div>
 
-              <div>
-                <label htmlFor='role' className='block text-sm font-medium text-gray-700'>
+              <div className='col-span-12 sm:col-span-6'>
+                <label htmlFor='email' className='block text-sm font-medium'>
+                  Email :
+                </label>
+                <input
+                  type='email'
+                  id='email'
+                  name='email'
+                  value={formData.email}
+                  onChange={handleChange}
+                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  placeholder='Email'
+                />
+              </div>
+
+              <div className='col-span-12 sm:col-span-6'>
+                <label htmlFor='password' className='block text-sm font-medium'>
+                  Password :
+                </label>
+                <input
+                  type='password'
+                  id='password'
+                  name='password'
+                  value={formData.password}
+                  onChange={handleChange}
+                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  placeholder='Password'
+                />
+              </div>
+
+              <div className='col-span-12 sm:col-span-6'>
+                <label htmlFor='role' className='block w-full text-sm font-medium'>
                   Role :
                 </label>
                 <select
@@ -83,7 +118,7 @@ export default function UsersPage() {
                   name='role'
                   value={formData.role}
                   onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500'
+                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
                 >
                   <option value='' disabled>
                     Select Role
@@ -93,42 +128,9 @@ export default function UsersPage() {
                 </select>
               </div>
 
-              <div>
-                <label htmlFor='email' className='block text-sm font-medium text-gray-700'>
-                  Email :
-                </label>
-                <input
-                  type='email'
-                  id='email'
-                  name='email'
-                  value={formData.email}
-                  onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500'
-                  placeholder='Enter your email'
-                />
-              </div>
-
-              <div>
-                <label htmlFor='password' className='block text-sm font-medium text-gray-700'>
-                  Password :
-                </label>
-                <input
-                  type='password'
-                  id='password'
-                  name='password'
-                  value={formData.password}
-                  onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500'
-                  placeholder='Enter your password'
-                />
-              </div>
-
-              <button
-                type='submit'
-                className='w-full rounded-md bg-blue-500 py-2 text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500'
-              >
-                Submit
-              </button>
+              <Button className='col-span-12 text-sm' fullWidth shadow='sm' type='submit' size='xs'>
+                Create User
+              </Button>
             </form>
           </div>
         </>

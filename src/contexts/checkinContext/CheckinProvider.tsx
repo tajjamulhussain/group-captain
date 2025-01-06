@@ -18,10 +18,9 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       setUserData(res)
-      console.log('single api res', res)
-      console.log(userData, 'singleRecordApi data')
     })
   }
+
   const handleAddRecord = async (endpoint: string, data?: any) => {
     console.log(data)
     try {
@@ -42,7 +41,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const createUser = async (endpoint: string, data: any) => {
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
-        console.log('res create api', res)
         toast.success(res.message)
         if (res.statusCode === 201) {
           toast.success(res.message)
@@ -56,9 +54,8 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   }
 
   const handleUpdateRecord = async (endpoint: string, data: any) => {
-    console.log('update api res')
     await updateRecordApi(endpoint, data).then((res: any) => {
-      console.log('update apiressss', res)
+      console.log('res', res)
     })
   }
   const handleDeleteRecord = async (id: number) => {
