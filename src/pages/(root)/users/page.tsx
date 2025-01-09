@@ -71,7 +71,7 @@ export default function UsersPage() {
                   name='firstName'
                   type='text'
                   label='First Name :'
-                  defaultValue={formData.firstName}
+                  value={formData.firstName}
                   placeholder='First Name'
                   required={true}
                   onChange={handleChange}
@@ -84,7 +84,7 @@ export default function UsersPage() {
                   name='lastName'
                   type='text'
                   label='Last Name  :'
-                  defaultValue={formData.lastName}
+                  value={formData.lastName}
                   placeholder='Last Name'
                   required={true}
                   onChange={handleChange}
@@ -97,7 +97,7 @@ export default function UsersPage() {
                   name='email'
                   type='text'
                   label='Email  :'
-                  defaultValue={formData.email}
+                  value={formData.email}
                   placeholder='Email'
                   required={true}
                   onChange={handleChange}
@@ -110,7 +110,7 @@ export default function UsersPage() {
                   name='password'
                   type='password'
                   label='Password  :'
-                  defaultValue={formData.password}
+                  value={formData.password}
                   forget={false}
                   placeholder='Password'
                   required={true}
@@ -124,7 +124,7 @@ export default function UsersPage() {
                   name='phone'
                   type='tel'
                   label='Phone  :'
-                  defaultValue={formData.phone}
+                  value={formData.phone}
                   placeholder='Phone'
                   required={true}
                   onChange={handleChange}
@@ -137,7 +137,7 @@ export default function UsersPage() {
                   name='designation'
                   type='text'
                   label='Designation  :'
-                  defaultValue={formData.designation}
+                  value={formData.designation}
                   placeholder='Designation'
                   required={true}
                   onChange={handleChange}
