@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useOutsideClick } from '@src/hooks'
 import { Divider } from '@src/components/ui/divider'
@@ -18,11 +19,16 @@ export const Profile: React.FC<ProfileProps> = () => {
       <ProfileHead name={`${authenticatedUser.firstName}`} open={open} setOpen={setOpen} />
 
       <ProfileBody email={`${authenticatedUser.email}`} open={open}>
-        <ProfileButton icon='user'>My Profile</ProfileButton>
+        <ProfileButton icon='user'> My Profile</ProfileButton>
         <Divider />
         <ProfileButton icon='log-out' onClick={handleLogout}>
           Sign Out
         </ProfileButton>
+        {authenticatedUser.role === 'admin' && (
+          <Link to='/password-reset' className='block text-center text-sm text-blue-500 underline hover:text-blue-700'>
+            Reset Password
+          </Link>
+        )}
       </ProfileBody>
     </div>
   )

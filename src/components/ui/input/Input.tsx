@@ -3,6 +3,7 @@ import { Eye, EyeOff } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 interface InputProps {
+  id: string
   name: string
   inputHeight?: string
   type?: 'tel' | 'url' | 'text' | 'email' | 'number' | 'search' | 'password' | 'checkbox'
@@ -17,6 +18,7 @@ interface InputProps {
 }
 
 export const Input: React.FC<InputProps> = ({
+  id,
   name,
   label,
   state,
@@ -41,21 +43,24 @@ export const Input: React.FC<InputProps> = ({
       {type !== 'checkbox' ?
         <div className='flex w-full flex-col gap-1.5'>
           <label
-            htmlFor={name}
-            className={`text-foreground ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide ${
+            htmlFor={id}
+            className={`ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground ${
               error.name === name && error.state ? 'text-danger' : 'text-black'
             }`}
           >
             <span>{label}</span>
             {type === 'password' && forget && (
-              <Link to='/' className='font-semibold text-primary transition-colors duration-200 ease-out hover:text-primary-100'>
+              <Link
+                to='/forget-password'
+                className='font-semibold text-accent transition-colors duration-200 ease-out hover:opacity-80'
+              >
                 Forget password?
               </Link>
             )}
           </label>
           <div className='relative space-y-1'>
             <input
-              id={name}
+              id={id}
               name={name}
               onChange={onChange}
               required={required}
@@ -63,8 +68,8 @@ export const Input: React.FC<InputProps> = ({
               defaultValue={defaultValue ?? ''}
               type={type === 'password' ? password : type}
               autoComplete={type === 'password' ? 'new-password' : 'off'}
-              className={`placeholder:text-foreground-varient block ${inputHeight} text-foreground w-full rounded-md border bg-transparent px-2 py-1.5 pl-4 shadow-sm outline-none sm:text-sm sm:leading-6 ${
-                error.name === name && error.state ? 'border-danger' : 'border-foreground'
+              className={`placeholder:text-foreground-varient block ${inputHeight} w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6 ${
+                error.name === name && error.state ? 'border-danger' : 'border-divider'
               }`}
             />
             {error.name === name && error.state && (
@@ -72,7 +77,7 @@ export const Input: React.FC<InputProps> = ({
             )}
             {type === 'password' && (
               <span
-                className='text-foreground absolute right-4 top-1 cursor-pointer select-none'
+                className='absolute right-4 top-1 cursor-pointer select-none text-foreground'
                 onClick={handleClickShowPassword}
               >
                 {!showPassword ?
@@ -92,7 +97,7 @@ export const Input: React.FC<InputProps> = ({
             className='h-4 w-4 appearance-none border border-primary'
           />
           <label htmlFor={name} className={`ms-2 text-nowrap ${state ? 'text-foreground' : 'text-foreground/10'} text-sm`}>
-            {label}
+            {label}a
           </label>
         </div>
       }

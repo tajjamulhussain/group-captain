@@ -7,5 +7,5 @@
 /* ------------------------ GLOBAL-STYLES ------------------------ */
 
 body {
-  @apply text-foreground bg-background font-body font-normal antialiased transition-all duration-150 ease-out;
+  @apply bg-background font-body font-normal text-foreground antialiased transition-all duration-150 ease-out;
 }

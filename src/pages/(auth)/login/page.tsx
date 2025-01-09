@@ -1,8 +1,8 @@
 import { ChangeEvent, FormEvent, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { Logo } from '@src/components/logo/logo'
 import { Button } from '@src/components/ui/button'
+import { Input } from '@src/components/ui/input/Input'
 import { emailValidator } from '@src/utils/validations/emailValidation'
 
 interface LoginForm {
@@ -58,7 +58,7 @@ export default function Login() {
 
   return (
     <div className='flex h-dvh w-full items-center justify-between bg-background'>
-      <div className='bg-content2 text-content2-foreground mx-auto w-full max-w-screen-sm rounded-md border border-divider px-6 py-10 shadow-large'>
+      <div className='mx-auto w-full max-w-screen-sm rounded-md border border-divider bg-content2 px-6 py-10 text-content2-foreground shadow-large'>
         <form className='space-y-8' onSubmit={handleSubmit}>
           <div className='space-y-4'>
             <div className='flex items-center justify-center'>
@@ -66,14 +66,14 @@ export default function Login() {
             </div>
             <p className='text-center font-primary text-sm font-medium'>Welcome back login</p>
           </div>
-          <div className='group relative z-0 w-full max-w-screen-sm'>
+          {/* <div className='group relative z-0 w-full max-w-screen-sm'>
             <input
               id='email'
               name='email'
               type='email'
               placeholder=''
               onChange={handleChange}
-              className={`peer block w-full appearance-none border-0 border-b-2 bg-transparent px-0 py-2.5 text-sm text-forground focus:border-primary focus:outline-none focus:ring-0 ${form.email.error ? 'border-danger' : 'border-divider'}`}
+              className={`text-forground peer block w-full appearance-none border-0 border-b-2 bg-transparent px-0 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-0 ${form.email.error ? 'border-danger' : 'border-divider'}`}
             />
             <label
               htmlFor='email'
@@ -86,15 +86,17 @@ export default function Login() {
                 <span className='font-medium'>{form.email.error} !</span>
               </p>
             )}
-          </div>
-          <div className='group relative z-0 w-full max-w-screen-sm'>
+          </div> */}
+          <Input label='Email :' id='email' name='email' type='email' placeholder='' onChange={handleChange} />
+          <Input label='Password :' id='password' placeholder='' type='password' name='password' onChange={handleChange} />
+          {/* <div className='group relative z-0 w-full max-w-screen-sm'>
             <input
               id='password'
               placeholder=''
               type='password'
               name='password'
               onChange={handleChange}
-              className={`peer block w-full appearance-none border-0 border-b-2 bg-transparent px-0 py-2.5 text-sm text-forground focus:border-primary focus:outline-none focus:ring-0 ${form.password.error ? 'border-danger' : 'border-divider'}`}
+              className={`text-forground peer block w-full appearance-none border-0 border-b-2 bg-transparent px-0 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-0 ${form.password.error ? 'border-danger' : 'border-divider'}`}
             />
             <label
               htmlFor='password'
@@ -107,14 +109,14 @@ export default function Login() {
                 <span className='font-medium'>{form.password.error} !</span>
               </p>
             )}
-          </div>
+          </div> */}
           <div className='space-y-3'>
             <Button fullWidth shadow='sm' type='submit' size='xs'>
               Login
             </Button>
-            <Link to='/forget-password' className='text-accent block text-center text-xs underline hover:text-opacity-80'>
+            {/* <Link to='/forget-password' className='block text-center text-xs text-accent underline hover:text-opacity-80'>
               Forget Your Password?
-            </Link>
+            </Link> */}
           </div>
         </form>
       </div>

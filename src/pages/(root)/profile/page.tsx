@@ -1,35 +1,46 @@
+import { Mail, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
+import { useCheckin } from '@src/hooks/useCheckin'
+import dp from '@src/assets/images/dpp.webp'
 
 const page = () => {
   const { authenticatedUser } = useAuth()
+  const { userData } = useCheckin()
+  console.log(userData, 'userData >>>>')
   return (
-    <div className='flex min-h-screen items-center justify-center bg-[#FFFAFA]'>
-      <div className='w-full max-w-md rounded-lg bg-white p-8 shadow-lg'>
+    <div className='m-auto flex w-full items-center justify-center max-sm:px-5'>
+      <div className='w-full max-w-full overflow-hidden rounded-lg border border-primary-50 bg-content1 p-8 shadow-medium sm:max-w-md'>
         <div className='mb-6 flex justify-center'>
-          <img src='https://via.placeholder.com/150' alt='Profile' className='h-32 w-32 rounded-full bg-blue-200 object-cover' />
+          <img src={dp} alt='Profile' className='h-32 w-32 rounded-full bg-blue-200 object-cover' />
         </div>
         <div className='mb-4 text-center'>
-          <h1 className='text-2xl font-semibold capitalize text-gray-800'>
+          <h1 className='text-xl font-semibold capitalize lg:text-2xl'>
             {authenticatedUser.firstName} {authenticatedUser.lastName}
           </h1>
+          <h6 className='text-sm font-semibold'> {authenticatedUser.designation} </h6>
+          <div className='space-x-2'>
+            <span className='font-medium max-sm:text-xs'>Id:</span>
+            <span className=''>{authenticatedUser.id}</span>
+          </div>
         </div>
         <div className='space-y-4'>
           <div className='flex justify-between'>
-            <span className='font-medium text-gray-700'>Email:</span>
-            <span className='text-gray-500'> {authenticatedUser.email} </span>
+            <span className='font-semibold max-sm:text-xs'>
+              <Mail className='mr-1 inline-block' /> Email:
+            </span>
+            <span> {authenticatedUser.email} </span>
           </div>
+
           <div className='flex justify-between'>
-            <span className='font-medium text-gray-700'>Role:</span>
-            <span className='capitalize text-gray-500'> {authenticatedUser.role} </span>
-          </div>
-          <div className='flex justify-between'>
-            <span className='font-medium text-gray-700'>Id:</span>
-            <span className='text-gray-500'>{authenticatedUser.id}</span>
+            <span className='font-semibold max-sm:text-xs'>
+              <Phone className='mr-1 inline-block' /> Phone:
+            </span>
+            <span> {authenticatedUser.phone} </span>
           </div>
         </div>
         <div className='mt-6 text-center'>
-          <Link to='/password-reset' className='text-blue-500 underline hover:text-blue-700'>
+          <Link to='/password-reset' className='font-bold underline'>
             Reset Password
           </Link>
         </div>

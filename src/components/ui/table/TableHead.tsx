@@ -1,10 +1,13 @@
+import { user } from '@src/contexts/checkinContext/CheckinContextType'
+
 interface TableHeadProps {
-  data: { [key: string]: string }
+  // data: { [key: string]: string }
+  data: user
 }
 
 export const TableHead: React.FC<TableHeadProps> = ({ data }) => {
   return (
-    <thead className='bg-bg-variant-200 font-primary text-xs font-semibold uppercase text-forground'>
+    <thead className='bg-bg-variant-200 bg-foreground-50 font-primary text-xs font-semibold uppercase'>
       <tr>
         {Object.entries(data)?.map(([key], i) => (
           <th

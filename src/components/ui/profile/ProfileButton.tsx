@@ -20,7 +20,7 @@ export const ProfileButton = ({
       id={`profile-${id}`}
       fullWidth={fullWidth}
       className={cn(
-        'hover:bg-content2 hover:before:bg-content2 hover:border-content2 hover:text-content2-foreground active:before:bg-content2 active:bg-content2 active:border-content2 justify-start',
+        'justify-start hover:border-content2 hover:bg-content2 hover:text-content2-foreground hover:before:bg-content2 active:border-content2 active:bg-content2 active:before:bg-content2',
         className,
       )}
       {...rest}

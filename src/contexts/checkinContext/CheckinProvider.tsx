@@ -11,30 +11,30 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const fetchAllRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      setAllUsers(res.users)
+      setAllUsers(res.result)
     } catch (error) {}
   }
 
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       setUserData(res)
-      console.log('single api res', res)
-      console.log(userData, 'singleRecordApi data')
     })
   }
+
   const handleAddRecord = async (endpoint: string, data?: any) => {
     console.log(data)
     try {
       await createRecordApi(endpoint).then((res: any) => {
-        if (res.statusCode === 200 && res.message === 'User checked in successfully') {
-          toast.success('User Checked in')
+        console.log(res, 'handle add res')
+        if (res.code === 200 && res.message === 'User checked in successfully') {
+          toast.success(res.message)
         }
-        if (res.statusCode === 200 && res.message === 'User checked out successfully') {
+        if (res.code === 200 && res.message === 'User checked out successfully') {
           toast.success('User Checked Out')
         }
       })
     } catch (error: any) {
-      if (error?.statusCode === 400) {
+      if (error?.code === 400) {
         toast.warning(error.message)
       }
     }
@@ -42,23 +42,22 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const createUser = async (endpoint: string, data: any) => {
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
-        console.log('res create api', res)
+        console.log('create user res ', res)
         toast.success(res.message)
         if (res.statusCode === 201) {
           toast.success(res.message)
         }
       })
     } catch (error: any) {
-      if (error?.statusCode === 400) {
+      if (error?.code) {
         toast.warning(error.message)
       }
     }
   }
 
   const handleUpdateRecord = async (endpoint: string, data: any) => {
-    console.log('update api res')
     await updateRecordApi(endpoint, data).then((res: any) => {
-      console.log('update apiressss', res)
+      console.log('res checkbox update record', res)
     })
   }
   const handleDeleteRecord = async (id: number) => {

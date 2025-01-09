@@ -2,7 +2,7 @@ import { ElementType, MouseEventHandler, ReactNode } from 'react'
 import dynamicIconImports from 'lucide-react/dynamicIconImports'
 
 export type As = ElementType
-export type Disabled = boolean
+export type Disabled = any
 export type ClassName = string
 export type IsLoading = boolean
 export type Spinner = ReactNode
