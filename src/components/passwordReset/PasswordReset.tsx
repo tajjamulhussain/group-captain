@@ -56,7 +56,7 @@ export const PasswordReset = () => {
                 <input
                   type='password'
                   id='newPassword'
-                  className='mt-1 w-full rounded-md border border-gray-300 p-2'
+                  className='mt-1 w-full rounded-md border p-2 focus:border-foreground-500 focus:outline-none'
                   placeholder='New Password'
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -69,7 +69,7 @@ export const PasswordReset = () => {
                 <input
                   type='password'
                   id='confirmPassword'
-                  className='mt-1 w-full rounded-md border border-gray-300 p-2'
+                  className='mt-1 w-full rounded-md border p-2 focus:border-foreground-500 focus:outline-none'
                   placeholder='Confirm Password'
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}

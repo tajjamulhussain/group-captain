@@ -59,7 +59,7 @@ export default function UsersPage() {
       {authenticatedUser.role === 'admin' ?
         <>
           <div className='space-y-7'>
-            <div className='flex items-center justify-center gap-3'>
+            <div className='flex items-center justify-center gap-2'>
               <User />
               <h3 className='text-center font-primary text-xl font-bold'>Create User</h3>
             </div>
