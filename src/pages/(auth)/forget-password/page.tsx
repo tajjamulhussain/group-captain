@@ -52,15 +52,6 @@ const page = () => {
 
                 <div className='flex items-center justify-center gap-1.5'>
                   <Button
-                    //  color='accent'
-                    shadow='sm'
-                    fullWidth
-                    type='submit'
-                    size='xs'
-                  >
-                    Send Reset Link
-                  </Button>
-                  <Button
                     shadow='sm'
                     size='xs'
                     onClick={() => {
@@ -68,7 +59,16 @@ const page = () => {
                     }}
                     fullWidth
                   >
-                    Login
+                    Back
+                  </Button>
+                  <Button
+                    //  color='accent'
+                    shadow='sm'
+                    fullWidth
+                    type='submit'
+                    size='xs'
+                  >
+                    Send Reset Link
                   </Button>
                 </div>
               </div>

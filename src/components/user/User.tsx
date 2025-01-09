@@ -8,12 +8,13 @@ export const Users = () => {
   const { authenticatedUser, handleAuthentication } = useAuth()
   const { handleAddRecord } = useCheckin()
 
-  const handleCheckin = () => {
-    handleAddRecord(`/users/check-in/${authenticatedUser.id}`)
+  const handleCheckin = async () => {
+    await handleAddRecord(`/users/check-in/${authenticatedUser.id}`)
     handleAuthentication()
   }
-  const handleCheckout = () => {
-    handleAddRecord(`/users/check-out/${authenticatedUser.id}`)
+
+  const handleCheckout = async () => {
+    await handleAddRecord(`/users/check-out/${authenticatedUser.id}`)
     handleAuthentication()
   }
 

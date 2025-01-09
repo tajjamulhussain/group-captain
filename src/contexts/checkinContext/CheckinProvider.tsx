@@ -74,7 +74,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
         userData,
         setAllUsers,
         fetchSingleRecord,
-
         fetchAllRecord,
         handleAddRecord,
         createUser,

@@ -4,6 +4,7 @@ import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { NotFound } from '@src/components/pages/notFound/NotFound'
 import { Button } from '@src/components/ui/button'
+import { Input } from '@src/components/ui/input/Input'
 
 // import { FileUpload } from '@src/components/ui/fileUpload/FileUpload'
 
@@ -65,92 +66,81 @@ export default function UsersPage() {
             </div>
             <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-x-1 gap-y-5'>
               <div className='col-span-12 sm:col-span-6'>
-                <label htmlFor='firstName' className='block text-sm font-medium'>
-                  First Name :
-                </label>
-                <input
-                  type='text'
+                <Input
                   id='firstName'
                   name='firstName'
-                  value={formData.firstName}
-                  onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  type='text'
+                  label='First Name :'
+                  defaultValue={formData.firstName}
                   placeholder='First Name'
+                  required={true}
+                  onChange={handleChange}
                 />
               </div>
 
               <div className='col-span-12 sm:col-span-6'>
-                <label htmlFor='lastName' className='block text-sm font-medium'>
-                  Last Name :
-                </label>
-                <input
-                  type='text'
+                <Input
                   id='lastName'
                   name='lastName'
-                  value={formData.lastName}
-                  onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  type='text'
+                  label='Last Name  :'
+                  defaultValue={formData.lastName}
                   placeholder='Last Name'
+                  required={true}
+                  onChange={handleChange}
                 />
               </div>
 
               <div className='col-span-12 sm:col-span-6'>
-                <label htmlFor='email' className='block text-sm font-medium'>
-                  Email :
-                </label>
-                <input
-                  type='email'
+                <Input
                   id='email'
                   name='email'
-                  value={formData.email}
-                  onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  type='text'
+                  label='Email  :'
+                  defaultValue={formData.email}
                   placeholder='Email'
+                  required={true}
+                  onChange={handleChange}
                 />
               </div>
 
               <div className='col-span-12 sm:col-span-6'>
-                <label htmlFor='password' className='block text-sm font-medium'>
-                  Password :
-                </label>
-                <input
-                  type='password'
+                <Input
                   id='password'
                   name='password'
-                  value={formData.password}
-                  onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  type='password'
+                  label='Password  :'
+                  defaultValue={formData.password}
+                  forget={false}
                   placeholder='Password'
+                  required={true}
+                  onChange={handleChange}
                 />
               </div>
 
               <div className='col-span-12 sm:col-span-6'>
-                <label htmlFor='phone' className='block text-sm font-medium'>
-                  Phone :
-                </label>
-                <input
-                  type='tel'
+                <Input
                   id='phone'
                   name='phone'
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  type='tel'
+                  label='Phone  :'
+                  defaultValue={formData.phone}
                   placeholder='Phone'
+                  required={true}
+                  onChange={handleChange}
                 />
               </div>
 
               <div className='col-span-12 sm:col-span-6'>
-                <label htmlFor='designation' className='block text-sm font-medium'>
-                  Designation :
-                </label>
-                <input
-                  type='text'
+                <Input
                   id='designation'
                   name='designation'
-                  value={formData.designation}
-                  onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  type='text'
+                  label='Designation  :'
+                  defaultValue={formData.designation}
                   placeholder='Designation'
+                  required={true}
+                  onChange={handleChange}
                 />
               </div>
 

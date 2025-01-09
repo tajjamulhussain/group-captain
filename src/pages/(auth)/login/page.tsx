@@ -1,8 +1,8 @@
 import { ChangeEvent, FormEvent, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { Logo } from '@src/components/logo/logo'
 import { Button } from '@src/components/ui/button'
+import { Input } from '@src/components/ui/input/Input'
 import { emailValidator } from '@src/utils/validations/emailValidation'
 
 interface LoginForm {
@@ -66,7 +66,7 @@ export default function Login() {
             </div>
             <p className='text-center font-primary text-sm font-medium'>Welcome back login</p>
           </div>
-          <div className='group relative z-0 w-full max-w-screen-sm'>
+          {/* <div className='group relative z-0 w-full max-w-screen-sm'>
             <input
               id='email'
               name='email'
@@ -86,8 +86,10 @@ export default function Login() {
                 <span className='font-medium'>{form.email.error} !</span>
               </p>
             )}
-          </div>
-          <div className='group relative z-0 w-full max-w-screen-sm'>
+          </div> */}
+          <Input label='Email :' id='email' name='email' type='email' placeholder='' onChange={handleChange} />
+          <Input label='Password :' id='password' placeholder='' type='password' name='password' onChange={handleChange} />
+          {/* <div className='group relative z-0 w-full max-w-screen-sm'>
             <input
               id='password'
               placeholder=''
@@ -107,14 +109,14 @@ export default function Login() {
                 <span className='font-medium'>{form.password.error} !</span>
               </p>
             )}
-          </div>
+          </div> */}
           <div className='space-y-3'>
             <Button fullWidth shadow='sm' type='submit' size='xs'>
               Login
             </Button>
-            <Link to='/forget-password' className='block text-center text-xs text-accent underline hover:text-opacity-80'>
+            {/* <Link to='/forget-password' className='block text-center text-xs text-accent underline hover:text-opacity-80'>
               Forget Your Password?
-            </Link>
+            </Link> */}
           </div>
         </form>
       </div>
