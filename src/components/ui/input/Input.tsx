@@ -13,6 +13,7 @@ interface InputProps {
   required?: boolean
   placeholder?: string
   defaultValue?: string | null
+  value?: any
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void
   error?: { name: string; state: boolean; message: string }
 }
@@ -23,6 +24,7 @@ export const Input: React.FC<InputProps> = ({
   label,
   state,
   onChange,
+  value,
   placeholder,
   defaultValue,
   type = 'text',
@@ -66,6 +68,7 @@ export const Input: React.FC<InputProps> = ({
               required={required}
               placeholder={placeholder}
               defaultValue={defaultValue ?? ''}
+              value={value}
               type={type === 'password' ? password : type}
               autoComplete={type === 'password' ? 'new-password' : 'off'}
               className={`placeholder:text-foreground-varient block ${inputHeight} w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6 ${
