@@ -1,10 +1,13 @@
 import { Mail, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
+import { useCheckin } from '@src/hooks/useCheckin'
 import dp from '@src/assets/images/dpp.webp'
 
 const page = () => {
   const { authenticatedUser } = useAuth()
+  const { userData } = useCheckin()
+  console.log(userData, 'userData >>>>')
   return (
     <div className='m-auto flex w-full items-center justify-center max-sm:px-5'>
       <div className='w-full max-w-full overflow-hidden rounded-lg border border-primary-50 bg-content1 p-8 shadow-medium sm:max-w-md'>
@@ -15,7 +18,7 @@ const page = () => {
           <h1 className='text-xl font-semibold capitalize lg:text-2xl'>
             {authenticatedUser.firstName} {authenticatedUser.lastName}
           </h1>
-          <h6 className='text-sm font-semibold'>ABC</h6>
+          <h6 className='text-sm font-semibold'> {authenticatedUser.designation} </h6>
           <div className='space-x-2'>
             <span className='font-medium max-sm:text-xs'>Id:</span>
             <span className=''>{authenticatedUser.id}</span>
@@ -33,7 +36,7 @@ const page = () => {
             <span className='font-semibold max-sm:text-xs'>
               <Phone className='mr-1 inline-block' /> Phone:
             </span>
-            <span> +923230000122 </span>
+            <span> {authenticatedUser.phone} </span>
           </div>
         </div>
         <div className='mt-6 text-center'>

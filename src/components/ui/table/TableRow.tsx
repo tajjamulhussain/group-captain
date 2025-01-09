@@ -40,7 +40,7 @@ export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleChe
                 : ''
               }`}
             >
-              {highlightText(value)}
+              {key !== 'isCheckInEnabled' && highlightText(value)}
               {key === 'isCheckInEnabled' && (
                 <div>
                   <label htmlFor={`checkbox-${item?.id}`} className='flex cursor-pointer'>

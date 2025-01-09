@@ -15,40 +15,56 @@ export const AuthProvider = ({ children }: ProviderProps) => {
   const [authenticatedUser, setAuthenticatedUser] = useState({
     id: null,
     firstName: null,
+    checkInTime: null,
+    checkOutTime: null,
     lastName: null,
     email: null,
     role: null,
     status: false,
+    profilePic: '',
+    designation: null,
+    phone: null,
     isCheckInEnabled: false,
   })
-  console.log(authenticatedUser, 'authenticated user >>>>')
+
   // handle authentication
   const handleAuthentication = async () => {
     if (storage.get(ACCESS_TOKEN) && storage.isAuthenticated(ACCESS_TOKEN)) {
       console.log('check acess token', ACCESS_TOKEN)
       try {
-        await authenticationApi('/auth/profile').then((res: any) => {
-          console.log('res of auth user', res)
-          if (res.statusCode === 200) {
+        console.log('authentication check')
+        await authenticationApi('/auth').then((res: any) => {
+          if (res.code === 200) {
+            console.log(res, 'authenticated user res >>>>>>>>>>>>>')
             setAuthenticatedUser({
-              id: res.result.id,
-              firstName: res.result.firstName,
-              lastName: res.result.lastName,
-              email: res.result.email,
-              role: res.result.role,
-              isCheckInEnabled: res.result.isCheckInEnabled,
+              id: res.data.id,
+              firstName: res.data.firstName,
+              checkInTime: res.data.checkInTime,
+              checkOutTime: res.data.checkOutTime,
+              lastName: res.data.lastName,
+              email: res.data.email,
+              role: res.data.role,
+              isCheckInEnabled: res.data.isCheckInEnabled,
               status: true,
+              profilePic: res.data.profilePic,
+              designation: res.data.designation,
+              phone: res.data.phone,
             })
           } else {
             storage.remove(ACCESS_TOKEN)
             setAuthenticatedUser({
               id: null,
+              checkInTime: null,
+              checkOutTime: null,
               status: false,
               firstName: null,
               lastName: null,
               email: null,
               role: null,
               isCheckInEnabled: false,
+              profilePic: '',
+              designation: null,
+              phone: null,
             })
           }
         })
@@ -56,23 +72,33 @@ export const AuthProvider = ({ children }: ProviderProps) => {
         storage.remove(ACCESS_TOKEN)
         setAuthenticatedUser({
           id: null,
+          checkInTime: null,
+          checkOutTime: null,
           status: false,
           firstName: null,
           lastName: null,
           email: null,
           role: null,
           isCheckInEnabled: false,
+          profilePic: '',
+          designation: null,
+          phone: null,
         })
       }
     } else {
       setAuthenticatedUser({
         id: null,
+        checkInTime: null,
+        checkOutTime: null,
         status: false,
         firstName: null,
         lastName: null,
         email: null,
         role: null,
         isCheckInEnabled: false,
+        profilePic: '',
+        designation: null,
+        phone: null,
       })
     }
   }
@@ -85,8 +111,8 @@ export const AuthProvider = ({ children }: ProviderProps) => {
     await authApi('/login', data)
       .then((res: any) => {
         console.log('log in res ==>', res)
-        if (res.statusCode === 200) {
-          const token = res.accessToken
+        if (res.code === 200) {
+          const token = res.result.token
           console.log('token ==>', token)
           dispatch({
             type: auth_action.USER_LOGIN,

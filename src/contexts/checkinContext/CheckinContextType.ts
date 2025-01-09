@@ -9,7 +9,10 @@ export interface user {
   firstName?: string
   lastName?: string
   role?: string
+  phone?: ''
+  designation?: ''
   isCheckInEnabled?: boolean
+  profile_pic?: null
 }
 
 export interface userDataType {

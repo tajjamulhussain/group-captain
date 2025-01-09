@@ -16,13 +16,17 @@ export interface AuthContextType {
   state: AuthState
   authenticatedUser: {
     firstName: string | null
+    checkInTime: boolean | null
+    checkOutTime: boolean | null
     lastName: string | null
     email: string | null
     role: null
     id: number | null
     status: boolean
     isCheckInEnabled: boolean
-    // name?: string | null
+    profilePic: string | undefined
+    designation: null | string
+    phone: null | string
   }
   dispatch: Dispatch<AuthAction>
   handleLogin: (data: Login) => Promise<void>

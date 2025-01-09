@@ -5,6 +5,8 @@ import { useCheckin } from '@src/hooks/useCheckin'
 import { NotFound } from '@src/components/pages/notFound/NotFound'
 import { Button } from '@src/components/ui/button'
 
+// import { FileUpload } from '@src/components/ui/fileUpload/FileUpload'
+
 export default function UsersPage() {
   const { authenticatedUser } = useAuth()
   const initialFormData = {
@@ -13,6 +15,9 @@ export default function UsersPage() {
     role: '',
     email: '',
     password: '',
+    phone: '',
+    designation: '',
+    profilePic: '',
   }
   const { createUser } = useCheckin()
   const [formData, setFormData] = useState(initialFormData)
@@ -23,20 +28,30 @@ export default function UsersPage() {
   }
 
   const handleSubmit = (e: any) => {
+    if (!formData.profilePic?.trim()) {
+      setFormData({ ...formData, profilePic: formData?.profilePic })
+    }
     const updatedFormData = {
       ...formData,
-      isCheckInEnabled: true,
+      is_check_in_enabled: true,
     }
-    createUser('users/admin', updatedFormData)
+    createUser('auth/admin/register', updatedFormData)
 
     e.preventDefault()
 
-    if (!formData.firstName || !formData.lastName || !formData.email || !formData.password || !formData.role) {
+    if (
+      !formData.firstName ||
+      !formData.lastName ||
+      !formData.email ||
+      !formData.designation ||
+      !formData.phone ||
+      !formData.password ||
+      !formData.role
+    ) {
       alert('Please fill in all fields')
       return
     }
     setFormData(initialFormData)
-    console.log('Form submitted:', formData)
   }
 
   return (
@@ -110,6 +125,36 @@ export default function UsersPage() {
               </div>
 
               <div className='col-span-12 sm:col-span-6'>
+                <label htmlFor='phone' className='block text-sm font-medium'>
+                  Phone :
+                </label>
+                <input
+                  type='tel'
+                  id='phone'
+                  name='phone'
+                  value={formData.phone}
+                  onChange={handleChange}
+                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  placeholder='Phone'
+                />
+              </div>
+
+              <div className='col-span-12 sm:col-span-6'>
+                <label htmlFor='designation' className='block text-sm font-medium'>
+                  Designation :
+                </label>
+                <input
+                  type='text'
+                  id='designation'
+                  name='designation'
+                  value={formData.designation}
+                  onChange={handleChange}
+                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  placeholder='Designation'
+                />
+              </div>
+
+              <div className='col-span-12 sm:col-span-6'>
                 <label htmlFor='role' className='block w-full text-sm font-medium'>
                   Role :
                 </label>
@@ -127,7 +172,9 @@ export default function UsersPage() {
                   <option value='employee'>Employee</option>
                 </select>
               </div>
-
+              {/* <div className='col-span-12'>
+                <FileUpload name='profilePic' label='Upload Image' onChange={handleChange} />
+              </div> */}
               <Button className='col-span-12 text-sm' fullWidth shadow='sm' type='submit' size='xs'>
                 Create User
               </Button>
