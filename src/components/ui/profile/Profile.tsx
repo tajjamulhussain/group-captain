@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useOutsideClick } from '@src/hooks'
 import { Divider } from '@src/components/ui/divider'
@@ -11,6 +11,12 @@ export const Profile: React.FC<ProfileProps> = () => {
   const [open, setOpen] = useState<boolean>(false)
   const { authenticatedUser, handleLogout } = useAuth()
 
+  const navigate = useNavigate()
+  const handleOnClick = () => {
+    if (authenticatedUser.role === 'employee') {
+      navigate('/profile')
+    }
+  }
   const ref = useRef<HTMLDivElement>(null)
   useOutsideClick(ref, () => setOpen(false))
 
@@ -19,7 +25,9 @@ export const Profile: React.FC<ProfileProps> = () => {
       <ProfileHead name={`${authenticatedUser.firstName}`} open={open} setOpen={setOpen} />
 
       <ProfileBody email={`${authenticatedUser.email}`} open={open}>
-        <ProfileButton icon='user'> My Profile</ProfileButton>
+        <ProfileButton icon='user' as='button' onClick={handleOnClick}>
+          My Profile
+        </ProfileButton>
         <Divider />
         <ProfileButton icon='log-out' onClick={handleLogout}>
           Sign Out

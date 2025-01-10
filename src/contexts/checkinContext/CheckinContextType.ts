@@ -11,6 +11,7 @@ export interface user {
   role?: string
   phone?: ''
   designation?: ''
+  cnicNumber?: ''
   isCheckInEnabled?: boolean
   profile_pic?: null
 }

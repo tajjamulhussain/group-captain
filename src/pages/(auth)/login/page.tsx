@@ -66,54 +66,31 @@ export default function Login() {
             </div>
             <p className='text-center font-primary text-sm font-medium'>Welcome back login</p>
           </div>
-          {/* <div className='group relative z-0 w-full max-w-screen-sm'>
-            <input
-              id='email'
-              name='email'
-              type='email'
-              placeholder=''
-              onChange={handleChange}
-              className={`text-forground peer block w-full appearance-none border-0 border-b-2 bg-transparent px-0 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-0 ${form.email.error ? 'border-danger' : 'border-divider'}`}
-            />
-            <label
-              htmlFor='email'
-              className={`absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:start-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium peer-focus:text-primary rtl:peer-focus:left-auto rtl:peer-focus:translate-x-1/4 ${form.email.error ? 'text-danger' : 'text-foreground-400'}`}
-            >
-              Email
-            </label>
-            {form.email.error && (
-              <p className='mt-2 text-sm text-danger'>
-                <span className='font-medium'>{form.email.error} !</span>
-              </p>
-            )}
-          </div> */}
-          <Input label='Email :' id='email' name='email' type='email' placeholder='' onChange={handleChange} />
-          <Input label='Password :' id='password' placeholder='' type='password' name='password' onChange={handleChange} />
-          {/* <div className='group relative z-0 w-full max-w-screen-sm'>
-            <input
-              id='password'
-              placeholder=''
-              type='password'
-              name='password'
-              onChange={handleChange}
-              className={`text-forground peer block w-full appearance-none border-0 border-b-2 bg-transparent px-0 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-0 ${form.password.error ? 'border-danger' : 'border-divider'}`}
-            />
-            <label
-              htmlFor='password'
-              className={`absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:start-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium peer-focus:text-primary rtl:peer-focus:left-auto rtl:peer-focus:translate-x-1/4 ${form.password.error ? 'text-danger' : 'text-foreground-400'}`}
-            >
-              Password
-            </label>
-            {form.password.error && (
-              <p className='mt-2 text-sm text-danger'>
-                <span className='font-medium'>{form.password.error} !</span>
-              </p>
-            )}
-          </div> */}
+
+          <Input
+            label='Email :'
+            id='email'
+            value={form.email.value}
+            name='email'
+            type='email'
+            placeholder=''
+            onChange={handleChange}
+          />
+          <Input
+            value={form.password.value}
+            label='Password :'
+            id='password'
+            placeholder=''
+            type='password'
+            name='password'
+            onChange={handleChange}
+          />
+
           <div className='space-y-3'>
             <Button fullWidth shadow='sm' type='submit' size='xs'>
               Login
             </Button>
+
             {/* <Link to='/forget-password' className='block text-center text-xs text-accent underline hover:text-opacity-80'>
               Forget Your Password?
             </Link> */}

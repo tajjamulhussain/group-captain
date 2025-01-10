@@ -25,7 +25,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     console.log(data)
     try {
       await createRecordApi(endpoint).then((res: any) => {
-        console.log(res, 'handle add res')
+        console.log(res, 'handle add res >>>>>>>>>>>>')
         if (res.code === 200 && res.message === 'User checked in successfully') {
           toast.success(res.message)
         }
@@ -35,6 +35,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       })
     } catch (error: any) {
       if (error?.code === 400) {
+        console.log('handle add error resss >>>>>>>>>>>>>>')
         toast.warning(error.message)
       }
     }

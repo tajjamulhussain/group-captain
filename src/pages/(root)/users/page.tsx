@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { User } from 'lucide-react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { NotFound } from '@src/components/pages/notFound/NotFound'
+import { designationData, roleData } from '@src/pages/(root)/users/data'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
+import { Select } from '@src/components/ui/select/Select'
 
 // import { FileUpload } from '@src/components/ui/fileUpload/FileUpload'
 
@@ -18,11 +19,13 @@ export default function UsersPage() {
     password: '',
     phone: '',
     designation: '',
+    cnicNumber: '',
     profilePic: '',
   }
   const { createUser } = useCheckin()
   const [formData, setFormData] = useState(initialFormData)
   console.log(formData, 'formData')
+
   const handleChange = (e: any) => {
     const { name, value } = e.target
     setFormData({ ...formData, [name]: value })
@@ -40,24 +43,12 @@ export default function UsersPage() {
 
     e.preventDefault()
 
-    if (
-      !formData.firstName ||
-      !formData.lastName ||
-      !formData.email ||
-      !formData.designation ||
-      !formData.phone ||
-      !formData.password ||
-      !formData.role
-    ) {
-      alert('Please fill in all fields')
-      return
-    }
     setFormData(initialFormData)
   }
 
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
-      {authenticatedUser.role === 'admin' ?
+      {authenticatedUser.role === 'admin' && (
         <>
           <div className='space-y-7'>
             <div className='flex items-center justify-center gap-2'>
@@ -126,26 +117,80 @@ export default function UsersPage() {
                   label='Phone  :'
                   value={formData.phone}
                   placeholder='Phone'
-                  required={true}
                   onChange={handleChange}
                 />
               </div>
 
               <div className='col-span-12 sm:col-span-6'>
                 <Input
-                  id='designation'
-                  name='designation'
+                  id='cnicNumber'
+                  name='cnicNumber'
                   type='text'
-                  label='Designation  :'
-                  value={formData.designation}
-                  placeholder='Designation'
-                  required={true}
+                  label='CNIC Number  :'
+                  value={formData.cnicNumber}
+                  placeholder='32101-1212127-1'
                   onChange={handleChange}
+                  maxLength={15}
                 />
               </div>
 
-              <div className='col-span-12 sm:col-span-6'>
-                <label htmlFor='role' className='block w-full text-sm font-medium'>
+              <Select
+                label='Designation'
+                name='designation'
+                value={formData.designation}
+                options={designationData}
+                handleChange={handleChange}
+              />
+
+              <Select label='Role' name='role' value={formData.role} options={roleData} handleChange={handleChange} />
+
+              {/* <div className='col-span-12'>
+                <FileUpload name='profilePic' label='Upload Image' onChange={handleChange} />
+              </div> */}
+
+              <Button className='col-span-12 text-sm' fullWidth shadow='sm' type='submit' size='xs'>
+                Create User
+              </Button>
+            </form>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+{
+  /* <div className='col-span-12 space-y-1.5 sm:col-span-6'>
+                <label
+                  htmlFor='designation'
+                  className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'
+                >
+                  Designation :
+                </label>
+                <select
+                  id='designation'
+                  name='designation'
+                  value={formData.designation}
+                  onChange={handleChange}
+                  className={`text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6`}
+                >
+                  {designationData.map((designation, i) => (
+                    <option
+                      key={i}
+                      disabled={designation === 'Select Designation'}
+                      value={designation === 'Select Designation' ? '' : designation}
+                    >
+                      {designation}
+                    </option>
+                  ))}
+                </select>
+              </div> */
+}
+{
+  /* <div className='col-span-12 space-y-1.5 sm:col-span-6'>
+                <label
+                  htmlFor='role'
+                  className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'
+                >
                   Role :
                 </label>
                 <select
@@ -153,25 +198,13 @@ export default function UsersPage() {
                   name='role'
                   value={formData.role}
                   onChange={handleChange}
-                  className='mt-1 block w-full rounded-md border px-3 py-2 shadow-sm focus:border-foreground-500 focus:outline-none'
+                  className={`placeholder:text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 text-xs text-foreground outline-none sm:text-sm sm:leading-6`}
                 >
-                  <option value='' disabled>
-                    Select Role
-                  </option>
-                  <option value='admin'>Admin</option>
-                  <option value='employee'>Employee</option>
+                  {roleData.map((role, i) => (
+                    <option key={i} disabled={role === 'Select Role'} value={role === 'Select Role' ? '' : role}>
+                      {role}
+                    </option>
+                  ))}
                 </select>
-              </div>
-              {/* <div className='col-span-12'>
-                <FileUpload name='profilePic' label='Upload Image' onChange={handleChange} />
-              </div> */}
-              <Button className='col-span-12 text-sm' fullWidth shadow='sm' type='submit' size='xs'>
-                Create User
-              </Button>
-            </form>
-          </div>
-        </>
-      : <NotFound />}
-    </div>
-  )
+              </div> */
 }

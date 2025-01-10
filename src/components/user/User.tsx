@@ -7,7 +7,7 @@ import { Button } from '@src/components/ui/button'
 export const Users = () => {
   const { authenticatedUser, handleAuthentication } = useAuth()
   const { handleAddRecord } = useCheckin()
-
+  console.log(authenticatedUser.id, 'authenticated user id >>>>>>')
   const handleCheckin = async () => {
     await handleAddRecord(`/users/check-in/${authenticatedUser.id}`)
     handleAuthentication()

@@ -23,23 +23,29 @@ export const Admin = () => {
 
   const tableHeadData: user = {
     id: undefined,
-    email: '',
     firstName: '',
     lastName: '',
+    phone: '',
+    email: '',
+    cnicNumber: '',
     isCheckInEnabled: false,
   }
 
-  const employeeUserFilteredData = employeesUser.map(({ id, firstName, lastName, email, isCheckInEnabled }) => ({
-    id,
-    email,
-    firstName,
-    lastName,
-    isCheckInEnabled,
-  }))
+  const employeeUserFilteredData = employeesUser.map(
+    ({ id, firstName, lastName, email, isCheckInEnabled, cnicNumber, phone }) => ({
+      id,
+      firstName,
+      lastName,
+      phone,
+      email,
+      cnicNumber,
+      isCheckInEnabled,
+    }),
+  )
 
   console.log(employeeUserFilteredData, 'employee user filtered data')
   return (
-    <div className=''>
+    <div>
       <Table>
         <TableHead data={tableHeadData} />
         <TableRow data={employeeUserFilteredData} searchQuery={''} handleCheckboxChange={handleCheckboxChange}></TableRow>

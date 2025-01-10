@@ -60,46 +60,20 @@ export const PasswordReset = () => {
                 name=''
                 type='password'
                 placeholder='New Password'
-                defaultValue={password}
+                value={password}
                 forget={false}
                 onChange={(e) => setPassword(e.target.value)}
               />
-              {/* <div className='mb-4'>
-                <label htmlFor='newPassword' className='block text-sm font-semibold'>
-                  New Password :
-                </label>
-                <input
-                  type='password'
-                  id='newPassword'
-                  className='mt-1 w-full rounded-md border p-2 focus:border-foreground-500 focus:outline-none'
-                  placeholder='New Password'
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div> */}
               <Input
                 label='Confirm Password :'
                 id='confirmPassword'
                 name=''
                 type='password'
                 placeholder='Confirm Password'
-                defaultValue={confirmPassword}
+                value={confirmPassword}
                 forget={false}
                 onChange={(e) => setConfirmPassword(e.target.value)}
               />
-              {/* <div className='mb-4'>
-                <label htmlFor='confirmPassword' className='block text-sm font-semibold'>
-                  Confirm Password :
-                </label>
-                <input
-                  type='password'
-                  id='confirmPassword'
-                  className='mt-1 w-full rounded-md border p-2 focus:border-foreground-500 focus:outline-none'
-                  placeholder='Confirm Password'
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                />
-              </div> */}
             </div>
             <div className='flex items-center justify-center gap-3'>
               {authenticatedUser.status === true ? null : (
