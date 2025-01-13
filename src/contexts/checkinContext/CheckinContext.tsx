@@ -1,10 +1,24 @@
 import { createContext } from 'react'
-import { CheckinContextType } from '@src/contexts/checkinContext/CheckinContextType'
+import { CheckinContextType, userDataType } from '@src/contexts/checkinContext/CheckinContextType'
+
+const defaultUserData: userDataType = {
+  id: null,
+  employeeId: null,
+  cnicNumber: '',
+  firstName: '',
+  lastName: '',
+  email: '',
+  profilePic: '',
+  phone: null,
+  designation: '',
+  isCheckInEnabled: null,
+  role: '',
+}
 
 export const CheckinContext = createContext<CheckinContextType>({
   allUsers: [],
   setAllUsers: () => {},
-  userData: [],
+  userData: defaultUserData,
   fetchSingleRecord: async () => {},
   fetchAllRecord: async () => {},
   handleAddRecord: async () => {},

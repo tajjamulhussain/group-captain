@@ -1,8 +1,7 @@
-import { user } from '@src/contexts/checkinContext/CheckinContextType'
+// import { user } from '@src/contexts/checkinContext/CheckinContextType'
 
 interface TableHeadProps {
-  // data: { [key: string]: string }
-  data: user
+  data: any
 }
 
 export const TableHead: React.FC<TableHeadProps> = ({ data }) => {
@@ -15,7 +14,7 @@ export const TableHead: React.FC<TableHeadProps> = ({ data }) => {
             scope='col'
             className={`whitespace-nowrap px-3 py-3 ${i !== Object.keys(data).length - 1 ? 'border-r-2 border-double border-divider' : ''}`}
           >
-            {key.replace(/[-_]/g, ' ')}
+            {key.replace(/[_]/g, ' ')}
           </th>
         ))}
       </tr>
