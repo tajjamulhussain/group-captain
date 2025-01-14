@@ -18,6 +18,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       setUserData(res.result)
+      console.log(res.result, 'user data res >>>>>>')
     })
   }
 
@@ -54,9 +55,18 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   }
 
   const handleUpdateRecord = async (endpoint: string, data: any) => {
-    await updateRecordApi(endpoint, data).then((res: any) => {
-      console.log('res checkbox update record', res)
-    })
+    try {
+      await updateRecordApi(endpoint, data).then((res: any) => {
+        console.log('res checkbox update record', res)
+        if (res.code === 200) {
+          toast.success(res.message)
+        } else {
+          toast.warning(res.message)
+        }
+      })
+    } catch (error) {
+      toast.warning('Failed to update the record. Please try again later.')
+    }
   }
   const handleDeleteRecord = async (id: number) => {
     await deleteRecordApi(`/credit/${id}`).then((res: any) => {
