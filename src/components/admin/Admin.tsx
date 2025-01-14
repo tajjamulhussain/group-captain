@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown01, ArrowDown10, Plus } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-// import { user } from '@src/contexts/checkinContext/CheckinContextType'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button/Button'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'

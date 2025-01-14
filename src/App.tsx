@@ -2,12 +2,13 @@ import { router } from '@src/router/router'
 import { RouterProvider } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import { CheckinProvider } from '@src/contexts/checkinContext/CheckinProvider'
+import { SidebarProvider } from '@src/contexts/sidebarContext/SidebarProvider'
 import { ThemeProvider } from '@src/contexts/themeContext'
 import { useRouter } from '@src/hooks'
 import { Loader } from '@src/components/ui/loader'
 import { ErrorBoundary } from '@src/utils/shared/ErrorBoundary'
 import '@src/assets/styles/index.css'
-import { CheckinProvider } from './contexts/checkinContext/CheckinProvider'
 
 // Import styles
 export const App = () => {
@@ -22,10 +23,12 @@ export const App = () => {
   return (
     <ErrorBoundary>
       <ThemeProvider>
-        <CheckinProvider>
-          <RouterProvider router={routerInstance} fallbackElement={<Loader />} />
-          <ToastContainer />
-        </CheckinProvider>
+        <SidebarProvider>
+          <CheckinProvider>
+            <RouterProvider router={routerInstance} fallbackElement={<Loader />} />
+            <ToastContainer />
+          </CheckinProvider>
+        </SidebarProvider>
       </ThemeProvider>
     </ErrorBoundary>
   )

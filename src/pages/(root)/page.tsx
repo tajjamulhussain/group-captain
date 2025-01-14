@@ -1,19 +1,18 @@
 import { useAuth } from '@src/hooks'
-// import { Admin } from '@src/components/admin/Admin'
+import { Dashboard } from '@src/components/dashboard/Dashboard'
 import { Users } from '@src/components/user/User'
 
 export default function HomePage() {
   const { authenticatedUser } = useAuth()
   return (
-    <>
+    <div className=''>
       {authenticatedUser.role === 'employee' ?
         <Users />
       : authenticatedUser.role === 'admin' ?
         <>
-          {/* <Admin /> */}
-          <h1> dashboard</h1>
+          <Dashboard />
         </>
       : null}
-    </>
+    </div>
   )
 }
