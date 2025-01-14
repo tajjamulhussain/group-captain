@@ -1,4 +1,3 @@
-// import { useEffect } from 'react'
 import { LogIn, LogOut } from 'lucide-react'
 import 'react-toastify/dist/ReactToastify.css'
 import { useAuth } from '@src/hooks'
