@@ -5,28 +5,40 @@ export interface CheckinData {
 }
 export interface user {
   id?: number | any
+  employeeId?: number | null
   email?: string
   firstName?: string
   lastName?: string
   role?: string
   phone?: ''
   designation?: ''
+  cnicNumber?: ''
+  departmentId?: string
   isCheckInEnabled?: boolean
   profile_pic?: null
+  department?: {
+    name?: string
+    id?: null | number
+  }
 }
 
 export interface userDataType {
-  user_id: number
-  id: number
-  check_in_time: string
-  check_out_time: string
-  status: string
-  user: user
+  id: number | null
+  employeeId: number | null
+  cnicNumber: string
+  firstName: string
+  lastName: string
+  email: string
+  profilePic: string
+  phone: null | string
+  designation: string
+  isCheckInEnabled: boolean | null
+  role: string
 }
 
 export interface CheckinContextType {
   allUsers: user[]
-  userData: userDataType[]
+  userData: userDataType | null
   setAllUsers: React.Dispatch<React.SetStateAction<user[]>>
   handleAddRecord: (endpoint: string) => void
   createUser: (endpoint: string, data: any) => void

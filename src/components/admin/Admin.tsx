@@ -1,48 +1,84 @@
 import { useEffect, useState } from 'react'
-import { user } from '@src/contexts/checkinContext/CheckinContextType'
+import { ArrowDown01, ArrowDown10, Plus } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+// import { user } from '@src/contexts/checkinContext/CheckinContextType'
 import { useCheckin } from '@src/hooks/useCheckin'
+import { Button } from '@src/components/ui/button/Button'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const Admin = () => {
+  const navigate = useNavigate()
   const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
-
+  const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
   const [isChecked, setIsChecked] = useState(false)
 
+  console.log(allUsers, 'all users>>>>>>>>>>>')
   useEffect(() => {
     fetchAllRecord('/users')
   }, [isChecked])
 
-  console.log('all users >>>>', allUsers, '>>>>')
   const handleCheckboxChange = (userId: any, value: any) => {
-    console.log('value res', value)
     setIsChecked(value)
     handleUpdateRecord(`/users/${userId}`, { isCheckInEnabled: value })
   }
 
   const employeesUser = allUsers?.filter((user) => user.role !== 'admin')
 
-  const tableHeadData: user = {
-    id: undefined,
-    email: '',
+  const tableHeadData: any = {
+    'employee-Id': undefined,
     firstName: '',
     lastName: '',
-    isCheckInEnabled: false,
+    phone: '',
+    email: '',
+    department: { id: null, name: '' },
+    'cnic-Number': '',
+    'Enable check-in': false,
   }
 
-  const employeeUserFilteredData = employeesUser.map(({ id, firstName, lastName, email, isCheckInEnabled }) => ({
-    id,
-    email,
-    firstName,
-    lastName,
-    isCheckInEnabled,
-  }))
+  const employeeUserFilteredData = employeesUser.map(
+    ({ id, employeeId, firstName, lastName, email, department, isCheckInEnabled, cnicNumber, phone }) => ({
+      id,
+      employeeId,
+      firstName,
+      lastName,
+      phone,
+      email,
+      departmentName: department?.name,
+      cnicNumber,
+      isCheckInEnabled,
+    }),
+  )
 
-  console.log(employeeUserFilteredData, 'employee user filtered data')
+  const sortedEmployees = [...employeeUserFilteredData].sort((a, b) => {
+    const employeeIdA = a.employeeId ?? 0
+    const employeeIdB = b.employeeId ?? 0
+
+    if (sortOrder === 'asc') {
+      return employeeIdA - employeeIdB
+    }
+    return employeeIdB - employeeIdA
+  })
+
+  const toggleSortOrder = () => {
+    setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
+  }
   return (
-    <div className=''>
+    <div className='space-y-3'>
+      <div className='flex flex-row justify-between'>
+        <Button className='text-sm' shadow='sm' size='xs' onClick={toggleSortOrder}>
+          {sortOrder === 'asc' ?
+            <ArrowDown10 size={18} />
+          : <ArrowDown01 size={18} />}
+          Sorting
+        </Button>
+
+        <Button className='text-sm' shadow='sm' size='xs' onClick={() => navigate('create-user')}>
+          <Plus size={18} /> Create User
+        </Button>
+      </div>
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow data={employeeUserFilteredData} searchQuery={''} handleCheckboxChange={handleCheckboxChange}></TableRow>
+        <TableRow data={sortedEmployees} searchQuery={''} handleCheckboxChange={handleCheckboxChange}></TableRow>
       </Table>
     </div>
   )

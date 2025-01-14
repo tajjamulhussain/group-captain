@@ -12,7 +12,8 @@ interface InputProps {
   forget?: boolean
   required?: boolean
   placeholder?: string
-  defaultValue?: string | null
+  // defaultValue?: string | null
+  maxLength?: number
   value?: any
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void
   error?: { name: string; state: boolean; message: string }
@@ -24,9 +25,10 @@ export const Input: React.FC<InputProps> = ({
   label,
   state,
   onChange,
+  maxLength,
   value,
   placeholder,
-  defaultValue,
+  // defaultValue,
   type = 'text',
   forget = true,
   required = false,
@@ -67,10 +69,11 @@ export const Input: React.FC<InputProps> = ({
               onChange={onChange}
               required={required}
               placeholder={placeholder}
-              defaultValue={defaultValue ?? ''}
+              // defaultValue={defaultValue ?? ''}
               value={value}
               type={type === 'password' ? password : type}
-              autoComplete={type === 'password' ? 'new-password' : 'off'}
+              autoComplete={type === 'password' ? 'off' : 'new-password'}
+              maxLength={maxLength}
               className={`placeholder:text-foreground-varient block ${inputHeight} w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6 ${
                 error.name === name && error.state ? 'border-danger' : 'border-divider'
               }`}
@@ -100,7 +103,7 @@ export const Input: React.FC<InputProps> = ({
             className='h-4 w-4 appearance-none border border-primary'
           />
           <label htmlFor={name} className={`ms-2 text-nowrap ${state ? 'text-foreground' : 'text-foreground/10'} text-sm`}>
-            {label}a
+            {label}
           </label>
         </div>
       }

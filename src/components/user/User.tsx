@@ -1,3 +1,4 @@
+// import { useEffect } from 'react'
 import { LogIn, LogOut } from 'lucide-react'
 import 'react-toastify/dist/ReactToastify.css'
 import { useAuth } from '@src/hooks'
@@ -8,6 +9,12 @@ export const Users = () => {
   const { authenticatedUser, handleAuthentication } = useAuth()
   const { handleAddRecord } = useCheckin()
 
+  // const { fetchSingleRecord } = useCheckin()
+  // useEffect(() => {
+  //   fetchSingleRecord(`users/${authenticatedUser?.id}`)
+  // }, [authenticatedUser])
+
+  // console.log(userData, 'user data state>>>>>>>>>>>>>>')
   const handleCheckin = async () => {
     await handleAddRecord(`/users/check-in/${authenticatedUser.id}`)
     handleAuthentication()

@@ -6,7 +6,7 @@ import { CheckinProviderProps, user, userDataType } from '@src/contexts/checkinC
 
 export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const [allUsers, setAllUsers] = useState<user[]>([])
-  const [userData, setUserData] = useState<userDataType[]>([])
+  const [userData, setUserData] = useState<userDataType | null>(null)
 
   const fetchAllRecord = async (endpoint: string) => {
     try {
@@ -17,7 +17,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
 
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      setUserData(res)
+      setUserData(res.result)
     })
   }
 
@@ -25,7 +25,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     console.log(data)
     try {
       await createRecordApi(endpoint).then((res: any) => {
-        console.log(res, 'handle add res')
         if (res.code === 200 && res.message === 'User checked in successfully') {
           toast.success(res.message)
         }
@@ -42,7 +41,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const createUser = async (endpoint: string, data: any) => {
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
-        console.log('create user res ', res)
         toast.success(res.message)
         if (res.statusCode === 201) {
           toast.success(res.message)
