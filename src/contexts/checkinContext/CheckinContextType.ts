@@ -26,8 +26,8 @@ export interface userDataType {
   id: number | null
   employeeId: number | null
   cnicNumber: string
-  password: any
-  departmentId: string
+  password?: any
+  departmentId?: any
   firstName: string
   lastName: string
   email: string
