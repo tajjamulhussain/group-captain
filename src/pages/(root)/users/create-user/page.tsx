@@ -69,6 +69,7 @@ const page = () => {
 
       e.preventDefault()
   }
+
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {authenticatedUser.role === 'admin' && (
@@ -76,7 +77,7 @@ const page = () => {
           <div className='space-y-7'>
             <div className='flex items-center justify-center gap-2'>
               <User />
-              <h3 className='text-center font-primary text-xl font-bold'>Create User</h3>
+              <h3 className='text-center font-primary text-xl font-bold'>{id === null ? 'Create user' : 'Update user'}</h3>
             </div>
             <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-x-1 gap-y-5'>
               <div className='col-span-12 sm:col-span-6'>
@@ -184,7 +185,7 @@ const page = () => {
               />
 
               <Button className='col-span-12 text-sm' fullWidth shadow='sm' type='submit' size='xs'>
-                Create User
+                {id === null ? 'Create user' : 'Update'}
               </Button>
             </form>
           </div>
