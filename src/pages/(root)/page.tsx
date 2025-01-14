@@ -5,7 +5,7 @@ import { Users } from '@src/components/user/User'
 export default function HomePage() {
   const { authenticatedUser } = useAuth()
   return (
-    <div className=''>
+    <>
       {authenticatedUser.role === 'employee' ?
         <Users />
       : authenticatedUser.role === 'admin' ?
@@ -13,6 +13,6 @@ export default function HomePage() {
           <Dashboard />
         </>
       : null}
-    </div>
+    </>
   )
 }

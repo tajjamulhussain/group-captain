@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { User } from 'lucide-react'
+// import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { departmentIdData, designationData, roleData } from '@src/pages/(root)/users/data'
@@ -9,6 +10,13 @@ import { Select } from '@src/components/ui/select/Select'
 
 const page = () => {
   const { authenticatedUser } = useAuth()
+  const { fetchSingleRecord, userData, handleUpdateRecord } = useCheckin()
+  const queryParams = new URLSearchParams(window.location.search)
+  const id = queryParams.get('id')
+
+  // const navigate = useNavigate()
+
+  console.log(userData, 'user data state>>>>>>>>>>>>>>')
   const initialFormData = {
     firstName: '',
     lastName: '',
@@ -22,8 +30,24 @@ const page = () => {
     departmentId: '',
   }
   const { createUser } = useCheckin()
-  const [formData, setFormData] = useState(initialFormData)
-  console.log(formData, 'formData')
+  const [formData, setFormData] = useState(userData || initialFormData)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    if (id !== null) {
+      fetchSingleRecord(`users/${id}`)
+      setLoading(false)
+    } else {
+      setFormData(initialFormData)
+      setLoading(false)
+    }
+  }, [id])
+
+  useEffect(() => {
+    if (userData && id !== null && !loading) {
+      setFormData(userData)
+    }
+  }, [userData, id, loading])
 
   const handleChange = (e: any) => {
     const { name, value } = e.target
@@ -38,11 +62,12 @@ const page = () => {
       ...formData,
       is_check_in_enabled: true,
     }
-    createUser('auth/admin/register', updatedFormData)
+    id === null ?
+      (createUser('auth/admin/register', updatedFormData), setFormData(initialFormData))
+    : handleUpdateRecord(`users/${id}`, updatedFormData),
+      //  navigate('/users')
 
-    e.preventDefault()
-
-    setFormData(initialFormData)
+      e.preventDefault()
   }
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
@@ -93,7 +118,7 @@ const page = () => {
                 />
               </div>
 
-              <div className='col-span-12 sm:col-span-6'>
+              <div className={`col-span-12 ${id === null ? '' : 'hidden'} sm:col-span-6`}>
                 <Input
                   id='password'
                   name='password'
@@ -102,7 +127,7 @@ const page = () => {
                   value={formData.password}
                   forget={false}
                   placeholder='Password'
-                  required={true}
+                  required={id === null ? true : false}
                   onChange={handleChange}
                 />
               </div>

@@ -26,9 +26,9 @@ export const Select = ({ label, value, options, handleChange, name, required }: 
         return (
           <option
             key={`${name}-${index}`}
-            disabled={option.id === 1}
+            disabled={option.id === 0}
             value={
-              option.id === 1 ? ''
+              option.id === 0 ? ''
               : option.type === 'department' ?
                 option.id
               : option.name

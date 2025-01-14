@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 interface TableRowProps {
   data: any
   searchQuery: string
@@ -34,13 +36,14 @@ export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleChe
             return (
               <td
                 key={'table-data' + key + i}
-                className={`whitespace-nowrap px-3 py-4 ${
+                className={`whitespace-nowrap px-3 py-4 ${key === 'employeeId' ? '' : ''} ${
                   i !== Object.keys(item).length - 1 ?
                     'cs-transition border-divider-200 hover:border-forground-100 group-hover/tr:border-forground-100 border-r-2 border-double'
                   : ''
                 }`}
               >
-                {key !== 'isCheckInEnabled' && (highlightText(value) ?? '-')}
+                {key !== 'isCheckInEnabled' && key !== 'employeeId' && (highlightText(value) ?? '-')}
+                {key === 'employeeId' && <Link to={`create-user/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'isCheckInEnabled' && (
                   <div>
                     <label htmlFor={`checkbox-${item?.id}`} className='flex cursor-pointer'>
