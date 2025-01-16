@@ -5,9 +5,9 @@ export const WorkFormat = () => {
   const value = 328
 
   return (
-    <div className='col-span-12 flex w-full flex-col justify-between space-y-4 rounded-lg border p-5 shadow-lg sm:col-span-6 lg:col-span-3'>
-      <h3 className='text-center font-primary text-lg font-extrabold'>Working format</h3>
-      <div className='relative mx-auto h-36 w-36'>
+    <div className='col-span-12 flex w-full flex-col justify-between rounded-lg border p-4 shadow-lg max-sm:gap-3 sm:col-span-6 lg:col-span-3'>
+      <h3 className='text-center font-primary text-lg font-bold'>Working format</h3>
+      <div className='relative mx-auto h-44 w-44'>
         <CircularProgressbar
           value={value}
           strokeWidth={12}
@@ -25,12 +25,12 @@ export const WorkFormat = () => {
       </div>
       <div className='flex justify-center gap-7'>
         <div className='flex items-center gap-2'>
-          <p className='h-3 w-3 rounded-full bg-[#D6D6D6]'></p>
-          <span className=''>Remote</span>
+          <p className='h-2 w-2 rounded-full bg-[#D6D6D6]'></p>
+          <span className='font-primary text-xs font-semibold'>Remote</span>
         </div>
         <div className='flex items-center gap-2'>
-          <p className='h-3 w-3 rounded-full bg-[#4CAF50]'></p>
-          <span className=''>On site</span>
+          <p className='h-2 w-2 rounded-full bg-[#4CAF50]'></p>
+          <span className='font-primary text-xs font-semibold'>On site</span>
         </div>
       </div>
     </div>

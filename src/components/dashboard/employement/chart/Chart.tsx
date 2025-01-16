@@ -16,7 +16,7 @@ export const Chart = () => {
         backgroundColor: 'rgba(248,109,56,255)',
         borderColor: 'rgba(75, 192, 192, 1)',
         borderWidth: 1,
-        barThickness: 20,
+        barThickness: 16,
         borderRadius: [10],
       },
       {
@@ -26,7 +26,7 @@ export const Chart = () => {
         backgroundColor: 'rgba(248,207,193,255)',
         borderColor: 'rgba(75, 192, 192, 1)',
         borderWidth: 1,
-        barThickness: 15,
+        barThickness: 16,
         borderRadius: [10],
       },
     ],
@@ -67,19 +67,19 @@ export const Chart = () => {
   }
 
   return (
-    <div className='flex h-full w-full flex-col justify-between rounded-lg p-4 md:p-6'>
+    <div className='flex h-full w-full flex-col gap-1 rounded-lg'>
       {/* Chart */}
-      <div id='column-chart' className='h-[200px] !w-[100%]'>
+      <div id='column-chart' className='h-[200px] !w-[100%] font-primary'>
         <Bar data={data} options={options} className='' />
       </div>
       <div className='flex justify-center gap-7'>
-        <div className='flex items-center gap-2'>
-          <p className='h-3 w-3 rounded-full bg-[#D6D6D6]'></p>
-          <span className=''>Remote</span>
+        <div className='flex items-center gap-1'>
+          <p className='h-2 w-2 rounded-full bg-[#D6D6D6]'></p>
+          <span className='font-primary text-xs font-semibold'>Bench</span>
         </div>
-        <div className='flex items-center gap-2'>
-          <p className='h-3 w-3 rounded-full bg-[#4CAF50]'></p>
-          <span className=''>On site</span>
+        <div className='flex items-center gap-1'>
+          <p className='h-2 w-2 rounded-full bg-[#4CAF50]'></p>
+          <span className='font-primary text-xs font-semibold'>Project</span>
         </div>
       </div>
     </div>

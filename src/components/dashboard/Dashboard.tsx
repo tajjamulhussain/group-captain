@@ -1,8 +1,6 @@
-// import { useEffect } from 'react'
 import { useEffect } from 'react'
 import { ChevronDown, TrendingDown, TrendingUp } from 'lucide-react'
 import { useCheckin } from '@src/hooks/useCheckin'
-// import { useCheckin } from '@src/hooks/useCheckin'
 import { Card } from '@src/components/dashboard/card/Card'
 import { Employement } from '@src/components/dashboard/employement/Employement'
 import { Requests } from '@src/components/dashboard/requests/Requests'
@@ -33,13 +31,13 @@ export const Dashboard = () => {
           <Requests />
         </div>
         <div className='grid grid-cols-12'>
-          <div className='col-span-12 rounded-lg border p-5 shadow-lg sm:col-span-6'>
+          <div className='col-span-12 w-full rounded-lg border p-5 shadow-lg xl:col-span-6'>
             <div className='flex items-center justify-between'>
-              <h3 className='text-center font-primary text-lg font-extrabold'>Staff Turnover</h3>
+              <h3 className='text-center font-primary text-lg font-bold'>Staff Turnover</h3>
               <p className='flex items-center gap-1 text-sm font-semibold text-[#b3b9c0]'>
                 <span>Mar-Nov,2025</span>
                 <span>
-                  <ChevronDown className='' size={18} />
+                  <ChevronDown className='' size={15} />
                 </span>
               </p>
             </div>

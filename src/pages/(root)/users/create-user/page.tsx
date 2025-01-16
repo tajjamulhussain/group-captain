@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
+// import { format } from 'date-fns'
 import { User } from 'lucide-react'
-// import DatePicker from 'react-datepicker'
 import 'react-datepicker/dist/react-datepicker.css'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { departmentIdData, designationData, roleData } from '@src/pages/(root)/users/data'
+import { departmentIdData, designationData, roleData, statusData } from '@src/pages/(root)/users/data'
 import { Button } from '@src/components/ui/button'
-// import { DatePick } from '@src/components/ui/datePick/DatePick'
-// import { DatePick } from '@src/components/ui/datePick/DatePick'
+import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 
@@ -32,8 +31,9 @@ const page = () => {
     cnicNumber: '',
     profilePic: '',
     departmentId: '',
-    // startDate: null,
-    // endDate: null,
+    employeeStatus: '',
+    joiningDate: null,
+    lastDate: null,
   }
   const { createUser } = useCheckin()
   const [formData, setFormData] = useState(userData || initialFormData)
@@ -54,10 +54,26 @@ const page = () => {
       setFormData(userData)
     }
   }, [userData, id, loading])
+  //
+  //
 
   const handleChange = (e: any) => {
-    const { name, value } = e.target
-    setFormData({ ...formData, [name]: value })
+    if (e?.target) {
+      const { name, value } = e.target
+      setFormData({ ...formData, [name]: value })
+    }
+
+    console.log(e, 'e>>>>> change>>>')
+  }
+  const handleJoinDate = (e: any) => {
+    const dt = e.toString()
+    console.log(dt, 'type of e')
+    setFormData({ ...formData, joiningDate: dt })
+  }
+  const handleLastDate = (e: any) => {
+    const dt = e.toString()
+
+    setFormData({ ...formData, lastDate: dt })
   }
 
   const handleSubmit = (e: any) => {
@@ -193,24 +209,32 @@ const page = () => {
                 options={departmentIdData}
                 handleChange={handleChange}
               />
-              {/* <div className='col-span-12 sm:col-span-6'>
+              <Select
+                label='Status'
+                name='employeeStatus'
+                value={formData.employeeStatus}
+                options={statusData}
+                handleChange={handleChange}
+              />
+              <div className='col-span-12 sm:col-span-6'>
                 <DatePick
-                  handleChange={handleChange}
-                  label='Start Date :'
-                  placeholder='Start Date'
-                  selectedDate={formData?.startDate}
-                  name='sartDate'
+                  handleChange={handleJoinDate}
+                  label='Joining Date :'
+                  placeholder='Joining Date'
+                  selectedDate={formData?.joiningDate}
+                  name='joiningDate'
                 />
               </div>
               <div className='col-span-12 sm:col-span-6'>
                 <DatePick
-                  handleChange={handleChange}
-                  label='End Date :'
-                  placeholder='End Date'
-                  selectedDate={formData?.endDate}
-                  name='endDate'
+                  handleChange={(date) => handleLastDate(date)}
+                  label='Last Date :'
+                  placeholder='Last Date'
+                  selectedDate={formData?.lastDate}
+                  name='lastDate'
                 />
-              </div> */}
+              </div>
+
               <Button
                 onClick={handleDeleteUser}
                 className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}
@@ -238,36 +262,3 @@ const page = () => {
 }
 
 export default page
-{
-  /* <DatePick /> */
-}
-{
-  /* <div className='col-span-12 space-y-1.5 sm:col-span-6'>
-                <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-                  Start Date :
-                </label>
-                <DatePicker
-                  selected={formData.startDate}
-                  className='text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
-                  onChange={handleChange}
-                  name='startDate'
-                  // value={formData?.startDate}
-                  dateFormat='yyyy/MM/dd'
-                />
-              </div> */
-}
-{
-  /* <div className='col-span-12 space-y-1.5 sm:col-span-6'>
-                <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-                  End Date :
-                </label>
-                <DatePicker
-                  selected={formData.endDate}
-                  className='text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
-                  onChange={handleChange}
-                  name='endDate'
-                  // value={formData?.endDate}
-                  dateFormat='yyyy/MM/dd'
-                />
-              </div> */
-}

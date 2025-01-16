@@ -11,14 +11,14 @@ export const StaffTurnover = () => {
     labels: ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
     datasets: [
       {
-        label: 'Target',
+        label: 'Progress',
         data: [100, 200, 150, 140, 230, 130, 200],
         backgroundColor: 'rgba(100,37,241,255)', // Light grey for the target bar
         barThickness: 20,
         borderRadius: [10],
       },
       {
-        label: 'Progress',
+        label: 'Target',
         data: [300, 300, 300, 300, 300, 300, 300], // Progress values
         backgroundColor: ' rgba(200, 200, 200, 0.5)', // Orange for the progress bar
         barThickness: 20,
@@ -73,7 +73,7 @@ export const StaffTurnover = () => {
   return (
     <div className='h-full w-full rounded-lg p-4 md:p-6'>
       {/* Chart */}
-      <div id='column-chart' className='h-[300px] !w-[100%]'>
+      <div id='column-chart' className='h-[300px] !w-[100%] font-primary'>
         <Bar data={data} options={options} />
       </div>
     </div>

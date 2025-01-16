@@ -36,8 +36,9 @@ export interface userDataType {
   designation: string
   isCheckInEnabled: boolean | null
   role: string
-  // startDate: Date | null
-  // endDate: Date | null
+  employeeStatus: string
+  joiningDate: string | null
+  lastDate: string | null
 }
 
 export interface CheckinContextType {

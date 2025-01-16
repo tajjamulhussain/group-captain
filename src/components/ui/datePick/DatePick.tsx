@@ -3,7 +3,7 @@ import 'react-datepicker/dist/react-datepicker.css'
 
 interface datePickPropsType {
   label: string
-  selectedDate: Date | null
+  selectedDate: string | null
   handleChange: (date: Date | null) => void
   name: string
   placeholder: string
@@ -16,7 +16,7 @@ export const DatePick = ({ selectedDate, handleChange, label, name, placeholder 
         {label}
       </label>
       <DatePicker
-        selected={selectedDate} // Can be null
+        selected={selectedDate ? new Date(selectedDate) : null} // Can be null
         className='text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
         onChange={handleChange}
         name={name}

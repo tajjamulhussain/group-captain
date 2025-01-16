@@ -287,6 +287,7 @@ import { darkLayout, defaultLayout, lightLayout } from './layouts'
 export const fontFamily = {
   primary: ['Raleway', 'sans-serif'],
   body: ['Catamaran', 'sans-serif'],
+  exo: ['Cantarell', 'sans-serif'],
 }
 
 const defaultThemes = {
