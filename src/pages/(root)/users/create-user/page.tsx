@@ -234,7 +234,7 @@ const page = () => {
                   name='lastDate'
                 />
               </div>
-
+              <div className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}></div>
               <Button
                 onClick={handleDeleteUser}
                 className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}
