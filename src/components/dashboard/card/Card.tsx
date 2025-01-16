@@ -9,7 +9,7 @@ interface cardPropsType {
 }
 export const Card = ({ heading, No, icon, percentage, trendDown }: cardPropsType) => {
   return (
-    <div className='rounded-xl shadow-md'>
+    <div className='rounded-xl border shadow-md'>
       <div className='space-y-2 p-8'>
         <h4 className='text-md font-primary font-bold'> {heading} </h4>
         <div className='flex justify-between'>

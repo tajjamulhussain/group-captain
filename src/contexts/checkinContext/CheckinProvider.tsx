@@ -68,9 +68,10 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       toast.warning('Failed to update the record. Please try again later.')
     }
   }
-  const handleDeleteRecord = async (id: number) => {
-    await deleteRecordApi(`/credit/${id}`).then((res: any) => {
+  const handleDeleteRecord = async (id: any) => {
+    await deleteRecordApi(`/${id}`).then((res: any) => {
       if (res.code === 200) {
+        toast.success(res.message)
       }
     })
   }
