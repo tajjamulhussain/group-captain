@@ -36,6 +36,9 @@ export interface userDataType {
   designation: string
   isCheckInEnabled: boolean | null
   role: string
+  employeeStatus?: string | any
+  joiningDate?: string | null | any
+  lastDate?: string | null | any
 }
 
 export interface CheckinContextType {
@@ -47,7 +50,7 @@ export interface CheckinContextType {
   fetchSingleRecord: (endpoint: string) => void
   handleUpdateRecord: (endpoint: string, data: any) => void
   fetchAllRecord: (endpoint: string) => void
-  handleDeleteRecord: (id: number) => void
+  handleDeleteRecord: (id: any) => void
 }
 
 export interface CheckinProviderProps {

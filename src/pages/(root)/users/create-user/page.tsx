@@ -1,20 +1,23 @@
 import { useEffect, useState } from 'react'
+// import { format } from 'date-fns'
 import { User } from 'lucide-react'
-// import { useNavigate } from 'react-router-dom'
+import 'react-datepicker/dist/react-datepicker.css'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { departmentIdData, designationData, roleData } from '@src/pages/(root)/users/data'
+import { departmentIdData, designationData, roleData, statusData } from '@src/pages/(root)/users/data'
 import { Button } from '@src/components/ui/button'
+import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 
 const page = () => {
   const { authenticatedUser } = useAuth()
-  const { fetchSingleRecord, userData, handleUpdateRecord } = useCheckin()
+  const { fetchSingleRecord, userData, handleUpdateRecord, handleDeleteRecord } = useCheckin()
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
 
-  // const navigate = useNavigate()
+  const navigate = useNavigate()
 
   console.log(userData, 'user data state>>>>>>>>>>>>>>')
   const initialFormData = {
@@ -28,6 +31,9 @@ const page = () => {
     cnicNumber: '',
     profilePic: '',
     departmentId: '',
+    employeeStatus: '',
+    joiningDate: null,
+    lastDate: null,
   }
   const { createUser } = useCheckin()
   const [formData, setFormData] = useState(userData || initialFormData)
@@ -42,16 +48,32 @@ const page = () => {
       setLoading(false)
     }
   }, [id])
-
+  console.log(formData, 'form data>>>>')
   useEffect(() => {
     if (userData && id !== null && !loading) {
       setFormData(userData)
     }
   }, [userData, id, loading])
+  //
+  //
 
   const handleChange = (e: any) => {
-    const { name, value } = e.target
-    setFormData({ ...formData, [name]: value })
+    if (e?.target) {
+      const { name, value } = e.target
+      setFormData({ ...formData, [name]: value })
+    }
+
+    console.log(e, 'e>>>>> change>>>')
+  }
+  const handleJoinDate = (e: any) => {
+    const dt = e.toString()
+    console.log(dt, 'type of e')
+    setFormData({ ...formData, joiningDate: dt })
+  }
+  const handleLastDate = (e: any) => {
+    const dt = e.toString()
+
+    setFormData({ ...formData, lastDate: dt })
   }
 
   const handleSubmit = (e: any) => {
@@ -68,6 +90,10 @@ const page = () => {
       //  navigate('/users')
 
       e.preventDefault()
+  }
+  const handleDeleteUser = async () => {
+    await handleDeleteRecord(`users/${id}`)
+    navigate('/users')
   }
 
   return (
@@ -183,8 +209,48 @@ const page = () => {
                 options={departmentIdData}
                 handleChange={handleChange}
               />
-
-              <Button className='col-span-12 text-sm' fullWidth shadow='sm' type='submit' size='xs'>
+              <Select
+                label='Status'
+                name='employeeStatus'
+                value={formData.employeeStatus}
+                options={statusData}
+                handleChange={handleChange}
+              />
+              <div className='col-span-12 sm:col-span-6'>
+                <DatePick
+                  handleChange={handleJoinDate}
+                  label='Joining Date :'
+                  placeholder='Joining Date'
+                  selectedDate={formData?.joiningDate}
+                  name='joiningDate'
+                />
+              </div>
+              <div className='col-span-12 sm:col-span-6'>
+                <DatePick
+                  handleChange={(date) => handleLastDate(date)}
+                  label='Last Date :'
+                  placeholder='Last Date'
+                  selectedDate={formData?.lastDate}
+                  name='lastDate'
+                />
+              </div>
+              <div className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}></div>
+              <Button
+                onClick={handleDeleteUser}
+                className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}
+                fullWidth
+                shadow='sm'
+                size='xs'
+              >
+                Delete
+              </Button>
+              <Button
+                className={`text-sm ${id === null ? 'col-span-12' : 'col-span-6'}`}
+                fullWidth
+                shadow='sm'
+                type='submit'
+                size='xs'
+              >
                 {id === null ? 'Create user' : 'Update'}
               </Button>
             </form>

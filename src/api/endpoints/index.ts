@@ -19,6 +19,6 @@ export const updateRecordApi = (endpoint: string, data: any) => {
   })
 }
 
-export const deleteRecordApi = (endpoint: string) => {
+export const deleteRecordApi = (endpoint: any) => {
   return REQ.destory(endpoint)
 }
