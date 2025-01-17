@@ -13,8 +13,6 @@ const page = () => {
     fetchSingleRecord(`users/${authenticatedUser?.id}`)
   }, [authenticatedUser])
 
-  console.log(userData, 'user data state>>>>>>>>>>>>>>')
-
   return (
     <div className='m-auto flex w-full items-center justify-center max-sm:px-5'>
       <div className='w-full max-w-full overflow-hidden rounded-lg border border-primary-50 bg-content1 p-8 shadow-medium sm:max-w-md'>
@@ -26,10 +24,6 @@ const page = () => {
             {authenticatedUser.firstName} {authenticatedUser.lastName}
           </h1>
           <h6 className='text-sm font-semibold'> {authenticatedUser.designation} </h6>
-          {/* <div className='space-x-2'>
-            <span className='font-medium max-sm:text-xs'>Employee Id:</span>
-            <span className=''>{userData?.employeeId}</span>
-          </div> */}
         </div>
         <div className='space-y-4'>
           <div className='flex items-center justify-between'>

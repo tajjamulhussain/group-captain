@@ -1,4 +1,3 @@
-import { LogIn, LogOut } from 'lucide-react'
 import 'react-toastify/dist/ReactToastify.css'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
@@ -8,12 +7,6 @@ export const Users = () => {
   const { authenticatedUser, handleAuthentication } = useAuth()
   const { handleAddRecord } = useCheckin()
 
-  // const { fetchSingleRecord } = useCheckin()
-  // useEffect(() => {
-  //   fetchSingleRecord(`users/${authenticatedUser?.id}`)
-  // }, [authenticatedUser])
-
-  // console.log(userData, 'user data state>>>>>>>>>>>>>>')
   const handleCheckin = async () => {
     await handleAddRecord(`/users/check-in/${authenticatedUser.id}`)
     handleAuthentication()
@@ -25,26 +18,28 @@ export const Users = () => {
   }
 
   return (
-    <div className='m-auto flex gap-6'>
-      <Button
-        shadow='sm'
-        size='sm'
-        onClick={handleCheckin}
-        disabled={!authenticatedUser.isCheckInEnabled || authenticatedUser.checkInTime}
-      >
-        <LogIn size={20} />
-        Check in
-      </Button>
-      <Button
-        shadow='sm'
-        size='sm'
-        type='submit'
-        onClick={handleCheckout}
-        disabled={!authenticatedUser.isCheckInEnabled || authenticatedUser.checkOutTime}
-      >
-        <LogOut size={20} />
-        Checkout
-      </Button>
-    </div>
+    <>
+      <div className='m-auto flex items-center justify-center gap-6'>
+        <Button
+          shadow='sm'
+          size='sm'
+          onClick={handleCheckin}
+          icon='log-in'
+          disabled={!authenticatedUser.isCheckInEnabled || authenticatedUser.checkInTime}
+        >
+          Check in
+        </Button>
+        <Button
+          shadow='sm'
+          size='sm'
+          type='submit'
+          icon='log-out'
+          onClick={handleCheckout}
+          disabled={!authenticatedUser.isCheckInEnabled || authenticatedUser.checkOutTime}
+        >
+          Checkout
+        </Button>
+      </div>
+    </>
   )
 }

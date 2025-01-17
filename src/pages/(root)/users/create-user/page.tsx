@@ -62,17 +62,13 @@ const page = () => {
       const { name, value } = e.target
       setFormData({ ...formData, [name]: value })
     }
-
-    console.log(e, 'e>>>>> change>>>')
   }
   const handleJoinDate = (e: any) => {
     const dt = e.toString()
-    console.log(dt, 'type of e')
     setFormData({ ...formData, joiningDate: dt })
   }
   const handleLastDate = (e: any) => {
     const dt = e.toString()
-
     setFormData({ ...formData, lastDate: dt })
   }
 

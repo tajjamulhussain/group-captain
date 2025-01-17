@@ -1,5 +1,6 @@
 import { CircularProgressbar, buildStyles } from 'react-circular-progressbar'
 import 'react-circular-progressbar/dist/styles.css'
+import { RemoteOnsite } from '@src/components/remoteOnsite/RemoteOnsite'
 
 export const WorkFormat = () => {
   const value = 328
@@ -23,16 +24,7 @@ export const WorkFormat = () => {
           <span className='text-lg font-bold'>{value}</span>
         </div>
       </div>
-      <div className='flex justify-center gap-7'>
-        <div className='flex items-center gap-2'>
-          <p className='h-2 w-2 rounded-full bg-[#D6D6D6]'></p>
-          <span className='font-primary text-xs font-semibold'>Remote</span>
-        </div>
-        <div className='flex items-center gap-2'>
-          <p className='h-2 w-2 rounded-full bg-[#4CAF50]'></p>
-          <span className='font-primary text-xs font-semibold'>On site</span>
-        </div>
-      </div>
+      <RemoteOnsite text1='Remote' text2='On site' />
     </div>
   )
 }

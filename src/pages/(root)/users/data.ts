@@ -1,3 +1,18 @@
+export const tableHeadData: any = {
+  'employee-Id': undefined,
+  'first-Name': '',
+  'last-Name': '',
+  phone: '',
+  email: '',
+  designation: '',
+  department: { id: null, name: '' },
+  'cnic-Number': '',
+  'joining-Date': '',
+  'last-Date': '',
+  'employee-Status': '',
+  'Enable check-in': false,
+}
+
 export const designationData = [
   { name: 'Select Designation', id: 0 },
   { name: 'Office Boy', id: 1 },
