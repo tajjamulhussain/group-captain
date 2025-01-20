@@ -2,16 +2,26 @@ import { useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { CheckinContext } from '@src/contexts/checkinContext/CheckinContext'
-import { CheckinProviderProps, user, userDataType } from '@src/contexts/checkinContext/CheckinContextType'
+import { CheckinProviderProps, leaveDataType, user, userDataType } from '@src/contexts/checkinContext/CheckinContextType'
 
 export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const [allUsers, setAllUsers] = useState<user[]>([])
+  const [leaveData, setLeaveData] = useState<leaveDataType[]>([])
   const [userData, setUserData] = useState<userDataType | null>(null)
 
   const fetchAllRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      setAllUsers(res.result)
+      if (res.result) {
+        setAllUsers(res.result)
+        console.log(res, 'res >>> leaves')
+      } else if (res.leaveRequests || res.leavesRequests || res.leavesRequest) {
+        setLeaveData(res.leaveRequests || res.leavesRequests || res.leavesRequest)
+        console.log(res, 'res >>> leaves')
+      }
+      console.log('res>>>> leave>>>> res>>>>>>', res)
+      console.log(leaveData, 'leave data>>>>>>>>>>>>>>leave data')
+      // setAllUsers(res.result || res.leaves)
     } catch (error) {}
   }
 
@@ -54,7 +64,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     }
   }
 
-  const handleUpdateRecord = async (endpoint: string, data: any) => {
+  const handleUpdateRecord = async (endpoint: string, data?: any) => {
     try {
       await updateRecordApi(endpoint, data).then((res: any) => {
         console.log('res checkbox update record', res)
@@ -81,6 +91,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       value={{
         allUsers,
         userData,
+        leaveData,
         setAllUsers,
         fetchSingleRecord,
         fetchAllRecord,

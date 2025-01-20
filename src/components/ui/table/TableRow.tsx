@@ -1,12 +1,17 @@
 import { Link } from 'react-router-dom'
+import { useCheckin } from '@src/hooks/useCheckin'
+import { Button } from '@src/components/ui/button'
 
 interface TableRowProps {
   data: any
   searchQuery: string
-  handleCheckboxChange: (id: number, event: boolean) => void
+  handleCheckboxChange?: (id: number, event: boolean) => void
+  handleLeavesData?: () => void
 }
 
-export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleCheckboxChange }) => {
+export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleCheckboxChange, handleLeavesData }) => {
+  const { handleUpdateRecord } = useCheckin()
+
   const highlightText = (text: any) => {
     if (!searchQuery) return text
 
@@ -22,7 +27,23 @@ export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleChe
       : part,
     )
   }
+  const handleStatusApprove = async (id: any, status: string) => {
+    try {
+      if (status === 'approve') {
+        await handleUpdateRecord(`leaves/approve/${id}`)
+        handleLeavesData?.()
+      } else if (status === 'reject') {
+        await handleUpdateRecord(`leaves/reject/${id}`)
+        handleLeavesData?.()
+      } else {
+        console.log('Invalid status')
+      }
+    } catch (error) {
+      console.error('Error handling status update:', error)
+    }
+  }
 
+  // fetchAllRecord('leaves/my-leaves')
   return (
     <tbody>
       {data?.map((item: any, idx: any) => (
@@ -42,7 +63,7 @@ export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleChe
                   : ''
                 }`}
               >
-                {key !== 'isCheckInEnabled' && key !== 'employeeId' && (highlightText(value) ?? '-')}
+                {key !== 'isCheckInEnabled' && key !== 'employeeId' && key !== 'statusButton' && (highlightText(value) ?? '-')}
                 {key === 'employeeId' && <Link to={`create-user/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'isCheckInEnabled' && (
                   <div>
@@ -53,11 +74,21 @@ export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleChe
                         id={`checkbox-${item?.id}`}
                         defaultChecked={item.isCheckInEnabled}
                         className='peer sr-only'
-                        onChange={(e) => handleCheckboxChange(item.id, e.target.checked)}
+                        onChange={(e) => handleCheckboxChange?.(item.id, e.target.checked)}
                       />
                       <div className="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"></div>
                       <p className='ms-3 text-sm font-medium'> {item.isCheckInEnabled ? 'Enable' : 'Disable'} </p>
                     </label>
+                  </div>
+                )}
+                {key === 'statusButton' && (
+                  <div className='space-x-1'>
+                    <Button className='font-primary' onClick={() => handleStatusApprove(item?.id, 'approve')} size='xs'>
+                      Accept
+                    </Button>
+                    <Button className='font-primary' onClick={() => handleStatusApprove(item?.id, 'reject')} size='xs'>
+                      Reject
+                    </Button>
                   </div>
                 )}
               </td>

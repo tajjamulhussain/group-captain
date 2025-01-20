@@ -17,6 +17,7 @@ const defaultUserData: userDataType = {
 
 export const CheckinContext = createContext<CheckinContextType>({
   allUsers: [],
+  leaveData: [],
   setAllUsers: () => {},
   userData: defaultUserData,
   fetchSingleRecord: async () => {},

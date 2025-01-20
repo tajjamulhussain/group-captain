@@ -16,12 +16,39 @@ export interface user {
   departmentId?: string
   isCheckInEnabled?: boolean
   profile_pic?: null
+  joiningDate?: string | null | any
+  lastDate?: string | null | any
+  employeeStatus?: string
   department?: {
     name?: string
     id?: null | number
   }
-}
+  // leave types
 
+  // userId?: any
+  // leaveType?: string
+  // startDate?: string
+  // endDate?: string
+  // daysRequested?: number
+  // status?: string
+  // reason?: string
+  // statusButton?: string
+}
+export interface leaveDataType {
+  id?: string
+  userId?: any
+  leaveType?: string
+  startDate?: string
+  endDate?: string
+  daysRequested?: number
+  status?: string
+  reason?: string
+  statusButton?: string
+  user?: {
+    employeeId?: number
+    firstName?: string
+  }
+}
 export interface userDataType {
   id: number | null
   employeeId: number | null
@@ -43,12 +70,13 @@ export interface userDataType {
 
 export interface CheckinContextType {
   allUsers: user[]
+  leaveData: leaveDataType[]
   userData: userDataType | null
   setAllUsers: React.Dispatch<React.SetStateAction<user[]>>
   handleAddRecord: (endpoint: string) => void
   createUser: (endpoint: string, data: any) => void
   fetchSingleRecord: (endpoint: string) => void
-  handleUpdateRecord: (endpoint: string, data: any) => void
+  handleUpdateRecord: (endpoint: string, data?: any) => void
   fetchAllRecord: (endpoint: string) => void
   handleDeleteRecord: (id: any) => void
 }

@@ -21,6 +21,7 @@ export const AuthContext = createContext<AuthContextType>({
     profilePic: '',
     designation: null,
     phone: null,
+    leaveBalance: null,
   },
   handleLogin: async () => {},
   handleLogout: async () => {},

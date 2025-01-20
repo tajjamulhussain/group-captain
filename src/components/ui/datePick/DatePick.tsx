@@ -20,8 +20,9 @@ export const DatePick = ({ selectedDate, handleChange, label, name, placeholder 
         className='text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
         onChange={handleChange}
         name={name}
-        dateFormat='yyyy/MM/dd'
-        placeholderText={placeholder} // Show placeholder for empty state
+        // dateFormat='yyyy/MM/dd'
+        dateFormat='dd/MMM/yyyy' // Format for 04/Sept/2023
+        placeholderText={placeholder}
       />
     </div>
   )

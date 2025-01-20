@@ -25,6 +25,7 @@ export const AuthProvider = ({ children }: ProviderProps) => {
     designation: null,
     phone: null,
     isCheckInEnabled: false,
+    leaveBalance: null,
   })
 
   // handle authentication
@@ -49,6 +50,8 @@ export const AuthProvider = ({ children }: ProviderProps) => {
               profilePic: res.data.profilePic,
               designation: res.data.designation,
               phone: res.data.phone,
+
+              leaveBalance: res.data.leaveBalance,
             })
           } else {
             storage.remove(ACCESS_TOKEN)
@@ -65,6 +68,7 @@ export const AuthProvider = ({ children }: ProviderProps) => {
               profilePic: '',
               designation: null,
               phone: null,
+              leaveBalance: null,
             })
           }
         })
@@ -83,6 +87,7 @@ export const AuthProvider = ({ children }: ProviderProps) => {
           profilePic: '',
           designation: null,
           phone: null,
+          leaveBalance: null,
         })
       }
     } else {
@@ -99,6 +104,7 @@ export const AuthProvider = ({ children }: ProviderProps) => {
         profilePic: '',
         designation: null,
         phone: null,
+        leaveBalance: null,
       })
     }
   }
