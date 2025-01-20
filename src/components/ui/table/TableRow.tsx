@@ -6,9 +6,10 @@ interface TableRowProps {
   data: any
   searchQuery: string
   handleCheckboxChange?: (id: number, event: boolean) => void
+  handleLeavesData?: () => void
 }
 
-export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleCheckboxChange }) => {
+export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleCheckboxChange, handleLeavesData }) => {
   const { handleUpdateRecord } = useCheckin()
 
   const highlightText = (text: any) => {
@@ -27,11 +28,22 @@ export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleChe
     )
   }
   const handleStatusApprove = async (id: any, status: string) => {
-    status === 'approve' ? await handleUpdateRecord(`leaves/approve/${id}`)
-    : status === 'reject' ? await handleUpdateRecord(`leaves/reject/${id}`)
-    : console.log('null')
+    try {
+      if (status === 'approve') {
+        await handleUpdateRecord(`leaves/approve/${id}`)
+        handleLeavesData?.()
+      } else if (status === 'reject') {
+        await handleUpdateRecord(`leaves/reject/${id}`)
+        handleLeavesData?.()
+      } else {
+        console.log('Invalid status')
+      }
+    } catch (error) {
+      console.error('Error handling status update:', error)
+    }
   }
 
+  // fetchAllRecord('leaves/my-leaves')
   return (
     <tbody>
       {data?.map((item: any, idx: any) => (

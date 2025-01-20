@@ -2,11 +2,11 @@ import { useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { CheckinContext } from '@src/contexts/checkinContext/CheckinContext'
-import { CheckinProviderProps, user, userDataType } from '@src/contexts/checkinContext/CheckinContextType'
+import { CheckinProviderProps, leaveDataType, user, userDataType } from '@src/contexts/checkinContext/CheckinContextType'
 
 export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const [allUsers, setAllUsers] = useState<user[]>([])
-  // const [leaveData, setLeaveData] = useState<leaveDataType[]>([])
+  const [leaveData, setLeaveData] = useState<leaveDataType[]>([])
   const [userData, setUserData] = useState<userDataType | null>(null)
 
   const fetchAllRecord = async (endpoint: string) => {
@@ -14,11 +14,14 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       const res: any = await getRecordsApi(endpoint)
       if (res.result) {
         setAllUsers(res.result)
-      } else if (res.leaves) {
-        setAllUsers(res.leaves)
+        console.log(res, 'res >>> leaves')
+      } else if (res.leaveRequests || res.leavesRequests) {
+        setLeaveData(res.leaveRequests || res.leavesRequests)
+        console.log(res, 'res >>> leaves')
       }
+      console.log('res>>>> leave>>>> res>>>>>>', res)
+      console.log(leaveData, 'leave data>>>>>>>>>>>>>>leave data')
       // setAllUsers(res.result || res.leaves)
-      console.log(res, 'res >>> leaves')
     } catch (error) {}
   }
 
@@ -88,6 +91,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       value={{
         allUsers,
         userData,
+        leaveData,
         setAllUsers,
         fetchSingleRecord,
         fetchAllRecord,

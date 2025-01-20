@@ -48,7 +48,7 @@ export const departmentIdData = [
   { id: 8, name: 'Admin', type: 'department' },
 ]
 export const statusData = [
-  { id: 1, name: 'Select Status' },
-  { id: 2, name: 'Active' },
+  { id: 1, name: 'Active' },
+  // { id: 2, name: 'Active' },
   { id: 3, name: 'Inactive' },
 ]

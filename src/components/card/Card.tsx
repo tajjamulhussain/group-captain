@@ -1,6 +1,6 @@
 interface cardPropsType {
   heading: string
-  No: string
+  No: string | number | null
   icon: React.ReactNode
   percentage: string
   trendDown?: boolean

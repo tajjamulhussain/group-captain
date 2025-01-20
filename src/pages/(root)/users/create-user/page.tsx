@@ -31,7 +31,7 @@ const page = () => {
     cnicNumber: '',
     profilePic: '',
     departmentId: '',
-    employeeStatus: '',
+    employeeStatus: 'Active',
     joiningDate: null,
     lastDate: null,
   }

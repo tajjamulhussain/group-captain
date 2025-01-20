@@ -5,7 +5,10 @@ import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Input } from '@src/components/ui/input/Input'
 
-export const LeaveForm = () => {
+interface leaveFormPropsType {
+  handleLeavesData?: () => void
+}
+export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
   const [leaveForm, setLeaveForm] = useState(leaveInitialData)
   const { createUser } = useCheckin()
   const handleChange = (e: any) => {
@@ -25,6 +28,7 @@ export const LeaveForm = () => {
 
   const handleSubmit = async () => {
     await createUser('leaves/apply', leaveForm)
+    handleLeavesData?.()
     setLeaveForm(leaveInitialData)
   }
   console.log(leaveForm, 'leave form>>>')

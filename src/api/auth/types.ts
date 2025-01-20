@@ -27,6 +27,7 @@ export interface AuthContextType {
     profilePic: string | undefined
     designation: null | string
     phone: null | string
+    leaveBalance: null | number
   }
   dispatch: Dispatch<AuthAction>
   handleLogin: (data: Login) => Promise<void>

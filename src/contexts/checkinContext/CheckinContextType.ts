@@ -25,14 +25,14 @@ export interface user {
   }
   // leave types
 
-  userId?: any
-  leaveType?: string
-  startDate?: string
-  endDate?: string
-  daysRequested?: number
-  status?: string
-  reason?: string
-  statusButton?: string
+  // userId?: any
+  // leaveType?: string
+  // startDate?: string
+  // endDate?: string
+  // daysRequested?: number
+  // status?: string
+  // reason?: string
+  // statusButton?: string
 }
 export interface leaveDataType {
   id?: string
@@ -44,6 +44,10 @@ export interface leaveDataType {
   status?: string
   reason?: string
   statusButton?: string
+  user?: {
+    employeeId?: number
+    firstName?: string
+  }
 }
 export interface userDataType {
   id: number | null
@@ -66,6 +70,7 @@ export interface userDataType {
 
 export interface CheckinContextType {
   allUsers: user[]
+  leaveData: leaveDataType[]
   userData: userDataType | null
   setAllUsers: React.Dispatch<React.SetStateAction<user[]>>
   handleAddRecord: (endpoint: string) => void

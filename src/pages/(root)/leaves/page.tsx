@@ -1,20 +1,31 @@
 import { useEffect } from 'react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { LeaveCards } from '@src/components/leave/leaveCards/LeaveCards'
 import { LeaveForm } from '@src/components/leave/leaveForm/LeaveForm'
+import { LeaveStatus } from '@src/components/leave/leaveStatus/LeaveStatus'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 const page = () => {
   const { authenticatedUser } = useAuth()
-  const { fetchAllRecord, allUsers, userData } = useCheckin()
+
+  const { fetchAllRecord, leaveData } = useCheckin()
+  const handleLeavesData = () => {
+    authenticatedUser.role === 'admin' ? fetchAllRecord(`leaves/history`)
+    : authenticatedUser.role === 'employee' ? (fetchAllRecord(`leaves/my-leaves`), console.log('working'))
+    : console.log('leave api not working')
+  }
+
   useEffect(() => {
-    fetchAllRecord('leaves/history')
-  }, [userData])
+    handleLeavesData()
+
+    console.log(leaveData, 'object>>>>>>>>>>>>>')
+  }, [authenticatedUser])
 
   const tableHeadData: any = {
     // id: 0,
-    'user-Id': 0,
+    // 'user-Id': 0,
+    employeeId: 0,
+    firstName: '',
     'leave-Type': '',
     'start-Date': '',
     'end-Date': '',
@@ -23,11 +34,13 @@ const page = () => {
     reason: '',
     'status-Button': '',
   }
-  const employeeUserFilteredData = allUsers?.map(
-    ({ id, userId, leaveType, startDate, endDate, daysRequested, status, reason, statusButton }) => {
+  const employeeUserFilteredData = leaveData?.map(
+    ({ id, user, leaveType, startDate, endDate, daysRequested, status, reason, statusButton }) => {
       return {
         id,
-        userId,
+        // userId,
+        employeeId: user?.employeeId,
+        firstName: user?.firstName,
         leaveType,
         startDate,
         endDate,
@@ -42,15 +55,28 @@ const page = () => {
   return (
     <>
       {authenticatedUser.role === 'admin' && (
-        <Table>
-          <TableHead data={tableHeadData} />
-          <TableRow data={employeeUserFilteredData} searchQuery={''}></TableRow>
-        </Table>
+        <>
+          <Table>
+            <TableHead data={tableHeadData} />
+            <TableRow handleLeavesData={handleLeavesData} data={employeeUserFilteredData} searchQuery={''}></TableRow>
+          </Table>
+          {leaveData.length === 0 ?
+            <h6 className='text-center text-sm font-bold'> Empty</h6>
+          : ''}
+        </>
       )}
       {authenticatedUser.role === 'employee' && (
         <div className='space-y-5'>
-          <LeaveCards />
-          <LeaveForm />
+          <div className='space-y-4'>
+            <h1 className='text-center font-primary text-lg font-bold'> Apply Leave </h1>
+            <LeaveForm handleLeavesData={handleLeavesData} />
+          </div>
+          <div className='space-y-3'>
+            <LeaveStatus />
+            {leaveData.length === 0 ?
+              <h6 className='text-center text-sm font-bold'> Empty</h6>
+            : ''}
+          </div>
         </div>
       )}
     </>
