@@ -11,7 +11,7 @@ const page = () => {
   const { fetchAllRecord, leaveData } = useCheckin()
   const handleLeavesData = () => {
     authenticatedUser.role === 'admin' ? fetchAllRecord(`leaves/history`)
-    : authenticatedUser.role === 'employee' ? (fetchAllRecord(`leaves/my-leaves`), console.log('working'))
+    : authenticatedUser.role === 'employee' ? fetchAllRecord(`leaves/my-leaves`)
     : console.log('leave api not working')
   }
 
@@ -51,16 +51,16 @@ const page = () => {
       }
     },
   )
-
+  const filteredData = employeeUserFilteredData.filter((request) => request.status === 'pending')
   return (
     <>
       {authenticatedUser.role === 'admin' && (
         <>
           <Table>
             <TableHead data={tableHeadData} />
-            <TableRow handleLeavesData={handleLeavesData} data={employeeUserFilteredData} searchQuery={''}></TableRow>
+            <TableRow handleLeavesData={handleLeavesData} data={filteredData} searchQuery={''}></TableRow>
           </Table>
-          {leaveData.length === 0 ?
+          {filteredData.length === 0 ?
             <h6 className='text-center text-sm font-bold'> Empty</h6>
           : ''}
         </>
