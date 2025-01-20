@@ -17,6 +17,7 @@ export const LeaveStatus = () => {
     reason: '',
     // 'status-Button': '',
   }
+  console.log(leaveData, 'leaveData>>>')
   const employeeUserFilteredData = leaveData?.map(({ id, leaveType, startDate, endDate, daysRequested, status, reason }) => {
     return {
       id,

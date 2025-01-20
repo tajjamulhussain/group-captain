@@ -15,8 +15,8 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       if (res.result) {
         setAllUsers(res.result)
         console.log(res, 'res >>> leaves')
-      } else if (res.leaveRequests || res.leavesRequests) {
-        setLeaveData(res.leaveRequests || res.leavesRequests)
+      } else if (res.leaveRequests || res.leavesRequests || res.leavesRequest) {
+        setLeaveData(res.leaveRequests || res.leavesRequests || res.leavesRequest)
         console.log(res, 'res >>> leaves')
       }
       console.log('res>>>> leave>>>> res>>>>>>', res)
