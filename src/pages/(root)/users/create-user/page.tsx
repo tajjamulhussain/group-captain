@@ -5,6 +5,7 @@ import 'react-datepicker/dist/react-datepicker.css'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
+import { initialFormData } from '@src/pages/(root)/users/create-user/data'
 import { departmentIdData, designationData, roleData, statusData } from '@src/pages/(root)/users/data'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
@@ -13,29 +14,13 @@ import { Select } from '@src/components/ui/select/Select'
 
 const page = () => {
   const { authenticatedUser } = useAuth()
-  const { fetchSingleRecord, userData, handleUpdateRecord, handleDeleteRecord } = useCheckin()
+  const { fetchSingleRecord, userData, handleUpdateRecord, handleDeleteRecord, createUser } = useCheckin()
+
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
 
   const navigate = useNavigate()
 
-  console.log(userData, 'user data state>>>>>>>>>>>>>>')
-  const initialFormData = {
-    firstName: '',
-    lastName: '',
-    role: '',
-    email: '',
-    password: '',
-    phone: '',
-    designation: '',
-    cnicNumber: '',
-    profilePic: '',
-    departmentId: '',
-    employeeStatus: 'Active',
-    joiningDate: null,
-    lastDate: null,
-  }
-  const { createUser } = useCheckin()
   const [formData, setFormData] = useState(userData || initialFormData)
   const [loading, setLoading] = useState(true)
 
@@ -48,14 +33,13 @@ const page = () => {
       setLoading(false)
     }
   }, [id])
+
   console.log(formData, 'form data>>>>')
   useEffect(() => {
     if (userData && id !== null && !loading) {
       setFormData(userData)
     }
   }, [userData, id, loading])
-  //
-  //
 
   const handleChange = (e: any) => {
     if (e?.target) {
@@ -83,8 +67,6 @@ const page = () => {
     id === null ?
       (createUser('auth/admin/register', updatedFormData), setFormData(initialFormData))
     : handleUpdateRecord(`users/${id}`, updatedFormData),
-      //  navigate('/users')
-
       e.preventDefault()
   }
   const handleDeleteUser = async () => {

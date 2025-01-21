@@ -14,14 +14,9 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       const res: any = await getRecordsApi(endpoint)
       if (res.result) {
         setAllUsers(res.result)
-        console.log(res, 'res >>> leaves')
       } else if (res.leaveRequests || res.leavesRequests || res.leavesRequest) {
         setLeaveData(res.leaveRequests || res.leavesRequests || res.leavesRequest)
-        console.log(res, 'res >>> leaves')
       }
-      console.log('res>>>> leave>>>> res>>>>>>', res)
-      console.log(leaveData, 'leave data>>>>>>>>>>>>>>leave data')
-      // setAllUsers(res.result || res.leaves)
     } catch (error) {}
   }
 
