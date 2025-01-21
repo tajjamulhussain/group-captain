@@ -11,7 +11,11 @@ interface cardPropsType {
 export const Card = ({ heading, No, icon, percentage, trendDown, active }: cardPropsType) => {
   const { allUsers } = useCheckin()
   const activeEmployees =
-    Array.isArray(allUsers) ? allUsers.filter((user) => user?.role === 'employee' && user.employeeStatus === 'active').length : 0
+    Array.isArray(allUsers) ?
+      allUsers.filter(
+        (user) => user?.role === 'employee' && (user.employeeStatus === 'active' || user.employeeStatus === 'Active'),
+      ).length
+    : 0
   const InActiveEmployees =
     Array.isArray(allUsers) ?
       allUsers.filter((user) => user?.role === 'employee' && user.employeeStatus === 'Inactive').length
