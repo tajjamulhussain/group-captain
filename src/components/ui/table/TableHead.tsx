@@ -6,7 +6,7 @@ interface TableHeadProps {
 
 export const TableHead: React.FC<TableHeadProps> = ({ data }) => {
   return (
-    <thead className='bg-bg-variant-200 bg-foreground-50 font-primary text-xs font-semibold uppercase'>
+    <thead className='bg-bg-variant-200 bg-foreground-50 font-primary text-xs font-semibold'>
       <tr>
         {Object.entries(data)?.map(([key], i) => (
           <th

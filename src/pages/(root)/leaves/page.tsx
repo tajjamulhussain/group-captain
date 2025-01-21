@@ -24,15 +24,15 @@ const page = () => {
   const tableHeadData: any = {
     // id: 0,
     // 'user-Id': 0,
-    employeeId: 0,
-    firstName: '',
-    'leave-Type': '',
-    'start-Date': '',
-    'end-Date': '',
-    'days-Requested': 0,
-    status: '',
-    reason: '',
-    'status-Button': '',
+    'Employee id': 0,
+    'First name': '',
+    'Leave type': '',
+    'Start date': '',
+    'End date': '',
+    'Days requested': 0,
+    Status: '',
+    Reason: '',
+    'Status button': '',
   }
   const employeeUserFilteredData = leaveData?.map(
     ({ id, user, leaveType, startDate, endDate, daysRequested, status, reason, statusButton }) => {

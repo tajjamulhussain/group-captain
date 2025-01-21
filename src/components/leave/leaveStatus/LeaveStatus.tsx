@@ -9,12 +9,12 @@ export const LeaveStatus = () => {
     // 'user-Id': 0,
     // employeeId: 0,
     // firstName: '',
-    'leave-Type': '',
-    'start-Date': '',
-    'end-Date': '',
-    'days-Requested': 0,
-    status: '',
-    reason: '',
+    'Leave type': '',
+    'Start date': '',
+    'End date': '',
+    'Days-requested': 0,
+    Status: '',
+    Reason: '',
     // 'status-Button': '',
   }
   console.log(leaveData, 'leaveData>>>')

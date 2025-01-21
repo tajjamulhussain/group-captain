@@ -2,12 +2,20 @@ import { useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { CheckinContext } from '@src/contexts/checkinContext/CheckinContext'
-import { CheckinProviderProps, leaveDataType, user, userDataType } from '@src/contexts/checkinContext/CheckinContextType'
+import {
+  CheckinProviderProps,
+  formDataType,
+  leaveDataType,
+  user,
+  userDataType,
+} from '@src/contexts/checkinContext/CheckinContextType'
+import { initialFormData } from '@src/contexts/checkinContext/initialData'
 
 export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const [allUsers, setAllUsers] = useState<user[]>([])
   const [leaveData, setLeaveData] = useState<leaveDataType[]>([])
   const [userData, setUserData] = useState<userDataType | null>(null)
+  const [formData, setFormData] = useState<formDataType>(initialFormData)
 
   const fetchAllRecord = async (endpoint: string) => {
     try {
@@ -48,6 +56,11 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
         toast.success(res.message)
+
+        if (res.code === 200) {
+          setFormData(initialFormData)
+        }
+        console.log(res, 'res of create user >>>')
         if (res.statusCode === 201) {
           toast.success(res.message)
         }
@@ -86,6 +99,8 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       value={{
         allUsers,
         userData,
+        formData,
+        setFormData,
         leaveData,
         setAllUsers,
         fetchSingleRecord,

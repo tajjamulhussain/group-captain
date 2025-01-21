@@ -1,6 +1,6 @@
 interface DynamicSelectPropsType {
   label: string
-  value: string | number
+  value: string | number | undefined
   options: { name: string; id: number; type?: string }[]
   name: string
   handleChange: (event: React.ChangeEvent<HTMLSelectElement>) => void
@@ -13,7 +13,7 @@ export const Select = ({ label, value, options, handleChange, name, required }: 
       htmlFor={name}
       className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'
     >
-      {label} {required ? ': *' : ':'}
+      {label} {required ? '*' : ''}
     </label>
     <select
       id={name}

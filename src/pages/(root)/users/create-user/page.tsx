@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react'
-// import { format } from 'date-fns'
+import { useEffect } from 'react'
 import { User } from 'lucide-react'
 import 'react-datepicker/dist/react-datepicker.css'
 import { useNavigate } from 'react-router-dom'
+import { initialFormData } from '@src/contexts/checkinContext/initialData'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { initialFormData } from '@src/pages/(root)/users/create-user/data'
 import { departmentIdData, designationData, roleData, statusData } from '@src/pages/(root)/users/data'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
@@ -14,32 +13,43 @@ import { Select } from '@src/components/ui/select/Select'
 
 const page = () => {
   const { authenticatedUser } = useAuth()
-  const { fetchSingleRecord, userData, handleUpdateRecord, handleDeleteRecord, createUser } = useCheckin()
+  const { fetchSingleRecord, handleUpdateRecord, handleDeleteRecord, createUser, formData, setFormData, userData } = useCheckin()
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
-
   const navigate = useNavigate()
-
-  const [formData, setFormData] = useState(userData || initialFormData)
-  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     if (id !== null) {
       fetchSingleRecord(`users/${id}`)
-      setLoading(false)
-    } else {
+    } else if (id === null) {
       setFormData(initialFormData)
-      setLoading(false)
     }
   }, [id])
+  console.log('id', id)
 
-  console.log(formData, 'form data>>>>')
   useEffect(() => {
-    if (userData && id !== null && !loading) {
-      setFormData(userData)
+    if (userData && id !== null) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        firstName: userData.firstName,
+        lastName: userData.lastName,
+        role: userData.role,
+        email: userData.email,
+        password: userData.password,
+        phone: userData.phone ?? '',
+        designation: userData.designation,
+        cnicNumber: userData.cnicNumber ?? '',
+        profilePic: userData.profilePic,
+        departmentId: userData.departmentId,
+        employeeStatus: userData.employeeStatus,
+        joiningDate: userData.joiningDate,
+        lastDate: userData.lastDate,
+      }))
+    } else if (id === null) {
+      setFormData(initialFormData)
     }
-  }, [userData, id, loading])
+  }, [userData, id])
 
   const handleChange = (e: any) => {
     if (e?.target) {
@@ -64,16 +74,14 @@ const page = () => {
       ...formData,
       is_check_in_enabled: true,
     }
-    id === null ?
-      (createUser('auth/admin/register', updatedFormData), setFormData(initialFormData))
-    : handleUpdateRecord(`users/${id}`, updatedFormData),
+    id === null ? createUser('auth/admin/register', updatedFormData) : handleUpdateRecord(`users/${id}`, updatedFormData),
       e.preventDefault()
   }
   const handleDeleteUser = async () => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
-
+  console.log('form data', formData, 'form data>>>>')
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {authenticatedUser.role === 'admin' && (
@@ -89,8 +97,8 @@ const page = () => {
                   id='firstName'
                   name='firstName'
                   type='text'
-                  label='First Name : *'
-                  value={formData.firstName}
+                  label='First Name *'
+                  value={formData?.firstName}
                   placeholder='First Name'
                   required={true}
                   onChange={handleChange}
@@ -102,8 +110,8 @@ const page = () => {
                   id='lastName'
                   name='lastName'
                   type='text'
-                  label='Last Name  : *'
-                  value={formData.lastName}
+                  label='Last Name  *'
+                  value={formData?.lastName}
                   placeholder='Last Name'
                   required={true}
                   onChange={handleChange}
@@ -115,8 +123,8 @@ const page = () => {
                   id='email'
                   name='email'
                   type='text'
-                  label='Email  : *'
-                  value={formData.email}
+                  label='Email *'
+                  value={formData?.email}
                   placeholder='Email'
                   required={true}
                   onChange={handleChange}
@@ -128,8 +136,8 @@ const page = () => {
                   id='password'
                   name='password'
                   type='password'
-                  label='Password  : *'
-                  value={formData.password}
+                  label='Password *'
+                  value={formData?.password}
                   forget={false}
                   placeholder='Password'
                   required={id === null ? true : false}
@@ -142,8 +150,8 @@ const page = () => {
                   id='phone'
                   name='phone'
                   type='tel'
-                  label='Phone  :'
-                  value={formData.phone}
+                  label='Phone'
+                  value={formData?.phone}
                   placeholder='Phone'
                   onChange={handleChange}
                 />
@@ -154,8 +162,8 @@ const page = () => {
                   id='cnicNumber'
                   name='cnicNumber'
                   type='text'
-                  label='CNIC Number  :'
-                  value={formData.cnicNumber}
+                  label='CNIC Number'
+                  value={formData?.cnicNumber}
                   placeholder='32101-1212127-1'
                   onChange={handleChange}
                   maxLength={15}
@@ -165,7 +173,7 @@ const page = () => {
               <Select
                 label='Designation'
                 name='designation'
-                value={formData.designation}
+                value={formData?.designation}
                 options={designationData}
                 handleChange={handleChange}
                 required={true}
@@ -174,7 +182,7 @@ const page = () => {
               <Select
                 label='Role'
                 name='role'
-                value={formData.role}
+                value={formData?.role}
                 options={roleData}
                 handleChange={handleChange}
                 required={true}
@@ -190,14 +198,14 @@ const page = () => {
               <Select
                 label='Status'
                 name='employeeStatus'
-                value={formData.employeeStatus}
+                value={formData?.employeeStatus}
                 options={statusData}
                 handleChange={handleChange}
               />
               <div className='col-span-12 sm:col-span-6'>
                 <DatePick
                   handleChange={handleJoinDate}
-                  label='Joining Date :'
+                  label='Joining Date '
                   placeholder='Joining Date'
                   selectedDate={formData?.joiningDate}
                   name='joiningDate'
@@ -206,7 +214,7 @@ const page = () => {
               <div className='col-span-12 sm:col-span-6'>
                 <DatePick
                   handleChange={(date) => handleLastDate(date)}
-                  label='Last Date :'
+                  label='Last Date '
                   placeholder='Last Date'
                   selectedDate={formData?.lastDate}
                   name='lastDate'
