@@ -30,7 +30,7 @@ export function RootLayout() {
             </div>
 
             <aside className='flex h-full min-h-0 flex-col items-center pt-10'>
-              <div className='scrollbar flex w-full flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden [&>[data-slot=section]+[data-slot=section]]:mt-8'>
+              <div className='flex w-full flex-1 flex-col gap-4 overflow-y-auto overflow-x-hidden scrollbar [&>[data-slot=section]+[data-slot=section]]:mt-8'>
                 <LayoutGroup id={id}>
                   {sidebarData?.map((item) => (
                     <SidebarLink
@@ -57,11 +57,11 @@ export function RootLayout() {
             width: open ? 'calc(100vw - 300px)' : 'calc(100vw - 60px)',
             right: 0,
           }}
-          className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden overflow-y-scroll rounded-tl-xl border-l border-t border-divider bg-background p-6 shadow-medium max-md:hidden'
+          className='relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden overflow-y-scroll rounded-tl-xl border-l border-t border-divider bg-background p-6 shadow-medium scrollbar max-md:hidden'
         >
           <Outlet />
         </M.div>
-        <M.div className='scrollbar relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden border-t border-divider bg-background p-2 md:hidden'>
+        <M.div className='relative flex h-full w-full flex-1 flex-col gap-2 overflow-x-hidden border-t border-divider bg-background p-2 scrollbar md:hidden'>
           <Outlet />
         </M.div>
       </div>

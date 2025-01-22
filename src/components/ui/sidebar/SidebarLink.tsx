@@ -2,7 +2,8 @@ import { motion as M } from 'framer-motion'
 import dynamicIconImports from 'lucide-react/dynamicIconImports'
 import { Link, LinkProps } from 'react-router-dom'
 import { Links } from '@src/contexts/sidebarContext'
-import { useSidebar } from '@src/hooks'
+import { useAuth, useSidebar } from '@src/hooks'
+import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
 import { cn } from '@src/utils/styles'
 
@@ -19,8 +20,10 @@ export const SidebarLink = ({
   props?: LinkProps
   icon?: keyof typeof dynamicIconImports
 }) => {
+  const { authenticatedUser } = useAuth()
   const { open } = useSidebar()
-
+  const { leaveData } = useCheckin()
+  const leavesNo = leaveData.filter((leave) => leave.status === 'pending')
   return (
     <Button
       size='xs'
@@ -32,17 +35,22 @@ export const SidebarLink = ({
       {...props}
     >
       {open && (
-        <M.span
-          initial={{ opacity: 0, x: -10 }}
-          animate={{
-            opacity: open ? 1 : 0,
-            x: open ? 0 : -10,
-          }}
-          transition={{ duration: 0.3, ease: 'easeInOut' }}
-          className={cn('inline-block whitespace-pre transition-all duration-300 ease-in-out', open ? 'block' : 'hidden')}
-        >
-          {link.label}
-        </M.span>
+        <div className='flex gap-3'>
+          <M.span
+            initial={{ opacity: 0, x: -10 }}
+            animate={{
+              opacity: open ? 1 : 0,
+              x: open ? 0 : -10,
+            }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className={cn('inline-block whitespace-pre transition-all duration-300 ease-in-out', open ? 'block' : 'hidden')}
+          >
+            {link.label}
+          </M.span>
+          {link.label === 'Leaves' && authenticatedUser.role === 'admin' && leavesNo.length > 0 && (
+            <h1 className='rounded-full border px-1 font-mono'>{leavesNo.length}</h1>
+          )}
+        </div>
       )}
     </Button>
   )

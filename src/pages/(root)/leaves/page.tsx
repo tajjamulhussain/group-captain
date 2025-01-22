@@ -17,22 +17,20 @@ const page = () => {
 
   useEffect(() => {
     handleLeavesData()
-
-    console.log(leaveData, 'object>>>>>>>>>>>>>')
   }, [authenticatedUser])
 
   const tableHeadData: any = {
     // id: 0,
     // 'user-Id': 0,
-    'Employee id': 0,
-    'First name': '',
-    'Leave type': '',
-    'Start date': '',
-    'End date': '',
-    'Days requested': 0,
+    'Employee Id': 0,
+    'First Name': '',
+    'Leave Type': '',
+    'Start Date': '',
+    'End Date': '',
+    'Days Requested': 0,
     Status: '',
     Reason: '',
-    'Status button': '',
+    'Status Button': '',
   }
   const employeeUserFilteredData = leaveData?.map(
     ({ id, user, leaveType, startDate, endDate, daysRequested, status, reason, statusButton }) => {
