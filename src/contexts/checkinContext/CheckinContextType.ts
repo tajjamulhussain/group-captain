@@ -50,8 +50,8 @@ export interface leaveDataType {
   }
 }
 export interface userDataType {
-  id: number | null
-  employeeId: number | null
+  id?: number | null
+  employeeId?: number | null
   cnicNumber: string
   password?: any
   departmentId?: any
@@ -60,18 +60,35 @@ export interface userDataType {
   email: string
   profilePic: string
   phone: null | string
-  designation: string
-  isCheckInEnabled: boolean | null
+  designation: string | number
+  isCheckInEnabled?: boolean | null
   role: string
   employeeStatus?: string | any
   joiningDate?: string | null | any
   lastDate?: string | null | any
+}
+export interface formDataType {
+  firstName: string
+  lastName: string
+  role: string
+  email: string
+  password: any
+  phone: string | null
+  designation: string | number
+  cnicNumber: string
+  profilePic: string
+  departmentId: any
+  employeeStatus: string | any
+  joiningDate: string | null | any
+  lastDate: string | null | any
 }
 
 export interface CheckinContextType {
   allUsers: user[]
   leaveData: leaveDataType[]
   userData: userDataType | null
+  formData: formDataType
+  setFormData: React.Dispatch<React.SetStateAction<formDataType>>
   setAllUsers: React.Dispatch<React.SetStateAction<user[]>>
   handleAddRecord: (endpoint: string) => void
   createUser: (endpoint: string, data: any) => void

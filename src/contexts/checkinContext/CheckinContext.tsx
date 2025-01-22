@@ -1,5 +1,6 @@
 import { createContext } from 'react'
 import { CheckinContextType, userDataType } from '@src/contexts/checkinContext/CheckinContextType'
+import { initialFormData } from '@src/contexts/checkinContext/initialData'
 
 const defaultUserData: userDataType = {
   id: null,
@@ -20,6 +21,8 @@ export const CheckinContext = createContext<CheckinContextType>({
   leaveData: [],
   setAllUsers: () => {},
   userData: defaultUserData,
+  formData: initialFormData,
+  setFormData: () => {},
   fetchSingleRecord: async () => {},
   fetchAllRecord: async () => {},
   handleAddRecord: async () => {},

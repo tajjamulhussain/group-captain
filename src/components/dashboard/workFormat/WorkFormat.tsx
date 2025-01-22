@@ -3,16 +3,16 @@ import 'react-circular-progressbar/dist/styles.css'
 import { RemoteOnsite } from '@src/components/remoteOnsite/RemoteOnsite'
 
 export const WorkFormat = () => {
-  const value = 328
+  const value = 12
 
   return (
     <div className='col-span-12 flex w-full flex-col justify-between rounded-lg border p-4 shadow-lg max-sm:gap-3 sm:col-span-6 lg:col-span-3'>
-      <h3 className='text-center font-primary text-lg font-bold'>Working format</h3>
+      <h3 className='text-center font-primary text-lg font-bold'>Working Format</h3>
       <div className='relative mx-auto h-44 w-44'>
         <CircularProgressbar
           value={value}
           strokeWidth={12}
-          maxValue={500}
+          maxValue={25}
           styles={buildStyles({
             pathColor: '#4caf50',
             trailColor: '#d6d6d6',

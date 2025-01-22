@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react'
-import { EmployeeChart } from './employeeChart/EmployeeChart'
+import { EmployeeChart } from '@src/components/dashboard/employement/employeeChart/EmployeeChart'
 
 export const Employement = () => {
   return (
