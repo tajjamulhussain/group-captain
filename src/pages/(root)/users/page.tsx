@@ -85,7 +85,6 @@ export default function UsersPage() {
       }
     },
   )
-  console.log('employee user filtred datad >>', employeesUser)
 
   const sortedEmployees = [...employeeUserFilteredData].sort((a, b) => {
     const employeeIdA = a.employeeId ?? 0
@@ -100,7 +99,7 @@ export default function UsersPage() {
   const toggleSortOrder = () => {
     setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
   }
-  console.log('sorted employees >>>', sortedEmployees)
+
   return (
     <div>
       {authenticatedUser.role === 'admin' && (
@@ -113,7 +112,7 @@ export default function UsersPage() {
               Sorting
             </Button>
 
-            <div className='flex w-full max-w-[50%] items-center justify-center gap-2 px-2 py-1'>
+            <div className='flex w-full max-w-[50%] items-center justify-center gap-2 px-2'>
               <div>
                 <Input id='' value={searchText} type='text' name='searchText' onChange={(e) => setSearchText(e.target.value)} />
               </div>
