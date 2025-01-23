@@ -7,8 +7,6 @@ export const WorkFormat = () => {
   const { allUsers } = useCheckin()
   const Enabled = allUsers.filter((users) => (users.isCheckInEnabled ? 1 : 0) === 1)
 
-  // const value = 12
-
   return (
     <div className='col-span-12 flex w-full flex-col justify-between rounded-lg border p-4 shadow-lg max-sm:gap-3 sm:col-span-6 lg:col-span-3'>
       <h3 className='text-center font-primary text-lg font-bold'>Working Format</h3>
