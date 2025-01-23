@@ -47,7 +47,6 @@ export default function Login() {
       return
     }
     const isAnyFieldEmpty = Object.values(form).some((value) => value === '')
-    console.log('isAnyFieldEmpty==>', isAnyFieldEmpty)
     if (!isAnyFieldEmpty) {
       handleLogin({
         email: form.email.value,

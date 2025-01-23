@@ -17,7 +17,7 @@ export const Users = () => {
     await handleAddRecord(`/users/check-out/${authenticatedUser.id}`)
     handleAuthentication()
   }
-  console.log(authenticatedUser, 'authenticated user>>>>')
+
   return (
     <div className='space-y-10'>
       <div>

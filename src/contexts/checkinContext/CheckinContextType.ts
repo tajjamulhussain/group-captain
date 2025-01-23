@@ -4,49 +4,39 @@ export interface CheckinData {
   data: any
 }
 export interface user {
-  id?: number | any
-  employeeId?: number | null
-  email?: string
-  firstName?: string
-  lastName?: string
-  role?: string
-  phone?: ''
-  designation?: ''
-  cnicNumber?: ''
-  departmentId?: string
-  isCheckInEnabled?: boolean
-  profile_pic?: null
-  joiningDate?: string | null | any
-  lastDate?: string | null | any
-  employeeStatus?: string
-  department?: {
-    name?: string
-    id?: null | number
+  id: number
+  employeeId: number
+  email: string
+  firstName: string
+  lastName: string
+  role: string
+  phone: ''
+  designation: ''
+  cnicNumber: ''
+  departmentId: number
+  isCheckInEnabled: boolean
+  profile_pic: null
+  joiningDate: string | null
+  lastDate: string | null
+  employeeStatus: string
+  department: {
+    name: string
+    id: null | number
   }
-  // leave types
-
-  // userId?: any
-  // leaveType?: string
-  // startDate?: string
-  // endDate?: string
-  // daysRequested?: number
-  // status?: string
-  // reason?: string
-  // statusButton?: string
 }
 export interface leaveDataType {
-  id?: string
-  userId?: any
-  leaveType?: string
-  startDate?: string
-  endDate?: string
-  daysRequested?: number
-  status?: string
-  reason?: string
-  statusButton?: string
-  user?: {
-    employeeId?: number
-    firstName?: string
+  id: number
+  userId: number
+  leaveType: string
+  startDate: string
+  endDate: string
+  daysRequested: number
+  status: string
+  reason: string
+  statusButton: string
+  user: {
+    employeeId: number
+    firstName: string
   }
 }
 export interface userDataType {

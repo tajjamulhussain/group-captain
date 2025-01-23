@@ -1,5 +1,5 @@
 interface DynamicSelectPropsType {
-  label: string
+  label?: string
   value: string | number | undefined
   options: { name: string; id: number; type?: string }[]
   name: string
@@ -34,7 +34,7 @@ export const Select = ({ label, value, options, handleChange, name, required }: 
               : option.name
             }
           >
-            {option.name}
+            {option.name === 'departmentId' ? 'Department' : option.name}
           </option>
         )
       })}

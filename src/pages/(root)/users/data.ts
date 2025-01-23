@@ -52,3 +52,12 @@ export const statusData = [
   // { id: 2, name: 'Active' },
   { id: 3, name: 'Inactive' },
 ]
+export const searchData = [
+  { id: 1, name: 'Select Option' },
+  { id: 2, name: 'all' },
+  { id: 3, name: 'email' },
+  { id: 4, name: 'firstName' },
+  { id: 5, name: 'lastName' },
+  { id: 6, name: 'departmentId' },
+  { id: 7, name: 'employeeId' },
+]

@@ -12,7 +12,7 @@ export const EmployeeChart = () => {
     datasets: [
       {
         label: 'Leads Generated',
-        data: [100, 150, 160, 250, 100, 150, 160],
+        data: [90, 90, 90, 90, 90, 90, 90],
         backgroundColor: 'rgba(248,109,56,255)',
         borderColor: 'rgba(75, 192, 192, 1)',
         borderWidth: 1,
@@ -21,7 +21,7 @@ export const EmployeeChart = () => {
       },
       {
         label: 'aaa',
-        data: [50, 100, 120, 200, 100, 120, 200],
+        data: [25, 15, 45, 60, 35, 60, 70],
 
         backgroundColor: 'rgba(248,207,193,255)',
         borderColor: 'rgba(75, 192, 192, 1)',

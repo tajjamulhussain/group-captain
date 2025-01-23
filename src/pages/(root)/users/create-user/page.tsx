@@ -26,7 +26,6 @@ const page = () => {
       setFormData(initialFormData)
     }
   }, [id])
-  console.log('id', id)
 
   useEffect(() => {
     if (userData && id !== null) {
@@ -57,13 +56,13 @@ const page = () => {
       setFormData({ ...formData, [name]: value })
     }
   }
+
   const handleJoinDate = (e: any) => {
-    const dt = e.toString()
-    setFormData({ ...formData, joiningDate: dt })
+    setFormData({ ...formData, joiningDate: e.toString() })
   }
+
   const handleLastDate = (e: any) => {
-    const dt = e.toString()
-    setFormData({ ...formData, lastDate: dt })
+    setFormData({ ...formData, lastDate: e.toString() })
   }
 
   const handleSubmit = (e: any) => {
@@ -77,11 +76,12 @@ const page = () => {
     id === null ? createUser('auth/admin/register', updatedFormData) : handleUpdateRecord(`users/${id}`, updatedFormData),
       e.preventDefault()
   }
+
   const handleDeleteUser = async () => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
-  console.log('form data', formData, 'form data>>>>')
+  console.log('formdata>>>>>', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {authenticatedUser.role === 'admin' && (
