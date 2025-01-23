@@ -25,13 +25,15 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       } else if (res.leaveRequests || res.leavesRequests || res.leavesRequest) {
         setLeaveData(res.leaveRequests || res.leavesRequests || res.leavesRequest)
       }
-    } catch (error) {}
+    } catch (error) {
+      // toast.success(error?.message)
+      toast.success((error as Error)?.message)
+    }
   }
 
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       setUserData(res.result)
-      console.log(res.result, 'user data res >>>>>>')
     })
   }
 
@@ -60,7 +62,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
         if (res.code === 200) {
           setFormData(initialFormData)
         }
-        console.log(res, 'res of create user >>>')
+
         if (res.statusCode === 201) {
           toast.success(res.message)
         }
@@ -75,7 +77,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const handleUpdateRecord = async (endpoint: string, data?: any) => {
     try {
       await updateRecordApi(endpoint, data).then((res: any) => {
-        console.log('res checkbox update record', res)
         if (res.code === 200) {
           toast.success(res.message)
         } else {

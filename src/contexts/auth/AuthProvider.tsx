@@ -31,12 +31,9 @@ export const AuthProvider = ({ children }: ProviderProps) => {
   // handle authentication
   const handleAuthentication = async () => {
     if (storage.get(ACCESS_TOKEN) && storage.isAuthenticated(ACCESS_TOKEN)) {
-      console.log('check acess token', ACCESS_TOKEN)
       try {
-        console.log('authentication check')
         await authenticationApi('/auth').then((res: any) => {
           if (res.code === 200) {
-            console.log(res, 'authenticated user res >>>>>>>>>>>>>')
             setAuthenticatedUser({
               id: res.data.id,
               firstName: res.data.firstName,

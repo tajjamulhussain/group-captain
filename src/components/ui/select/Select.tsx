@@ -1,5 +1,5 @@
 interface DynamicSelectPropsType {
-  label: string
+  label?: string
   value: string | number | undefined
   options: { name: string; id: number; type?: string }[]
   name: string

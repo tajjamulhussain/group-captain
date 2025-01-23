@@ -1,16 +1,20 @@
 import { CircularProgressbar, buildStyles } from 'react-circular-progressbar'
 import 'react-circular-progressbar/dist/styles.css'
+import { useCheckin } from '@src/hooks/useCheckin'
 import { RemoteOnsite } from '@src/components/remoteOnsite/RemoteOnsite'
 
 export const WorkFormat = () => {
-  const value = 12
+  const { allUsers } = useCheckin()
+  const Enabled = allUsers.filter((users) => (users.isCheckInEnabled ? 1 : 0) === 1)
+
+  // const value = 12
 
   return (
     <div className='col-span-12 flex w-full flex-col justify-between rounded-lg border p-4 shadow-lg max-sm:gap-3 sm:col-span-6 lg:col-span-3'>
       <h3 className='text-center font-primary text-lg font-bold'>Working Format</h3>
       <div className='relative mx-auto h-44 w-44'>
         <CircularProgressbar
-          value={value}
+          value={Enabled.length}
           strokeWidth={12}
           maxValue={25}
           styles={buildStyles({
@@ -21,7 +25,7 @@ export const WorkFormat = () => {
         />
         <div className='absolute inset-0 flex flex-col items-center justify-center'>
           <span className='text-sm font-medium'>Total</span>
-          <span className='text-lg font-bold'>{value}</span>
+          <span className='text-lg font-bold'>{Enabled.length}</span>
         </div>
       </div>
       <RemoteOnsite text1='Remote' text2='On site' />
