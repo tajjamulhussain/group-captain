@@ -16,7 +16,7 @@ export const WorkFormat = () => {
         <CircularProgressbar
           value={Enabled.length}
           strokeWidth={12}
-          maxValue={25}
+          maxValue={allUsers.length}
           styles={buildStyles({
             pathColor: '#4caf50',
             trailColor: '#d6d6d6',
