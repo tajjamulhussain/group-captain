@@ -22,12 +22,15 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       const res: any = await getRecordsApi(endpoint)
       if (res.result) {
         setAllUsers(res.result)
+        console.log('re>>>>', res.result, 'res>>>>')
       } else if (res.leaveRequests || res.leavesRequests || res.leavesRequest) {
         setLeaveData(res.leaveRequests || res.leavesRequests || res.leavesRequest)
       }
     } catch (error) {
       // toast.success(error?.message)
+
       toast.success((error as Error)?.message)
+      setAllUsers([])
     }
   }
 

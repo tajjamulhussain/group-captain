@@ -3,7 +3,7 @@ import { ArrowDown01, ArrowDown10, Plus, Search } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { searchData, tableHeadData } from '@src/pages/(root)/users/data'
+import { departmentIdData, searchData, tableHeadData } from '@src/pages/(root)/users/data'
 import { Button } from '@src/components/ui/button/Button'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
@@ -12,21 +12,29 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 export default function UsersPage() {
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
   const [isChecked, setIsChecked] = useState(false)
-  const [categorySearch, setcategorySearch] = useState('')
-  const [searchText, setSearchText] = useState('')
+  const [categorySearch, setcategorySearch] = useState<number | string>('')
+  const [searchText, setSearchText] = useState<string>('')
 
   const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
   const { authenticatedUser } = useAuth()
-
   const navigate = useNavigate()
-  console.log('search text', searchText, categorySearch)
-  const handleClick = () => {
-    console.log('object')
-    fetchAllRecord(`/users/search?${categorySearch}=${searchText}`)
-  }
-  console.log('all users>>>', allUsers)
+
+  const departmentSearch = departmentIdData.find((dept) => dept.name.toLowerCase() === searchText.toLowerCase())?.id || searchText
+  const search = categorySearch === 'departmentId' ? departmentSearch : searchText
+  const url = categorySearch && searchText ? `/search?${categorySearch}=${search}` : ''
+
   useEffect(() => {
-    fetchAllRecord(`/users/search?${categorySearch}=${searchText}`)
+    if (searchText === '') {
+      fetchAllRecord('/users')
+    }
+  }, [searchText])
+
+  const handleClick = () => {
+    fetchAllRecord(`/users${url}`)
+  }
+
+  useEffect(() => {
+    fetchAllRecord(`/users`)
   }, [isChecked])
   //  fetchAllRecord('/users/search?email=arsal@gmail.com')
 
@@ -68,7 +76,7 @@ export default function UsersPage() {
         phone,
         email,
         designation,
-        departmentName: department?.name,
+        department: department?.name,
         cnicNumber,
         joiningDate: joiningDate ? formatDate(joiningDate) : null,
         lastDate: lastDate ? formatDate(lastDate) : null,
@@ -77,6 +85,7 @@ export default function UsersPage() {
       }
     },
   )
+  console.log('employee user filtred datad >>', employeesUser)
 
   const sortedEmployees = [...employeeUserFilteredData].sort((a, b) => {
     const employeeIdA = a.employeeId ?? 0
@@ -91,7 +100,7 @@ export default function UsersPage() {
   const toggleSortOrder = () => {
     setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
   }
-
+  console.log('sorted employees >>>', sortedEmployees)
   return (
     <div>
       {authenticatedUser.role === 'admin' && (
@@ -105,13 +114,17 @@ export default function UsersPage() {
             </Button>
 
             <div className='flex w-full max-w-[50%] items-center justify-center gap-2 px-2 py-1'>
-              <Input id='' value={searchText} type='text' name='searchText' onChange={(e) => setSearchText(e.target.value)} />
-              <Select
-                handleChange={(e) => setcategorySearch(e.target.value)}
-                options={searchData}
-                value={categorySearch}
-                name='categorySearch'
-              />
+              <div>
+                <Input id='' value={searchText} type='text' name='searchText' onChange={(e) => setSearchText(e.target.value)} />
+              </div>
+              <div>
+                <Select
+                  handleChange={(e) => setcategorySearch(e.target.value)}
+                  options={searchData}
+                  value={categorySearch}
+                  name='categorySearch'
+                />
+              </div>
               <Button size='sm' className='mt-1.5' onClick={handleClick}>
                 <Search size={18} /> Search
               </Button>
@@ -130,3 +143,16 @@ export default function UsersPage() {
     </div>
   )
 }
+// const departmentSearch =
+//   searchText === 'shopify' ? 1
+//   : searchText === 'csr' ? 2
+//   : searchText === 'human resources' ? 3
+//   : searchText === 'sales' ? 4
+//   : searchText === 'marketing' ? 5
+//   : searchText === 'finance' ? 6
+//   : searchText === 'mern' ? 7
+//   : searchText === 'admin' ? 8
+//   : searchText
+
+// const search = categorySearch === 'departmentId' ? departmentSearch : searchText
+// const url = categorySearch && searchText ? `/search?${categorySearch}=${search}` : ''

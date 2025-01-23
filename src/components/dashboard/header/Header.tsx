@@ -28,7 +28,16 @@ export const Header = () => {
   const currentMonth = new Date().getMonth()
   const currentYear = new Date().getFullYear()
 
+  // const newEmployeesThisMonth = allUsers.filter((employee) => {
+  //   const date = new Date(employee.joiningDate)
+  //   return date.getMonth() === currentMonth && date.getFullYear() === currentYear
+  // })
   const newEmployeesThisMonth = allUsers.filter((employee) => {
+    if (!employee.joiningDate) {
+      // Skip employees with a null or undefined joiningDate
+      return false
+    }
+
     const date = new Date(employee.joiningDate)
     return date.getMonth() === currentMonth && date.getFullYear() === currentYear
   })

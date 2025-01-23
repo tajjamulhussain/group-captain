@@ -34,7 +34,7 @@ export const Select = ({ label, value, options, handleChange, name, required }: 
               : option.name
             }
           >
-            {option.name}
+            {option.name === 'departmentId' ? 'Department' : option.name}
           </option>
         )
       })}

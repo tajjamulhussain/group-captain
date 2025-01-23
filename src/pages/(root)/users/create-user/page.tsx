@@ -81,7 +81,7 @@ const page = () => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
-
+  console.log('formdata>>>>>', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {authenticatedUser.role === 'admin' && (
