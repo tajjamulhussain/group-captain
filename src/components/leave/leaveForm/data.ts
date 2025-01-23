@@ -9,5 +9,5 @@ export const ReasonTypeData = [
   { id: 3, name: 'Urgent work' },
   { id: 3, name: 'Medical Issue' },
   { id: 3, name: 'Wedding' },
-  { id: 3, name: 'Maternally ' },
+  { id: 3, name: 'Maternity ' },
 ]
