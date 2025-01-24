@@ -16,8 +16,8 @@ export interface AuthContextType {
   state: AuthState
   authenticatedUser: {
     firstName: string | null
-    checkInTime: boolean | null
-    checkOutTime: boolean | null
+    checkInTime: string | null | any
+    checkOutTime: string | null
     lastName: string | null
     email: string | null
     role: null
