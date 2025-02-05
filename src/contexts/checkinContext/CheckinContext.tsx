@@ -13,13 +13,15 @@ const defaultUserData: userDataType = {
   phone: null,
   designation: '',
   isCheckInEnabled: null,
-  role: '',
+  roles: [],
 }
 
 export const CheckinContext = createContext<CheckinContextType>({
   allUsers: [],
-  leaveData: [],
+  userResponse: null,
   setAllUsers: () => {},
+  teamLeadState: null,
+  setTeamLeadState: () => {},
   userData: defaultUserData,
   formData: initialFormData,
   setFormData: () => {},

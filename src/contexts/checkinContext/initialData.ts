@@ -4,7 +4,7 @@ export const initialData = {
 export const initialFormData = {
   firstName: '',
   lastName: '',
-  role: '',
+  roleId: [],
   email: '',
   password: '',
   phone: '',
@@ -15,4 +15,5 @@ export const initialFormData = {
   employeeStatus: 'Active',
   joiningDate: null,
   lastDate: null,
+  teamLeadId: null,
 }

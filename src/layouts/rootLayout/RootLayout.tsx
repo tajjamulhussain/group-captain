@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { LayoutGroup, motion as M } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
+import { determineRole } from '@src/constants/determineRole'
 import { useAuth } from '@src/hooks'
 import { type MainRoutes, generateRoutes } from '@src/layouts/rootLayout/generateRoutes'
 import { admin, user } from '@src/layouts/rootLayout/sidebarData'
@@ -13,7 +14,9 @@ export function RootLayout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const { authenticatedUser } = useAuth()
-  const sidebarData: MainRoutes[] = generateRoutes(authenticatedUser?.role === 'admin' ? admin : user)
+
+  const role = determineRole(authenticatedUser.roles || [])
+  const sidebarData: MainRoutes[] = generateRoutes(role === 'admin' ? admin : user)
 
   return (
     <div

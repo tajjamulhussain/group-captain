@@ -12,3 +12,27 @@ body {
 .react-datepicker-wrapper {
   width: 100%;
 }
+.react-datepicker {
+  @apply overflow-hidden !important;
+}
+.react-datepicker__month-container,
+.react-datepicker__header {
+  @apply bg-content1 text-foreground !important;
+}
+
+.react-datepicker__header h2 {
+  @apply text-foreground !important;
+}
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  @apply bg-content3 !important;
+}
+.react-datepicker__day-names div {
+  @apply text-foreground !important;
+}
+.react-datepicker__week div {
+  @apply text-foreground !important;
+}
+.react-datepicker__day:hover {
+  @apply bg-content3 !important;
+}

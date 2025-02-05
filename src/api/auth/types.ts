@@ -15,19 +15,25 @@ export type ProviderProps = {
 export interface AuthContextType {
   state: AuthState
   authenticatedUser: {
+    employeeId: number | null
+    departmentId: number | null
+    joiningDate: string | null
+    cnicNumber: string | null
+    employeeStatus: string | null
+    lastDate: string | null
+    roles: string[] | null
+    permissions: string[] | null
     firstName: string | null
     checkInTime: string | null | any
     checkOutTime: string | null
     lastName: string | null
     email: string | null
-    role: null
     id: number | null
     status: boolean
     isCheckInEnabled: boolean
     profilePic: string | undefined
     designation: null | string
     phone: null | string
-
     leaveBalance: null | number
   }
   dispatch: Dispatch<AuthAction>

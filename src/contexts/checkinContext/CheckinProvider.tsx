@@ -4,8 +4,8 @@ import { toast } from 'react-toastify'
 import { CheckinContext } from '@src/contexts/checkinContext/CheckinContext'
 import {
   CheckinProviderProps,
-  formDataType,
-  leaveDataType,
+  formDataType, // roleDataType,
+  // teamLeadType,
   user,
   userDataType,
 } from '@src/contexts/checkinContext/CheckinContextType'
@@ -13,30 +13,35 @@ import { initialFormData } from '@src/contexts/checkinContext/initialData'
 
 export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const [allUsers, setAllUsers] = useState<user[]>([])
-  const [leaveData, setLeaveData] = useState<leaveDataType[]>([])
   const [userData, setUserData] = useState<userDataType | null>(null)
   const [formData, setFormData] = useState<formDataType>(initialFormData)
+  const [userResponse, setUserResponse] = useState({})
+  const [teamLeadState, setTeamLeadState] = useState<{ teamLeadId: number | null }>({ teamLeadId: null })
+
+  // const [roles, setRoles] = useState<roleDataType[]>([])
+  // const [teamLeads, setTeamLeads] = useState<teamLeadType[]>([])
+  // const [userCheckHistory,setUserCheckHistory]=useState()
 
   const fetchAllRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      if (res.result) {
-        setAllUsers(res.result)
-        console.log('re>>>>', res.result, 'res>>>>')
-      } else if (res.leaveRequests || res.leavesRequests || res.leavesRequest) {
-        setLeaveData(res.leaveRequests || res.leavesRequests || res.leavesRequest)
+      console.log('all users res<>><<><><><><', res)
+      if (res.users || res.result) {
+        setAllUsers(res.users || res.result)
       }
+      // if (res.result) {
+      //   setAllUsers(res.result)
+      // }
     } catch (error) {
-      // toast.success(error?.message)
-
       toast.success((error as Error)?.message)
       setAllUsers([])
     }
   }
-
+  console.log('all users', allUsers)
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       setUserData(res.result)
+      console.log(res, 'fetch single rec')
     })
   }
 
@@ -64,6 +69,9 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
 
         if (res.code === 200) {
           setFormData(initialFormData)
+          setTeamLeadState({ teamLeadId: null })
+          setUserResponse(res.result)
+          console.log('user create ress >>>>>>', res)
         }
 
         if (res.statusCode === 201) {
@@ -80,6 +88,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const handleUpdateRecord = async (endpoint: string, data?: any) => {
     try {
       await updateRecordApi(endpoint, data).then((res: any) => {
+        console.log('update record>>> ', res)
         if (res.code === 200) {
           toast.success(res.message)
         } else {
@@ -105,7 +114,9 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
         userData,
         formData,
         setFormData,
-        leaveData,
+        userResponse,
+        teamLeadState,
+        setTeamLeadState,
         setAllUsers,
         fetchSingleRecord,
         fetchAllRecord,

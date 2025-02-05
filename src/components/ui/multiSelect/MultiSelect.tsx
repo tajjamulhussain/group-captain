@@ -1,0 +1,48 @@
+import React, { useState } from 'react'
+
+interface Option {
+  id: number
+  value: string
+  label: string
+}
+
+interface MultiSelectProps {
+  options: Option[]
+  onChange: (selectedIds: number[]) => void
+}
+
+const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange }) => {
+  const [selectedOptions, setSelectedOptions] = useState<number[]>([])
+
+  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const selected = Array.from(event.target.selectedOptions, (option) => Number(option.value))
+    setSelectedOptions(selected)
+    onChange(selected)
+  }
+
+  return (
+    <div className='w-full space-y-2'>
+      <label
+        htmlFor='multi-select'
+        className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'
+      >
+        Select Team Members
+      </label>
+      <select
+        id='multi-select'
+        multiple
+        value={selectedOptions.map(String)}
+        onChange={handleChange}
+        className='w-full rounded-lg border border-gray-300 p-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500'
+      >
+        {options.map((option) => (
+          <option key={option.id} className='py-2' value={option.id}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  )
+}
+
+export default MultiSelect

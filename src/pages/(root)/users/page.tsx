@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown01, ArrowDown10, Plus, Search } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { departmentIdData } from '@src/constants/data'
+import { determineRole } from '@src/constants/determineRole'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { departmentIdData, searchData, tableHeadData } from '@src/pages/(root)/users/data'
+import { searchData, tableHeadData } from '@src/pages/(root)/users/data'
 import { Button } from '@src/components/ui/button/Button'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
@@ -12,16 +14,18 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 export default function UsersPage() {
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
   const [isChecked, setIsChecked] = useState(false)
-  const [categorySearch, setcategorySearch] = useState<number | string>('')
+  const [categorySearch, setcategorySearch] = useState<number | string>('searchTerm')
   const [searchText, setSearchText] = useState<string>('')
 
   const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
-  const { authenticatedUser } = useAuth()
+  const { authenticatedUser, handleAuthentication } = useAuth()
   const navigate = useNavigate()
 
   const departmentSearch = departmentIdData.find((dept) => dept.name.toLowerCase() === searchText.toLowerCase())?.id || searchText
   const search = categorySearch === 'departmentId' ? departmentSearch : searchText
   const url = categorySearch && searchText ? `/search?${categorySearch}=${search}` : ''
+
+  const role = determineRole(authenticatedUser.roles || [])
 
   useEffect(() => {
     if (searchText === '') {
@@ -36,29 +40,33 @@ export default function UsersPage() {
   useEffect(() => {
     fetchAllRecord(`/users`)
   }, [isChecked])
-  //  fetchAllRecord('/users/search?email=arsal@gmail.com')
 
-  const handleCheckboxChange = (userId: any, value: any) => {
-    setIsChecked(value)
-    handleUpdateRecord(`/users/${userId}`, { isCheckInEnabled: value })
+  const handleCheckboxChange = async (userId: any, value: any) => {
+    await setIsChecked(value)
+    await handleUpdateRecord(`/users/${userId}`, { isCheckInEnabled: value })
+    await fetchAllRecord(`/users${url}`)
+    await handleAuthentication()
   }
 
-  const employeesUser = allUsers?.filter((user) => user.role !== 'admin')
-  const employeeUserFilteredData = employeesUser.map(
+  console.log('all users>>>>', allUsers)
+
+  const employeesUser = allUsers?.filter((user) => Array.isArray(user.roles) && !user.roles.some((role) => role.name == 'admin'))
+  const rolee = url ? allUsers : employeesUser
+  const employeeUserFilteredData = rolee.map(
     ({
       id,
-      employeeId,
-      firstName,
-      lastName,
+      employee_id,
+      first_name,
+      last_name,
       email,
       designation,
       department,
-      isCheckInEnabled,
-      cnicNumber,
+      is_check_in_enabled,
+      cnic_number,
       phone,
-      joiningDate,
-      lastDate,
-      employeeStatus,
+      joining_date,
+      last_date,
+      employee_status,
     }) => {
       const formatDate = (dateString: string) => {
         const date = new Date(dateString)
@@ -70,30 +78,30 @@ export default function UsersPage() {
 
       return {
         id,
-        employeeId,
-        firstName,
-        lastName,
+        employeeId: employee_id,
+        firstName: first_name,
+        lastName: last_name,
         phone,
         email,
         designation,
         department: department?.name,
-        cnicNumber,
-        joiningDate: joiningDate ? formatDate(joiningDate) : null,
-        lastDate: lastDate ? formatDate(lastDate) : null,
-        employeeStatus,
-        isCheckInEnabled,
+        cnicNumber: cnic_number,
+        joiningDate: joining_date ? formatDate(joining_date) : null,
+        lastDate:
+          last_date ? formatDate(last_date)
+          : last_date ? formatDate(last_date)
+          : null,
+        employeeStatus: employee_status,
+        isCheckInEnabled: is_check_in_enabled,
       }
     },
   )
 
   const sortedEmployees = [...employeeUserFilteredData].sort((a, b) => {
-    const employeeIdA = a.employeeId ?? 0
-    const employeeIdB = b.employeeId ?? 0
-
     if (sortOrder === 'asc') {
-      return employeeIdA - employeeIdB
+      return a.employeeId - b.employeeId
     }
-    return employeeIdB - employeeIdA
+    return b.employeeId - a.employeeId
   })
 
   const toggleSortOrder = () => {
@@ -102,7 +110,7 @@ export default function UsersPage() {
 
   return (
     <div>
-      {authenticatedUser.role === 'admin' && (
+      {role === 'admin' && (
         <div className='space-y-3'>
           <div className='flex flex-row justify-between'>
             <Button className='text-sm' shadow='sm' size='xs' onClick={toggleSortOrder}>
@@ -111,7 +119,6 @@ export default function UsersPage() {
               : <ArrowDown01 size={18} />}
               Sorting
             </Button>
-
             <div className='flex w-full max-w-[50%] items-center justify-center gap-2 px-2'>
               <div>
                 <Input id='' value={searchText} type='text' name='searchText' onChange={(e) => setSearchText(e.target.value)} />
@@ -142,16 +149,3 @@ export default function UsersPage() {
     </div>
   )
 }
-// const departmentSearch =
-//   searchText === 'shopify' ? 1
-//   : searchText === 'csr' ? 2
-//   : searchText === 'human resources' ? 3
-//   : searchText === 'sales' ? 4
-//   : searchText === 'marketing' ? 5
-//   : searchText === 'finance' ? 6
-//   : searchText === 'mern' ? 7
-//   : searchText === 'admin' ? 8
-//   : searchText
-
-// const search = categorySearch === 'departmentId' ? departmentSearch : searchText
-// const url = categorySearch && searchText ? `/search?${categorySearch}=${search}` : ''
