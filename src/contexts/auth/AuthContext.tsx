@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import { AuthContextType, AuthState } from '@src/api/auth/types'
+import { AuthContextType, AuthState } from '@src/contexts/auth'
 
 export const initialState: AuthState = {
   token: null,
@@ -16,21 +16,12 @@ export const AuthContext = createContext<AuthContextType>({
     firstName: null,
     lastName: null,
     email: null,
-    // role: null,
+    role: null,
     isCheckInEnabled: false,
     profilePic: '',
     designation: null,
     phone: null,
     leaveBalance: null,
-    //
-    employeeId: null,
-    departmentId: null,
-    joiningDate: null,
-    cnicNumber: null,
-    employeeStatus: null,
-    lastDate: null,
-    roles: null,
-    permissions: null,
   },
   handleLogin: async () => {},
   handleLogout: async () => {},

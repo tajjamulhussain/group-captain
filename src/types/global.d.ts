@@ -7,6 +7,22 @@ declare interface Window {
   }
 }
 
+declare type Role = {
+  id: number
+  name: string
+  status: number
+  created_by: string
+  permissions: Permission[]
+}
+declare type Permission = {
+  id: number
+  menu_id: number
+  name: string
+  type: 'public' | 'private'
+  status: number
+  created_by: string
+}
+
 declare type PageModule = {
   default: React.ComponentType
   meta?: {

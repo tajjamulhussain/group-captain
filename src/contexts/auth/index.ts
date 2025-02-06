@@ -1,5 +1,14 @@
 export { AuthContext } from '@src/contexts/auth/AuthContext'
 export { AuthProvider } from '@src/contexts/auth/AuthProvider'
-export { auth_action } from '@src/contexts/auth/authActions'
 export { authReducer } from '@src/contexts/auth/authReducer'
-export { type ActionTypes, type Permission, type Role } from '@src/contexts/auth/types'
+export { auth_action } from '@src/contexts/auth/authActions'
+export type {
+  User,
+  Login,
+  Profile,
+  AuthState,
+  AuthAction,
+  ActionTypes,
+  AuthContextType,
+  AuthProviderProps,
+} from '@src/contexts/auth/types'
