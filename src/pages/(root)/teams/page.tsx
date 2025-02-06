@@ -9,16 +9,19 @@ export const meta = {
 
 const Teams = ({ permissions }: PageProps) => {
   const navigate = useNavigate()
-  const hasAccess = hasPermission(permissions, 'create:team')
+
+  const createTeamAccess = hasPermission(permissions, 'create:team')
+  const viewTeamAccess = hasPermission(permissions, 'view:team')
+
   return (
     <>
       <div className='space-y-5'>
-        {hasAccess && (
+        {createTeamAccess && (
           <Button className='text-sm' fullWidth onClick={() => navigate('create')} shadow='sm' size='xs'>
             Create Team
           </Button>
         )}
-        <TeamTable />
+        {viewTeamAccess && <TeamTable />}
       </div>
     </>
   )
