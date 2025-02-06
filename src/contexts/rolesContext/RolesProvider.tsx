@@ -10,7 +10,7 @@ export const RolesProvider = ({ children }: roleProviderProps) => {
   const fetchAllRoles = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('res of roles', res)
+      // console.log('res of roles', res)
       if (res.data) {
         setRoles(res.data)
       }

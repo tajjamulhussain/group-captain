@@ -20,7 +20,6 @@ export const Header = () => {
       (user.employee_status === 'Active' || user.employee_status === 'Active'),
   ).length
 
-  console.log('employee status', allUsers)
   const InActiveEmployees = allUsers.filter(
     (user) =>
       Array.isArray(user.roles) &&

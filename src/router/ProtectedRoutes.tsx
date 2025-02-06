@@ -1,6 +1,5 @@
-import { Suspense, useEffect, useState } from 'react'
+import React, { Suspense, useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-// import { Role } from '@src/contexts/auth'
 import { useAuth } from '@src/hooks'
 import { NotFound } from '@src/components/pages/notFound/NotFound'
 import { Loader } from '@src/components/ui/loader'
@@ -10,25 +9,31 @@ interface ProtectedRouteProps {
   roles?: string[]
   children: React.ReactNode
 }
+
 export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ roles = [], children }) => {
-  const token = storage.get<string>(ACCESS_TOKEN)
-  const { authenticatedUser, handleAuthentication } = useAuth()
+  const token: string | null = storage.get<string>(ACCESS_TOKEN)
+  const { user, handleAuthentication } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(false)
-  console.log('authenticated user', authenticatedUser)
+  const [permissions, setPermissions] = useState<Permission[]>([])
+
   useEffect(() => {
     const check = async () => {
       if (token) {
+        setIsLoading(true)
         await handleAuthentication()
-        if (roles.length > 0 && authenticatedUser && authenticatedUser.roles && authenticatedUser.roles?.length > 0) {
-          setIsLoading(true)
-          const hasAccess = roles.some((role) => authenticatedUser.roles?.some((userRole) => userRole === role))
+
+        if (roles.length > 0 && user && user?.roles.length > 0) {
+          const hasAccess = roles.some((role) => user.roles.some((userRole: Role) => userRole.name === role))
+          const userPermissions = user.roles.map((role: Role) => role.permissions || []).flat()
+          setPermissions(userPermissions as unknown as Permission[])
 
           setIsAuthorized(hasAccess)
           setIsLoading(false)
         } else {
+          setIsLoading(false)
           setIsAuthorized(true)
         }
       } else {
@@ -38,62 +43,20 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ roles = [], chil
     }
     check()
   }, [location.pathname, token])
+
   if (isAuthorized === null || isLoading) {
     return <Loader />
   }
+
   return (
     <Suspense fallback={<Loader />}>
       {!isAuthorized ?
         <NotFound />
-      : children}
+      : React.cloneElement(children as React.ReactElement<PageProps>, {
+          roles: user?.roles,
+          permissions,
+        })
+      }
     </Suspense>
   )
 }
-// import { Suspense, useEffect, useState } from 'react'
-// import { useLocation, useNavigate } from 'react-router-dom'
-// import { Role } from '@src/contexts/auth'
-// import { useAuth } from '@src/hooks'
-// import { NotFound } from '@src/components/pages/notFound/NotFound'
-// import { Loader } from '@src/components/ui/loader'
-// import { ACCESS_TOKEN, storage } from '@src/utils/storage'
-// interface ProtectedRouteProps {
-//   roles?: string[]
-//   children: React.ReactNode
-// }
-// export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ roles = [], children }) => {
-//   const token = storage.get<string>(ACCESS_TOKEN)
-//   const { user, handleAuthentication } = useAuth()
-//   const navigate = useNavigate()
-//   const location = useLocation()
-//   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null)
-//   const [isLoading, setIsLoading] = useState<boolean>(false)
-//   useEffect(() => {
-//     const check = async () => {
-//       if (token) {
-//         await handleAuthentication()
-//         if (roles.length > 0 && user && user.roles?.length > 0) {
-//           setIsLoading(true)
-//           const hasAccess = roles.some((role) => user.roles.some((userRole: Role) => userRole.name === role))
-//           setIsAuthorized(hasAccess)
-//           setIsLoading(false)
-//         } else {
-//           setIsAuthorized(true)
-//         }
-//       } else {
-//         setIsAuthorized(true)
-//         navigate('/login', { state: { from: location } })
-//       }
-//     }
-//     check()
-//   }, [location.pathname, token, user?.roles])
-//   if (isAuthorized === null || isLoading) {
-//     return <Loader />
-//   }
-//   return (
-//     <Suspense fallback={<Loader />}>
-//       {!isAuthorized ?
-//         <NotFound />
-//       : children}
-//     </Suspense>
-//   )
-// }

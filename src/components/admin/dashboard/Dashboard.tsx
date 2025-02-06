@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useAuth } from '@src/hooks'
+// import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Employement } from '@src/components/admin/dashboard/employement/Employement'
 import { Header } from '@src/components/admin/dashboard/header/Header'
@@ -8,8 +8,8 @@ import { StaffTurnover } from '@src/components/admin/dashboard/staffTurnover/Sta
 import { WorkFormat } from '@src/components/admin/dashboard/workFormat/WorkFormat'
 
 export const Dashboard = () => {
-  const { authenticatedUser } = useAuth()
-  console.log(authenticatedUser)
+  // const { user } = useAuth()
+  // console.log(authenticatedUser)
   const { fetchAllRecord } = useCheckin()
 
   useEffect(() => {

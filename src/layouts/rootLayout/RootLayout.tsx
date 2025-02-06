@@ -13,10 +13,10 @@ export function RootLayout() {
   const id = useId()
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
-  const { authenticatedUser } = useAuth()
+  const { user } = useAuth()
 
-  const role = determineRole(authenticatedUser.roles || [])
-  const sidebarData: MainRoutes[] = generateRoutes(role === 'admin' ? admin : user)
+  const roles = determineRole(user?.roles || [])
+  const sidebarData: MainRoutes[] = generateRoutes(admin)
 
   return (
     <div

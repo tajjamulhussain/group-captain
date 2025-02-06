@@ -25,7 +25,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const fetchAllRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('all users res<>><<><><><><', res)
+      // console.log('all users res<>><<><><><><', res)
       if (res.users || res.result) {
         setAllUsers(res.users || res.result)
       }
@@ -37,7 +37,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       setAllUsers([])
     }
   }
-  console.log('all users', allUsers)
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       setUserData(res.result)

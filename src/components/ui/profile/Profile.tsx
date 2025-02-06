@@ -9,11 +9,11 @@ interface ProfileProps {}
 
 export const Profile: React.FC<ProfileProps> = () => {
   const [open, setOpen] = useState<boolean>(false)
-  const { authenticatedUser, handleLogout } = useAuth()
+  const { user, handleLogout } = useAuth()
 
   const navigate = useNavigate()
   const handleOnClick = () => {
-    if (authenticatedUser.role === 'employee') {
+    if (user?.role === 'employee') {
       navigate('/profile')
     }
   }
@@ -22,9 +22,9 @@ export const Profile: React.FC<ProfileProps> = () => {
 
   return (
     <div ref={ref} className='relative inline-flex'>
-      <ProfileHead name={`${authenticatedUser.firstName}`} open={open} setOpen={setOpen} />
+      <ProfileHead name={`${user?.firstName}`} open={open} setOpen={setOpen} />
 
-      <ProfileBody email={`${authenticatedUser.email}`} open={open}>
+      <ProfileBody email={`${user?.email}`} open={open}>
         <ProfileButton icon='user' as='button' onClick={handleOnClick}>
           My Profile
         </ProfileButton>
@@ -32,7 +32,7 @@ export const Profile: React.FC<ProfileProps> = () => {
         <ProfileButton icon='log-out' onClick={handleLogout}>
           Sign Out
         </ProfileButton>
-        {authenticatedUser.role === 'admin' && (
+        {user?.role === 'admin' && (
           <Link to='/password-reset' className='block text-center text-sm text-blue-500 underline hover:text-blue-700'>
             Reset Password
           </Link>

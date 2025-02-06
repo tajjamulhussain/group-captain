@@ -35,40 +35,26 @@ export type AuthProviderProps = {
 
 export interface User {
   id: number
-  firstName: string
-  checkInTime: string | null
-  checkOutTime: string | null
-  lastName: string
   email: string
+  employeeId: number
+  firstName: string
+  lastName: string
   status: boolean
   profilePic: string
-  designation: string | null
+  designation?: string
   phone: string | null
+  leaveBalance: number
+  roles: Role[]
   isCheckInEnabled: boolean
-  leaveBalance: any
-  role: Role[]
+  checkInTime: string | null
+  checkOutTime: string | null
 }
 
 export interface AuthContextType {
+  user: User | null
   state: AuthState
-  authenticatedUser: {
-    firstName: string | null
-    checkInTime: string | null | any
-    checkOutTime: string | null
-    lastName: string | null
-    email: string | null
-    role: null
-    id: number | null
-    status: boolean
-    isCheckInEnabled: boolean
-    profilePic: string | undefined
-    designation: null | string
-    phone: null | string
-
-    leaveBalance: null | number
-  }
-  dispatch: Dispatch<AuthAction>
-  handleLogin: (data: Login) => Promise<void>
   handleLogout: () => void
+  dispatch: Dispatch<AuthAction>
   handleAuthentication: () => Promise<void>
+  handleLogin: (data: Login) => Promise<void>
 }

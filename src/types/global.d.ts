@@ -14,6 +14,7 @@ declare type Role = {
   created_by: string
   permissions: Permission[]
 }
+
 declare type Permission = {
   id: number
   menu_id: number
@@ -21,6 +22,11 @@ declare type Permission = {
   type: 'public' | 'private'
   status: number
   created_by: string
+}
+
+declare type PageProps = {
+  roles: Role[]
+  permissions: Permission[]
 }
 
 declare type PageModule = {

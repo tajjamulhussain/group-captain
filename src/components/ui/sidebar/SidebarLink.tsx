@@ -21,10 +21,10 @@ export const SidebarLink = ({
   props?: LinkProps
   icon?: keyof typeof dynamicIconImports
 }) => {
-  const { authenticatedUser } = useAuth()
+  const { user } = useAuth()
   const { open } = useSidebar()
   const { leaveHistory } = useLeave()
-  const role = determineRole(authenticatedUser.roles || [])
+  const role = determineRole(user?.roles || [])
   const leavesNo = leaveHistory?.filter((leave) => leave.status === 'pending')
   return (
     <Button
