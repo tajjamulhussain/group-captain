@@ -14,37 +14,28 @@ interface roleType {
 }
 export interface user {
   id: number
-  // firstName: string
-  // lastName: string
+  first_name: string
+  last_name: string
   email: string
+  is_check_in_enabled: boolean
+  profile_pic: null
   phone: ''
+  employee_id: number
   designation: ''
   leaveBalance: ''
-  // employeeStatus: string
+  department_id: number
+  cnic_number: ''
+  employee_status: string
+  joining_date: string | null
+  name: string
+  last_date: string | null
   department: {
-    name: string
     id: null | number
   }
   roles: roleType[]
   checkInTime: string | null
   checkOutTime: string | null
-  // employeeId: number
-  // cnicNumber: ''
   departmentId: number
-  // isCheckInEnabled: boolean
-  profile_pic: null
-  // joiningDate: string | null
-  // lastDate: string | null
-  //
-  first_name: string
-  last_name: string
-  employee_status: string
-  department_id: number
-  is_check_in_enabled: boolean
-  joining_date: string | null
-  last_date: string | null
-  employee_id: number
-  cnic_number: ''
 }
 export interface departmentType {
   id: number
@@ -57,6 +48,7 @@ export interface userDataType {
   employee_id?: number | null
   departmentId?: any
   department_id?: any
+  employee_Id?: number | null
   joining_date?: string | null | any
   joiningdate?: string | null | any
   cnicNumber: string
@@ -79,10 +71,8 @@ export interface userDataType {
   last_date?: string | null | any
   department: departmentType
   roles: roleType[]
-
   password?: any
   role_id: number[]
-  // role: string
 }
 export interface formDataType {
   firstName: string
@@ -100,36 +90,11 @@ export interface formDataType {
   lastDate: string | null | any
   teamLeadId?: any
 }
-// export interface roleDataType {
-//   id: number
-//   name: string
-//   status: string
-//   permissions: {
-//     id: number
-//     menu_id: number
-//     name: string
-//     type: string
-//     status: string
-//   }[]
-// }
-// export interface teamLeadType {
-//   id: number
-//   first_name: string
-//   last_name: string
-//   email: string
-//   roles: {
-//     id: number
-//     name: string
-//     status: string
-//   }[]
-// }
 export interface CheckinContextType {
   allUsers: user[]
-  teamLeadState: any
   userData: userDataType | null
   formData: formDataType
   userResponse: any
-  setTeamLeadState: React.Dispatch<React.SetStateAction<any>>
   setFormData: React.Dispatch<React.SetStateAction<formDataType>>
   setAllUsers: React.Dispatch<React.SetStateAction<user[]>>
   handleAddRecord: (endpoint: string) => void

@@ -2,41 +2,41 @@ import { useEffect } from 'react'
 import { User } from 'lucide-react'
 import 'react-datepicker/dist/react-datepicker.css'
 import { useNavigate } from 'react-router-dom'
-import { determineRole } from '@src/constants/determineRole'
 import { initialFormData } from '@src/contexts/checkinContext/initialData'
-import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { useRolesTeamLead } from '@src/hooks/useRolesTeamLead'
+import { useDepartments } from '@src/hooks/useDepartments'
+import { useRoles } from '@src/hooks/useRoles'
+// import { useTeam } from '@src/hooks/useTeam'
 import { designationData, statusData } from '@src/pages/(root)/users/data'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
+import { hasPermission } from '@src/utils/validations/hasPermission'
 
-const page = () => {
-  const { authenticatedUser } = useAuth()
-  const {
-    fetchSingleRecord,
-    handleUpdateRecord,
-    handleDeleteRecord,
-    createUser,
-    formData,
-    setFormData,
-    userData,
-    teamLeadState,
-    setTeamLeadState,
-    userResponse,
-  } = useCheckin()
-  const { fetchAllResults, fetchRecord, roles, department, teamLeads, createTeamLeadApi } = useRolesTeamLead()
+export const meta = {
+  roles: ['admin'],
+}
+
+const page = ({ permissions }: PageProps) => {
+  const { fetchSingleRecord, handleUpdateRecord, handleDeleteRecord, createUser, formData, setFormData, userData } = useCheckin()
+
+  const { fetchAllRoles, roles } = useRoles()
+  const { fetchAllDepartments, departments } = useDepartments()
+  // const { fetchAllTeam } = useTeam()
+
+  // const viewUsers = hasPermission(permissions, 'apply:leave')
+  // const updateUsers = hasPermission(permissions, 'apply:leave')
+  const createUsers = hasPermission(permissions, 'apply:leave')
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
   const navigate = useNavigate()
 
   useEffect(() => {
-    fetchAllResults('roles')
-    fetchAllResults('/team-leads/all-team-leads')
-    fetchRecord('departments')
+    fetchAllRoles('roles')
+    // fetchAllTeam('/team-leads/all-team-leads')
+    fetchAllDepartments('departments')
   }, [])
 
   useEffect(() => {
@@ -47,8 +47,6 @@ const page = () => {
       setFormData(initialFormData)
     }
   }, [id])
-
-  const role = determineRole(authenticatedUser.roles || [])
 
   useEffect(() => {
     if (userData && id !== null) {
@@ -75,10 +73,10 @@ const page = () => {
     }
   }, [userData, id])
 
-  const handleTeamLead = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const selectedId = Number(e.target.value)
-    setTeamLeadState({ teamLeadId: selectedId })
-  }
+  // const handleTeamLead = (e: React.ChangeEvent<HTMLSelectElement>) => {
+  //   const selectedId = Number(e.target.value)
+  //   setTeamLeadState({ teamLeadId: selectedId })
+  // }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target
@@ -91,7 +89,7 @@ const page = () => {
         [name]: roleId,
       }))
     } else if (name === 'departmentId') {
-      const dept = department?.find((dept: any) => dept?.name === value)
+      const dept = departments?.find((dept: any) => dept?.name === value)
       const deptt = dept ? dept.id : []
       setFormData((prevFormData) => ({
         ...prevFormData,
@@ -123,31 +121,39 @@ const page = () => {
       // isCheckInEnabled: true,
     }
 
+    //   if (id === null) {
+    //     await createUser('auth/admin/register', updatedFormData)
+    //     userResponse.id &&
+    //       (await createTeamLeadApi('team-leads/assign-team-lead', {
+    //         teamLeadId: teamLeadState.teamLeadId,
+    //         userIds: userResponse.id,
+    //       }))
+    //   } else
+    //    {
+    //     await handleUpdateRecord(`users/${id}`, updatedFormData)
+    //     await createTeamLeadApi('team-leads/assign-team-lead', {
+    //       teamLeadId: teamLeadState.teamLeadId,
+    //       userIds: Number(id),
+    //     })
+    //   }
+    // }
+
     if (id === null) {
       await createUser('auth/admin/register', updatedFormData)
-      userResponse.id &&
-        (await createTeamLeadApi('team-leads/assign-team-lead', {
-          teamLeadId: teamLeadState.teamLeadId,
-          userIds: userResponse.id,
-        }))
     } else {
       await handleUpdateRecord(`users/${id}`, updatedFormData)
-      await createTeamLeadApi('team-leads/assign-team-lead', {
-        teamLeadId: teamLeadState.teamLeadId,
-        userIds: Number(id),
-      })
     }
   }
-  console.log('team leads ', teamLeads)
   const handleDeleteUser = async () => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
-  console.log('formdata>>>>>', formData)
-  console.log('team lead state', teamLeadState)
+
+  console.log('Form data', formData)
+
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
-      {role === 'admin' && (
+      {createUsers && (
         <>
           <div className='space-y-7'>
             <div className='flex items-center justify-center gap-2'>
@@ -259,11 +265,11 @@ const page = () => {
                   label='Department'
                   name='departmentId'
                   value={
-                    department?.find((dept: any) => dept?.id === formData.departmentId)?.name ||
+                    departments?.find((dept: any) => dept?.id === formData.departmentId)?.name ||
                     (userData && id !== null && userData?.department?.name) ||
                     ''
                   }
-                  options={department}
+                  options={departments}
                   handleChange={handleChange}
                   selectText='Select Department'
                 />
@@ -296,32 +302,8 @@ const page = () => {
                   name='lastDate'
                 />
               </div>
-              <div className='col-span-12 sm:col-span-6'>
-                <div className='space-y-1.5'>
-                  <label
-                    htmlFor='teamLead'
-                    className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'
-                  >
-                    Assign Team Lead
-                  </label>
-                  <select
-                    id='teamLead'
-                    name='teamLead'
-                    value={teamLeadState.teamLeadId ?? ''}
-                    onChange={handleTeamLead}
-                    className='text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
-                  >
-                    <option value=''>Select team lead</option>
-                    {teamLeads?.map((option, index) => (
-                      <option key={`teamLead-${index}`} value={option.team_lead_id}>
-                        {option.first_name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                {/*  first_name?: string; last_name?: string */}
-              </div>
-              {/* <div className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}></div> */}
+
+              <div className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}></div>
               <Button
                 onClick={handleDeleteUser}
                 className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}
@@ -349,3 +331,28 @@ const page = () => {
 }
 
 export default page
+//  <div className='col-span-12 sm:col-span-6'>
+//               <div className='space-y-1.5'>
+//                 <label
+//                   htmlFor='teamLead'
+//                   className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'
+//                 >
+//                   Assign Team Lead
+//                 </label>
+//                 <select
+//                   id='teamLead'
+//                   name='teamLead'
+//                   value={teamLeadState.teamLeadId ?? ''}
+//                   onChange={handleTeamLead}
+//                   className='text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
+//                 >
+//                   <option value=''>Select team lead</option>
+//                   {teamLeads?.map((option, index) => (
+//                     <option key={`teamLead-${index}`} value={option.team_lead_id}>
+//                       {option.first_name}
+//                     </option>
+//                   ))}
+//                 </select>
+//               </div>
+
+//             </div>

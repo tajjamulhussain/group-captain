@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { DesignationContext } from '@src/contexts/designantionContext/DesignationContext'
-import { designationProviderProps } from './designationContextType'
+import { designationProviderProps } from '@src/contexts/designantionContext/designationContextType'
 
 export const DesignationProvider = ({ children }: designationProviderProps) => {
   const [designation, setDesignation] = useState([])
@@ -28,7 +28,7 @@ export const DesignationProvider = ({ children }: designationProviderProps) => {
     console.log(data)
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
-        if (res.code === 200) {
+        if (res.code === 201) {
           toast.success(res.message)
         }
       })

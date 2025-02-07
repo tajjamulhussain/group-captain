@@ -4,6 +4,8 @@ export interface departmentType {
   id: number
   name: string
   description: string
+  employees: any
+  no_of_users: number
 }
 export interface singleDepartmentType {}
 export interface departmentContextType {

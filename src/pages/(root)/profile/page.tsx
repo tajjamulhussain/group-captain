@@ -7,14 +7,13 @@ import { useCheckin } from '@src/hooks/useCheckin'
 import dp from '@src/assets/images/dpp.webp'
 
 const page = () => {
-  const { authenticatedUser } = useAuth()
-  console.log('auth user', authenticatedUser)
+  const { user } = useAuth()
 
   const { fetchSingleRecord } = useCheckin()
 
   useEffect(() => {
-    fetchSingleRecord(`users/${authenticatedUser?.id}`)
-  }, [authenticatedUser])
+    fetchSingleRecord(`users/${user?.id}`)
+  }, [user])
 
   const formatDate = (dateString: any) => {
     const date = new Date(dateString)
@@ -24,7 +23,7 @@ const page = () => {
     return `${day} ${month} ${year}`
   }
 
-  const departmentName = departmentIdData.find((department) => department.id === authenticatedUser.departmentId)?.name || '-'
+  const departmentName = departmentIdData.find((department) => department.id === user?.departmentId)?.name || '-'
   return (
     <>
       {/*  */}
@@ -34,9 +33,9 @@ const page = () => {
           <img src={dp} alt='User Avatar' className='h-32 w-32 transform object-cover transition duration-300 hover:scale-110' />
           <div className=''>
             <h2 className='text-3xl font-semibold capitalize'>
-              {authenticatedUser?.firstName} {authenticatedUser?.lastName}
+              {user?.firstName} {user?.lastName}
             </h2>
-            <p className='capitalize'> {authenticatedUser?.designation} </p>
+            <p className='capitalize'> {user?.designation} </p>
             {/* <p className='capitalize'>description description description description </p> */}
           </div>
         </div>
@@ -51,19 +50,19 @@ const page = () => {
               <ul className='mt-4 grid w-full grid-cols-12 space-y-2 px-3'>
                 <li className='col-span-6'>
                   <strong className='text-lg'> Employee ID</strong>
-                  <p> {authenticatedUser.employeeId || '-'}</p>
+                  <p> {user?.employeeId || '-'}</p>
                 </li>
                 <li className='col-span-6'>
                   <strong className='text-lg'>Phone</strong>
-                  <p> {authenticatedUser.phone || '-'} </p>
+                  <p> {user?.phone || '-'} </p>
                 </li>
                 <li className='col-span-6'>
                   <strong className='text-lg'>Email</strong>
-                  <p> {authenticatedUser?.email || '-'} </p>
+                  <p> {user?.email || '-'} </p>
                 </li>
                 <li className='col-span-6'>
                   <strong className='text-lg'>Cnic</strong>
-                  <p> {authenticatedUser?.cnicNumber || '-'} </p>
+                  <p> {user?.cnicNumber || '-'} </p>
                 </li>
               </ul>
             </div>
@@ -77,7 +76,7 @@ const page = () => {
             <ul className='mt-4 grid grid-cols-12 space-y-2 px-3 capitalize'>
               <li className='col-span-6'>
                 <strong className='text-lg'>Designation</strong>
-                <p> {authenticatedUser.designation || '-'} </p>
+                <p> {user?.designation || '-'} </p>
               </li>
               <li className='col-span-6'>
                 <strong className='text-lg'>Department</strong>
@@ -85,7 +84,7 @@ const page = () => {
               </li>
               <li className='col-span-6'>
                 <strong className='text-lg'>Joining Date</strong>
-                <p> {formatDate(authenticatedUser.joiningDate) || '-'} </p>
+                <p> {formatDate(user?.joiningDate) || '-'} </p>
               </li>
               {/* <li className='col-span-6'>
                 <strong className='text-lg'>Last Date</strong>

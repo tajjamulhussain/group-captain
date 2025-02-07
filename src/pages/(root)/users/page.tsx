@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { ArrowDown01, ArrowDown10, Plus, Search } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { departmentIdData } from '@src/constants/data'
-import { determineRole } from '@src/constants/determineRole'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { searchData, tableHeadData } from '@src/pages/(root)/users/data'
@@ -10,22 +9,27 @@ import { Button } from '@src/components/ui/button/Button'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
+import { hasPermission } from '@src/utils/validations/hasPermission'
 
-export default function UsersPage() {
+export const meta = {
+  roles: ['admin', 'team_lead'],
+}
+
+export default function UsersPage({ permissions }: PageProps) {
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
   const [isChecked, setIsChecked] = useState(false)
   const [categorySearch, setcategorySearch] = useState<number | string>('searchTerm')
   const [searchText, setSearchText] = useState<string>('')
 
   const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
-  const { authenticatedUser, handleAuthentication } = useAuth()
+  const { handleAuthentication } = useAuth()
   const navigate = useNavigate()
 
   const departmentSearch = departmentIdData.find((dept) => dept.name.toLowerCase() === searchText.toLowerCase())?.id || searchText
   const search = categorySearch === 'departmentId' ? departmentSearch : searchText
   const url = categorySearch && searchText ? `/search?${categorySearch}=${search}` : ''
 
-  const role = determineRole(authenticatedUser.roles || [])
+  const viewUserAccess = hasPermission(permissions, 'view:user')
 
   useEffect(() => {
     if (searchText === '') {
@@ -48,8 +52,6 @@ export default function UsersPage() {
     await handleAuthentication()
   }
 
-  console.log('all users>>>>', allUsers)
-
   const employeesUser = allUsers?.filter((user) => Array.isArray(user.roles) && !user.roles.some((role) => role.name == 'admin'))
   const rolee = url ? allUsers : employeesUser
   const employeeUserFilteredData = rolee.map(
@@ -60,7 +62,7 @@ export default function UsersPage() {
       last_name,
       email,
       designation,
-      department,
+      departmentId,
       is_check_in_enabled,
       cnic_number,
       phone,
@@ -84,7 +86,7 @@ export default function UsersPage() {
         phone,
         email,
         designation,
-        department: department?.name,
+        departmentId,
         cnicNumber: cnic_number,
         joiningDate: joining_date ? formatDate(joining_date) : null,
         lastDate:
@@ -110,7 +112,7 @@ export default function UsersPage() {
 
   return (
     <div>
-      {role === 'admin' && (
+      {viewUserAccess && (
         <div className='space-y-3'>
           <div className='flex flex-row justify-between'>
             <Button className='text-sm' shadow='sm' size='xs' onClick={toggleSortOrder}>
@@ -142,7 +144,12 @@ export default function UsersPage() {
           </div>
           <Table>
             <TableHead data={tableHeadData} />
-            <TableRow data={sortedEmployees} searchQuery={''} handleCheckboxChange={handleCheckboxChange}></TableRow>
+            <TableRow
+              data={sortedEmployees}
+              searchQuery={''}
+              handleCheckboxChange={handleCheckboxChange}
+              idColumn={false}
+            ></TableRow>
           </Table>
         </div>
       )}

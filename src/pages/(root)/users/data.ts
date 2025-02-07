@@ -1,4 +1,5 @@
 export const tableHeadData: any = {
+  No: '',
   'Employee Id': undefined,
   'First Name': '',
   'Last Name': '',

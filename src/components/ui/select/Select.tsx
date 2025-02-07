@@ -3,7 +3,7 @@ import { cn } from '@src/utils/styles'
 interface DynamicSelectPropsType {
   label?: string
   value: string | number | undefined | any
-  options: { name?: string; id: number; type?: string }[]
+  options: { name?: string; id: number; type?: string }[] | any
   name: string
   handleChange: (event: React.ChangeEvent<HTMLSelectElement>) => void
   required?: boolean
@@ -40,8 +40,7 @@ export const Select = ({
       )}
     >
       {selectText && <option value=''>{selectText}</option>}
-
-      {options?.map((option, index) => {
+      {options?.map((option: any, index: any) => {
         return (
           <option key={`${name}-${index}`} value={option.name}>
             {option.name}

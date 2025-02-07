@@ -1,8 +1,12 @@
+import { useEffect } from 'react'
 import { usePermission } from '@src/hooks/usePermission'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const PermissionTable = () => {
-  const { permissions } = usePermission()
+  const { permissions, fetchAllPermissions } = usePermission()
+  useEffect(() => {
+    fetchAllPermissions('permissions')
+  }, [])
   const tableHeadData: any = {
     id: 0,
     'menu Id': '',

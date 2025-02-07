@@ -1,10 +1,9 @@
 import { useId, useState } from 'react'
 import { LayoutGroup, motion as M } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
-import { determineRole } from '@src/constants/determineRole'
 import { useAuth } from '@src/hooks'
 import { type MainRoutes, generateRoutes } from '@src/layouts/rootLayout/generateRoutes'
-import { admin, user } from '@src/layouts/rootLayout/sidebarData'
+import { admin, employee, teamLead } from '@src/layouts/rootLayout/sidebarData'
 import { Logo, LogoIcon } from '@src/components/logo/logo'
 import { Navbar } from '@src/components/ui/navbar'
 import { Sidebar, SidebarBody, SidebarLink } from '@src/components/ui/sidebar'
@@ -15,8 +14,13 @@ export function RootLayout() {
   const { pathname } = useLocation()
   const { user } = useAuth()
 
-  const roles = determineRole(user?.roles || [])
-  const sidebarData: MainRoutes[] = generateRoutes(admin)
+  const role =
+    user?.roles.find((rol) => rol.name === 'admin') ? admin
+    : user?.roles.find((rol) => rol.name === 'employee') ? employee
+    : user?.roles.find((rol) => rol.name === 'team_lead') ? teamLead
+    : []
+
+  const sidebarData: MainRoutes[] = generateRoutes(role)
 
   return (
     <div

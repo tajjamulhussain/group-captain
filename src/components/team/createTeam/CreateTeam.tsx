@@ -1,21 +1,26 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useCheckin } from '@src/hooks/useCheckin'
+import { useTeam } from '@src/hooks/useTeam'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 import MultiSelect from '@src/components/ui/multiSelect/MultiSelect'
 
 export const CreateTeam = () => {
+  const { allUsers: options } = useCheckin()
+  const { createTeamApi } = useTeam()
   const [teamState, setTeamState] = useState({
     name: '',
     description: '',
     users: [] as number[],
   })
-
-  const options = [
-    { id: 1, value: 'apple', label: 'Apple' },
-    { id: 2, value: 'banana', label: 'Banana' },
-    { id: 3, value: 'cherry', label: 'Cherry' },
-    { id: 4, value: 'date', label: 'Date' },
-  ]
+  const navigate = useNavigate()
+  // const options = [
+  //   { id: 1, value: 'apple', label: 'Apple' },
+  //   { id: 2, value: 'banana', label: 'Banana' },
+  //   { id: 3, value: 'cherry', label: 'Cherry' },
+  //   { id: 4, value: 'date', label: 'Date' },
+  // ]
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target
@@ -33,8 +38,10 @@ export const CreateTeam = () => {
     console.log('Selected values:', selectedValues)
   }
   console.log('teamstate', teamState)
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    await createTeamApi('teams', teamState)
+    await navigate('/teams')
   }
 
   return (
@@ -68,7 +75,7 @@ export const CreateTeam = () => {
         <MultiSelect options={options} onChange={handleSelectionChange} />
       </div>
       <div className='col-span-12 mx-auto w-full sm:max-w-[50%] md:max-w-[40%] lg:max-w-[30%]'>
-        <Button className='text-sm' fullWidth shadow='sm' size='xs'>
+        <Button className='text-sm' type='submit' fullWidth shadow='sm' size='xs'>
           Create Team
         </Button>
       </div>

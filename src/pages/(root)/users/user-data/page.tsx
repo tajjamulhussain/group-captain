@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { determineRole } from '@src/constants/determineRole'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useLeave } from '@src/hooks/useLeave'
@@ -9,17 +8,18 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import dp from '@src/assets/images/dpp.webp'
 
 const UserData = () => {
-  const { authenticatedUser } = useAuth()
-  const { fetchAllRecord, fetchSingleRecord, userData } = useCheckin()
+  const { user } = useAuth()
+
+  const { fetchSingleRecord, userData } = useCheckin()
   const { myLeaves } = useLeave()
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
 
-  const role = determineRole(authenticatedUser.roles || [])
+  const adminRole = user?.roles.find((rol) => rol.name === 'admin')
 
   useEffect(() => {
-    fetchAllRecord(`users/history/${id}`)
+    // fetchAllRecord(`users/history/${id}`)
     fetchSingleRecord(`users/${id}`)
   }, [])
 
@@ -92,7 +92,7 @@ const UserData = () => {
   console.log('employeeUserFilteredData >>>>>', employeeUserFilteredData)
   return (
     <div>
-      {role === 'admin' && (
+      {adminRole && (
         <div className='px-4 py-8'>
           <div className='rounded-lg default:bg-white'>
             <div className='flex justify-end'>
@@ -126,7 +126,7 @@ const UserData = () => {
                   <ul className='mt-4 grid w-full grid-cols-12 space-y-2 px-3'>
                     <li className='col-span-6'>
                       <strong className='text-lg'> Employee ID</strong>
-                      <p> {userData?.employee_id}</p>
+                      <p> {userData?.employee_Id}</p>
                     </li>
                     <li className='col-span-6'>
                       <strong className='text-lg'>Phone</strong>

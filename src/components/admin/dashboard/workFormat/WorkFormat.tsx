@@ -5,7 +5,7 @@ import { RemoteOnsite } from '@src/components/remoteOnsite/RemoteOnsite'
 
 export const WorkFormat = () => {
   const { allUsers } = useCheckin()
-  const Enabled = allUsers.filter((users) => (users.isCheckInEnabled ? 1 : 0) === 1)
+  const Enabled = allUsers.filter((users) => (users.is_check_in_enabled ? 1 : 0) === 1)
 
   return (
     <div className='col-span-12 flex w-full flex-col justify-between rounded-lg border p-4 shadow-lg max-sm:gap-3 sm:col-span-6 lg:col-span-3'>

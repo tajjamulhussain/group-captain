@@ -12,8 +12,8 @@ const page = () => {
   })
 
   const permissionType = [
-    { id: 1, name: 'Private' },
-    { id: 2, name: 'Public' },
+    { id: 1, name: 'private' },
+    { id: 2, name: 'public' },
   ]
 
   const handlePermission = (e: any) => {

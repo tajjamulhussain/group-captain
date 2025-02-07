@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import { useDesignation } from '@src/hooks/useDesignation'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 
 const page = () => {
+  const { createDesignation } = useDesignation()
   const [designationState, setDesignationState] = useState({
-    id: 0,
     name: '',
   })
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -16,6 +17,7 @@ const page = () => {
   }
   const handleSubmit = (e: any) => {
     e.preventDefault()
+    createDesignation('designations', designationState)
   }
   return (
     <form className='grid grid-cols-12 gap-3' onSubmit={handleSubmit}>

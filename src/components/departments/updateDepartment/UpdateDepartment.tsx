@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useDepartments } from '@src/hooks/useDepartments'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
@@ -12,7 +11,6 @@ export const UpdateDepartment = () => {
     description: singleDepartment?.description ?? '',
   })
   const [departmentId, setDepartmentId] = useState<any>({ id: '' })
-  const navigate = useNavigate()
 
   useEffect(() => {
     fetchAllDepartments('departments')
@@ -44,8 +42,6 @@ export const UpdateDepartment = () => {
   const handleSubmit = async (e: any) => {
     e.preventDefault()
     await handleUpdateDepartment(`departments/${departmentId.id}`, departmentState)
-    await setDepartmentState({ name: '', description: '' })
-    await navigate('/departments')
   }
 
   const handleDepartmentId = (e: any) => {

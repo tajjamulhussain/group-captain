@@ -10,7 +10,7 @@ export const Header = () => {
   useEffect(() => {
     fetchAllLeaveRecord(`leaves/history`)
   }, [])
-
+  console.log('leave history', leaveHistory)
   const approvedRecount = Array.isArray(allUsers) ? leaveHistory.filter((user) => user?.status === 'approved').length : 0
 
   const activeEmployees = allUsers.filter(

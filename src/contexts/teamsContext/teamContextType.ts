@@ -2,25 +2,36 @@ import { ReactNode } from 'react'
 
 export interface teamType {
   id?: number
-  first_name: string
-  last_name: string
-  team_lead_id?: number
-  email: string
-  name?: string
   description?: string
-
-  roles: {
-    id: number
-    name: string
-    status: string
-  }[]
+  name: string
+  team_lead: string
+  manger: string
+  department: string
+  users: userType[]
 }
-
-export interface teamMembersType {
+interface userType {
   id: number
   first_name: string
   last_name: string
   email: string
+  is_check_in_enabled: boolean
+  profile_pic: null
+  phone: ''
+  employee_id: number
+  designation: ''
+  leaveBalance: ''
+  department_id: number
+  cnic_number: ''
+  employee_status: string
+  joining_date: string | null
+  name: string
+  last_date: string | null
+}
+export interface teamMembersType {
+  id: number
+  decription: string
+  name: string
+  users: userType[]
 }
 export interface teamContextType {
   team: teamType[]

@@ -16,11 +16,23 @@ const Teams = ({ permissions }: PageProps) => {
   return (
     <>
       <div className='space-y-5'>
-        {createTeamAccess && (
-          <Button className='text-sm' fullWidth onClick={() => navigate('create')} shadow='sm' size='xs'>
-            Create Team
-          </Button>
-        )}
+        <div className='flex justify-between'>
+          {createTeamAccess && (
+            <Button className='text-sm' onClick={() => navigate('create')} shadow='sm' size='xs'>
+              Create Team
+            </Button>
+          )}
+          {createTeamAccess && (
+            <Button className='text-sm' onClick={() => navigate('update')} shadow='sm' size='xs'>
+              update Team
+            </Button>
+          )}
+          {createTeamAccess && (
+            <Button className='text-sm' onClick={() => navigate('delete')} shadow='sm' size='xs'>
+              Delete Team
+            </Button>
+          )}
+        </div>
         {viewTeamAccess && <TeamTable />}
       </div>
     </>

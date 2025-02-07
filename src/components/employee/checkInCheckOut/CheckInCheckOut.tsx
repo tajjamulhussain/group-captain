@@ -3,7 +3,7 @@ import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
 
 export const CheckInCheckOut = () => {
-  const { authenticatedUser, handleAuthentication } = useAuth()
+  const { user, handleAuthentication } = useAuth()
   const { handleAddRecord } = useCheckin()
 
   function formatTimeFromTimestamp(timestamp: any) {
@@ -15,12 +15,12 @@ export const CheckInCheckOut = () => {
   }
 
   const handleCheckin = async () => {
-    await handleAddRecord(`/users/check-in/${authenticatedUser.id}`)
+    await handleAddRecord(`/users/check-in/${user?.id}`)
     handleAuthentication()
   }
 
   const handleCheckout = async () => {
-    await handleAddRecord(`/users/check-out/${authenticatedUser.id}`)
+    await handleAddRecord(`/users/check-out/${user?.id}`)
     handleAuthentication()
   }
   return (
@@ -32,19 +32,19 @@ export const CheckInCheckOut = () => {
             size='sm'
             onClick={handleCheckin}
             icon='log-in'
-            disabled={!authenticatedUser.isCheckInEnabled || authenticatedUser.checkInTime}
+            disabled={!user?.isCheckInEnabled || user?.checkInTime}
           >
             Check in
           </Button>
 
           <div
             className={`-translate-x-full transform opacity-0 transition-all duration-200 ease-in-out ${
-              authenticatedUser.checkInTime ? 'translate-x-0 opacity-100' : ''
+              user?.checkInTime ? 'translate-x-0 opacity-100' : ''
             }`}
           >
-            {authenticatedUser.checkInTime && (
+            {user?.checkInTime && (
               <div className={`rounded-3xl border bg-[#90EE90] py-2 text-center font-primary font-semibold dark-theme:bg-black`}>
-                Checked In at <span className='font-bold'> {formatTimeFromTimestamp(authenticatedUser.checkInTime)} </span>
+                Checked In at <span className='font-bold'> {formatTimeFromTimestamp(user.checkInTime)} </span>
               </div>
             )}
           </div>
@@ -56,19 +56,19 @@ export const CheckInCheckOut = () => {
             type='submit'
             icon='log-out'
             onClick={handleCheckout}
-            disabled={!authenticatedUser.isCheckInEnabled || authenticatedUser.checkOutTime}
+            disabled={!user?.isCheckInEnabled || user.checkOutTime}
           >
             Checkout
           </Button>
 
           <div
             className={`translate-x-full transform opacity-100 transition-all duration-200 ease-in-out ${
-              authenticatedUser.checkOutTime ? '-translate-x-1' : ''
+              user?.checkOutTime ? '-translate-x-1' : ''
             }`}
           >
-            {authenticatedUser.checkOutTime && (
+            {user?.checkOutTime && (
               <div className='rounded-3xl border bg-[#90EE90] py-2 text-center font-primary font-semibold dark-theme:bg-black'>
-                Checked Out at <span className='font-bold'> {formatTimeFromTimestamp(authenticatedUser.checkOutTime)} </span>
+                Checked Out at <span className='font-bold'> {formatTimeFromTimestamp(user.checkOutTime)} </span>
               </div>
             )}
           </div>

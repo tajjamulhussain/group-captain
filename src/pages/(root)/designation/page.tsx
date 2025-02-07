@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useDesignation } from '@src/hooks/useDesignation'
 import { DesignationTable } from '@src/components/designation/designationTable/DesignationTable'
 import { Button } from '@src/components/ui/button'
 import { hasPermission } from '@src/utils/validations/hasPermission'
@@ -10,6 +12,11 @@ export const meta = {
 const Designation = ({ permissions }: PageProps) => {
   const navigate = useNavigate()
   console.log('peeerrmission', permissions)
+  const { fetchAllDesignation } = useDesignation()
+
+  useEffect(() => {
+    fetchAllDesignation('designations')
+  }, [])
 
   const createDesignationAccess = hasPermission(permissions, 'create:permission')
   const viewDesignationAccess = hasPermission(permissions, 'view:permission')
@@ -18,12 +25,24 @@ const Designation = ({ permissions }: PageProps) => {
 
   return (
     <>
-      <div>
-        <Button className='text-sm' onClick={() => navigate('create')} shadow='sm' size='xs'>
-          Create Designation
-        </Button>
+      <div className='flex justify-between'>
+        {createDesignationAccess && (
+          <Button className='text-sm' onClick={() => navigate('create')} shadow='sm' size='xs'>
+            Create Designation
+          </Button>
+        )}
+        {updateDesignationAccess && (
+          <Button className='text-sm' onClick={() => navigate('update')} shadow='sm' size='xs'>
+            Update Designation
+          </Button>
+        )}
+        {deleteDesignationAccess && (
+          <Button className='text-sm' onClick={() => navigate('delete')} shadow='sm' size='xs'>
+            Delete Designation
+          </Button>
+        )}
       </div>
-      <DesignationTable />
+      {viewDesignationAccess && <DesignationTable />}
     </>
   )
 }

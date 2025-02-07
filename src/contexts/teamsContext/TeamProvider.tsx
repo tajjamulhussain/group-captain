@@ -14,8 +14,7 @@ export const TeamProvider = ({ children }: teamProviderProps) => {
 
       if (res.data) {
         setTeamLeads(res.data)
-      } else if (res.Result) {
-        setTeamLeadMembers(res.Result)
+        console.log('res data', res)
       }
     } catch (error) {
       toast.success((error as Error)?.message)
@@ -24,7 +23,9 @@ export const TeamProvider = ({ children }: teamProviderProps) => {
 
   const fetchTeam = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      console.log('res >>>>> depratmen', res)
+      if (res.result) {
+        setTeamLeadMembers(res.result)
+      }
     })
   }
 
@@ -32,7 +33,7 @@ export const TeamProvider = ({ children }: teamProviderProps) => {
     console.log(data)
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
-        if (res.code === 200) {
+        if (res.code === 201) {
           toast.success(res.message)
         }
       })

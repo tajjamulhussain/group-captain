@@ -1,26 +1,27 @@
 import { useEffect } from 'react'
-import { determineRole } from '@src/constants/determineRole'
 import { useAuth } from '@src/hooks'
 import { useLeave } from '@src/hooks/useLeave'
 import { LeaveForm } from '@src/components/employee/leave/leaveForm/LeaveForm'
 import { LeaveStatus } from '@src/components/employee/leave/leaveStatus/LeaveStatus'
 
 export const Leave = () => {
-  const { authenticatedUser } = useAuth()
+  const { user } = useAuth()
   const { fetchAllLeaveRecord, myLeaves } = useLeave()
+  //
+  const adminRole = user?.roles.find((rol) => rol.name === 'admin')
 
-  const role = determineRole(authenticatedUser.roles || [])
+  const employeeRole = user?.roles.find((rol) => rol.name === 'employee')
 
   useEffect(() => {
-    role !== 'admin' && fetchAllLeaveRecord(`leaves/my-leaves`)
+    employeeRole && fetchAllLeaveRecord(`leaves/my-leaves`)
   }, [])
 
   const handleLeavesData = () => {
-    role === 'admin' ? fetchAllLeaveRecord(`leaves/history`)
-    : role !== 'admin' ? fetchAllLeaveRecord(`leaves/my-leaves`)
+    adminRole ? fetchAllLeaveRecord(`leaves/history`)
+    : employeeRole ? fetchAllLeaveRecord(`leaves/my-leaves`)
     : console.log('leave api not working')
   }
-
+  //
   return (
     <div>
       <div className='mt-5 space-y-5'>

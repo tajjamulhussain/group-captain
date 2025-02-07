@@ -9,12 +9,14 @@ export const DepartmentTable = () => {
     id: 0,
     Name: 0,
     Description: '',
+    'No Of Users': '',
   }
-  const departmentData = departments?.map(({ id, name, description }) => {
+  const departmentData = departments?.map(({ id, name, description, employees }) => {
     return {
       id,
       name,
       description,
+      employees: employees.length,
     }
   })
   return (

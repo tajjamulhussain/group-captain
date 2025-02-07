@@ -1,13 +1,8 @@
 import React, { useState } from 'react'
-
-interface Option {
-  id: number
-  value: string
-  label: string
-}
+import { user } from '@src/contexts/checkinContext/CheckinContextType'
 
 interface MultiSelectProps {
-  options: Option[]
+  options: user[]
   onChange: (selectedIds: number[]) => void
 }
 
@@ -37,7 +32,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange }) => {
       >
         {options.map((option) => (
           <option key={option.id} className='py-2' value={option.id}>
-            {option.label}
+            {option.first_name} {option.last_name}
           </option>
         ))}
       </select>
