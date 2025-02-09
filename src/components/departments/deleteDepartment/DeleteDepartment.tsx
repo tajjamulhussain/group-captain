@@ -1,31 +1,32 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useDepartments } from '@src/hooks/useDepartments'
 import { Button } from '@src/components/ui/button'
 import { Select } from '@src/components/ui/select/Select'
 
 export const DeleteDepartment = () => {
-  const { departments, handleDeleteDepartment } = useDepartments()
-  const [departmentId, setDepartmentId] = useState<any>({ id: '' })
+  const { departments, handleDeleteDepartment, fetchAllDepartments } = useDepartments()
+  const [departmentId, setDepartmentId] = useState<{ id: string | number }>({ id: '' })
 
-  const navigate = useNavigate()
-
-  const handleDepartmentId = (e: any) => {
+  const handleDepartmentId = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const { value } = e.target
-    const idd = departments.find((nam) => nam.name === value)?.id
-    setDepartmentId({ id: idd })
+    const departId = departments.find((nam) => nam.name === value)?.id
+    if (departId) {
+      setDepartmentId({ id: departId })
+    }
   }
+
   const handleDeleteDepartments = async () => {
     await handleDeleteDepartment(`departments/${departmentId.id}`)
-    await navigate('/departments')
+    fetchAllDepartments('departments')
   }
+
   return (
     <div>
       <div className='text-center font-primary font-semibold'>Delete Department</div>
       <Select
         label='Department'
         name='id'
-        value={departments.find((ro) => ro.id === departmentId)?.name}
+        value={departments.find((department) => department.id === departmentId.id)?.name ?? ''}
         options={departments}
         handleChange={(e) => handleDepartmentId(e)}
         required={true}

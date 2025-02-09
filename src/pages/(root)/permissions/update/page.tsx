@@ -4,61 +4,72 @@ import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 
-const page = () => {
+const Page = () => {
   const { handleUpdatePermission, permissions, fetchAllPermissions, fetchPermission, permissionById } = usePermission()
 
   const [permissionState, setPermissionState] = useState({
-    type: permissionById?.type ?? '',
-    name: permissionById?.name ?? '',
+    type: '',
+    name: '',
   })
-  const [permissionId, setPersmissionId] = useState<any>({ id: '' })
+  const [permissionId, setPermissionId] = useState<string | number>('')
 
   const permissionType = [
     { id: 1, name: 'private' },
     { id: 2, name: 'public' },
   ]
+
   useEffect(() => {
     fetchAllPermissions('permissions')
   }, [])
 
   useEffect(() => {
-    if (permissionById)
+    if (permissionById && permissionId) {
       setPermissionState({
-        type: permissionById?.type ?? '',
-        name: permissionById?.name ?? '',
+        type: permissionById.type || '',
+        name: permissionById.name || '',
       })
-  }, [permissionById])
+    } else {
+      setPermissionState({ type: '', name: '' })
+    }
+  }, [permissionById, permissionId])
 
-  const handleDepartmentId = (e: any) => {
+  const handleDepartmentId = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const { value } = e.target
-    const idd = permissions.find((nam) => nam.name === value)?.id
-    fetchPermission(`permissions/${idd}`)
-    setPersmissionId({ id: idd })
+    const selectedPermission = permissions.find((perm) => perm.name === value)
+    if (selectedPermission) {
+      fetchPermission(`permissions/${selectedPermission.id}`)
+      setPermissionId(selectedPermission.id)
+    } else {
+      setPermissionId('')
+    }
   }
-  console.log('single permisiion', permissionById)
-  const handlePermission = (e: any) => {
+
+  const handlePermission = (e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>) => {
     const { name, value } = e.target
     setPermissionState((prevFormData) => ({
       ...prevFormData,
       [name]: value,
     }))
   }
-  const handleSubmit = async (e: any) => {
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    await handleUpdatePermission(`permissions/${permissionId.id}`, permissionState)
+    if (!permissionId) return
+    await handleUpdatePermission(`permissions/${permissionId}`, permissionState)
     await fetchAllPermissions('permissions')
     setPermissionState({ type: '', name: '' })
+    setPermissionId('')
   }
-  console.log('pe', permissionState)
+
   return (
     <form className='grid grid-cols-12 gap-4' onSubmit={handleSubmit}>
       <div className='col-span-12 sm:col-span-12'>
         <Select
           label='Permission'
           name='id'
-          value={permissions.find((permision) => permision.id === permissionId)?.name}
+          value={permissions.find((perm) => perm.id === permissionId)?.name ?? ''}
           options={permissions}
-          handleChange={(e) => handleDepartmentId(e)}
+          handleChange={handleDepartmentId}
           required={true}
           selectText='Select Permission to change'
         />
@@ -71,7 +82,7 @@ const page = () => {
           options={permissionType}
           handleChange={handlePermission}
           required={true}
-          selectText='Select Persmission Type'
+          selectText='Select Permission Type'
         />
       </div>
       <div className='col-span-12 sm:col-span-12'>
@@ -80,7 +91,7 @@ const page = () => {
           name='name'
           type='text'
           label='Name'
-          value={permissionState?.name}
+          value={permissionState.name}
           placeholder='Name'
           required={true}
           onChange={handlePermission}
@@ -95,4 +106,4 @@ const page = () => {
   )
 }
 
-export default page
+export default Page

@@ -7,10 +7,10 @@ import { Select } from '@src/components/ui/select/Select'
 export const UpdateDepartment = () => {
   const { handleUpdateDepartment, departments, singleDepartment, fetchDepartments, fetchAllDepartments } = useDepartments()
   const [departmentState, setDepartmentState] = useState({
-    name: singleDepartment?.name ?? '',
-    description: singleDepartment?.description ?? '',
+    name: '',
+    description: '',
   })
-  const [departmentId, setDepartmentId] = useState<any>({ id: '' })
+  const [departmentId, setDepartmentId] = useState<{ id: string | number }>({ id: '' })
 
   useEffect(() => {
     fetchAllDepartments('departments')
@@ -23,13 +23,13 @@ export const UpdateDepartment = () => {
   }, [departmentId.id])
 
   useEffect(() => {
-    if (singleDepartment) {
+    if (departmentId.id && singleDepartment) {
       setDepartmentState({
-        name: singleDepartment.name,
-        description: singleDepartment.description,
+        name: singleDepartment.name || '',
+        description: singleDepartment.description || '',
       })
     }
-  }, [singleDepartment])
+  }, [departmentId.id, singleDepartment])
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target
@@ -39,17 +39,20 @@ export const UpdateDepartment = () => {
     }))
   }
 
-  const handleSubmit = async (e: any) => {
-    e.preventDefault()
-    await handleUpdateDepartment(`departments/${departmentId.id}`, departmentState)
-  }
-
-  const handleDepartmentId = (e: any) => {
+  const handleDepartmentId = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const { value } = e.target
-    const selectedDepartment = departments.find((nam) => nam.name === value)
+    const selectedDepartment = departments.find((department) => department.name === value)
     if (selectedDepartment) {
       setDepartmentId({ id: selectedDepartment.id })
     }
+  }
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    await handleUpdateDepartment(`departments/${departmentId.id}`, departmentState)
+    await fetchAllDepartments('departments')
+    setDepartmentState({ name: '', description: '' })
+    setDepartmentId({ id: '' })
   }
 
   return (
@@ -59,7 +62,7 @@ export const UpdateDepartment = () => {
         <Select
           label='Department'
           name='id'
-          value={departments.find((ro) => ro.id === departmentId.id)?.name}
+          value={singleDepartment?.name}
           options={departments}
           handleChange={(e) => handleDepartmentId(e)}
           required={true}

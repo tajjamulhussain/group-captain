@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { DesignationContext } from '@src/contexts/designantionContext/DesignationContext'
-import { designationProviderProps } from '@src/contexts/designantionContext/designationContextType'
+import { designationProviderProps, designationType } from '@src/contexts/designantionContext/designationContextType'
 
 export const DesignationProvider = ({ children }: designationProviderProps) => {
-  const [designation, setDesignation] = useState([])
+  const [designations, setDesignation] = useState([])
+  const [singleDesignation, setSingleDesignation] = useState<designationType | null>(null)
 
   const fetchAllDesignation = async (endpoint: string) => {
     try {
@@ -20,7 +21,9 @@ export const DesignationProvider = ({ children }: designationProviderProps) => {
 
   const fetchDesignation = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      console.log('res >>>>> depratmen', res)
+      if (res.data) {
+        setSingleDesignation(res.data)
+      }
     })
   }
 
@@ -63,7 +66,8 @@ export const DesignationProvider = ({ children }: designationProviderProps) => {
   return (
     <DesignationContext.Provider
       value={{
-        designation,
+        designations,
+        singleDesignation,
         fetchDesignation,
         fetchAllDesignation,
         createDesignation,

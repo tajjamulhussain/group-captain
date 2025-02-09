@@ -12,7 +12,6 @@ export const PermissionProvider = ({ children }: permissionProviderProps) => {
     try {
       const res: any = await getRecordsApi(endpoint)
       setpermissions(res.data)
-      console.log(res, 'permission res>>>>>>>>>>')
     } catch (error) {
       toast.success((error as Error)?.message)
     }
@@ -20,7 +19,6 @@ export const PermissionProvider = ({ children }: permissionProviderProps) => {
 
   const fetchPermission = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      console.log('res >>>>> permission', res)
       if (res.data) {
         setSinglePermissionById(res.data)
       }

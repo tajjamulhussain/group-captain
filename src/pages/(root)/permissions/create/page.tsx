@@ -16,7 +16,7 @@ const page = () => {
     { id: 2, name: 'public' },
   ]
 
-  const handlePermission = (e: any) => {
+  const handlePermission = (e: React.ChangeEvent<HTMLSelectElement> | React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
     setPermissionState((prevFormData) => ({
       ...prevFormData,
@@ -24,9 +24,10 @@ const page = () => {
     }))
   }
 
-  const handleSubmit = (e: any) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    createPermission('permissions', permissionState)
+    await createPermission('permissions', permissionState)
+    setPermissionState({ type: '', name: '' })
   }
 
   return (

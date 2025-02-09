@@ -2,7 +2,8 @@ import { createContext } from 'react'
 import { designationContextType } from '@src/contexts/designantionContext/designationContextType'
 
 export const DesignationContext = createContext<designationContextType>({
-  designation: [],
+  designations: [],
+  singleDesignation: null,
   fetchDesignation: async () => {},
   fetchAllDesignation: async () => {},
   createDesignation: async () => {},

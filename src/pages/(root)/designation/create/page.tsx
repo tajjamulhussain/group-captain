@@ -5,9 +5,11 @@ import { Input } from '@src/components/ui/input/Input'
 
 const page = () => {
   const { createDesignation } = useDesignation()
+
   const [designationState, setDesignationState] = useState({
     name: '',
   })
+
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target
     setDesignationState((prevFormData) => ({
@@ -15,9 +17,11 @@ const page = () => {
       [name]: value,
     }))
   }
-  const handleSubmit = (e: any) => {
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    createDesignation('designations', designationState)
+    await createDesignation('designations', designationState)
+    setDesignationState({ name: '' })
   }
   return (
     <form className='grid grid-cols-12 gap-3' onSubmit={handleSubmit}>
@@ -26,7 +30,7 @@ const page = () => {
           id='name'
           name='name'
           type='text'
-          label='Name'
+          label='Designation Name'
           value={designationState?.name}
           placeholder='Name'
           required={true}

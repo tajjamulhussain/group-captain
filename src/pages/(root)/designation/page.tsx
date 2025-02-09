@@ -11,7 +11,6 @@ export const meta = {
 
 const Designation = ({ permissions }: PageProps) => {
   const navigate = useNavigate()
-  console.log('peeerrmission', permissions)
   const { fetchAllDesignation } = useDesignation()
 
   useEffect(() => {

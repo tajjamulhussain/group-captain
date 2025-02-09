@@ -20,8 +20,6 @@ export const CheckinContext = createContext<CheckinContextType>({
   allUsers: [],
   userResponse: null,
   setAllUsers: () => {},
-  teamLeadState: null,
-  setTeamLeadState: () => {},
   userData: defaultUserData,
   formData: initialFormData,
   setFormData: () => {},

@@ -44,29 +44,19 @@ export interface departmentType {
 }
 export interface userDataType {
   id?: number | null
-  employeeId?: number | null
   employee_id?: number | null
-  departmentId?: any
   department_id?: any
   employee_Id?: number | null
   joining_date?: string | null | any
-  joiningdate?: string | null | any
-  cnicNumber: string
   cnic_number: string
-  firstName: string
   first_name: string
-  lastName: string
   last_name: string
   email: string
-  profilePic: string
   profile_pic: string
   phone: null | string
   designation: string | number
-  isCheckInEnabled?: boolean | null
   is_check_in_enabled?: boolean | null
-  leaveBalance: number
   leave_balance: number
-  employeeStatus?: string | any
   employee_status?: string | any
   last_date?: string | null | any
   department: departmentType

@@ -18,12 +18,12 @@ export const CreateDepartment = () => {
     }))
   }
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     await createDepartment('departments', departmentState)
     await setDepartmentState({ description: '', name: '' })
   }
-  console.log('state', departmentState)
+
   return (
     <form className='grid grid-cols-12 gap-3' onSubmit={handleSubmit}>
       <div className='col-span-12 text-center font-primary font-semibold'>Create Department</div>

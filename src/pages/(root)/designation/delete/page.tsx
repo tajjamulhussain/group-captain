@@ -1,21 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDesignation } from '@src/hooks/useDesignation'
 import { Button } from '@src/components/ui/button'
 import { Select } from '@src/components/ui/select/Select'
 
 const page = () => {
-  const { handleDeleteDesignation, designation } = useDesignation()
+  const { handleDeleteDesignation, designations, fetchAllDesignation } = useDesignation()
 
-  const [designationId, setDesignationID] = useState<any>({ id: '' })
+  const [designationId, setDesignationID] = useState<{ id: string | number }>({ id: '' })
 
-  const handleSubmit = (e: any) => {
+  useEffect(() => {
+    fetchAllDesignation(`designations`)
+  }, [])
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    handleDeleteDesignation(`designations/${designationId.id}`)
+    await handleDeleteDesignation(`designations/${designationId.id}`)
+    await fetchAllDesignation(`designations`)
   }
 
-  const handleDesignationId = (e: any) => {
+  const handleDesignationId = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const { value } = e.target
-    const selectedDepartment = designation.find((nam) => nam.name === value)
+    const selectedDepartment = designations.find((designation) => designation.name === value)
     if (selectedDepartment) {
       setDesignationID({ id: selectedDepartment.id })
     }
@@ -25,13 +30,13 @@ const page = () => {
     <form className='grid grid-cols-12 gap-3' onSubmit={handleSubmit}>
       <div className='col-span-12 sm:col-span-12'>
         <Select
-          label='Department'
+          label='Designation'
           name='id'
-          value={designation.find((desig) => desig.name === designationId.id)?.name}
-          options={designation}
+          value={designations.find((desig) => desig.id === designationId.id)?.name ?? ''}
+          options={designations}
           handleChange={(e) => handleDesignationId(e)}
           required={true}
-          selectText='Select Department'
+          selectText='Select Designation'
         />
       </div>
 
@@ -43,5 +48,4 @@ const page = () => {
     </form>
   )
 }
-
 export default page

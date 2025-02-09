@@ -1,15 +1,22 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDesignation } from '@src/hooks/useDesignation'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 
 const page = () => {
-  const { handleUpdateDesignation, designation } = useDesignation()
+  const { handleUpdateDesignation, designations, fetchAllDesignation } = useDesignation()
+
   const [designationState, setDesignationState] = useState({
     name: '',
   })
+
   const [designationId, setDesignationID] = useState<any>({ id: '' })
+
+  useEffect(() => {
+    fetchAllDesignation('designations')
+  }, [])
+
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target
     setDesignationState((prevFormData) => ({
@@ -18,30 +25,31 @@ const page = () => {
     }))
   }
 
-  const handleSubmit = (e: any) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    handleUpdateDesignation(`designations/${designationId.id}`, designationState)
+    await handleUpdateDesignation(`designations/${designationId.id}`, designationState)
+    await fetchAllDesignation('designations')
   }
 
-  const handleDesignationId = (e: any) => {
+  const handleDesignationId = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const { value } = e.target
-    const selectedDepartment = designation.find((nam) => nam.name === value)
+    const selectedDepartment = designations.find((designation) => designation.name === value)
     if (selectedDepartment) {
       setDesignationID({ id: selectedDepartment.id })
     }
   }
-  console.log('designation state', designationState, 'designantion id ', designationId)
+
   return (
     <form className='grid grid-cols-12 gap-3' onSubmit={handleSubmit}>
       <div className='col-span-12 sm:col-span-12'>
         <Select
-          label='Department'
+          label='Designation'
           name='id'
-          value={designation.find((desig) => desig.name === designationId.id)?.name}
-          options={designation}
+          value={designations.find((desig) => desig.id === designationId.id)?.name}
+          options={designations}
           handleChange={(e) => handleDesignationId(e)}
           required={true}
-          selectText='Select Department'
+          selectText='Select Designation'
         />
       </div>
       <div className='col-span-12 sm:col-span-12'>
@@ -49,7 +57,7 @@ const page = () => {
           id='name'
           name='name'
           type='text'
-          label='Name'
+          label='New Designation Name'
           value={designationState?.name}
           placeholder='Name'
           required={true}

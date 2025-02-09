@@ -10,7 +10,6 @@ export const DepartmentProvider = ({ children }: departmentProviderProps) => {
   const fetchAllDepartments = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('res', res)
       if (res.data) {
         setDepartments(res.data)
       }
@@ -21,7 +20,6 @@ export const DepartmentProvider = ({ children }: departmentProviderProps) => {
 
   const fetchDepartments = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      console.log('res >>>>> single  depratment', res)
       if (res.result) {
         setSingleDepartment(res.result)
       }

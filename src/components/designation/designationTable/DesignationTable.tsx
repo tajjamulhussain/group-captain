@@ -2,12 +2,12 @@ import { useDesignation } from '@src/hooks/useDesignation'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const DesignationTable = () => {
-  const { designation } = useDesignation()
+  const { designations } = useDesignation()
   const tableHeadData: any = {
     id: 0,
     Name: '',
   }
-  const departmentData = designation?.map(({ id, name }) => {
+  const departmentData = designations?.map(({ id, name }) => {
     return {
       id,
       name,
