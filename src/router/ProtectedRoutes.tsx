@@ -53,7 +53,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ roles = [], chil
       {!isAuthorized ?
         <NotFound />
       : React.cloneElement(children as React.ReactElement<PageProps>, {
-          roles: user?.roles,
+          roles: user?.roles?.[0],
           permissions,
         })
       }

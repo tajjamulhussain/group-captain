@@ -15,7 +15,8 @@ const page = () => {
     fetchSingleRecord(`users/${user?.id}`)
   }, [user])
 
-  const formatDate = (dateString: any) => {
+  const formatDate = (dateString: any): string => {
+    if (!dateString) return '' // Return empty string if no date is provided
     const date = new Date(dateString)
     const day = date.getDate()
     const month = date.toLocaleString('default', { month: 'long' })

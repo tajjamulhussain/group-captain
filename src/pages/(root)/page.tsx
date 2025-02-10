@@ -1,14 +1,17 @@
 import { Dashboard } from '@src/components/admin/dashboard/Dashboard'
+import { Employee } from '@src/components/employee/Employee'
 
 export const meta = {
-  roles: ['manager', 'admin'],
+  roles: ['manager', 'admin', 'employee', 'team', 'hr', 'accounts'],
 }
 
-export default function HomePage({ permissions }: PageProps) {
-  console.log('permissions==>', permissions)
+export default function HomePage({ roles }: PageProps) {
+  const dashboardAcess = roles?.name === 'admin'
+
   return (
     <>
-      <Dashboard />
+      {dashboardAcess && <Dashboard />}
+      {dashboardAcess === false && <Employee />}
     </>
   )
 }

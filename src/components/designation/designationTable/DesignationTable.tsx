@@ -3,6 +3,7 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const DesignationTable = () => {
   const { designations } = useDesignation()
+
   const tableHeadData: any = {
     id: 0,
     Name: '',

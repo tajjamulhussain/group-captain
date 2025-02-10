@@ -13,7 +13,6 @@ export const RolesTable = () => {
       name,
     }
   })
-  console.log('rolesData >>>>>', rolesData)
   return (
     <>
       <div className='text-center font-primary font-bold'>Roles</div>

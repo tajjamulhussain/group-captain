@@ -1,17 +1,16 @@
-import React, { useState } from 'react'
 import { user } from '@src/contexts/checkinContext/CheckinContextType'
 
 interface MultiSelectProps {
   options: user[]
+  teamStateUsers: any
   onChange: (selectedIds: number[]) => void
 }
 
-const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange }) => {
-  const [selectedOptions, setSelectedOptions] = useState<number[]>([])
+const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange, teamStateUsers }) => {
+  // const [selectedOptions, setSelectedOptions] = useState<number[]>([])
 
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const selected = Array.from(event.target.selectedOptions, (option) => Number(option.value))
-    setSelectedOptions(selected)
     onChange(selected)
   }
 
@@ -26,7 +25,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange }) => {
       <select
         id='multi-select'
         multiple
-        value={selectedOptions.map(String)}
+        value={teamStateUsers}
         onChange={handleChange}
         className='w-full rounded-lg border border-gray-300 p-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500'
       >

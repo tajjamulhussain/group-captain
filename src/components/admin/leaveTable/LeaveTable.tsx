@@ -5,16 +5,12 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const LeaveTable = () => {
   const { user } = useAuth()
-  console.log('user', user)
   const { fetchAllLeaveRecord, leaveHistory } = useLeave()
 
   const adminRole = user?.roles.find((rol) => rol.name === 'admin')
-  // const teamLead = user?.roles.find((rol) => rol.name === 'team_lead')
-  // const employeeRole = user?.roles.find((rol) => rol.name === 'employee')
 
   useEffect(() => {
     adminRole && fetchAllLeaveRecord(`leaves/history`)
-    // teamLead && fetchAllLeaveRecord(`leaves/history `)
     // fetchAllResults('/team-leads/all-team-leads')
   }, [])
 

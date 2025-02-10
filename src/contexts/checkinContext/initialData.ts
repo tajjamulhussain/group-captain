@@ -11,7 +11,7 @@ export const initialFormData = {
   designation: '',
   cnicNumber: '',
   profilePic: '',
-  departmentId: '',
+  department: '',
   employeeStatus: 'Active',
   joiningDate: null,
   lastDate: null,

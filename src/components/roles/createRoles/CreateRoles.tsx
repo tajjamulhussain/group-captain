@@ -26,7 +26,7 @@ export const CreateRoles = () => {
     { id: 1, name: 'active' },
     { id: 2, name: 'Inactive' },
   ]
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     await createRoles('roles', roleState)
     await navigate('/roles')

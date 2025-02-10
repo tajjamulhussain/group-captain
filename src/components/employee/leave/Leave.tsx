@@ -7,9 +7,8 @@ import { LeaveStatus } from '@src/components/employee/leave/leaveStatus/LeaveSta
 export const Leave = () => {
   const { user } = useAuth()
   const { fetchAllLeaveRecord, myLeaves } = useLeave()
-  //
-  const adminRole = user?.roles.find((rol) => rol.name === 'admin')
 
+  const adminRole = user?.roles.find((rol) => rol.name === 'admin')
   const employeeRole = user?.roles.find((rol) => rol.name === 'employee')
 
   useEffect(() => {
@@ -21,6 +20,7 @@ export const Leave = () => {
     : employeeRole ? fetchAllLeaveRecord(`leaves/my-leaves`)
     : console.log('leave api not working')
   }
+  console.log('my leaves', myLeaves)
   //
   return (
     <div>
@@ -40,3 +40,12 @@ export const Leave = () => {
     </div>
   )
 }
+
+// const viewLeaveAccess = hasPermission(permissions, 'view:leave')
+// const approveLeaveAccess = hasPermission(permissions, 'approve:leave')
+// const historyLeaveAccess = hasPermission(permissions, 'history:leave')
+//  const deleteRoleAccess = hasPermission(permissions, 'delete:role')
+// const rejectLeaveAccess = hasPermission(permissions, 'reject:leave')
+//
+//   const employeeRole = user?.roles.find((rol) => rol.name === 'employee')
+// const applyLeaveAccess = hasPermission(permissions, 'apply:leave')

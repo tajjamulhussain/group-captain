@@ -4,8 +4,8 @@ import { toast } from 'react-toastify'
 import { CheckinContext } from '@src/contexts/checkinContext/CheckinContext'
 import {
   CheckinProviderProps,
-  formDataType, // roleDataType,
-  // teamLeadType,
+  formDataType,
+  historyType, // teamLeadType,
   user,
   userDataType,
 } from '@src/contexts/checkinContext/CheckinContextType'
@@ -16,11 +16,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const [userData, setUserData] = useState<userDataType | null>(null)
   const [formData, setFormData] = useState<formDataType>(initialFormData)
   const [userResponse, setUserResponse] = useState({})
-  const [teamLeadState, setTeamLeadState] = useState<{ teamLeadId: number | null }>({ teamLeadId: null })
-
-  // const [roles, setRoles] = useState<roleDataType[]>([])
-  // const [teamLeads, setTeamLeads] = useState<teamLeadType[]>([])
-  // const [userCheckHistory,setUserCheckHistory]=useState()
+  const [history, setHistory] = useState<historyType | null>(null)
 
   const fetchAllRecord = async (endpoint: string) => {
     try {
@@ -29,9 +25,9 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       if (res.users || res.result) {
         setAllUsers(res.users || res.result)
       }
-      // if (res.result) {
-      //   setAllUsers(res.result)
-      // }
+      if (res.data && res.message === 'History fetched successfully') {
+        setHistory(res.data)
+      }
     } catch (error) {
       toast.success((error as Error)?.message)
       setAllUsers([])
@@ -68,7 +64,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
 
         if (res.code === 200) {
           setFormData(initialFormData)
-          setTeamLeadState({ teamLeadId: null })
+          // setTeamLeadState({ teamLeadId: null })
           setUserResponse(res.result)
           console.log('user create ress >>>>>>', res)
         }
@@ -114,8 +110,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
         formData,
         setFormData,
         userResponse,
-        teamLeadState,
-        setTeamLeadState,
+        history,
         setAllUsers,
         fetchSingleRecord,
         fetchAllRecord,

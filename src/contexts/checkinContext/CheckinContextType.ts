@@ -74,17 +74,35 @@ export interface formDataType {
   designation: string | number
   cnicNumber: string
   profilePic: string
-  departmentId: any
+  department: string | number[]
   employeeStatus: string | any
   joiningDate: string | null | any
   lastDate: string | null | any
   teamLeadId?: any
+}
+interface attendenceHistory {
+  id: number
+  user_id: number
+  check_in_time: string
+  check_out_time: string
+  status: string
+  user: {
+    id: number
+    employee_id: number
+    first_name: string
+  }
+}
+export interface historyType {
+  leaveHistory: []
+  totalLeavesApplied: number
+  attendanceHistory: attendenceHistory[]
 }
 export interface CheckinContextType {
   allUsers: user[]
   userData: userDataType | null
   formData: formDataType
   userResponse: any
+  history: historyType | null
   setFormData: React.Dispatch<React.SetStateAction<formDataType>>
   setAllUsers: React.Dispatch<React.SetStateAction<user[]>>
   handleAddRecord: (endpoint: string) => void

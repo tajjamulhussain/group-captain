@@ -1,7 +1,6 @@
 import { motion as M } from 'framer-motion'
 import dynamicIconImports from 'lucide-react/dynamicIconImports'
 import { Link, LinkProps } from 'react-router-dom'
-import { determineRole } from '@src/constants/determineRole'
 import { Links } from '@src/contexts/sidebarContext'
 import { useAuth, useSidebar } from '@src/hooks'
 import { useLeave } from '@src/hooks/useLeave'
@@ -24,8 +23,10 @@ export const SidebarLink = ({
   const { user } = useAuth()
   const { open } = useSidebar()
   const { leaveHistory } = useLeave()
-  const role = determineRole(user?.roles || [])
+  const role = user?.roles[0].name === 'admin'
+
   const leavesNo = leaveHistory?.filter((leave) => leave.status === 'pending')
+  console.log('leave history', leavesNo.length)
   return (
     <Button
       size='xs'
@@ -49,8 +50,8 @@ export const SidebarLink = ({
           >
             {link.label}
           </M.span>
-          {link.label === 'Leaves' && role === 'admin' && leavesNo?.length > 0 && (
-            <h1 className='rounded-full px-2 font-mono text-sm'>{leavesNo.length}</h1>
+          {link.label === 'LeavesApproval' && role && leavesNo?.length > 0 && (
+            <h1 className='rounded-full px-2 font-mono text-sm'>{leavesNo && leavesNo?.length}</h1>
           )}
         </div>
       )}

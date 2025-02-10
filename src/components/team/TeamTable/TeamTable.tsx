@@ -10,7 +10,7 @@ export const TeamTable = () => {
   useEffect(() => {
     fetchAllTeam('teams')
   }, [])
-  console.log('team>>>', team)
+
   const tableHeadData: any = {
     Id: 0,
     Name: '',
@@ -20,14 +20,14 @@ export const TeamTable = () => {
     Manger: '',
     'No Of Users': '',
   }
-  const teamsData = team?.map(({ id, name, description, team_lead, department, manger, users }) => {
+  const teamsData = team?.map(({ id, name, description, team_lead, department, manager, users }) => {
     return {
       id,
       name,
       description,
       team_lead,
       department,
-      manger,
+      manager,
       users: users.length,
     }
   })

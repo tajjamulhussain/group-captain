@@ -15,12 +15,12 @@ export const CheckInCheckOut = () => {
   }
 
   const handleCheckin = async () => {
-    await handleAddRecord(`/users/check-in/${user?.id}`)
+    await handleAddRecord(`/attendence/check-in/${user?.id}`)
     handleAuthentication()
   }
 
   const handleCheckout = async () => {
-    await handleAddRecord(`/users/check-out/${user?.id}`)
+    await handleAddRecord(`/attendence/check-out/${user?.id}`)
     handleAuthentication()
   }
   return (
@@ -62,8 +62,8 @@ export const CheckInCheckOut = () => {
           </Button>
 
           <div
-            className={`translate-x-full transform opacity-100 transition-all duration-200 ease-in-out ${
-              user?.checkOutTime ? '-translate-x-1' : ''
+            className={`transform transition-all duration-200 ease-in-out ${
+              user?.checkOutTime ? '-translate-x-1 opacity-100' : 'translate-x-full opacity-0'
             }`}
           >
             {user?.checkOutTime && (

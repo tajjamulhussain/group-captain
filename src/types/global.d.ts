@@ -25,7 +25,7 @@ declare type Permission = {
 }
 
 declare type PageProps = {
-  roles: Role[]
+  roles: Role
   permissions: Permission[]
 }
 

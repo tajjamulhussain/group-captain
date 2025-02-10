@@ -9,20 +9,20 @@ import MultiSelect from '@src/components/ui/multiSelect/MultiSelect'
 const page = () => {
   const { handleUpdateTeam, team, fetchAllTeam, fetchTeam } = useTeam()
   const { fetchAllRecord, allUsers } = useCheckin()
-  const [teamId, setTeamId] = useState<any>({ id: '' })
+  const [teamId, setTeamId] = useState<{ id: string | number }>({ id: '' })
   const [teamState, setTeamState] = useState({
     name: '',
     description: '',
     users: [] as number[],
   })
 
-  console.log('object', teamState)
   const navigate = useNavigate()
 
   useEffect(() => {
     fetchAllTeam('teams')
     fetchAllRecord('users')
   }, [])
+
   useEffect(() => {
     if (teamId.id) {
       fetchTeam(`teams/${teamId.id}`)
@@ -40,7 +40,9 @@ const page = () => {
   const handleTeamId = async (e: any) => {
     const { value } = e.target
     const idd = team.find((nam) => nam.name === value)?.id
-    setTeamId({ id: idd })
+    if (idd) {
+      setTeamId({ id: idd })
+    }
   }
 
   const handleSelectionChange = (selectedValues: number[]) => {
@@ -67,7 +69,7 @@ const page = () => {
           </label>
           <select
             name={teamState.name}
-            value={team.find((ro) => ro.id === teamId)?.name}
+            value={team.find((ro) => ro.id === teamId.id)?.name}
             onChange={(e) => handleTeamId(e)}
             className={
               'text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
@@ -109,7 +111,7 @@ const page = () => {
         />
       </div>
       <div className='col-span-12'>
-        <MultiSelect options={allUsers} onChange={handleSelectionChange} />
+        <MultiSelect teamStateUsers={teamState.users} options={allUsers} onChange={handleSelectionChange} />
       </div>
       <div className='col-span-12'>
         <p>

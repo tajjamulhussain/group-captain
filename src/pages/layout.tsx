@@ -5,7 +5,6 @@ import { DesignationProvider } from '@src/contexts/designantionContext/Designati
 import { LeaveProvider } from '@src/contexts/leaveContext/LeaveProvider'
 import { PermissionProvider } from '@src/contexts/permissionContext/permissionProvider'
 import { RolesProvider } from '@src/contexts/rolesContext/RolesProvider'
-import { RolesTeamLeadProvider } from '@src/contexts/rolesTeamLeadContext/RolesTeamLeadProvider'
 import { TeamProvider } from '@src/contexts/teamsContext/TeamProvider'
 import { BaseLayout } from '@src/layouts/BaseLayout'
 import { ScrollToTop } from '@src/components/scrollToTop'
@@ -20,10 +19,8 @@ export default function layout() {
               <RolesProvider>
                 <DesignationProvider>
                   <TeamProvider>
-                    <RolesTeamLeadProvider>
-                      <ScrollToTop />
-                      <BaseLayout />
-                    </RolesTeamLeadProvider>
+                    <ScrollToTop />
+                    <BaseLayout />
                   </TeamProvider>
                 </DesignationProvider>
               </RolesProvider>

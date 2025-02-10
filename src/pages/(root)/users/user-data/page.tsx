@@ -2,16 +2,14 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { useLeave } from '@src/hooks/useLeave'
 import { Button } from '@src/components/ui/button'
-import { Table, TableHead, TableRow } from '@src/components/ui/table'
+import { UserTable } from '@src/components/userData/userTable/UserTable'
 import dp from '@src/assets/images/dpp.webp'
 
 const UserData = () => {
   const { user } = useAuth()
 
   const { fetchSingleRecord, userData } = useCheckin()
-  const { myLeaves } = useLeave()
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
@@ -19,11 +17,12 @@ const UserData = () => {
   const adminRole = user?.roles.find((rol) => rol.name === 'admin')
 
   useEffect(() => {
-    // fetchAllRecord(`users/history/${id}`)
+    // fetchAllRecord(`attendence/history/${id}`)
     fetchSingleRecord(`users/${id}`)
   }, [])
 
-  const formatDate = (dateString: string) => {
+  const formatDate = (dateString: any): string => {
+    if (!dateString) return ''
     const date = new Date(dateString)
     const day = date.getDate()
     const month = date.toLocaleString('default', { month: 'long' })
@@ -31,65 +30,62 @@ const UserData = () => {
     return `${day} ${month} ${year}`
   }
   console.log('userdataaaa', userData)
-  const tableHeadData = {
-    Date: '',
-    Day: '',
-    'Check In': '',
-    'Check Out': '',
-    'Break Out': '',
-    'Break In': '',
-    'Total Break Time': '',
-    'Worked Hrs': '',
-    'Office Hrs': '',
-    Reason: '',
-    Remarks: '',
-  }
+  // const tableHeadData = {
+  //   Date: '',
+  //   Day: '',
+  //   'Check In': '',
+  //   'Check Out': '',
+  //   'Break Out': '',
+  //   'Break In': '',
+  //   'Total Break Time': '',
+  //   'Worked Hrs': '',
+  //   'Office Hrs': '',
+  //   Reason: '',
+  //   Remarks: '',
+  // }
 
-  const DEFAULT_VALUE = '-'
+  // const DEFAULT_VALUE = '-'
+  // console.log('history<<<<<>>>>>', history?.attendanceHistory)
+  // const employeeUserFilteredData =
+  //   history?.attendanceHistory?.map(({ check_in_time, check_out_time }) => {
+  //     const checkInDate = check_in_time ? new Date(check_in_time) : null
+  //     const checkOutDate = check_out_time ? new Date(check_out_time) : null
 
-  const employeeUserFilteredData =
-    myLeaves?.map(({ check_in_time, check_out_time }) => {
-      // Handle undefined check_in_time and check_out_time
-      const checkInDate = check_in_time ? new Date(check_in_time) : null
-      const checkOutDate = check_out_time ? new Date(check_out_time) : null
+  //     // Extract date, day, and time from check_in_time (if available)
+  //     const date = checkInDate ? checkInDate.toISOString().split('T')[0] : ''
+  //     const day = checkInDate ? checkInDate.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
+  //     const checkInTime =
+  //       checkInDate ?
+  //         `${String(checkInDate.getUTCHours()).padStart(2, '0')}:${String(checkInDate.getUTCMinutes()).padStart(2, '0')}`
+  //       : ''
+  //     const checkOutTime =
+  //       checkOutDate ?
+  //         `${String(checkOutDate.getUTCHours()).padStart(2, '0')}:${String(checkOutDate.getUTCMinutes()).padStart(2, '0')}`
+  //       : ''
 
-      // Extract date, day, and time from check_in_time (if available)
-      const date = checkInDate ? checkInDate.toISOString().split('T')[0] : ''
-      const day = checkInDate ? checkInDate.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
-      const checkInTime =
-        checkInDate ?
-          `${String(checkInDate.getUTCHours()).padStart(2, '0')}:${String(checkInDate.getUTCMinutes()).padStart(2, '0')}`
-        : ''
-      const checkOutTime =
-        checkOutDate ?
-          `${String(checkOutDate.getUTCHours()).padStart(2, '0')}:${String(checkOutDate.getUTCMinutes()).padStart(2, '0')}`
-        : ''
+  //     let workedHrs = DEFAULT_VALUE
+  //     if (checkInDate && checkOutDate) {
+  //       const diffInMs = checkOutDate.getTime() - checkInDate.getTime()
+  //       const diffInHrs = Math.floor(diffInMs / (1000 * 60 * 60))
+  //       const diffInMins = Math.floor((diffInMs % (1000 * 60 * 60)) / (1000 * 60))
+  //       workedHrs = `${diffInHrs}:${String(diffInMins).padStart(2, '0')}`
+  //     }
 
-      let workedHrs = DEFAULT_VALUE
-      if (checkInDate && checkOutDate) {
-        const diffInMs = checkOutDate.getTime() - checkInDate.getTime()
-        const diffInHrs = Math.floor(diffInMs / (1000 * 60 * 60))
-        const diffInMins = Math.floor((diffInMs % (1000 * 60 * 60)) / (1000 * 60))
-        workedHrs = `${diffInHrs}:${String(diffInMins).padStart(2, '0')}`
-      }
+  //     return {
+  //       Date: date,
+  //       Day: day,
+  //       'Check In': checkInTime,
+  //       'Check Out': checkOutTime,
+  //       'Break Out': DEFAULT_VALUE,
+  //       'Break In': DEFAULT_VALUE,
+  //       'Total Break Time': DEFAULT_VALUE,
+  //       'Worked Hrs': workedHrs,
+  //       'Office Hrs': DEFAULT_VALUE,
+  //       Reason: DEFAULT_VALUE,
+  //       Remarks: DEFAULT_VALUE,
+  //     }
+  //   }) || []
 
-      return {
-        id: '',
-        Date: date,
-        Day: day,
-        'Check In': checkInTime,
-        'Check Out': checkOutTime,
-        'Break Out': DEFAULT_VALUE,
-        'Break In': DEFAULT_VALUE,
-        'Total Break Time': DEFAULT_VALUE,
-        'Worked Hrs': workedHrs,
-        'Office Hrs': DEFAULT_VALUE,
-        Reason: DEFAULT_VALUE,
-        Remarks: DEFAULT_VALUE,
-      }
-    }) || [] // Fallback to an empty array if myLeaves is undefined
-
-  console.log('employeeUserFilteredData >>>>>', employeeUserFilteredData)
   return (
     <div>
       {adminRole && (
@@ -117,7 +113,7 @@ const UserData = () => {
             <div className='grid grid-cols-12 gap-5'>
               {/* Personal Information */}
               <div className='col-span-12 py-3'>
-                <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
+                <h3 className='bg-bla Employee statusck px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
                   Personal Information
                 </h3>
                 <div className='flex justify-center'>
@@ -186,7 +182,7 @@ const UserData = () => {
                     <strong className='text-lg'>Employee status:</strong>
                     <p> {userData?.employee_status} </p>
                   </li>
-                  <li>
+                  <li className='col-span-6'>
                     <strong className='text-lg'>Enable Check</strong>
                     <p> {userData?.is_check_in_enabled ? 'true' : 'false'} </p>
                   </li>
@@ -194,15 +190,7 @@ const UserData = () => {
               </div>
             </div>
           </div>
-
-          {/*  user check-in check-out table */}
-          <div>
-            <Table>
-              <TableHead data={tableHeadData} />
-              {myLeaves.length === 0 && <h6 className='ml-4 text-sm font-bold'> Empty</h6>}
-              <TableRow data={employeeUserFilteredData} searchQuery={''}></TableRow>
-            </Table>
-          </div>
+          <UserTable />
         </div>
       )}
     </div>

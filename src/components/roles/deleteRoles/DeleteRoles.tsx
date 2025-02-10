@@ -1,31 +1,30 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useRoles } from '@src/hooks/useRoles'
 import { Button } from '@src/components/ui/button'
 import { Select } from '@src/components/ui/select/Select'
 
 export const DeleteRoles = () => {
   const { handleDeleteRoles, roles, fetchAllRoles } = useRoles()
-  const [roleId, setRoleId] = useState<any>({
+  const [roleId, setRoleId] = useState<{ id: string | number }>({
     id: '',
   })
-
-  const navigate = useNavigate()
 
   useEffect(() => {
     fetchAllRoles(`roles`)
   }, [])
 
-  const handleRoleId = (event: any) => {
+  const handleRoleId = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const { value } = event.target
-    const idd = roles.find((nam) => nam.name === value)?.id
-    setRoleId({ id: idd })
-    console.log(idd, 'idddd')
+    const idd = roles.find((role) => role.name === value)?.id
+    if (idd) {
+      setRoleId({ id: idd })
+    }
   }
 
   const handleDeleteRole = async () => {
     await handleDeleteRoles(`roles/${roleId.id}`)
-    await navigate('/roles')
+    await fetchAllRoles('roles')
+    setRoleId({ id: '' })
   }
   return (
     <div>
@@ -34,7 +33,7 @@ export const DeleteRoles = () => {
       <Select
         label='Role'
         name='id'
-        value={roles.find((ro) => ro.id === roleId)?.name}
+        value={roles.find((rol) => rol.id === roleId.id)?.name ?? ''}
         options={roles}
         handleChange={(e) => handleRoleId(e)}
         required={true}

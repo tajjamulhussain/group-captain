@@ -12,7 +12,7 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { hasPermission } from '@src/utils/validations/hasPermission'
 
 export const meta = {
-  roles: ['admin', 'team_lead'],
+  roles: ['admin'],
 }
 
 export default function UsersPage({ permissions }: PageProps) {

@@ -3,7 +3,6 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const DepartmentTable = () => {
   const { departments } = useDepartments()
-  console.log('department', departments)
   const tableHeadData: any = {
     // userid: 0,
     id: 0,

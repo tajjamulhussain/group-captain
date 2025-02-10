@@ -5,7 +5,7 @@ export interface teamType {
   description?: string
   name: string
   team_lead: string
-  manger: string
+  manager: string
   department: string
   users: userType[]
 }
