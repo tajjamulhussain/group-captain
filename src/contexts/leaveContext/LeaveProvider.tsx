@@ -11,6 +11,7 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
   const fetchAllLeaveRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
+      console.log('res>>>', res)
       // console.log('leave team lead meambers', res)
       if (res.leaveHistory) {
         setleaveHistory(res.leaveHistory)
@@ -26,7 +27,10 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
 
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      // console.log('res', res)
+      if (res.myleaves || res.result) {
+        setMyLeaves(res.myleaves || res.result)
+      }
+      console.log('res', res)
     })
   }
 

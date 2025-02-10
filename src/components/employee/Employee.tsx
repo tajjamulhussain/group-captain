@@ -1,11 +1,11 @@
 import 'react-toastify/dist/ReactToastify.css'
-import { useCheckin } from '@src/hooks/useCheckin'
+// import { useCheckin } from '@src/hooks/useCheckin'
 import { CheckInCheckOut } from '@src/components/employee/checkInCheckOut/CheckInCheckOut'
 import { LeaveCards } from '@src/components/employee/leave/leaveCards/LeaveCards'
 import { UserTable } from '../userData/userTable/UserTable'
 
 export const Employee = () => {
-  const { allUsers } = useCheckin()
+  // const { allUsers } = useCheckin()
 
   // const tableHeadData: any = {
   //   Date: '',
