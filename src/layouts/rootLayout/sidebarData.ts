@@ -9,5 +9,6 @@ export const admin: string[] = [
   'Departments',
   'Designation',
 ]
-export const teamLead: string[] = ['Dashboard', 'profile', 'leaves', 'leavesApproval']
+export const teamLead: string[] = ['Dashboard', 'teamUsers', 'profile', 'leaves', 'leavesApproval']
+export const hr: string[] = ['Dashboard', 'users', 'Profile', 'leaves']
 // export const teamLead: string[] = ['Dashboard', 'Profile', 'leaves']

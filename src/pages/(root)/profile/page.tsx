@@ -1,7 +1,5 @@
 import { useEffect } from 'react'
 import { departmentIdData } from '@src/constants/data'
-// import { IdCard, Mail, Phone } from 'lucide-react'
-// import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import dp from '@src/assets/images/dpp.webp'

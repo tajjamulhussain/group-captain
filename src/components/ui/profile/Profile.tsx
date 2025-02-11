@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
-import { useOutsideClick } from '@src/hooks'
+// import { useOutsideClick } from '@src/hooks'
 import { Divider } from '@src/components/ui/divider'
 import { ProfileBody, ProfileButton, ProfileHead } from '@src/components/ui/profile'
 
@@ -12,13 +12,14 @@ export const Profile: React.FC<ProfileProps> = () => {
   const { user, handleLogout } = useAuth()
 
   const navigate = useNavigate()
+
   const handleOnClick = () => {
-    if (user?.role === 'employee') {
+    if (user?.roles[0].name !== 'employee') {
       navigate('/profile')
     }
   }
   const ref = useRef<HTMLDivElement>(null)
-  useOutsideClick(ref, () => setOpen(false))
+  // useOutsideClick(ref, () => setOpen(false))
 
   return (
     <div ref={ref} className='relative inline-flex'>
@@ -32,11 +33,10 @@ export const Profile: React.FC<ProfileProps> = () => {
         <ProfileButton icon='log-out' onClick={handleLogout}>
           Sign Out
         </ProfileButton>
-        {user?.role === 'admin' && (
-          <Link to='/password-reset' className='block text-center text-sm text-blue-500 underline hover:text-blue-700'>
-            Reset Password
-          </Link>
-        )}
+
+        <Link to='/password-reset' className='block text-center text-sm text-blue-500 underline hover:text-blue-700'>
+          Reset Password
+        </Link>
       </ProfileBody>
     </div>
   )

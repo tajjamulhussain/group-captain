@@ -4,9 +4,11 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 const page = () => {
   const { team, fetchAllTeam } = useTeam()
+
   useEffect(() => {
     fetchAllTeam('teams')
   }, [])
+
   console.log('teams>>>>', team)
 
   const tableHeadData: any = {

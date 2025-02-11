@@ -15,7 +15,7 @@ import { Select } from '@src/components/ui/select/Select'
 import { hasPermission } from '@src/utils/validations/hasPermission'
 
 export const meta = {
-  roles: ['admin'],
+  roles: ['admin', 'hr'],
 }
 
 const page = ({ permissions }: PageProps) => {
