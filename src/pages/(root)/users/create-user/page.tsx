@@ -20,11 +20,11 @@ export const meta = {
 
 const page = ({ permissions }: PageProps) => {
   const { fetchSingleRecord, handleUpdateRecord, handleDeleteRecord, createUser, formData, setFormData, userData } = useCheckin()
-
   const { fetchAllRoles, roles } = useRoles()
   const { designations, fetchAllDesignation } = useDesignation()
   const { fetchAllDepartments, departments } = useDepartments()
   const createUsers = hasPermission(permissions, 'create:user')
+  const updateUsers = hasPermission(permissions, 'update:user')
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
@@ -131,7 +131,7 @@ const page = ({ permissions }: PageProps) => {
 
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
-      {createUsers && (
+      {(createUsers || updateUsers) && (
         <>
           <div className='space-y-7'>
             <div className='flex items-center justify-center gap-2'>

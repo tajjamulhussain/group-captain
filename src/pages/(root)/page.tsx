@@ -5,9 +5,9 @@ export const meta = {
   roles: ['manager', 'admin', 'employee', 'team', 'hr', 'accounts'],
 }
 
-export default function HomePage({ roles, permissions }: PageProps) {
+export default function HomePage({ roles }: PageProps) {
   const dashboardAcess = roles?.name === 'admin'
-  console.log('permisiion', permissions)
+
   return (
     <>
       {dashboardAcess && <Dashboard />}

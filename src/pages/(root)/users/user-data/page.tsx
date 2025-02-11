@@ -14,7 +14,7 @@ const UserData = () => {
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
 
-  const adminRole = user?.roles.find((rol) => rol.name === 'admin')
+  const adminRole = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'hr')
 
   // const idd = id ? id : user?.id
 

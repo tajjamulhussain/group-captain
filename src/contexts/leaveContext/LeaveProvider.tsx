@@ -11,16 +11,12 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
   const fetchAllLeaveRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('res>>>', res)
-      // console.log('leave team lead meambers', res)
       if (res.leaveHistory) {
         setleaveHistory(res.leaveHistory)
-      } else if (res.myLeaves || res.result) {
-        setMyLeaves(res.myLeaves || res.result)
+      } else if (res.myLeaves || res.result || res.myleaves) {
+        setMyLeaves(res.myLeaves || res.result || res.myleaves)
       }
     } catch (error) {
-      // toast.success(error?.message)
-
       toast.success((error as Error)?.message)
     }
   }
@@ -30,7 +26,6 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
       if (res.myleaves || res.result) {
         setMyLeaves(res.myleaves || res.result)
       }
-      console.log('res', res)
     })
   }
 

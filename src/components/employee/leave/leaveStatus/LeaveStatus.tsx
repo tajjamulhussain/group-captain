@@ -1,9 +1,13 @@
+import { useEffect } from 'react'
 import { useLeave } from '@src/hooks/useLeave'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const LeaveStatus = () => {
-  const { myLeaves } = useLeave()
-
+  const { fetchAllLeaveRecord, myLeaves } = useLeave()
+  useEffect(() => {
+    fetchAllLeaveRecord(`leaves/my-leaves`)
+  }, [])
+  console.log('my leaves', myLeaves)
   const tableHeadData: any = {
     'Leave Type': '',
     'Start Date': '',
