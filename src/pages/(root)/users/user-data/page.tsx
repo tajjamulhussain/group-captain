@@ -16,6 +16,8 @@ const UserData = () => {
 
   const adminRole = user?.roles.find((rol) => rol.name === 'admin')
 
+  // const idd = id ? id : user?.id
+
   useEffect(() => {
     // fetchAllRecord(`attendence/history/${id}`)
     fetchSingleRecord(`users/${id}`)
@@ -29,7 +31,7 @@ const UserData = () => {
     const year = date.getFullYear()
     return `${day} ${month} ${year}`
   }
-  console.log('userdataaaa', userData)
+
   // const tableHeadData = {
   //   Date: '',
   //   Day: '',

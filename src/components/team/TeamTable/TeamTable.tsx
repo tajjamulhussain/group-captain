@@ -20,14 +20,14 @@ export const TeamTable = () => {
     Manger: '',
     'No Of Users': '',
   }
-  const teamsData = team?.map(({ id, name, description, team_lead, department, manager, users }) => {
+  const teamsData = team?.map(({ id, name, description, team_lead, department, users }) => {
     return {
       id,
       name,
       description,
       team_lead,
       department,
-      manager,
+      manager: users.find((user) => user.designation === 'Team Lead')?.first_name,
       users: users.length,
     }
   })
@@ -37,7 +37,7 @@ export const TeamTable = () => {
       <Table>
         <TableHead data={tableHeadData} />
         <TableRow data={teamsData} searchQuery={''} idColumn={true}></TableRow>
-      </Table>{' '}
+      </Table>
     </>
   )
 }

@@ -4,14 +4,14 @@ import { useCheckin } from '@src/hooks/useCheckin'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const UserTable = () => {
-  const { history, fetchAllRecord } = useCheckin()
+  const { history, fetchHistory } = useCheckin()
   const { user } = useAuth()
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
   const idd = id ? id : user?.id
   useEffect(() => {
-    fetchAllRecord(`attendence/history/${idd}`)
-  }, [])
+    fetchHistory(`attendence/history/${idd}`)
+  }, [id])
   const tableHeadData = {
     Date: '',
     Day: '',
@@ -27,7 +27,6 @@ export const UserTable = () => {
   }
 
   const DEFAULT_VALUE = '-'
-  console.log('history<<<<<>>>>>', history?.attendanceHistory)
   const employeeUserFilteredData =
     history?.attendanceHistory?.map(({ check_in_time, check_out_time }) => {
       const checkInDate = check_in_time ? new Date(check_in_time) : null

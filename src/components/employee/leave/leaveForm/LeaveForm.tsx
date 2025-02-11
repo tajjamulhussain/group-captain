@@ -12,8 +12,9 @@ interface leaveFormPropsType {
 export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
   const [leaveForm, setLeaveForm] = useState(leaveInitialData)
   const [daysCount, setDaysCount] = useState(0)
+
   const { handleAddRecord } = useLeave()
-  console.log('leave form', leaveForm)
+
   useEffect(() => {
     if (leaveForm.startDate && leaveForm.endDate) {
       const startDate = new Date(leaveForm.startDate)

@@ -103,6 +103,7 @@ export interface CheckinContextType {
   formData: formDataType
   userResponse: any
   history: historyType | null
+  fetchHistory: (endpoint: string) => void
   setFormData: React.Dispatch<React.SetStateAction<formDataType>>
   setAllUsers: React.Dispatch<React.SetStateAction<user[]>>
   handleAddRecord: (endpoint: string) => void

@@ -25,9 +25,9 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       if (res.users || res.result) {
         setAllUsers(res.users || res.result)
       }
-      if (res.data && res.message === 'History fetched successfully') {
-        setHistory(res.data)
-      }
+      // if (res.data && res.message === 'History fetched successfully') {
+      //   setHistory(res.data)
+      // }
     } catch (error) {
       toast.success((error as Error)?.message)
       setAllUsers([])
@@ -36,7 +36,14 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       setUserData(res.result)
-      console.log(res, 'fetch single rec')
+    })
+  }
+  const fetchHistory = async (endpoint: string) => {
+    await getRecordsApi(endpoint).then((res: any) => {
+      if (res.data) {
+        setHistory(res.data)
+        console.log('res>>>> history >>>>', res)
+      }
     })
   }
 
@@ -111,6 +118,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
         setFormData,
         userResponse,
         history,
+        fetchHistory,
         setAllUsers,
         fetchSingleRecord,
         fetchAllRecord,

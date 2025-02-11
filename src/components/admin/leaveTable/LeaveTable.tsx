@@ -7,7 +7,7 @@ export const LeaveTable = () => {
   const { user } = useAuth()
   const { fetchAllLeaveRecord, leaveHistory } = useLeave()
 
-  const adminRole = user?.roles.find((rol) => rol.name === 'admin')
+  const adminRole = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'team')
 
   useEffect(() => {
     adminRole && fetchAllLeaveRecord(`leaves/history`)

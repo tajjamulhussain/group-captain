@@ -30,6 +30,7 @@ export const CheckinContext = createContext<CheckinContextType>({
   setFormData: () => {},
   history: null,
   fetchSingleRecord: async () => {},
+  fetchHistory: async () => {},
   fetchAllRecord: async () => {},
   handleAddRecord: async () => {},
   createUser: async () => {},

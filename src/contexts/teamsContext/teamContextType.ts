@@ -7,25 +7,25 @@ export interface teamType {
   team_lead: string
   manager: string
   department: string
-  users: userType[]
+  users: {
+    id: number
+    first_name: string
+    last_name: string
+    email: string
+    designation: string
+    department: string
+  }[]
 }
 interface userType {
   id: number
+  department: {
+    id: number
+    name: string
+  }[]
+  designation: string
+  email: string
   first_name: string
   last_name: string
-  email: string
-  is_check_in_enabled: boolean
-  profile_pic: null
-  phone: ''
-  employee_id: number
-  designation: ''
-  leaveBalance: ''
-  department_id: number
-  cnic_number: ''
-  employee_status: string
-  joining_date: string | null
-  name: string
-  last_date: string | null
 }
 export interface teamMembersType {
   id: number
