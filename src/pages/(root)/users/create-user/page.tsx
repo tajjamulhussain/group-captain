@@ -24,7 +24,7 @@ const page = ({ permissions }: PageProps) => {
   const { fetchAllRoles, roles } = useRoles()
   const { designations, fetchAllDesignation } = useDesignation()
   const { fetchAllDepartments, departments } = useDepartments()
-  const createUsers = hasPermission(permissions, 'apply:leave')
+  const createUsers = hasPermission(permissions, 'create:user')
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
@@ -57,13 +57,12 @@ const page = ({ permissions }: PageProps) => {
         designation: designations.find((desig) => desig.name === userData.designation)?.id || '',
         cnicNumber: userData.cnic_number ?? '',
         profilePic: userData.profile_pic,
-        department: [userData.department.id],
-        roleId: [userData.roles[0].id],
+        department: [userData.department?.id],
+        roleId: [userData.roles[0]?.id],
         employeeStatus: userData.employee_status,
         joiningDate: userData.joining_date,
         lastDate: userData.last_date,
       }))
-      // setTeamLeadState(teamLeadId:)
     } else if (id === null) {
       setFormData(initialFormData)
     }
@@ -74,21 +73,21 @@ const page = ({ permissions }: PageProps) => {
 
     if (name === 'roleId') {
       const role = roles?.find((role) => role?.name === value)
-      const roleId = role ? [role.id] : []
+      const roleId = role ? [role?.id] : []
       setFormData((prevFormData) => ({
         ...prevFormData,
         [name]: roleId,
       }))
     } else if (name === 'department') {
       const dept = departments?.find((dept: any) => dept?.name === value)
-      const deptt = dept ? [dept.id] : []
+      const deptt = dept ? [dept?.id] : []
       setFormData((prevFormData) => ({
         ...prevFormData,
         [name]: deptt,
       }))
     } else if (name === 'designation') {
       const desig = designations.find((desig) => desig.name === value)
-      const desigg = desig ? desig.id : ''
+      const desigg = desig ? desig?.id : ''
       setFormData((prevFormData) => ({
         ...prevFormData,
         [name]: desigg,
