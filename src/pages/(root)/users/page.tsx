@@ -54,6 +54,7 @@ export default function UsersPage({ permissions }: PageProps) {
 
   const employeesUser = allUsers?.filter((user) => Array.isArray(user.roles) && !user.roles.some((role) => role.name == 'admin'))
   const rolee = url ? allUsers : employeesUser
+  console.log('employee user>>>', employeesUser)
   const employeeUserFilteredData = rolee.map(
     ({
       id,
@@ -62,7 +63,7 @@ export default function UsersPage({ permissions }: PageProps) {
       last_name,
       email,
       designation,
-      departmentId,
+      department,
       is_check_in_enabled,
       cnic_number,
       phone,
@@ -86,7 +87,7 @@ export default function UsersPage({ permissions }: PageProps) {
         phone,
         email,
         designation,
-        departmentId,
+        department: department.name,
         cnicNumber: cnic_number,
         joiningDate: joining_date ? formatDate(joining_date) : null,
         lastDate:

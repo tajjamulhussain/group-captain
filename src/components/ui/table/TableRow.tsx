@@ -64,7 +64,7 @@ export const TableRow: React.FC<TableRowProps> = ({
             return (
               <td
                 key={'table-data' + key + i}
-                className={`whitespace-nowrap px-3 py-4 ${key === 'employeeId' ? '' : ''} ${
+                className={`whitespace-nowrap px-3 py-4 ${key === 'email' ? 'lowercase' : ''} ${
                   i !== Object.keys(item).length - 1 ?
                     'cs-transition border-divider-200 hover:border-forground-100 group-hover/tr:border-forground-100 border-r-2 border-double'
                   : ''
@@ -73,10 +73,10 @@ export const TableRow: React.FC<TableRowProps> = ({
                 {key !== 'isCheckInEnabled' &&
                   key !== 'employeeId' &&
                   key !== 'status_button' &&
-                  key !== 'users' &&
+                  key !== 'first_name' &&
                   (highlightText(value) ?? '-')}
                 {key === 'employeeId' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
-                {key === 'users' && <Link to={`/teamusers/users/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
+                {key === 'first_name' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'isCheckInEnabled' && (
                   <div>
                     <label htmlFor={`checkbox-${item?.id}`} className='flex cursor-pointer'>

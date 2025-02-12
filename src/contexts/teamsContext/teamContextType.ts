@@ -13,7 +13,7 @@ export interface teamType {
     last_name: string
     email: string
     designation: string
-    department: string
+    department: { id: number; name: string }[]
   }[]
 }
 interface userType {

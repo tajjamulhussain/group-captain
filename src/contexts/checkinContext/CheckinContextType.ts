@@ -31,6 +31,7 @@ export interface user {
   last_date: string | null
   department: {
     id: null | number
+    name: string
   }
   roles: roleType[]
   checkInTime: string | null

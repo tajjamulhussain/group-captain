@@ -2,44 +2,51 @@ import { useEffect } from 'react'
 import { useTeam } from '@src/hooks/useTeam'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
-const page = () => {
+const Page = () => {
   const { team, fetchAllTeam } = useTeam()
 
   useEffect(() => {
     fetchAllTeam('teams')
   }, [])
 
-  console.log('teams>>>>', team)
-
-  const tableHeadData: any = {
+  const tableHeadData = {
     Id: 0,
-    Name: '',
-    Description: '',
-    Team_Lead: '',
+    'First Name': '',
+    'Last Name': '',
+    Email: '',
     Department: '',
-    Manger: '',
-    'No Of Users': '',
+    Designation: '',
   }
-  const teamsData = team?.map(({ id, name, description, team_lead, department, users }) => {
-    return {
-      id,
-      name,
-      description,
-      team_lead,
-      department,
-      manager: users.find((user) => user.designation === 'Team Lead')?.first_name,
-      users: users.length,
-    }
-  })
+
+  if (!team) {
+    return <div>Loading...</div>
+  }
 
   return (
-    <>
-      <Table>
-        <TableHead data={tableHeadData} />
-        <TableRow data={teamsData} searchQuery={''} idColumn={true}></TableRow>
-      </Table>
-    </>
+    <div>
+      {team.map(({ id, name, description, users }) => {
+        const teamData = users.map(({ id, first_name, last_name, email, department, designation }) => ({
+          id,
+          first_name,
+          last_name,
+          email,
+          department: department?.[0]?.name || '-',
+          designation: designation || '-',
+        }))
+
+        return (
+          <div key={id} className='mb-8'>
+            <h2 className='mb-4 text-xl font-bold capitalize'>{name}</h2>
+            <h5 className='mb-4 text-lg font-semibold capitalize'>{description}</h5>
+            <Table>
+              <TableHead data={tableHeadData} />
+              <TableRow data={teamData} searchQuery={''} idColumn={true} />
+            </Table>
+          </div>
+        )
+      })}
+    </div>
   )
 }
 
-export default page
+export default Page

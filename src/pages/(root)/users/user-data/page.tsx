@@ -14,9 +14,8 @@ const UserData = () => {
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
 
-  const adminRole = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'hr')
-
-  // const idd = id ? id : user?.id
+  const userDataAcess = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'hr' || rol.name === 'team')
+  const createUserAcess = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'hr')
 
   useEffect(() => {
     // fetchAllRecord(`attendence/history/${id}`)
@@ -32,72 +31,19 @@ const UserData = () => {
     return `${day} ${month} ${year}`
   }
 
-  // const tableHeadData = {
-  //   Date: '',
-  //   Day: '',
-  //   'Check In': '',
-  //   'Check Out': '',
-  //   'Break Out': '',
-  //   'Break In': '',
-  //   'Total Break Time': '',
-  //   'Worked Hrs': '',
-  //   'Office Hrs': '',
-  //   Reason: '',
-  //   Remarks: '',
-  // }
-
-  // const DEFAULT_VALUE = '-'
-  // console.log('history<<<<<>>>>>', history?.attendanceHistory)
-  // const employeeUserFilteredData =
-  //   history?.attendanceHistory?.map(({ check_in_time, check_out_time }) => {
-  //     const checkInDate = check_in_time ? new Date(check_in_time) : null
-  //     const checkOutDate = check_out_time ? new Date(check_out_time) : null
-
-  //     // Extract date, day, and time from check_in_time (if available)
-  //     const date = checkInDate ? checkInDate.toISOString().split('T')[0] : ''
-  //     const day = checkInDate ? checkInDate.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
-  //     const checkInTime =
-  //       checkInDate ?
-  //         `${String(checkInDate.getUTCHours()).padStart(2, '0')}:${String(checkInDate.getUTCMinutes()).padStart(2, '0')}`
-  //       : ''
-  //     const checkOutTime =
-  //       checkOutDate ?
-  //         `${String(checkOutDate.getUTCHours()).padStart(2, '0')}:${String(checkOutDate.getUTCMinutes()).padStart(2, '0')}`
-  //       : ''
-
-  //     let workedHrs = DEFAULT_VALUE
-  //     if (checkInDate && checkOutDate) {
-  //       const diffInMs = checkOutDate.getTime() - checkInDate.getTime()
-  //       const diffInHrs = Math.floor(diffInMs / (1000 * 60 * 60))
-  //       const diffInMins = Math.floor((diffInMs % (1000 * 60 * 60)) / (1000 * 60))
-  //       workedHrs = `${diffInHrs}:${String(diffInMins).padStart(2, '0')}`
-  //     }
-
-  //     return {
-  //       Date: date,
-  //       Day: day,
-  //       'Check In': checkInTime,
-  //       'Check Out': checkOutTime,
-  //       'Break Out': DEFAULT_VALUE,
-  //       'Break In': DEFAULT_VALUE,
-  //       'Total Break Time': DEFAULT_VALUE,
-  //       'Worked Hrs': workedHrs,
-  //       'Office Hrs': DEFAULT_VALUE,
-  //       Reason: DEFAULT_VALUE,
-  //       Remarks: DEFAULT_VALUE,
-  //     }
-  //   }) || []
-
   return (
     <div>
-      {adminRole && (
+      {userDataAcess && (
         <div className='px-4 py-8'>
           <div className='rounded-lg default:bg-white'>
-            <div className='flex justify-end'>
-              <Link to={`/users/create-user/?id=${userData?.id}`}>
-                <Button icon='pen' />
-              </Link>
-            </div>
+            {createUserAcess && (
+              <div className='flex justify-end'>
+                <Link to={`/users/create-user/?id=${userData?.id}`}>
+                  <Button icon='pen' />
+                </Link>
+              </div>
+            )}
+
             {/* Profile Header */}
             <div className='flex items-center gap-4 py-5'>
               <img

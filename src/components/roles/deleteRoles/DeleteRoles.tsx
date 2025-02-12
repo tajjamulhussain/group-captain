@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useRoles } from '@src/hooks/useRoles'
 import { Button } from '@src/components/ui/button'
 import { Select } from '@src/components/ui/select/Select'
@@ -8,6 +9,8 @@ export const DeleteRoles = () => {
   const [roleId, setRoleId] = useState<{ id: string | number }>({
     id: '',
   })
+
+  const navigate = useNavigate()
 
   useEffect(() => {
     fetchAllRoles(`roles`)
@@ -24,7 +27,8 @@ export const DeleteRoles = () => {
   const handleDeleteRole = async () => {
     await handleDeleteRoles(`roles/${roleId.id}`)
     await fetchAllRoles('roles')
-    setRoleId({ id: '' })
+    await setRoleId({ id: '' })
+    navigate('/roles')
   }
   return (
     <div>

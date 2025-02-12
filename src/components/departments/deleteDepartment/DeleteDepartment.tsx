@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useDepartments } from '@src/hooks/useDepartments'
 import { Button } from '@src/components/ui/button'
 import { Select } from '@src/components/ui/select/Select'
@@ -6,6 +7,8 @@ import { Select } from '@src/components/ui/select/Select'
 export const DeleteDepartment = () => {
   const { departments, handleDeleteDepartment, fetchAllDepartments } = useDepartments()
   const [departmentId, setDepartmentId] = useState<{ id: string | number }>({ id: '' })
+
+  const navigate = useNavigate()
 
   const handleDepartmentId = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const { value } = e.target
@@ -17,7 +20,8 @@ export const DeleteDepartment = () => {
 
   const handleDeleteDepartments = async () => {
     await handleDeleteDepartment(`departments/${departmentId.id}`)
-    fetchAllDepartments('departments')
+    await fetchAllDepartments('departments')
+    navigate('/departments')
   }
 
   return (
