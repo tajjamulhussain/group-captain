@@ -191,22 +191,25 @@ export default function UsersPage({ permissions }: PageProps) {
               : <ArrowDown01 size={18} />}
               Sorting
             </Button>
-            <div className='flex w-full max-w-[50%] items-center justify-center gap-2 px-2'>
-              <div>
-                <Input id='' value={searchText} type='text' name='searchText' onChange={(e) => setSearchText(e.target.value)} />
+            {user?.roles[0].name === 'admin' && (
+              <div className='flex w-full max-w-[50%] items-center justify-center gap-2 px-2'>
+                <div>
+                  <Input id='' value={searchText} type='text' name='searchText' onChange={(e) => setSearchText(e.target.value)} />
+                </div>
+                <div>
+                  <Select
+                    handleChange={(e) => setcategorySearch(e.target.value)}
+                    options={searchData}
+                    value={categorySearch}
+                    name='categorySearch'
+                  />
+                </div>
+                <Button size='sm' className='mt-1.5' onClick={handleClick}>
+                  <Search size={18} /> Search
+                </Button>
               </div>
-              <div>
-                <Select
-                  handleChange={(e) => setcategorySearch(e.target.value)}
-                  options={searchData}
-                  value={categorySearch}
-                  name='categorySearch'
-                />
-              </div>
-              <Button size='sm' className='mt-1.5' onClick={handleClick}>
-                <Search size={18} /> Search
-              </Button>
-            </div>
+            )}
+
             {createUserAcess && (
               <Button className='text-sm' shadow='sm' size='xs' onClick={() => navigate('create-user')}>
                 <Plus size={18} /> Create User
