@@ -8,7 +8,7 @@ export const Loader = () => {
   return (
     <div className='flex h-dvh w-dvw items-center justify-center'>
       {theme === 'light-theme' ?
-        <img src={spinner1} alt='Loading-spinner' />
+        <img src={spinner1} alt='Loading-spinner' className='h-10 w-10' />
       : theme === 'dark-theme' ?
         <img src={spinner} alt='Loading-spinner' />
       : ''}

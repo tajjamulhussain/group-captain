@@ -29,7 +29,7 @@ export interface user {
   joining_date: string | null
   name: string
   last_date: string | null
-  department: {
+  department?: {
     id: null | number
     name: string
   }

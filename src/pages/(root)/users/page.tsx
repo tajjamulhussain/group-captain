@@ -6,12 +6,12 @@ import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useDepartments } from '@src/hooks/useDepartments'
 import { searchData, tableHeadData } from '@src/pages/(root)/users/data'
+import { employeeDataType, managerDataType } from '@src/pages/(root)/users/types'
 import { Button } from '@src/components/ui/button/Button'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { hasPermission } from '@src/utils/validations/hasPermission'
-import { employeeDataType, managerDataType } from './types'
 
 export const meta = {
   roles: ['admin', 'hr', 'manager'],
@@ -191,24 +191,24 @@ export default function UsersPage({ permissions }: PageProps) {
               : <ArrowDown01 size={18} />}
               Sorting
             </Button>
-            {/* {user?.roles[0].name === 'admin' && ( */}
-            <div className='flex w-full max-w-[50%] items-center justify-center gap-2 px-2'>
-              <div>
-                <Input id='' value={searchText} type='text' name='searchText' onChange={(e) => setSearchText(e.target.value)} />
+            {user?.roles[0].name === 'admin' && (
+              <div className='flex w-full max-w-[50%] items-center justify-center gap-2 px-2'>
+                <div>
+                  <Input id='' value={searchText} type='text' name='searchText' onChange={(e) => setSearchText(e.target.value)} />
+                </div>
+                <div>
+                  <Select
+                    handleChange={(e) => setcategorySearch(e.target.value)}
+                    options={searchData}
+                    value={categorySearch}
+                    name='categorySearch'
+                  />
+                </div>
+                <Button size='sm' className='mt-1.5' onClick={handleClick}>
+                  <Search size={18} /> Search
+                </Button>
               </div>
-              <div>
-                <Select
-                  handleChange={(e) => setcategorySearch(e.target.value)}
-                  options={searchData}
-                  value={categorySearch}
-                  name='categorySearch'
-                />
-              </div>
-              <Button size='sm' className='mt-1.5' onClick={handleClick}>
-                <Search size={18} /> Search
-              </Button>
-            </div>
-            {/* )} */}
+            )}
 
             {createUserAcess && (
               <Button className='text-sm' shadow='sm' size='xs' onClick={() => navigate('create-user')}>

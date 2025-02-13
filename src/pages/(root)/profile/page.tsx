@@ -20,7 +20,7 @@ const page = () => {
     const year = date.getFullYear()
     return `${day} ${month} ${year}`
   }
-
+  console.log('user', user)
   return (
     <>
       {/*  */}
@@ -77,7 +77,7 @@ const page = () => {
               </li>
               <li className='col-span-6'>
                 <strong className='text-lg'>Department</strong>
-                <p> {user?.department || '-'} </p>
+                <p> {user?.department.name || '-'} </p>
               </li>
               <li className='col-span-6'>
                 <strong className='text-lg'>Joining Date</strong>
@@ -85,7 +85,7 @@ const page = () => {
               </li>
               {/* <li className='col-span-6'>
                 <strong className='text-lg'>Last Date</strong>
-                <p> {formatDate(authenticatedUser.lastDate) || '-'} </p>
+                <p> {formatDate(user?.lastDate) || '-'} </p>
               </li> */}
             </ul>
           </div>
