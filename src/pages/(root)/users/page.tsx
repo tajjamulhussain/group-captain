@@ -166,6 +166,8 @@ export default function UsersPage({ permissions }: PageProps) {
       }
     },
   )
+
+  console.log('departments>>>>', departments)
   const sortedEmployees = [...employeeUserFilteredData].sort((a, b) => {
     const idA = Number(a.employeeId)
     const idB = Number(b.employeeId)
