@@ -7,7 +7,7 @@ import { Input } from '@src/components/ui/input/Input'
 import MultiSelect from '@src/components/ui/multiSelect/MultiSelect'
 
 const page = () => {
-  const { handleUpdateTeam, team, fetchAllTeam, fetchTeam } = useTeam()
+  const { handleUpdateTeam, team, fetchAllTeam, fetchTeam, teamMembers } = useTeam()
   const { fetchAllRecord, allUsers } = useCheckin()
   const [teamId, setTeamId] = useState<{ id: string | number }>({ id: '' })
   const [teamState, setTeamState] = useState({
@@ -28,6 +28,15 @@ const page = () => {
       fetchTeam(`teams/${teamId.id}`)
     }
   }, [teamId.id])
+  useEffect(() => {
+    if (teamId.id && teamMembers) {
+      setTeamState({
+        name: teamMembers.name || '',
+        description: teamMembers.description || '',
+        users: teamMembers.users?.map((user) => user.id) || [],
+      })
+    }
+  }, [teamId.id, teamMembers])
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target
@@ -59,9 +68,12 @@ const page = () => {
     await navigate('/teams')
   }
 
+  console.log('isssdddd', teamId)
+  console.log('single teaam', teamState)
+
   return (
     <form className='grid grid-cols-12 gap-3' onSubmit={handleSubmit}>
-      <div className='col-span-12 text-center font-primary font-semibold'>Create Team</div>
+      <div className='col-span-12 text-center font-primary font-semibold'>Update Team</div>
       <div className='col-span-12 sm:col-span-12'>
         <div className='space-y-1.5'>
           <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>

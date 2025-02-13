@@ -6,12 +6,15 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 export const UserTable = () => {
   const { history, fetchHistory } = useCheckin()
   const { user } = useAuth()
+
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
   const idd = id ? id : user?.id
+
   useEffect(() => {
     fetchHistory(`attendence/history/${idd}`)
   }, [id])
+
   const tableHeadData = {
     Date: '',
     Day: '',
@@ -20,7 +23,8 @@ export const UserTable = () => {
     'Break Out': '',
     'Break In': '',
     'Total Break Time': '',
-    'Worked Hrs': '',
+    'Worked Hrs': 0,
+    'Worked Mins': 0,
     'Office Hrs': '',
     Reason: '',
     Remarks: '',
@@ -45,11 +49,13 @@ export const UserTable = () => {
         : ''
 
       let workedHrs = DEFAULT_VALUE
+      let workedMins = DEFAULT_VALUE
       if (checkInDate && checkOutDate) {
         const diffInMs = checkOutDate.getTime() - checkInDate.getTime()
         const diffInHrs = Math.floor(diffInMs / (1000 * 60 * 60))
         const diffInMins = Math.floor((diffInMs % (1000 * 60 * 60)) / (1000 * 60))
-        workedHrs = `${diffInHrs}:${String(diffInMins).padStart(2, '0')}`
+        workedHrs = diffInHrs.toString() // Convert to string
+        workedMins = diffInMins.toString() // Convert to string
       }
 
       return {
@@ -61,11 +67,13 @@ export const UserTable = () => {
         'Break In': DEFAULT_VALUE,
         'Total Break Time': DEFAULT_VALUE,
         'Worked Hrs': workedHrs,
-        'Office Hrs': DEFAULT_VALUE,
+        'Worked Mins': workedMins,
+        'Office Hrs': 9,
         Reason: DEFAULT_VALUE,
         Remarks: DEFAULT_VALUE,
       }
     }) || []
+
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>

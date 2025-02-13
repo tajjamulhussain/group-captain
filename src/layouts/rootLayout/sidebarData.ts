@@ -11,4 +11,4 @@ export const admin: string[] = [
 ]
 export const teamLead: string[] = ['Dashboard', 'teamUsers', 'profile', 'leaves', 'leavesApproval']
 export const hr: string[] = ['Dashboard', 'users', 'Profile', 'leaves']
-// export const teamLead: string[] = ['Dashboard', 'Profile', 'leaves']
+export const manger: string[] = ['Dashboard', 'users', 'Profile', 'leaves']

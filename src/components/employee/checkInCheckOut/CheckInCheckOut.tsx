@@ -4,7 +4,7 @@ import { Button } from '@src/components/ui/button'
 
 export const CheckInCheckOut = () => {
   const { user, handleAuthentication } = useAuth()
-  const { handleAddRecord } = useCheckin()
+  const { handleAddRecord, fetchHistory } = useCheckin()
 
   function formatTimeFromTimestamp(timestamp: any) {
     const date = new Date(timestamp)
@@ -16,11 +16,13 @@ export const CheckInCheckOut = () => {
 
   const handleCheckin = async () => {
     await handleAddRecord(`/attendence/check-in/${user?.id}`)
+    fetchHistory(`attendence/history/${user?.id}`)
     handleAuthentication()
   }
 
   const handleCheckout = async () => {
     await handleAddRecord(`/attendence/check-out/${user?.id}`)
+    fetchHistory(`attendence/history/${user?.id}`)
     handleAuthentication()
   }
   return (

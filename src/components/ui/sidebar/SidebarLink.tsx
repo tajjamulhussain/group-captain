@@ -23,7 +23,7 @@ export const SidebarLink = ({
   const { user } = useAuth()
   const { open } = useSidebar()
   const { leaveHistory } = useLeave()
-  const role = user?.roles[0].name === 'admin' || user?.roles[0].name === 'team'
+  const role = user?.roles[0].name === 'admin' || user?.designation === 'Team Lead'
 
   const leavesNo = leaveHistory?.filter((leave) => leave.status === 'pending')
   console.log('leave history', leavesNo.length)

@@ -3,7 +3,7 @@ import { LayoutGroup, motion as M } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { type MainRoutes, generateRoutes } from '@src/layouts/rootLayout/generateRoutes'
-import { admin, employee, hr, teamLead } from '@src/layouts/rootLayout/sidebarData'
+import { admin, employee, hr, manger, teamLead } from '@src/layouts/rootLayout/sidebarData'
 import { Logo, LogoIcon } from '@src/components/logo/logo'
 import { Navbar } from '@src/components/ui/navbar'
 import { Sidebar, SidebarBody, SidebarLink } from '@src/components/ui/sidebar'
@@ -19,6 +19,7 @@ export function RootLayout() {
     : user?.roles.find((rol) => rol.name === 'employee') ? employee
     : user?.roles.find((rol) => rol.name === 'team') ? teamLead
     : user?.roles.find((rol) => rol.name === 'hr') ? hr
+    : user?.roles.find((rol) => rol.name === 'manager') ? manger
     : employee
 
   const sidebarData: MainRoutes[] = generateRoutes(role)

@@ -29,13 +29,14 @@ interface userType {
 }
 export interface teamMembersType {
   id: number
-  decription: string
+  description: string
   name: string
   users: userType[]
 }
 export interface teamContextType {
   team: teamType[]
-  teamMembers: teamMembersType[]
+  teamMembers: teamMembersType | null
+  // | teamMembersType[]
   createTeamApi: (endpoint: string, data: any) => void
   fetchTeam: (endpoint: string) => void
   handleUpdateTeam: (endpoint: string, data?: any) => void

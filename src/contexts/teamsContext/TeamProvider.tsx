@@ -6,7 +6,7 @@ import { TeamContext } from './TeamContext'
 
 export const TeamProvider = ({ children }: teamProviderProps) => {
   const [team, setTeamLeads] = useState<teamType[]>([])
-  const [teamMembers, setTeamLeadMembers] = useState<teamMembersType[]>([])
+  const [teamMembers, setTeamLeadMembers] = useState<teamMembersType | null>(null)
 
   const fetchAllTeam = async (endpoint: string) => {
     try {

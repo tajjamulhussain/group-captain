@@ -6,7 +6,7 @@ import { Button } from '@src/components/ui/button'
 import { hasPermission } from '@src/utils/validations/hasPermission'
 
 export const meta = {
-  roles: ['admin'],
+  roles: ['admin', 'manger'],
 }
 
 export default function page({ permissions }: PageProps) {

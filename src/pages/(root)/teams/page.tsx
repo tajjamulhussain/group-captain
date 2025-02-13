@@ -24,7 +24,7 @@ const Teams = ({ permissions }: PageProps) => {
           )}
           {createTeamAccess && (
             <Button className='text-sm' onClick={() => navigate('update')} shadow='sm' size='xs'>
-              update Team
+              Update Team
             </Button>
           )}
           {createTeamAccess && (

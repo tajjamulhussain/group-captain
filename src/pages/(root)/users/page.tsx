@@ -4,15 +4,17 @@ import { useNavigate } from 'react-router-dom'
 import { departmentIdData } from '@src/constants/data'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
+import { useDepartments } from '@src/hooks/useDepartments'
 import { searchData, tableHeadData } from '@src/pages/(root)/users/data'
 import { Button } from '@src/components/ui/button/Button'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { hasPermission } from '@src/utils/validations/hasPermission'
+import { employeeDataType, managerDataType } from './types'
 
 export const meta = {
-  roles: ['admin', 'hr'],
+  roles: ['admin', 'hr', 'manager'],
 }
 
 export default function UsersPage({ permissions }: PageProps) {
@@ -22,7 +24,8 @@ export default function UsersPage({ permissions }: PageProps) {
   const [searchText, setSearchText] = useState<string>('')
 
   const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
-  const { handleAuthentication } = useAuth()
+  const { fetchAllDepartments, departments } = useDepartments()
+  const { handleAuthentication, user } = useAuth()
   const navigate = useNavigate()
 
   const departmentSearch = departmentIdData.find((dept) => dept.name.toLowerCase() === searchText.toLowerCase())?.id || searchText
@@ -30,32 +33,93 @@ export default function UsersPage({ permissions }: PageProps) {
   const url = categorySearch && searchText ? `/search?${categorySearch}=${search}` : ''
 
   const viewUserAccess = hasPermission(permissions, 'view:user')
+  //
+  const viewDepartmentAccess = hasPermission(permissions, 'view:department')
+  const createUserAcess = hasPermission(permissions, 'create:user')
 
+  // useEffect(() => {
+  //   if (searchText === '') {
+  //     fetchAllRecord('/users')
+  //   }
+  // }, [searchText])
   useEffect(() => {
-    if (searchText === '') {
+    if (searchText === '' && (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr')) {
       fetchAllRecord('/users')
+    } else if (searchText === '' && user?.roles[0].name === 'manager') {
+      fetchAllDepartments('/departments')
     }
   }, [searchText])
+  //
 
   const handleClick = () => {
-    fetchAllRecord(`/users${url}`)
+    if (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' || user?.roles[0].name === 'manger') {
+      fetchAllRecord(`/users${url}`)
+    }
   }
 
+  // useEffect(() => {
+  //   fetchAllRecord(`/users`)
+  // }, [isChecked])
   useEffect(() => {
-    fetchAllRecord(`/users`)
+    if (searchText === '' && (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr')) {
+      fetchAllRecord(`/users`)
+    } else if (searchText === '' && (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr')) {
+      fetchAllDepartments('/departments')
+    }
   }, [isChecked])
-
+  //
+  console.log('departments', departments)
   const handleCheckboxChange = async (userId: any, value: any) => {
-    await setIsChecked(value)
-    await handleUpdateRecord(`/users/${userId}`, { isCheckInEnabled: value })
-    await fetchAllRecord(`/users${url}`)
-    await handleAuthentication()
+    if (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') {
+      await setIsChecked(value)
+      await handleUpdateRecord(`/users/${userId}`, { isCheckInEnabled: value })
+      await fetchAllRecord(`/users${url}`)
+      await handleAuthentication()
+    }
   }
 
   const employeesUser = allUsers?.filter((user) => Array.isArray(user.roles) && !user.roles.some((role) => role.name == 'admin'))
   const rolee = url ? allUsers : employeesUser
-  console.log('employee user>>>', employeesUser)
-  const employeeUserFilteredData = rolee.map(
+
+  const departmentUsers: managerDataType[] = departments.flatMap((dept: any) =>
+    dept.employees.map(
+      ({
+        id,
+        employee_id,
+        first_name,
+        last_name,
+        email,
+        designation,
+        department,
+        is_check_in_enabled,
+        cnic_number,
+        phone,
+        joining_date,
+        last_date,
+        employee_status,
+      }: any) => ({
+        id,
+        employee_id,
+        first_name,
+        last_name,
+        email,
+        designation,
+        department,
+        is_check_in_enabled,
+        cnic_number,
+        phone,
+        joining_date,
+        last_date,
+        employee_status,
+      }),
+    ),
+  )
+
+  const manager =
+    user?.roles[0].name === 'manager' ? departmentUsers
+    : user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' ? rolee
+    : []
+  const employeeUserFilteredData: employeeDataType[] = manager.map(
     ({
       id,
       employee_id,
@@ -70,7 +134,7 @@ export default function UsersPage({ permissions }: PageProps) {
       joining_date,
       last_date,
       employee_status,
-    }) => {
+    }): any => {
       const formatDate = (dateString: string) => {
         const date = new Date(dateString)
         const day = date.getDate()
@@ -87,7 +151,7 @@ export default function UsersPage({ permissions }: PageProps) {
         phone,
         email,
         designation,
-        department: department.name,
+        department: department?.name,
         cnicNumber: cnic_number,
         joiningDate: joining_date ? formatDate(joining_date) : null,
         lastDate:
@@ -99,12 +163,14 @@ export default function UsersPage({ permissions }: PageProps) {
       }
     },
   )
-
   const sortedEmployees = [...employeeUserFilteredData].sort((a, b) => {
+    const idA = Number(a.employeeId)
+    const idB = Number(b.employeeId)
+
     if (sortOrder === 'asc') {
-      return a.employeeId - b.employeeId
+      return idA - idB
     }
-    return b.employeeId - a.employeeId
+    return idB - idA
   })
 
   const toggleSortOrder = () => {
@@ -113,7 +179,7 @@ export default function UsersPage({ permissions }: PageProps) {
 
   return (
     <div>
-      {viewUserAccess && (
+      {(viewUserAccess || viewDepartmentAccess) && (
         <div className='space-y-3'>
           <div className='flex flex-row justify-between'>
             <Button className='text-sm' shadow='sm' size='xs' onClick={toggleSortOrder}>
@@ -138,10 +204,11 @@ export default function UsersPage({ permissions }: PageProps) {
                 <Search size={18} /> Search
               </Button>
             </div>
-
-            <Button className='text-sm' shadow='sm' size='xs' onClick={() => navigate('create-user')}>
-              <Plus size={18} /> Create User
-            </Button>
+            {createUserAcess && (
+              <Button className='text-sm' shadow='sm' size='xs' onClick={() => navigate('create-user')}>
+                <Plus size={18} /> Create User
+              </Button>
+            )}
           </div>
           <Table>
             <TableHead data={tableHeadData} />

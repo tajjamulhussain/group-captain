@@ -3,7 +3,7 @@ import { teamContextType } from '@src/contexts/teamsContext/teamContextType'
 
 export const TeamContext = createContext<teamContextType>({
   team: [],
-  teamMembers: [],
+  teamMembers: null,
   fetchTeam: async () => {},
   fetchAllTeam: async () => {},
   createTeamApi: async () => {},

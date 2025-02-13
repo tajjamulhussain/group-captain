@@ -14,7 +14,9 @@ const UserData = () => {
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
 
-  const userDataAcess = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'hr' || rol.name === 'team')
+  const userDataAcess = user?.roles.find(
+    (rol) => rol.name === 'admin' || rol.name === 'hr' || rol.name === 'team' || rol.name === 'manager',
+  )
   const createUserAcess = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'hr')
 
   useEffect(() => {

@@ -31,7 +31,7 @@ export const TeamTable = () => {
       users: users.length,
     }
   })
-
+  console.log('teams data', teamsData)
   return (
     <>
       <Table>

@@ -12,6 +12,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange, teamStateU
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const selected = Array.from(event.target.selectedOptions, (option) => Number(option.value))
     onChange(selected)
+    console.log('e', event.target.selectedOptions)
   }
 
   return (
