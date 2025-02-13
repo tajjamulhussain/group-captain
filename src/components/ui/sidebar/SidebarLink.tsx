@@ -26,7 +26,7 @@ export const SidebarLink = ({
   const role = user?.roles[0].name === 'admin' || user?.designation === 'Team Lead'
 
   const leavesNo = leaveHistory?.filter((leave) => leave.status === 'pending')
-  console.log('leave history', leavesNo.length)
+
   return (
     <Button
       size='xs'

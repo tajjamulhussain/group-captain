@@ -24,6 +24,7 @@ export default function UsersPage({ permissions }: PageProps) {
   const [searchText, setSearchText] = useState<string>('')
 
   const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
+
   const { fetchAllDepartments, departments } = useDepartments()
   const { handleAuthentication, user } = useAuth()
   const navigate = useNavigate()
@@ -52,8 +53,10 @@ export default function UsersPage({ permissions }: PageProps) {
   //
 
   const handleClick = () => {
-    if (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' || user?.roles[0].name === 'manger') {
+    if (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') {
       fetchAllRecord(`/users${url}`)
+    } else if (user?.roles[0].name === 'manager') {
+      fetchAllDepartments(`/users${url}`)
     }
   }
 
@@ -68,7 +71,7 @@ export default function UsersPage({ permissions }: PageProps) {
     }
   }, [isChecked])
   //
-  console.log('departments', departments)
+
   const handleCheckboxChange = async (userId: any, value: any) => {
     if (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') {
       await setIsChecked(value)
@@ -151,7 +154,7 @@ export default function UsersPage({ permissions }: PageProps) {
         phone,
         email,
         designation,
-        department: department?.name,
+        department: department?.name || department?.[0]?.name || '',
         cnicNumber: cnic_number,
         joiningDate: joining_date ? formatDate(joining_date) : null,
         lastDate:

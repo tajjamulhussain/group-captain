@@ -23,6 +23,7 @@ const page = ({ permissions }: PageProps) => {
   const { fetchAllRoles, roles } = useRoles()
   const { designations, fetchAllDesignation } = useDesignation()
   const { fetchAllDepartments, departments } = useDepartments()
+
   const createUsers = hasPermission(permissions, 'create:user')
   const updateUsers = hasPermission(permissions, 'update:user')
 
@@ -54,11 +55,11 @@ const page = ({ permissions }: PageProps) => {
         email: userData.email,
         password: userData.password,
         phone: userData.phone ?? '',
-        designation: designations.find((desig) => desig.name === userData.designation)?.id || '',
+        designation: designations.find((desig) => desig?.name === userData.designation)?.id || '',
         cnicNumber: userData.cnic_number ?? '',
         profilePic: userData.profile_pic,
-        department: [userData.department?.id],
-        roleId: [userData.roles[0]?.id],
+        department: [userData?.department?.id],
+        roleId: [userData?.roles[0]?.id],
         employeeStatus: userData.employee_status,
         joiningDate: userData.joining_date,
         lastDate: userData.last_date,
@@ -86,7 +87,7 @@ const page = ({ permissions }: PageProps) => {
         [name]: deptt,
       }))
     } else if (name === 'designation') {
-      const desig = designations.find((desig) => desig.name === value)
+      const desig = designations.find((desig) => desig?.name === value)
       const desigg = desig ? desig?.id : ''
       setFormData((prevFormData) => ({
         ...prevFormData,
@@ -128,7 +129,7 @@ const page = ({ permissions }: PageProps) => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
-
+  console.log('form data', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {(createUsers || updateUsers) && (

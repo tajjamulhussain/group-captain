@@ -4,7 +4,7 @@ import { useTheme } from '@src/hooks'
 
 export const Loader = () => {
   const { theme } = useTheme()
-  console.log('theme', theme)
+
   return (
     <div className='flex h-dvh w-dvw items-center justify-center'>
       {theme === 'light-theme' ?

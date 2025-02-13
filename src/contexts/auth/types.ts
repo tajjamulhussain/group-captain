@@ -52,6 +52,7 @@ export interface User {
   departmentId: number | null
   joiningDate: string | null
   cnicNumber: string | null
+  department?: string | null
 }
 
 export interface AuthContextType {

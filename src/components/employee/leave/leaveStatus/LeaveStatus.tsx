@@ -9,6 +9,7 @@ export const LeaveStatus = () => {
   }, [])
   console.log('my leaves', myLeaves)
   const tableHeadData: any = {
+    id: '',
     'Leave Type': '',
     'Start Date': '',
     'End Date': '',

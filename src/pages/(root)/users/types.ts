@@ -20,7 +20,7 @@ export type managerDataType = {
   last_name: string
   email: string
   designation: string
-  department?: { name: string }
+  department?: any
   is_check_in_enabled: boolean
   cnic_number: string
   phone: string

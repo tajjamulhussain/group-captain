@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { departmentIdData } from '@src/constants/data'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import dp from '@src/assets/images/dpp.webp'
@@ -22,7 +21,6 @@ const page = () => {
     return `${day} ${month} ${year}`
   }
 
-  const departmentName = departmentIdData.find((department) => department.id === user?.departmentId)?.name || '-'
   return (
     <>
       {/*  */}
@@ -79,7 +77,7 @@ const page = () => {
               </li>
               <li className='col-span-6'>
                 <strong className='text-lg'>Department</strong>
-                <p> {departmentName || '-'} </p>
+                <p> {user?.department || '-'} </p>
               </li>
               <li className='col-span-6'>
                 <strong className='text-lg'>Joining Date</strong>

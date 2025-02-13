@@ -25,7 +25,7 @@ export const CreateTeam = () => {
   const handleSelectionChange = (selectedValues: number[]) => {
     setTeamState((prevState) => ({
       ...prevState,
-      users: [...new Set([...prevState.users, ...selectedValues])],
+      users: selectedValues,
     }))
   }
 
@@ -34,7 +34,7 @@ export const CreateTeam = () => {
     await createTeamApi('teams', teamState)
     setTeamState({ description: '', name: '', users: [] })
   }
-  console.log('teamstate', teamState)
+
   return (
     <form className='grid grid-cols-12 gap-3' onSubmit={handleSubmit}>
       <div className='col-span-12 text-center font-primary font-semibold'>Create Team</div>
