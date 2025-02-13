@@ -13,11 +13,11 @@ export const Profile: React.FC<ProfileProps> = () => {
 
   // const navigate = useNavigate()
 
-  // const handleOnClick = () => {
-  //   if (user?.roles[0].name !== 'employee') {
-  //     // navigate('/profile')
-  //   }
-  // }
+  const handleOnClick = () => {
+    // if (user?.roles[0].name !== 'employee') {
+    //   // navigate('/profile')
+    // }
+  }
   const ref = useRef<HTMLDivElement>(null)
   // useOutsideClick(ref, () => setOpen(false))
 
@@ -26,9 +26,9 @@ export const Profile: React.FC<ProfileProps> = () => {
       <ProfileHead name={`${user?.firstName}`} open={open} setOpen={setOpen} />
 
       <ProfileBody email={`${user?.email}`} open={open}>
-        {/* <ProfileButton icon='user' as='button' onClick={handleOnClick}>
+        <ProfileButton icon='user' as='button' onClick={handleOnClick}>
           My Profile
-        </ProfileButton> */}
+        </ProfileButton>
         <Divider />
         <ProfileButton icon='log-out' onClick={handleLogout}>
           Sign Out
