@@ -6,7 +6,7 @@ export type employeeDataType = {
   phone: string
   email: string
   designation: string
-  department?: string
+  department?: any
   cnicNumber: string
   joiningDate: string | null
   lastDate: string | null
