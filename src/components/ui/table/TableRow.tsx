@@ -7,9 +7,16 @@ interface TableRowProps {
   searchQuery: string
   handleCheckboxChange?: (id: number, event: boolean) => void
   handleLeavesData?: () => void
+  idColumn?: Boolean
 }
 
-export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleCheckboxChange, handleLeavesData }) => {
+export const TableRow: React.FC<TableRowProps> = ({
+  data,
+  searchQuery,
+  handleCheckboxChange,
+  handleLeavesData,
+  idColumn = true,
+}) => {
   const { handleUpdateRecord } = useCheckin()
 
   const highlightText = (text: any) => {
@@ -49,22 +56,27 @@ export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleChe
       {data?.map((item: any, idx: any) => (
         <tr
           key={'table-row' + idx}
-          className='group/tr bg-bg-variant text-forground hover:bg-background-accent-400 border-b border-divider'
+          className='group/tr bg-bg-variant text-forground hover:bg-background-accent-400 border-b border-divider capitalize'
         >
           {Object.entries(item)?.map(([key, value], i) => {
-            if (i === 0) return null
+            if (i === 0 && idColumn !== idColumn) return null
 
             return (
               <td
                 key={'table-data' + key + i}
-                className={`whitespace-nowrap px-3 py-4 ${key === 'employeeId' ? '' : ''} ${
+                className={`whitespace-nowrap px-3 py-4 ${key === 'email' ? 'lowercase' : ''} ${
                   i !== Object.keys(item).length - 1 ?
                     'cs-transition border-divider-200 hover:border-forground-100 group-hover/tr:border-forground-100 border-r-2 border-double'
                   : ''
                 }`}
               >
-                {key !== 'isCheckInEnabled' && key !== 'employeeId' && key !== 'statusButton' && (highlightText(value) ?? '-')}
-                {key === 'employeeId' && <Link to={`create-user/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
+                {key !== 'isCheckInEnabled' &&
+                  key !== 'employeeId' &&
+                  key !== 'status_button' &&
+                  key !== 'first_name' &&
+                  (highlightText(value) ?? '-')}
+                {key === 'employeeId' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
+                {key === 'first_name' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'isCheckInEnabled' && (
                   <div>
                     <label htmlFor={`checkbox-${item?.id}`} className='flex cursor-pointer'>
@@ -72,7 +84,8 @@ export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleChe
                         type='checkbox'
                         value=''
                         id={`checkbox-${item?.id}`}
-                        defaultChecked={item.isCheckInEnabled}
+                        // defaultChecked={item.isCheckInEnabled}
+                        checked={item.isCheckInEnabled}
                         className='peer sr-only'
                         onChange={(e) => handleCheckboxChange?.(item.id, e.target.checked)}
                       />
@@ -81,7 +94,7 @@ export const TableRow: React.FC<TableRowProps> = ({ data, searchQuery, handleChe
                     </label>
                   </div>
                 )}
-                {key === 'statusButton' && (
+                {key === 'status_button' && (
                   <div className='space-x-1'>
                     <Button className='font-primary' onClick={() => handleStatusApprove(item?.id, 'approve')} size='xs'>
                       Accept

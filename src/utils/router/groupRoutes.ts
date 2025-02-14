@@ -6,6 +6,8 @@ export const groupRoutes = (pages: Pages): Route[] => {
   Object.keys(pages).forEach((key) => {
     const path = normalizePath(key)
     const segments = path.split('/')
+    const meta = pages[key]?.meta || {}
+    const roles = meta.roles || []
     let currentPath = ''
 
     segments.forEach((segment) => {
@@ -19,6 +21,7 @@ export const groupRoutes = (pages: Pages): Route[] => {
         path: currentPath,
         element: pages[key].default,
         layout: segments[1],
+        roles: roles,
       })
     }
   })

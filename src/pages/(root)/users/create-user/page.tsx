@@ -3,25 +3,44 @@ import { User } from 'lucide-react'
 import 'react-datepicker/dist/react-datepicker.css'
 import { useNavigate } from 'react-router-dom'
 import { initialFormData } from '@src/contexts/checkinContext/initialData'
-import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { departmentIdData, designationData, roleData, statusData } from '@src/pages/(root)/users/data'
+import { useDepartments } from '@src/hooks/useDepartments'
+import { useDesignation } from '@src/hooks/useDesignation'
+import { useRoles } from '@src/hooks/useRoles'
+import { statusData } from '@src/pages/(root)/users/data'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
+import { hasPermission } from '@src/utils/validations/hasPermission'
 
-const page = () => {
-  const { authenticatedUser } = useAuth()
+export const meta = {
+  roles: ['admin', 'hr'],
+}
+
+const page = ({ permissions }: PageProps) => {
   const { fetchSingleRecord, handleUpdateRecord, handleDeleteRecord, createUser, formData, setFormData, userData } = useCheckin()
+  const { fetchAllRoles, roles } = useRoles()
+  const { designations, fetchAllDesignation } = useDesignation()
+  const { fetchAllDepartments, departments } = useDepartments()
+
+  const createUsers = hasPermission(permissions, 'create:user')
+  const updateUsers = hasPermission(permissions, 'update:user')
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
   const navigate = useNavigate()
 
   useEffect(() => {
+    fetchAllRoles('roles')
+    fetchAllDesignation('designations')
+    fetchAllDepartments('departments')
+  }, [])
+
+  useEffect(() => {
     if (id !== null) {
       fetchSingleRecord(`users/${id}`)
+      fetch
     } else if (id === null) {
       setFormData(initialFormData)
     }
@@ -31,29 +50,54 @@ const page = () => {
     if (userData && id !== null) {
       setFormData((prevFormData) => ({
         ...prevFormData,
-        firstName: userData.firstName,
-        lastName: userData.lastName,
-        role: userData.role,
+        firstName: userData.first_name,
+        lastName: userData.last_name,
         email: userData.email,
         password: userData.password,
         phone: userData.phone ?? '',
-        designation: userData.designation,
-        cnicNumber: userData.cnicNumber ?? '',
-        profilePic: userData.profilePic,
-        departmentId: userData.departmentId,
-        employeeStatus: userData.employeeStatus,
-        joiningDate: userData.joiningDate,
-        lastDate: userData.lastDate,
+        designation: designations.find((desig) => desig?.name === userData.designation)?.id || '',
+        cnicNumber: userData.cnic_number ?? '',
+        profilePic: userData.profile_pic,
+        department: [userData?.department?.id],
+        roleId: [userData?.roles[0]?.id],
+        employeeStatus: userData.employee_status,
+        joiningDate: userData.joining_date,
+        lastDate: userData.last_date,
       }))
     } else if (id === null) {
       setFormData(initialFormData)
     }
   }, [userData, id])
 
-  const handleChange = (e: any) => {
-    if (e?.target) {
-      const { name, value } = e.target
-      setFormData({ ...formData, [name]: value })
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target
+
+    if (name === 'roleId') {
+      const role = roles?.find((role) => role?.name === value)
+      const roleId = role ? [role?.id] : []
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        [name]: roleId,
+      }))
+    } else if (name === 'department') {
+      const dept = departments?.find((dept: any) => dept?.name === value)
+      const deptt = dept ? [dept?.id] : []
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        [name]: deptt,
+      }))
+    } else if (name === 'designation') {
+      const desig = designations.find((desig) => desig?.name === value)
+      const desigg = desig ? desig?.id : ''
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        [name]: desigg,
+      }))
+    } else {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        [name]: value,
+      }))
     }
   }
 
@@ -65,26 +109,30 @@ const page = () => {
     setFormData({ ...formData, lastDate: e.toString() })
   }
 
-  const handleSubmit = (e: any) => {
+  const handleSubmit = async (e: any) => {
+    e.preventDefault()
     if (!formData.profilePic?.trim()) {
       setFormData({ ...formData, profilePic: formData?.profilePic })
     }
     const updatedFormData = {
       ...formData,
-      is_check_in_enabled: true,
+      // isCheckInEnabled: true,
     }
-    id === null ? createUser('auth/admin/register', updatedFormData) : handleUpdateRecord(`users/${id}`, updatedFormData),
-      e.preventDefault()
-  }
 
+    if (id === null) {
+      await createUser('auth/admin/register', updatedFormData)
+    } else {
+      await handleUpdateRecord(`users/${id}`, updatedFormData)
+    }
+  }
   const handleDeleteUser = async () => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
-  console.log('formdata>>>>>', formData)
+  console.log('form data', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
-      {authenticatedUser.role === 'admin' && (
+      {(createUsers || updateUsers) && (
         <>
           <div className='space-y-7'>
             <div className='flex items-center justify-center gap-2'>
@@ -104,7 +152,6 @@ const page = () => {
                   onChange={handleChange}
                 />
               </div>
-
               <div className='col-span-12 sm:col-span-6'>
                 <Input
                   id='lastName'
@@ -117,7 +164,6 @@ const page = () => {
                   onChange={handleChange}
                 />
               </div>
-
               <div className='col-span-12 sm:col-span-6'>
                 <Input
                   id='email'
@@ -130,7 +176,6 @@ const page = () => {
                   onChange={handleChange}
                 />
               </div>
-
               <div className={`col-span-12 ${id === null ? '' : 'hidden'} sm:col-span-6`}>
                 <Input
                   id='password'
@@ -144,7 +189,6 @@ const page = () => {
                   onChange={handleChange}
                 />
               </div>
-
               <div className='col-span-12 sm:col-span-6'>
                 <Input
                   id='phone'
@@ -156,7 +200,6 @@ const page = () => {
                   onChange={handleChange}
                 />
               </div>
-
               <div className='col-span-12 sm:col-span-6'>
                 <Input
                   id='cnicNumber'
@@ -170,38 +213,61 @@ const page = () => {
                 />
               </div>
 
-              <Select
-                label='Designation'
-                name='designation'
-                value={formData?.designation}
-                options={designationData}
-                handleChange={handleChange}
-                required={true}
-              />
+              <div className='col-span-12 space-y-1.5 sm:col-span-6'>
+                <Select
+                  label='Designation'
+                  name='designation'
+                  // value={formData.designation}
+                  value={
+                    designations?.find((desig: any) => desig?.id === formData.designation)?.name ||
+                    (userData && id !== null && userData?.designation) ||
+                    ''
+                  }
+                  options={designations}
+                  handleChange={handleChange}
+                  required={true}
+                  selectText='Select Designation'
+                />
+              </div>
+              <div className='col-span-12 space-y-1.5 sm:col-span-6'>
+                <Select
+                  label='Role'
+                  name='roleId'
+                  value={
+                    roles?.find((role) => role?.id === formData.roleId[0])?.name ||
+                    (userData && id !== null && userData?.roles[0]?.name) ||
+                    ''
+                  }
+                  options={roles}
+                  handleChange={handleChange}
+                  required={true}
+                  selectText='Select Role'
+                />
+              </div>
+              <div className='col-span-12 space-y-1.5 sm:col-span-6'>
+                <Select
+                  label='Department'
+                  name='department'
+                  value={
+                    departments?.find((dept: any) => dept?.id === formData.department[0])?.name ||
+                    (userData && id !== null && userData?.department?.name) ||
+                    ''
+                  }
+                  options={departments}
+                  handleChange={handleChange}
+                  selectText='Select Department'
+                />
+              </div>
 
-              <Select
-                label='Role'
-                name='role'
-                value={formData?.role}
-                options={roleData}
-                handleChange={handleChange}
-                required={true}
-              />
-
-              <Select
-                label='Department'
-                name='departmentId'
-                value={formData?.departmentId}
-                options={departmentIdData}
-                handleChange={handleChange}
-              />
-              <Select
-                label='Status'
-                name='employeeStatus'
-                value={formData?.employeeStatus}
-                options={statusData}
-                handleChange={handleChange}
-              />
+              <div className='col-span-12 sm:col-span-6'>
+                <Select
+                  label='Status'
+                  name='employeeStatus'
+                  value={formData?.employeeStatus}
+                  options={statusData}
+                  handleChange={handleChange}
+                />
+              </div>
               <div className='col-span-12 sm:col-span-6'>
                 <DatePick
                   handleChange={handleJoinDate}
@@ -220,6 +286,7 @@ const page = () => {
                   name='lastDate'
                 />
               </div>
+
               <div className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}></div>
               <Button
                 onClick={handleDeleteUser}

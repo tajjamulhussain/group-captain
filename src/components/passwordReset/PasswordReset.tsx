@@ -9,7 +9,7 @@ import { Input } from '@src/components/ui/input/Input'
 import { ACCESS_TOKEN, storage } from '@src/utils/storage'
 
 export const PasswordReset = () => {
-  const { authenticatedUser } = useAuth()
+  const { user } = useAuth()
   const [confirmPassword, setConfirmPassword] = useState('')
   const [password, setPassword] = useState('')
 
@@ -76,15 +76,15 @@ export const PasswordReset = () => {
               />
             </div>
             <div className='flex items-center justify-center gap-3'>
-              {authenticatedUser.status === true ? null : (
+              {user?.status === true ? null : (
                 <Button
                   className='flex-1 font-sans'
                   shadow='sm'
                   onClick={() => {
-                    authenticatedUser.status ? navigate('/') : navigate('/login')
+                    user?.status ? navigate('/') : navigate('/login')
                   }}
                 >
-                  {authenticatedUser.status ? 'Home' : 'Login'}
+                  {user?.status ? 'Home' : 'Login'}
                 </Button>
               )}
               <Button shadow='sm' type='submit' className='flex-1 font-sans'>

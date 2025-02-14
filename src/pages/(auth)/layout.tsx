@@ -6,16 +6,16 @@ import { PageTransition } from '@src/components/animations'
 import { ACCESS_TOKEN, storage } from '@src/utils/storage'
 
 export default function Layout() {
-  const { authenticatedUser, handleAuthentication } = useAuth()
+  const { user, handleAuthentication } = useAuth()
   const navigate = useNavigate()
   useEffect(() => {
     handleAuthentication()
   }, [storage.get(ACCESS_TOKEN)])
 
-  if (authenticatedUser.status) {
+  if (user) {
     navigate('/')
   }
-  console.log(authenticatedUser.status, 'auth user status')
+
   return (
     <PageTransition>
       <AuthLayout />

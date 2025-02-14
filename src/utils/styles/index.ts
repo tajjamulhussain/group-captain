@@ -4,7 +4,7 @@ export * from '@src/utils/styles/cn'
 
 export const ripple = (
   e: React.MouseEvent<HTMLButtonElement>,
-  btnRef: RefObject<HTMLButtonElement>,
+  btnRef: RefObject<HTMLButtonElement> | any,
   color: string = 'bg-white/30',
 ) => {
   const btn = btnRef.current

@@ -1,32 +1,18 @@
 import { useEffect, useReducer, useState } from 'react'
 import { authApi, authenticationApi } from '@src/api/auth'
-import { Login, ProviderProps } from '@src/api/auth/types'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
+import { AuthProviderProps, Login, User } from '@src/contexts/auth'
 import { AuthContext, initialState } from '@src/contexts/auth/AuthContext'
 import { auth_action } from '@src/contexts/auth/authActions'
 import { authReducer } from '@src/contexts/auth/authReducer'
 import { storage } from '@src/utils/storage'
 import { ACCESS_TOKEN } from '@src/utils/storage/variables'
 
-export const AuthProvider = ({ children }: ProviderProps) => {
+export const AuthProvider = ({ children }: AuthProviderProps) => {
   const navigate = useNavigate()
   const [state, dispatch] = useReducer(authReducer, initialState)
-  const [authenticatedUser, setAuthenticatedUser] = useState({
-    id: null,
-    firstName: null,
-    checkInTime: null,
-    checkOutTime: null,
-    lastName: null,
-    email: null,
-    role: null,
-    status: false,
-    profilePic: '',
-    designation: null,
-    phone: null,
-    isCheckInEnabled: false,
-    leaveBalance: null,
-  })
+  const [user, serUser] = useState<User | null>(null)
 
   // handle authentication
   const handleAuthentication = async () => {
@@ -34,89 +20,31 @@ export const AuthProvider = ({ children }: ProviderProps) => {
       try {
         await authenticationApi('/auth').then((res: any) => {
           if (res.code === 200) {
-            setAuthenticatedUser({
-              id: res.data.id,
-              firstName: res.data.firstName,
-              checkInTime: res.data.checkInTime,
-              checkOutTime: res.data.checkOutTime,
-              lastName: res.data.lastName,
-              email: res.data.email,
-              role: res.data.role,
-              isCheckInEnabled: res.data.isCheckInEnabled,
-              status: true,
-              profilePic: res.data.profilePic,
-              designation: res.data.designation,
-              phone: res.data.phone,
-
-              leaveBalance: res.data.leaveBalance,
-            })
+            serUser(res.data.user as User)
           } else {
             storage.remove(ACCESS_TOKEN)
-            setAuthenticatedUser({
-              id: null,
-              checkInTime: null,
-              checkOutTime: null,
-              status: false,
-              firstName: null,
-              lastName: null,
-              email: null,
-              role: null,
-              isCheckInEnabled: false,
-              profilePic: '',
-              designation: null,
-              phone: null,
-              leaveBalance: null,
-            })
+            serUser(null)
           }
         })
       } catch (error) {
         storage.remove(ACCESS_TOKEN)
-        setAuthenticatedUser({
-          id: null,
-          checkInTime: null,
-          checkOutTime: null,
-          status: false,
-          firstName: null,
-          lastName: null,
-          email: null,
-          role: null,
-          isCheckInEnabled: false,
-          profilePic: '',
-          designation: null,
-          phone: null,
-          leaveBalance: null,
-        })
+        serUser(null)
       }
     } else {
-      setAuthenticatedUser({
-        id: null,
-        checkInTime: null,
-        checkOutTime: null,
-        status: false,
-        firstName: null,
-        lastName: null,
-        email: null,
-        role: null,
-        isCheckInEnabled: false,
-        profilePic: '',
-        designation: null,
-        phone: null,
-        leaveBalance: null,
-      })
+      serUser(null)
     }
   }
 
   useEffect(() => {
     handleAuthentication()
   }, [storage.isAuthenticated(ACCESS_TOKEN)])
+
   // handle login
   const handleLogin = async (data: Login) => {
     await authApi('/login', data)
       .then((res: any) => {
-        console.log('log in res ==>', res)
         if (res.code === 200) {
           const token = res.result.token
-          console.log('token ==>', token)
           dispatch({
             type: auth_action.USER_LOGIN,
             payload: { token: token },
@@ -133,8 +61,6 @@ export const AuthProvider = ({ children }: ProviderProps) => {
       })
   }
 
-  //
-  //
   // handle logout
   const handleLogout = async () => {
     storage.remove(ACCESS_TOKEN)
@@ -148,9 +74,9 @@ export const AuthProvider = ({ children }: ProviderProps) => {
   return (
     <AuthContext.Provider
       value={{
+        user,
         state,
         dispatch,
-        authenticatedUser,
         handleLogin,
         handleLogout,
         handleAuthentication,
@@ -160,20 +86,3 @@ export const AuthProvider = ({ children }: ProviderProps) => {
     </AuthContext.Provider>
   )
 }
-// handle login
-// const handleLogin = async (data: Login) => {
-//   await authApi('/login', data).then((res: any) => {
-//     console.log('log in res ==>', res)
-//     if (res.statusCode === 200) {
-//       const token = res.accessToken
-//       console.log('token ==>', token)
-//       dispatch({
-//         type: auth_action.USER_LOGIN,
-//         payload: { token: token },
-//       })
-//       toast.success(res.message)
-//       storage.set(ACCESS_TOKEN, token)
-//       navigate('/')
-//     }
-//   })
-// }

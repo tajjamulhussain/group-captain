@@ -1,14 +1,28 @@
+import { cn } from '@src/utils/styles'
+
 interface DynamicSelectPropsType {
   label?: string
-  value: string | number | undefined
-  options: { name: string; id: number; type?: string }[]
+  value: string | number | undefined | any
+  options: { name?: string; id: number; type?: string }[] | any
   name: string
   handleChange: (event: React.ChangeEvent<HTMLSelectElement>) => void
   required?: boolean
+  className?: string
+
+  selectText?: string
 }
 
-export const Select = ({ label, value, options, handleChange, name, required }: DynamicSelectPropsType) => (
-  <div className='col-span-12 space-y-1.5 sm:col-span-6'>
+export const Select = ({
+  label,
+  value,
+  options,
+  handleChange,
+  name,
+  required,
+  className,
+  selectText,
+}: DynamicSelectPropsType) => (
+  <div className='space-y-1.5'>
     <label
       htmlFor={name}
       className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'
@@ -20,21 +34,16 @@ export const Select = ({ label, value, options, handleChange, name, required }: 
       name={name}
       value={value}
       onChange={handleChange}
-      className='text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
+      className={cn(
+        'text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6',
+        className,
+      )}
     >
-      {options.map((option, index) => {
+      {selectText && <option value=''>{selectText}</option>}
+      {options?.map((option: any, index: any) => {
         return (
-          <option
-            key={`${name}-${index}`}
-            disabled={option.id === 0}
-            value={
-              option.id === 0 ? ''
-              : option.type === 'department' ?
-                option.id
-              : option.name
-            }
-          >
-            {option.name === 'departmentId' ? 'Department' : option.name}
+          <option key={`${name}-${index}`} value={option.name}>
+            {option.name}
           </option>
         )
       })}

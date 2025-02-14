@@ -1,5 +1,39 @@
+declare interface Window {
+  $message?: {
+    error: (msg: string) => void
+    success?: (msg: string) => void
+    info?: (msg: string) => void
+    warn?: (msg: string) => void
+  }
+}
+
+declare type Role = {
+  id: number
+  name: string
+  status: number
+  created_by: string
+  permissions: Permission[]
+}
+
+declare type Permission = {
+  id: number
+  menu_id: number
+  name: string
+  type: 'public' | 'private'
+  status: number
+  created_by: string
+}
+
+declare type PageProps = {
+  roles: Role
+  permissions: Permission[]
+}
+
 declare type PageModule = {
   default: React.ComponentType
+  meta?: {
+    roles?: string[]
+  }
 }
 
 declare type Pages = {
@@ -7,19 +41,22 @@ declare type Pages = {
 }
 
 declare interface Route {
-  element: ComponentType
-  layout?: string
   path: string
+  layout?: string
+  roles?: string[]
   children?: Route[]
+  element: ComponentType
 }
 
 declare interface GroupRoute {
   path?: string
+  roles?: string[]
   children?: Route[]
   element: ComponentType
 }
 
 declare interface GroupLayoutRoute {
+  roles?: string[]
   children: GroupRoute[]
   element: ComponentType | null
 }

@@ -1,4 +1,5 @@
 export const tableHeadData: any = {
+  No: '',
   'Employee Id': undefined,
   'First Name': '',
   'Last Name': '',
@@ -14,7 +15,7 @@ export const tableHeadData: any = {
 }
 
 export const designationData = [
-  { name: 'Select Designation', id: 0 },
+  // { name: 'Select Designation', id: 0 },
   { name: 'Office Boy', id: 1 },
   { name: 'Security Guard', id: 2 },
   { name: 'Intern', id: 3 },
@@ -32,29 +33,33 @@ export const designationData = [
   { name: 'Co-Founder', id: 15 },
 ]
 export const roleData = [
-  { name: 'Select Role', id: 0 },
-  { name: 'admin', id: 1 },
-  { name: 'employee', id: 2 },
+  { name: 'Select Role', id: 0, type: 'role' },
+  { name: 'admin', id: 1, type: 'role' },
+  { name: 'manager', id: 2, type: 'role' },
+  { name: 'team_lead', id: 3, type: 'role' },
+  { name: 'hr_manager', id: 4, type: 'role' },
+  { name: 'employee', id: 5, type: 'role' },
+  { name: 'account_manager', id: 6, type: 'role' },
 ]
-export const departmentIdData = [
-  { id: 0, name: 'Select Department', type: 'department' },
-  { id: 1, name: 'Shopify', type: 'department' },
-  { id: 2, name: 'CSR', type: 'department' },
-  { id: 3, name: 'Human Resources', type: 'department' },
-  { id: 4, name: 'Sales', type: 'department' },
-  { id: 5, name: 'Marketing', type: 'department' },
-  { id: 6, name: 'Finance', type: 'department' },
-  { id: 7, name: 'Mern', type: 'department' },
-  { id: 8, name: 'Admin', type: 'department' },
-]
+// export const departmentIdData = [
+//   { id: 0, name: 'Select Department', type: 'department' },
+//   { id: 1, name: 'Shopify', type: 'department' },
+//   { id: 2, name: 'CSR', type: 'department' },
+//   { id: 3, name: 'Human Resources', type: 'department' },
+//   { id: 4, name: 'Sales', type: 'department' },
+//   { id: 5, name: 'Marketing', type: 'department' },
+//   { id: 6, name: 'Finance', type: 'department' },
+//   { id: 7, name: 'Mern', type: 'department' },
+//   { id: 8, name: 'Admin', type: 'department' },
+// ]
 export const statusData = [
   { id: 1, name: 'Active' },
   // { id: 2, name: 'Active' },
   { id: 3, name: 'Inactive' },
 ]
 export const searchData = [
-  { id: 1, name: 'Select Option' },
-  { id: 2, name: 'all' },
+  // { id: 1, name: 'Select Option' },
+  { id: 2, name: 'searchTerm' },
   { id: 3, name: 'email' },
   { id: 4, name: 'firstName' },
   { id: 5, name: 'lastName' },

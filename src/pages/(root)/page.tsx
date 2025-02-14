@@ -1,18 +1,17 @@
-import { useAuth } from '@src/hooks'
-import { Dashboard } from '@src/components/dashboard/Dashboard'
-import { Users } from '@src/components/user/User'
+import { Dashboard } from '@src/components/admin/dashboard/Dashboard'
+import { Employee } from '@src/components/employee/Employee'
 
-export default function HomePage() {
-  const { authenticatedUser } = useAuth()
+export const meta = {
+  roles: ['manager', 'admin', 'employee', 'team', 'hr', 'accounts'],
+}
+
+export default function HomePage({ roles }: PageProps) {
+  const dashboardAcess = roles?.name === 'admin'
+
   return (
     <>
-      {authenticatedUser.role === 'employee' ?
-        <Users />
-      : authenticatedUser.role === 'admin' ?
-        <>
-          <Dashboard />
-        </>
-      : null}
+      {dashboardAcess && <Dashboard />}
+      {dashboardAcess === false && <Employee />}
     </>
   )
 }

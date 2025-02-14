@@ -11,14 +11,14 @@ export const nestedRoutes = (routes: Route[], pages: Pages): GroupLayoutRoute =>
     if (key === `./pages/${segments}/layout.tsx`) {
       addLayouts.push({
         element: pages[`./pages/${segments}/layout.tsx`]?.default,
-        children: routes.filter((route) => {
-          return route.layout === segments
-        }),
+        children: routes.filter((route) => route.layout === segments),
+        roles: pages[`./pages/${segments}/layout.tsx`]?.meta?.roles || [],
       })
     }
     if (segments === 'layout') {
       nestedRoutes.element = pages[key].default
       nestedRoutes.children = addLayouts.length > 0 ? addLayouts : routes
+      nestedRoutes.roles = pages[key]?.meta?.roles || []
     }
   })
 

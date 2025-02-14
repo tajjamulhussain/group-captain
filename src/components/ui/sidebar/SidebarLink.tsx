@@ -3,7 +3,7 @@ import dynamicIconImports from 'lucide-react/dynamicIconImports'
 import { Link, LinkProps } from 'react-router-dom'
 import { Links } from '@src/contexts/sidebarContext'
 import { useAuth, useSidebar } from '@src/hooks'
-import { useCheckin } from '@src/hooks/useCheckin'
+import { useLeave } from '@src/hooks/useLeave'
 import { Button } from '@src/components/ui/button'
 import { cn } from '@src/utils/styles'
 
@@ -20,10 +20,13 @@ export const SidebarLink = ({
   props?: LinkProps
   icon?: keyof typeof dynamicIconImports
 }) => {
-  const { authenticatedUser } = useAuth()
+  const { user } = useAuth()
   const { open } = useSidebar()
-  const { leaveData } = useCheckin()
-  const leavesNo = leaveData.filter((leave) => leave.status === 'pending')
+  const { leaveHistory } = useLeave()
+  const role = user?.roles[0].name === 'admin' || user?.designation === 'Team Lead'
+
+  const leavesNo = leaveHistory?.filter((leave) => leave.status === 'pending')
+
   return (
     <Button
       size='xs'
@@ -35,7 +38,7 @@ export const SidebarLink = ({
       {...props}
     >
       {open && (
-        <div className='flex gap-3'>
+        <div className='flex w-full justify-between'>
           <M.span
             initial={{ opacity: 0, x: -10 }}
             animate={{
@@ -47,8 +50,8 @@ export const SidebarLink = ({
           >
             {link.label}
           </M.span>
-          {link.label === 'Leaves' && authenticatedUser.role === 'admin' && leavesNo.length > 0 && (
-            <h1 className='rounded-full border px-1 font-mono'>{leavesNo.length}</h1>
+          {link.label === 'LeavesApproval' && role && leavesNo?.length > 0 && (
+            <h1 className='rounded-full px-2 font-mono text-sm'>{leavesNo && leavesNo?.length}</h1>
           )}
         </div>
       )}

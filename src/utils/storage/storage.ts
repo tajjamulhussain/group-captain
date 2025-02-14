@@ -13,15 +13,15 @@ export default class Storage {
     return `${this.prefixKey}${key}`.toUpperCase()
   }
 
-  getAuthorization(key: string) {
+  public getAuthorization(key: string) {
     return `Bearer ${this.get(key)}`
   }
 
-  isAuthenticated(key: string): boolean {
+  public isAuthenticated(key: string): boolean {
     return !!localStorage.getItem(key)
   }
 
-  set(key: string, value: any, expire: number | null = DEFAULT_CACHE_TIME) {
+  public set<T>(key: string, value: T, expire: number | null = DEFAULT_CACHE_TIME): void {
     const stringData = JSON.stringify({
       value,
       expire: expire !== null ? new Date().getTime() + expire * 1000 : null,
@@ -29,16 +29,19 @@ export default class Storage {
     this.storage.setItem(this.getKey(key), stringData)
   }
 
-  get(key: string, def: any = null) {
+  public get<T>(key: string, def: T = null as T): T {
     const item = this.storage.getItem(this.getKey(key))
     if (item) {
       try {
         const data = JSON.parse(item)
         const { value, expire } = data
-        if (expire === null || expire >= Date.now()) {
-          return value
+
+        if (expire !== null && expire < Date.now()) {
+          this.remove(key)
+          return def
         }
-        this.remove(key)
+
+        return value as T
       } catch (e) {
         return def
       }
@@ -46,8 +49,12 @@ export default class Storage {
     return def
   }
 
-  remove(key: string) {
+  public remove(key: string) {
     this.storage.removeItem(this.getKey(key))
+  }
+
+  public clear(): void {
+    this.storage.clear()
   }
 }
 export const storage = new Storage('')

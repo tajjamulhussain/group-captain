@@ -1,0 +1,89 @@
+import { useState } from 'react'
+import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
+import { toast } from 'react-toastify'
+import { LeaveContext } from '@src/contexts/leaveContext/LeaveContext'
+import { LeaveProviderProps, leaveDataType } from '@src/contexts/leaveContext/LeaveContextType'
+
+export const LeaveProvider = ({ children }: LeaveProviderProps) => {
+  const [leaveHistory, setleaveHistory] = useState<leaveDataType[]>([])
+  const [myLeaves, setMyLeaves] = useState<leaveDataType[]>([])
+
+  const fetchAllLeaveRecord = async (endpoint: string) => {
+    try {
+      const res: any = await getRecordsApi(endpoint)
+      if (res.leaveHistory) {
+        setleaveHistory(res.leaveHistory)
+      } else if (res.myLeaves || res.result || res.myleaves) {
+        setMyLeaves(res.myLeaves || res.result || res.myleaves)
+      }
+    } catch (error) {
+      toast.success((error as Error)?.message)
+    }
+  }
+
+  const fetchSingleRecord = async (endpoint: string) => {
+    await getRecordsApi(endpoint).then((res: any) => {
+      if (res.myleaves || res.result) {
+        setMyLeaves(res.myleaves || res.result)
+      }
+    })
+  }
+
+  const handleAddRecord = async (endpoint: string, data?: any) => {
+    console.log(data)
+    try {
+      await createRecordApi(endpoint, data).then((res: any) => {
+        toast.success(res.message)
+
+        if (res.code === 200) {
+          toast.success(res.message)
+        }
+
+        if (res.statusCode === 201) {
+          toast.success(res.message)
+        }
+      })
+    } catch (error: any) {
+      if (error?.code) {
+        toast.warning(error.message)
+      }
+    }
+  }
+
+  const handleUpdateRecord = async (endpoint: string, data?: any) => {
+    try {
+      await updateRecordApi(endpoint, data).then((res: any) => {
+        if (res.code === 200) {
+          toast.success(res.message)
+        } else {
+          toast.warning(res.message)
+        }
+      })
+    } catch (error) {
+      toast.warning('Failed to update the record. Please try again later.')
+    }
+  }
+  const handleDeleteRecord = async (id: any) => {
+    await deleteRecordApi(`/${id}`).then((res: any) => {
+      if (res.code === 200) {
+        toast.success(res.message)
+      }
+    })
+  }
+
+  return (
+    <LeaveContext.Provider
+      value={{
+        leaveHistory,
+        myLeaves,
+        fetchSingleRecord,
+        fetchAllLeaveRecord,
+        handleAddRecord,
+        handleUpdateRecord,
+        handleDeleteRecord,
+      }}
+    >
+      {children}
+    </LeaveContext.Provider>
+  )
+}
