@@ -14,7 +14,6 @@ export const TeamProvider = ({ children }: teamProviderProps) => {
 
       if (res.data) {
         setTeamLeads(res.data)
-        console.log('res data', res)
       }
     } catch (error) {
       toast.success((error as Error)?.message)

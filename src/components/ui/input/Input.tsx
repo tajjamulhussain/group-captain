@@ -110,13 +110,3 @@ export const Input: React.FC<InputProps> = ({
     </>
   )
 }
-// <div>
-//   {inputs.map((input, index) => (
-//     <input
-//       key={index}
-//       value={input}
-//       onChange={(event) => handleChange(index, event)}
-//     />
-//   ))}
-//   <button onClick={handleAddInput}>Add Input</button>
-// </div>;

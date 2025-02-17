@@ -7,15 +7,14 @@ export const LeaveTable = () => {
   const { user } = useAuth()
   const { fetchAllLeaveRecord, leaveHistory } = useLeave()
 
-  const adminRole = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'team')
+  const leaveApprovalRole = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'team' || rol.name === 'manager')
 
   useEffect(() => {
-    adminRole && fetchAllLeaveRecord(`leaves/history`)
-    // fetchAllResults('/team-leads/all-team-leads')
+    leaveApprovalRole && fetchAllLeaveRecord(`leaves/history`)
   }, [])
 
   const handleLeavesData = () => {
-    adminRole ? fetchAllLeaveRecord(`leaves/history`) : fetchAllLeaveRecord(`leaves/my-leaves`)
+    leaveApprovalRole ? fetchAllLeaveRecord(`leaves/history`) : fetchAllLeaveRecord(`leaves/my-leaves`)
   }
 
   useEffect(() => {

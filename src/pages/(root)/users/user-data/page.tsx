@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
+import { formatDate } from '@src/components/functions/functions'
 import { Button } from '@src/components/ui/button'
 import { UserTable } from '@src/components/userData/userTable/UserTable'
 import dp from '@src/assets/images/dpp.webp'
@@ -17,21 +18,12 @@ const UserData = () => {
   const userDataAcess = user?.roles.find(
     (rol) => rol.name === 'admin' || rol.name === 'hr' || rol.name === 'team' || rol.name === 'manager',
   )
+
   const createUserAcess = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'hr')
 
   useEffect(() => {
-    // fetchAllRecord(`attendence/history/${id}`)
     fetchSingleRecord(`users/${id}`)
   }, [])
-
-  const formatDate = (dateString: any): string => {
-    if (!dateString) return ''
-    const date = new Date(dateString)
-    const day = date.getDate()
-    const month = date.toLocaleString('default', { month: 'long' })
-    const year = date.getFullYear()
-    return `${day} ${month} ${year}`
-  }
 
   return (
     <div>

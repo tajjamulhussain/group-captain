@@ -27,7 +27,7 @@ export const Select = ({
       htmlFor={name}
       className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'
     >
-      {label} {required ? '*' : ''}
+      {label} {required ? '' : ''}
     </label>
     <select
       id={name}

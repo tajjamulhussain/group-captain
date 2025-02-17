@@ -20,7 +20,6 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange, teamStateU
 
     setSelectedOptions(updatedSelectedOptions)
     onChange(updatedSelectedOptions)
-    console.log('Updated Selected Options:', updatedSelectedOptions)
   }
 
   return (

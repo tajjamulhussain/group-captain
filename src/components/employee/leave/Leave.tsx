@@ -23,7 +23,6 @@ export const Leave = () => {
           <LeaveForm handleLeavesData={handleLeavesData} />
         </div>
         <div className='space-y-3'>
-          {/* for employee leave status table */}
           <LeaveStatus />
         </div>
       </div>

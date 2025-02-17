@@ -6,7 +6,7 @@ export const meta = {}
 const page = () => {
   const { user } = useAuth()
 
-  const adminRole = !!user?.roles.find((rol) => rol.name === 'admin')
+  const adminRole = user?.roles && !!user?.roles.find((rol) => rol.name === 'admin')
 
   return <>{adminRole !== true && <Leave />}</>
 }

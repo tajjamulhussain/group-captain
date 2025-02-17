@@ -8,8 +8,8 @@ const page = () => {
 
   const adminRole = !!user?.roles.find((rol) => rol.name === 'admin')
   const teamLeadRole = !!user?.roles.find((rol) => rol.name === 'team')
-
-  return <>{(adminRole || teamLeadRole) && <LeaveTable />}</>
+  const mangerRole = !!user?.roles.find((rol) => rol.name === 'manager')
+  return <>{(adminRole || teamLeadRole || mangerRole) && <LeaveTable />}</>
 }
 
 export default page

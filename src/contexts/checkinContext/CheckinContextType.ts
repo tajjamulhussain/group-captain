@@ -3,15 +3,7 @@ import { ReactNode } from 'react'
 export interface CheckinData {
   data: any
 }
-interface permission {
-  id: number
-  name: string
-}
-interface roleType {
-  id: number
-  name: string
-  permissions: permission[]
-}
+
 export interface user {
   id: number
   first_name: string
@@ -27,16 +19,17 @@ export interface user {
   cnic_number: ''
   employee_status: string
   joining_date: string | null
-  name: string
   last_date: string | null
   department?: {
     id: null | number
-    name: string
+    name?: string
   }
   roles: roleType[]
-  checkInTime: string | null
-  checkOutTime: string | null
-  departmentId: number
+  check_in_time: string | null
+  check_out_time: string | null
+  status: any
+  name?: string
+  departmentId?: number
 }
 export interface departmentType {
   id: number
@@ -45,10 +38,8 @@ export interface departmentType {
 }
 export interface userDataType {
   id?: number | null
-  employee_id?: number | null
-  department_id?: any
-  employee_Id?: number | null
-  joining_date?: string | null | any
+  employee_Id?: number
+  joining_date?: string | null
   cnic_number: string
   first_name: string
   last_name: string
@@ -58,12 +49,24 @@ export interface userDataType {
   designation: string | number
   is_check_in_enabled?: boolean | null
   leave_balance: number
-  employee_status?: string | any
+  employee_status?: string
   last_date?: string | null | any
   department: departmentType
   roles: roleType[]
   password?: any
+  //
+  employee_id?: number | null
   role_id: number[]
+  department_id?: any
+}
+interface permission {
+  id: number
+  name: string
+}
+interface roleType {
+  id: number
+  name: string
+  permissions: permission[]
 }
 export interface formDataType {
   firstName: string
@@ -79,7 +82,6 @@ export interface formDataType {
   employeeStatus: string | any
   joiningDate: string | null | any
   lastDate: string | null | any
-  teamLeadId?: any
 }
 interface attendenceHistory {
   id: number
@@ -93,11 +95,13 @@ interface attendenceHistory {
     first_name: string
   }
 }
+
 export interface historyType {
   leaveHistory: []
   totalLeavesApplied: number
   attendanceHistory: attendenceHistory[]
 }
+
 export interface CheckinContextType {
   allUsers: user[]
   userData: userDataType | null

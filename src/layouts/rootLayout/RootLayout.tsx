@@ -20,6 +20,7 @@ export function RootLayout() {
     : user?.roles.find((rol) => rol.name === 'team') ? teamLead
     : user?.roles.find((rol) => rol.name === 'hr') ? hr
     : user?.roles.find((rol) => rol.name === 'manager') ? manger
+    : user?.roles.find((rol) => rol.name === 'accounts') ? employee
     : employee
 
   const sidebarData: MainRoutes[] = generateRoutes(role)

@@ -73,10 +73,12 @@ export const TableRow: React.FC<TableRowProps> = ({
                 {key !== 'isCheckInEnabled' &&
                   key !== 'employeeId' &&
                   key !== 'status_button' &&
+                  key !== 'name' &&
                   key !== 'first_name' &&
                   (highlightText(value) ?? '-')}
                 {key === 'employeeId' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'first_name' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
+                {key === 'name' && <Link to={`users/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'isCheckInEnabled' && (
                   <div>
                     <label htmlFor={`checkbox-${item?.id}`} className='flex cursor-pointer'>

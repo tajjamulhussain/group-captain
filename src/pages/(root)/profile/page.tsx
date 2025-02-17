@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
+import { formatDate } from '@src/components/functions/functions'
 import dp from '@src/assets/images/dpp.webp'
 
 const page = () => {
@@ -11,16 +12,6 @@ const page = () => {
   useEffect(() => {
     fetchSingleRecord(`users/${user?.id}`)
   }, [user])
-
-  const formatDate = (dateString: any): string => {
-    if (!dateString) return '' // Return empty string if no date is provided
-    const date = new Date(dateString)
-    const day = date.getDate()
-    const month = date.toLocaleString('default', { month: 'long' })
-    const year = date.getFullYear()
-    return `${day} ${month} ${year}`
-  }
-  console.log('user', user)
   return (
     <>
       {/*  */}
