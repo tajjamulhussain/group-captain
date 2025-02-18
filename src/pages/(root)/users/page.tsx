@@ -84,7 +84,7 @@ export default function UsersPage({ permissions }: PageProps) {
   })()
 
   const employeeUserFilteredData = usersTableData?.map((employee: any) => ({
-    // id: employee.id,
+    id: employee.id,
     employeeId: employee.employee_id,
     firstName: employee.first_name,
     lastName: employee.last_name,
