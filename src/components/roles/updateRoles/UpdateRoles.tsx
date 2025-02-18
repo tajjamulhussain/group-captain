@@ -7,10 +7,12 @@ import { Select } from '@src/components/ui/select/Select'
 
 export const UpdateRoles = () => {
   const { handleUpdateRoles, roles, fetchAllRoles } = useRoles()
+
   const [roleState, setRoleState] = useState({
     name: '',
     status: 'active',
   })
+
   const [roleId, setRoleId] = useState<any>({
     id: '',
   })
@@ -32,16 +34,19 @@ export const UpdateRoles = () => {
       [name]: value,
     }))
   }
+
   const handleSubmit = async (e: any) => {
     e.preventDefault()
     await handleUpdateRoles(`departments/${roleId.id}`, roleState)
     await navigate('/roles')
   }
+
   const handleRoleId = (e: any) => {
     const { value } = e.target
     const idd = roles.find((nam) => nam.name === value)?.id
     setRoleId({ id: idd })
   }
+
   return (
     <form className='grid grid-cols-12 gap-3' onSubmit={handleSubmit}>
       <div className='col-span-12 text-center font-primary font-semibold'>Update Role</div>

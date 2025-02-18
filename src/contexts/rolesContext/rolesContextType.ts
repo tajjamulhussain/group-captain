@@ -2,7 +2,7 @@ import { ReactNode } from 'react'
 
 export interface roleDataType {
   id: number
-  name: string
+  name?: string
   status: string
   permissions: {
     id: number

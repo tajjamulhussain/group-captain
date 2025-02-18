@@ -20,23 +20,21 @@ export const UserTable = () => {
     Day: '',
     'Check In': '',
     'Check Out': '',
-    'Break Out': '',
     'Break In': '',
-    'Total Break Time': '',
+    'Break Out': '',
     'Worked Hrs': 0,
-    'Worked Mins': 0,
+    'Break Time': '',
     'Office Hrs': '',
-    Reason: '',
     Remarks: '',
   }
 
   const DEFAULT_VALUE = '-'
+
   const employeeUserFilteredData =
     history?.attendanceHistory?.map(({ check_in_time, check_out_time }) => {
       const checkInDate = check_in_time ? new Date(check_in_time) : null
       const checkOutDate = check_out_time ? new Date(check_out_time) : null
 
-      // Extract date, day, and time from check_in_time (if available)
       const date = checkInDate ? checkInDate.toISOString().split('T')[0] : ''
       const day = checkInDate ? checkInDate.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
       const checkInTime =
@@ -48,14 +46,13 @@ export const UserTable = () => {
           `${String(checkOutDate.getUTCHours()).padStart(2, '0')}:${String(checkOutDate.getUTCMinutes()).padStart(2, '0')}`
         : ''
 
-      let workedHrs = DEFAULT_VALUE
-      let workedMins = DEFAULT_VALUE
+      let workedTime = DEFAULT_VALUE
+
       if (checkInDate && checkOutDate) {
-        const diffInMs = checkOutDate.getTime() - checkInDate.getTime()
-        const diffInHrs = Math.floor(diffInMs / (1000 * 60 * 60))
-        const diffInMins = Math.floor((diffInMs % (1000 * 60 * 60)) / (1000 * 60))
-        workedHrs = diffInHrs.toString() // Convert to string
-        workedMins = diffInMins.toString() // Convert to string
+        const diffMs = checkOutDate.getTime() - checkInDate.getTime()
+        const diffHrs = Math.floor(diffMs / (1000 * 60 * 60))
+        const diffMins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60))
+        workedTime = `${String(diffHrs).padStart(2, '0')}:${String(diffMins).padStart(2, '0')}`
       }
 
       return {
@@ -63,25 +60,24 @@ export const UserTable = () => {
         Day: day,
         'Check In': checkInTime,
         'Check Out': checkOutTime,
-        'Break Out': DEFAULT_VALUE,
         'Break In': DEFAULT_VALUE,
-        'Total Break Time': DEFAULT_VALUE,
-        'Worked Hrs': workedHrs,
-        'Worked Mins': workedMins,
+        'Break Out': DEFAULT_VALUE,
+        WorkedHrs: workedTime,
+        'Break Time': DEFAULT_VALUE,
         'Office Hrs': 9,
-        Reason: DEFAULT_VALUE,
         Remarks: DEFAULT_VALUE,
       }
     }) || []
 
+  console.log('employee user filtered data', employeeUserFilteredData)
   return (
     <div>
-      <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
+      <h3 className='bg-black px-3 py-1 font-primary text-base font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
         Check in Check out History
       </h3>
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow data={employeeUserFilteredData} searchQuery={''}></TableRow>
+        <TableRow data={employeeUserFilteredData} searchQuery={''} tdPaddingSmall={true} trBgColor={true}></TableRow>
       </Table>
     </div>
   )

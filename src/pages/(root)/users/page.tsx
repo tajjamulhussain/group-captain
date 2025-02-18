@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown01, ArrowDown10, Plus, Search } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import { departmentIdData } from '@src/constants/data'
+// import { departmentIdData } from '@src/constants/data'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useDepartments } from '@src/hooks/useDepartments'
 import { searchData, tableHeadData } from '@src/pages/(root)/users/data'
-import { employeeDataType, managerDataType } from '@src/pages/(root)/users/types'
+import { formatDate } from '@src/components/functions/functions'
 import { Button } from '@src/components/ui/button/Button'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
@@ -29,51 +29,42 @@ export default function UsersPage({ permissions }: PageProps) {
   const { handleAuthentication, user } = useAuth()
   const navigate = useNavigate()
 
-  const departmentSearch = departmentIdData.find((dept) => dept.name.toLowerCase() === searchText.toLowerCase())?.id || searchText
+  const departmentSearch = departments.find((dept) => dept.name.toLowerCase() === searchText.toLowerCase())?.id || searchText
   const search = categorySearch === 'departmentId' ? departmentSearch : searchText
   const url = categorySearch && searchText ? `/search?${categorySearch}=${search}` : ''
 
   const viewUserAccess = hasPermission(permissions, 'view:user')
-  //
   const viewDepartmentAccess = hasPermission(permissions, 'view:department')
   const createUserAcess = hasPermission(permissions, 'create:user')
 
-  // useEffect(() => {
-  //   if (searchText === '') {
-  //     fetchAllRecord('/users')
-  //   }
-  // }, [searchText])
+  const adminHr = user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr'
+
   useEffect(() => {
-    if (searchText === '' && (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr')) {
+    if (searchText === '' && adminHr) {
       fetchAllRecord('/users')
     } else if (searchText === '' && user?.roles[0].name === 'manager') {
       fetchAllDepartments('/departments')
     }
   }, [searchText])
-  //
 
-  const handleClick = () => {
-    if (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') {
+  const handleSearch = () => {
+    if (adminHr) {
       fetchAllRecord(`/users${url}`)
     } else if (user?.roles[0].name === 'manager') {
       fetchAllDepartments(`/users${url}`)
     }
   }
 
-  // useEffect(() => {
-  //   fetchAllRecord(`/users`)
-  // }, [isChecked])
   useEffect(() => {
-    if (searchText === '' && (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr')) {
+    if (searchText === '' && adminHr) {
       fetchAllRecord(`/users`)
-    } else if (searchText === '' && (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr')) {
+    } else if (searchText === '' && user?.roles[0].name === 'manager') {
       fetchAllDepartments('/departments')
     }
   }, [isChecked])
-  //
 
   const handleCheckboxChange = async (userId: any, value: any) => {
-    if (user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') {
+    if (adminHr) {
       await setIsChecked(value)
       await handleUpdateRecord(`/users/${userId}`, { isCheckInEnabled: value })
       await fetchAllRecord(`/users${url}`)
@@ -84,90 +75,30 @@ export default function UsersPage({ permissions }: PageProps) {
   const employeesUser = allUsers?.filter((user) => Array.isArray(user.roles) && !user.roles.some((role) => role.name == 'admin'))
   const rolee = url ? allUsers : employeesUser
 
-  const departmentUsers: managerDataType[] = departments.flatMap((dept: any) =>
-    dept.employees.map(
-      ({
-        id,
-        employee_id,
-        first_name,
-        last_name,
-        email,
-        designation,
-        department,
-        is_check_in_enabled,
-        cnic_number,
-        phone,
-        joining_date,
-        last_date,
-        employee_status,
-      }: any) => ({
-        id,
-        employee_id,
-        first_name,
-        last_name,
-        email,
-        designation,
-        department,
-        is_check_in_enabled,
-        cnic_number,
-        phone,
-        joining_date,
-        last_date,
-        employee_status,
-      }),
-    ),
-  )
+  const departmentUsers = departments?.flatMap((dept: any) => dept?.employees?.map((employee: any) => ({ ...employee })))
 
-  const manager =
-    user?.roles[0].name === 'manager' ? departmentUsers
-    : user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' ? rolee
-    : []
-  const employeeUserFilteredData: employeeDataType[] = manager.map(
-    ({
-      id,
-      employee_id,
-      first_name,
-      last_name,
-      email,
-      designation,
-      department,
-      is_check_in_enabled,
-      cnic_number,
-      phone,
-      joining_date,
-      last_date,
-      employee_status,
-    }): any => {
-      const formatDate = (dateString: string) => {
-        const date = new Date(dateString)
-        const day = date.getDate()
-        const month = date.toLocaleString('default', { month: 'long' })
-        const year = date.getFullYear()
-        return `${day} ${month} ${year}`
-      }
+  const usersTableData = (() => {
+    if (user?.roles[0]?.name === 'manager') return departmentUsers
+    if (['admin', 'hr'].includes(user?.roles[0]?.name ?? '')) return rolee
+    return []
+  })()
 
-      return {
-        id,
-        employeeId: employee_id,
-        firstName: first_name,
-        lastName: last_name,
-        phone,
-        email,
-        designation,
-        department: department?.name || department?.[0]?.name || user?.department?.name,
-        cnicNumber: cnic_number,
-        joiningDate: joining_date ? formatDate(joining_date) : null,
-        lastDate:
-          last_date ? formatDate(last_date)
-          : last_date ? formatDate(last_date)
-          : null,
-        employeeStatus: employee_status,
-        isCheckInEnabled: is_check_in_enabled,
-      }
-    },
-  )
+  const employeeUserFilteredData = usersTableData?.map((employee: any) => ({
+    // id: employee.id,
+    employeeId: employee.employee_id,
+    firstName: employee.first_name,
+    lastName: employee.last_name,
+    phone: employee.phone,
+    email: employee.email,
+    designation: employee.designation,
+    department: employee.department?.name || employee.department?.[0]?.name || user?.department?.name,
+    cnicNumber: employee.cnic_number,
+    joiningDate: employee.joining_date ? formatDate(employee.joining_date) : null,
+    lastDate: employee.last_date ? formatDate(employee.last_date) : null,
+    employeeStatus: employee.employee_status,
+    isCheckInEnabled: employee.is_check_in_enabled,
+  }))
 
-  console.log('departments>>>>', departments)
   const sortedEmployees = [...employeeUserFilteredData].sort((a, b) => {
     const idA = Number(a.employeeId)
     const idB = Number(b.employeeId)
@@ -206,7 +137,7 @@ export default function UsersPage({ permissions }: PageProps) {
                     name='categorySearch'
                   />
                 </div>
-                <Button size='sm' className='mt-1.5' onClick={handleClick}>
+                <Button size='sm' className='mt-1.5' onClick={handleSearch}>
                   <Search size={18} /> Search
                 </Button>
               </div>

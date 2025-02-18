@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { User } from 'lucide-react'
 import 'react-datepicker/dist/react-datepicker.css'
+import PhoneInput from 'react-phone-input-2'
+import 'react-phone-input-2/lib/style.css'
 import { useNavigate } from 'react-router-dom'
 import { initialFormData } from '@src/contexts/checkinContext/initialData'
 import { useCheckin } from '@src/hooks/useCheckin'
@@ -69,35 +71,47 @@ const page = ({ permissions }: PageProps) => {
     }
   }, [userData, id])
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value } = e.target
+  const handleChange = (e: { name: string; value: any } | React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    if ('name' in e) {
+      // For custom inputs like PhoneInput
+      const { name, value } = e
 
-    if (name === 'roleId') {
-      const role = roles?.find((role) => role?.name === value)
-      const roleId = role ? [role?.id] : []
-      setFormData((prevFormData) => ({
-        ...prevFormData,
-        [name]: roleId,
-      }))
-    } else if (name === 'department') {
-      const dept = departments?.find((dept: any) => dept?.name === value)
-      const deptt = dept ? [dept?.id] : []
-      setFormData((prevFormData) => ({
-        ...prevFormData,
-        [name]: deptt,
-      }))
-    } else if (name === 'designation') {
-      const desig = designations.find((desig) => desig?.name === value)
-      const desigg = desig ? desig?.id : ''
-      setFormData((prevFormData) => ({
-        ...prevFormData,
-        [name]: desigg,
-      }))
+      if (name === 'phone') {
+        setFormData((prevFormData) => ({
+          ...prevFormData,
+          [name]: value,
+        }))
+      }
     } else {
-      setFormData((prevFormData) => ({
-        ...prevFormData,
-        [name]: value,
-      }))
+      const { name, value } = e.target
+
+      if (name === 'roleId') {
+        const role = roles?.find((role) => role?.name === value)
+        const roleId = role ? [role?.id] : []
+        setFormData((prevFormData) => ({
+          ...prevFormData,
+          [name]: roleId,
+        }))
+      } else if (name === 'department') {
+        const dept = departments?.find((dept: any) => dept?.name === value)
+        const deptt = dept ? [dept?.id] : []
+        setFormData((prevFormData) => ({
+          ...prevFormData,
+          [name]: deptt,
+        }))
+      } else if (name === 'designation') {
+        const desig = designations.find((desig) => desig?.name === value)
+        const desigg = desig ? desig?.id : ''
+        setFormData((prevFormData) => ({
+          ...prevFormData,
+          [name]: desigg,
+        }))
+      } else {
+        setFormData((prevFormData) => ({
+          ...prevFormData,
+          [name]: value,
+        }))
+      }
     }
   }
 
@@ -116,7 +130,6 @@ const page = ({ permissions }: PageProps) => {
     }
     const updatedFormData = {
       ...formData,
-      // isCheckInEnabled: true,
     }
 
     if (id === null) {
@@ -129,6 +142,7 @@ const page = ({ permissions }: PageProps) => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
+
   console.log('form data', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
@@ -145,7 +159,7 @@ const page = ({ permissions }: PageProps) => {
                   id='firstName'
                   name='firstName'
                   type='text'
-                  label='First Name *'
+                  label='First Name '
                   value={formData?.firstName}
                   placeholder='First Name'
                   required={true}
@@ -157,7 +171,7 @@ const page = ({ permissions }: PageProps) => {
                   id='lastName'
                   name='lastName'
                   type='text'
-                  label='Last Name  *'
+                  label='Last Name  '
                   value={formData?.lastName}
                   placeholder='Last Name'
                   required={true}
@@ -169,7 +183,7 @@ const page = ({ permissions }: PageProps) => {
                   id='email'
                   name='email'
                   type='text'
-                  label='Email *'
+                  label='Email '
                   value={formData?.email}
                   placeholder='Email'
                   required={true}
@@ -181,7 +195,7 @@ const page = ({ permissions }: PageProps) => {
                   id='password'
                   name='password'
                   type='password'
-                  label='Password *'
+                  label='Password '
                   value={formData?.password}
                   forget={false}
                   placeholder='Password'
@@ -189,8 +203,8 @@ const page = ({ permissions }: PageProps) => {
                   onChange={handleChange}
                 />
               </div>
-              <div className='col-span-12 sm:col-span-6'>
-                <Input
+
+              {/* <Input
                   id='phone'
                   name='phone'
                   type='tel'
@@ -198,8 +212,27 @@ const page = ({ permissions }: PageProps) => {
                   value={formData?.phone}
                   placeholder='Phone'
                   onChange={handleChange}
+                /> */}
+              <div className='col-span-12 sm:col-span-6'>
+                <h4 className='mb-1 ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
+                  Enter Your Phone Number
+                </h4>
+                <PhoneInput
+                  country={'Pakistan'}
+                  value={formData?.phone}
+                  onChange={(value) => handleChange({ name: 'phone', value })}
+                  inputStyle={{
+                    width: '100%',
+                    height: '40px',
+                    borderRadius: '6px',
+                  }}
+                  containerStyle={{
+                    width: '100%',
+                  }}
+                  enableSearch={true}
                 />
               </div>
+
               <div className='col-span-12 sm:col-span-6'>
                 <Input
                   id='cnicNumber'
@@ -315,3 +348,34 @@ const page = ({ permissions }: PageProps) => {
 }
 
 export default page
+// const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement> | any) => {
+//   const { name, value } = e.target
+
+//   if (name === 'roleId') {
+//     const role = roles?.find((role) => role?.name === value)
+//     const roleId = role ? [role?.id] : []
+//     setFormData((prevFormData) => ({
+//       ...prevFormData,
+//       [name]: roleId,
+//     }))
+//   } else if (name === 'department') {
+//     const dept = departments?.find((dept: any) => dept?.name === value)
+//     const deptt = dept ? [dept?.id] : []
+//     setFormData((prevFormData) => ({
+//       ...prevFormData,
+//       [name]: deptt,
+//     }))
+//   } else if (name === 'designation') {
+//     const desig = designations.find((desig) => desig?.name === value)
+//     const desigg = desig ? desig?.id : ''
+//     setFormData((prevFormData) => ({
+//       ...prevFormData,
+//       [name]: desigg,
+//     }))
+//   } else {
+//     setFormData((prevFormData) => ({
+//       ...prevFormData,
+//       [name]: value,
+//     }))
+//   }
+// }

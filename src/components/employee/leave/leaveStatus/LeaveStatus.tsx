@@ -4,10 +4,11 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const LeaveStatus = () => {
   const { fetchAllLeaveRecord, myLeaves } = useLeave()
+
   useEffect(() => {
     fetchAllLeaveRecord(`leaves/my-leaves`)
   }, [])
-  console.log('my leaves', myLeaves)
+
   const tableHeadData: any = {
     id: '',
     'Leave Type': '',
@@ -31,6 +32,7 @@ export const LeaveStatus = () => {
         reason,
       }
     })
+
   const sortedData = employeeUserFilteredData?.sort((a, b) => Number(b.id) - Number(a.id))
 
   return (

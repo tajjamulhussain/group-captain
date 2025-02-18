@@ -25,6 +25,7 @@ export const CheckInCheckOut = () => {
     fetchHistory(`attendence/history/${user?.id}`)
     handleAuthentication()
   }
+
   return (
     <div>
       <div className='m-auto flex max-w-[50%] gap-6'>
@@ -64,12 +65,12 @@ export const CheckInCheckOut = () => {
           </Button>
 
           <div
-            className={`transform transition-all duration-200 ease-in-out ${
-              user?.checkOutTime ? '-translate-x-1 opacity-100' : 'translate-x-full opacity-0'
-            }`}
+            className={`transform transition-all duration-200 ease-in-out ${user?.checkOutTime ? '-translate-x-1 opacity-100' : 'translate-x-full opacity-0'}`}
           >
             {user?.checkOutTime && (
-              <div className='rounded-3xl border bg-[#90EE90] py-2 text-center font-primary font-semibold dark-theme:bg-black'>
+              <div
+                className={`} rounded-3xl border bg-[#90EE90] py-2 text-center font-primary font-semibold dark-theme:bg-black`}
+              >
                 Checked Out at <span className='font-bold'> {formatTimeFromTimestamp(user.checkOutTime)} </span>
               </div>
             )}

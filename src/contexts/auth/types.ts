@@ -37,7 +37,6 @@ export interface User {
   id: number
   email: string
   employeeId: number
-  // employee_Id: number
   firstName: string
   lastName: string
   status: boolean
@@ -46,11 +45,13 @@ export interface User {
   phone: string | null
   leaveBalance: number
   roles: Role[]
+  employeeStatus: any
   isCheckInEnabled: boolean
   checkInTime: string | null
   checkOutTime: string | null
   departmentId: number | null
   joiningDate: string | null
+  lastDate: string | null
   cnicNumber: string | null
   department?: string | null | any
 }

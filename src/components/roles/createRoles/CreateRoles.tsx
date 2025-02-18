@@ -26,11 +26,13 @@ export const CreateRoles = () => {
     { id: 1, name: 'active' },
     { id: 2, name: 'Inactive' },
   ]
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     await createRoles('roles', roleState)
     await navigate('/roles')
   }
+
   return (
     <form onSubmit={handleSubmit} className='space-y-3'>
       <div className='text-center font-primary font-semibold'>Create Roles</div>

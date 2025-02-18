@@ -21,13 +21,9 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const fetchAllRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      // console.log('all users res<>><<><><><><', res)
       if (res.users || res.result) {
         setAllUsers(res.users || res.result)
       }
-      // if (res.data && res.message === 'History fetched successfully') {
-      //   setHistory(res.data)
-      // }
     } catch (error) {
       toast.success((error as Error)?.message)
       setAllUsers([])
@@ -42,7 +38,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     await getRecordsApi(endpoint).then((res: any) => {
       if (res.data) {
         setHistory(res.data)
-        console.log('res>>>> history >>>>', res)
       }
     })
   }
@@ -71,9 +66,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
 
         if (res.code === 200) {
           setFormData(initialFormData)
-          // setTeamLeadState({ teamLeadId: null })
           setUserResponse(res.result)
-          console.log('user create ress >>>>>>', res)
         }
 
         if (res.statusCode === 201) {
@@ -90,7 +83,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const handleUpdateRecord = async (endpoint: string, data?: any) => {
     try {
       await updateRecordApi(endpoint, data).then((res: any) => {
-        console.log('update record>>> ', res)
         if (res.code === 200) {
           toast.success(res.message)
         } else {

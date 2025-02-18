@@ -30,6 +30,7 @@ export const DeleteRoles = () => {
     await setRoleId({ id: '' })
     navigate('/roles')
   }
+
   return (
     <div>
       <div className='text-center font-primary font-semibold'>Delete Roles</div>

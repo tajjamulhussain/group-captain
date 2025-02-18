@@ -3,10 +3,12 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const RolesTable = () => {
   const { roles } = useRoles()
+
   const tableHeadData: any = {
     Id: 0,
     Name: 0,
   }
+
   const rolesData = roles?.map(({ id, name }) => {
     return {
       id,

@@ -8,6 +8,9 @@ interface TableRowProps {
   handleCheckboxChange?: (id: number, event: boolean) => void
   handleLeavesData?: () => void
   idColumn?: Boolean
+  employeeIdLink?: boolean
+  trBgColor?: boolean
+  tdPaddingSmall?: boolean
 }
 
 export const TableRow: React.FC<TableRowProps> = ({
@@ -15,6 +18,8 @@ export const TableRow: React.FC<TableRowProps> = ({
   searchQuery,
   handleCheckboxChange,
   handleLeavesData,
+  tdPaddingSmall = false,
+  trBgColor = false,
   idColumn = true,
 }) => {
   const { handleUpdateRecord } = useCheckin()
@@ -34,6 +39,7 @@ export const TableRow: React.FC<TableRowProps> = ({
       : part,
     )
   }
+
   const handleStatusApprove = async (id: any, status: string) => {
     try {
       if (status === 'approve') {
@@ -49,14 +55,17 @@ export const TableRow: React.FC<TableRowProps> = ({
       console.error('Error handling status update:', error)
     }
   }
+  function isWorkedHoursGreaterThan9(workedHours: any) {
+    const hours = parseFloat(workedHours)
+    return hours >= 9
+  }
 
-  // fetchAllRecord('leaves/my-leaves')
   return (
     <tbody>
       {data?.map((item: any, idx: any) => (
         <tr
           key={'table-row' + idx}
-          className='group/tr bg-bg-variant text-forground hover:bg-background-accent-400 border-b border-divider capitalize'
+          className={`group/tr bg-bg-variant text-forground hover:bg-background-accent-400 border-b border-divider capitalize`}
         >
           {Object.entries(item)?.map(([key, value], i) => {
             if (i === 0 && idColumn !== idColumn) return null
@@ -64,7 +73,12 @@ export const TableRow: React.FC<TableRowProps> = ({
             return (
               <td
                 key={'table-data' + key + i}
-                className={`whitespace-nowrap px-3 py-4 ${key === 'email' ? 'lowercase' : ''} ${
+                className={`whitespace-nowrap px-3 ${
+                  trBgColor ?
+                    isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-[#99ff99]'
+                    : 'bg-[#ff000057]'
+                  : ''
+                } ${tdPaddingSmall ? 'py-1' : 'py-3'} ${key === 'email' ? 'lowercase' : ''} ${
                   i !== Object.keys(item).length - 1 ?
                     'cs-transition border-divider-200 hover:border-forground-100 group-hover/tr:border-forground-100 border-r-2 border-double'
                   : ''
@@ -73,10 +87,14 @@ export const TableRow: React.FC<TableRowProps> = ({
                 {key !== 'isCheckInEnabled' &&
                   key !== 'employeeId' &&
                   key !== 'status_button' &&
+                  key !== 'name' &&
                   key !== 'first_name' &&
                   (highlightText(value) ?? '-')}
-                {key === 'employeeId' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
+                {key === 'employeeId' && (
+                  <Link to={`/users/user-data/?id=${item.employeeId % 100}`}>{highlightText(value) ?? '-'} </Link>
+                )}
                 {key === 'first_name' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
+                {key === 'name' && <Link to={`users/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'isCheckInEnabled' && (
                   <div>
                     <label htmlFor={`checkbox-${item?.id}`} className='flex cursor-pointer'>
