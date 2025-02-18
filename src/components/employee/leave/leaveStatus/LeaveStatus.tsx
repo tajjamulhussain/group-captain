@@ -10,7 +10,7 @@ export const LeaveStatus = () => {
   }, [])
 
   const tableHeadData: any = {
-    id: '',
+    // id: '',
     'Leave Type': '',
     'Start Date': '',
     'End Date': '',

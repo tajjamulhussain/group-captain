@@ -68,6 +68,7 @@ export const TableRow: React.FC<TableRowProps> = ({
           className={`group/tr bg-bg-variant text-forground hover:bg-background-accent-400 border-b border-divider capitalize`}
         >
           {Object.entries(item)?.map(([key, value], i) => {
+            if (key === 'id') return null
             if (i === 0 && idColumn !== idColumn) return null
 
             return (
@@ -90,9 +91,7 @@ export const TableRow: React.FC<TableRowProps> = ({
                   key !== 'name' &&
                   key !== 'first_name' &&
                   (highlightText(value) ?? '-')}
-                {key === 'employeeId' && (
-                  <Link to={`/users/user-data/?id=${item.employeeId % 100}`}>{highlightText(value) ?? '-'} </Link>
-                )}
+                {key === 'employeeId' && <Link to={`/users/user-data/?id=${item?.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'first_name' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'name' && <Link to={`users/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'isCheckInEnabled' && (
