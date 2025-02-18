@@ -13,7 +13,7 @@ export const TeamTable = () => {
   }, [])
 
   const tableHeadData = {
-    Id: 0,
+    // id: 0,
     'First Name': '',
     'Last Name': '',
     Email: '',

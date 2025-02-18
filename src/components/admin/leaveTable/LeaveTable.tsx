@@ -49,6 +49,7 @@ export const LeaveTable = () => {
       }
     },
   )
+  console.log('employee ', employeeUserFilteredData)
   const filteredData = employeeUserFilteredData.filter((request) => request.status === 'pending')
   return (
     <>
