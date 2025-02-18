@@ -29,6 +29,7 @@ export const UserTable = () => {
   }
 
   const DEFAULT_VALUE = '-'
+
   const employeeUserFilteredData =
     history?.attendanceHistory?.map(({ check_in_time, check_out_time }) => {
       const checkInDate = check_in_time ? new Date(check_in_time) : null
@@ -45,8 +46,8 @@ export const UserTable = () => {
           `${String(checkOutDate.getUTCHours()).padStart(2, '0')}:${String(checkOutDate.getUTCMinutes()).padStart(2, '0')}`
         : ''
 
-      // Calculate worked hours
       let workedTime = DEFAULT_VALUE
+
       if (checkInDate && checkOutDate) {
         const diffMs = checkOutDate.getTime() - checkInDate.getTime()
         const diffHrs = Math.floor(diffMs / (1000 * 60 * 60))
@@ -61,13 +62,14 @@ export const UserTable = () => {
         'Check Out': checkOutTime,
         'Break In': DEFAULT_VALUE,
         'Break Out': DEFAULT_VALUE,
-        'Worked Hrs': workedTime,
+        WorkedHrs: workedTime,
         'Break Time': DEFAULT_VALUE,
         'Office Hrs': 9,
         Remarks: DEFAULT_VALUE,
       }
     }) || []
 
+  console.log('employee user filtered data', employeeUserFilteredData)
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-base font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
@@ -75,7 +77,7 @@ export const UserTable = () => {
       </h3>
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow data={employeeUserFilteredData} searchQuery={''}></TableRow>
+        <TableRow data={employeeUserFilteredData} searchQuery={''} tdPaddingSmall={true} trBgColor={true}></TableRow>
       </Table>
     </div>
   )

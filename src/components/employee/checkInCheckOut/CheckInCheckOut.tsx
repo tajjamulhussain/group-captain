@@ -14,24 +14,6 @@ export const CheckInCheckOut = () => {
     return `${hours}:${minutes}`
   }
 
-  //
-  function calculateHoursWorked(checkIn: any, checkOut: any): number {
-    // Parse the strings into Date objects
-    const checkInDate = new Date(checkIn)
-    const checkOutDate = new Date(checkOut)
-
-    if (isNaN(checkInDate.getTime()) || isNaN(checkOutDate.getTime())) {
-      throw new Error('Invalid date format')
-    }
-    const diffInMs = checkOutDate.getTime() - checkInDate.getTime()
-    const hoursWorked = diffInMs / (1000 * 60 * 60)
-
-    return hoursWorked
-  }
-
-  const totalHours = calculateHoursWorked(user?.checkInTime, user?.checkOutTime)
-  console.log(`Total hours worked: ${totalHours.toFixed(2)} hours`)
-  //
   const handleCheckin = async () => {
     await handleAddRecord(`/attendence/check-in/${user?.id}`)
     fetchHistory(`attendence/history/${user?.id}`)
@@ -43,8 +25,7 @@ export const CheckInCheckOut = () => {
     fetchHistory(`attendence/history/${user?.id}`)
     handleAuthentication()
   }
-  // console.log('user check in time >>>', user?.checkInTime)
-  // console.log('user check out time >>>', user?.checkOutTime)
+
   return (
     <div>
       <div className='m-auto flex max-w-[50%] gap-6'>
@@ -65,13 +46,7 @@ export const CheckInCheckOut = () => {
             }`}
           >
             {user?.checkInTime && (
-              <div
-                className={`rounded-3xl border py-2 text-center font-primary font-semibold ${
-                  user.checkInTime && user.checkOutTime && totalHours < 9 ? 'bg-[#ff000057]'
-                  : user.checkInTime && user.checkOutTime && totalHours >= 9 ? 'bg-[#99ff99]'
-                  : ''
-                } dark-theme:bg-black`}
-              >
+              <div className={`rounded-3xl border bg-[#90EE90] py-2 text-center font-primary font-semibold dark-theme:bg-black`}>
                 Checked In at <span className='font-bold'> {formatTimeFromTimestamp(user.checkInTime)} </span>
               </div>
             )}
@@ -94,11 +69,7 @@ export const CheckInCheckOut = () => {
           >
             {user?.checkOutTime && (
               <div
-                className={`rounded-3xl border ${
-                  user.checkInTime && user.checkOutTime && totalHours < 9 ? 'bg-[#ff000057]'
-                  : user.checkInTime && user.checkOutTime && totalHours >= 9 ? 'bg-[#99ff99]'
-                  : ''
-                } py-2 text-center font-primary font-semibold dark-theme:bg-black`}
+                className={`} rounded-3xl border bg-[#90EE90] py-2 text-center font-primary font-semibold dark-theme:bg-black`}
               >
                 Checked Out at <span className='font-bold'> {formatTimeFromTimestamp(user.checkOutTime)} </span>
               </div>

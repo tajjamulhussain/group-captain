@@ -142,6 +142,7 @@ const page = ({ permissions }: PageProps) => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
+
   console.log('form data', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
@@ -213,7 +214,7 @@ const page = ({ permissions }: PageProps) => {
                   onChange={handleChange}
                 /> */}
               <div className='col-span-12 sm:col-span-6'>
-                <h4 className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
+                <h4 className='mb-1 ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
                   Enter Your Phone Number
                 </h4>
                 <PhoneInput
@@ -223,6 +224,7 @@ const page = ({ permissions }: PageProps) => {
                   inputStyle={{
                     width: '100%',
                     height: '40px',
+                    borderRadius: '6px',
                   }}
                   containerStyle={{
                     width: '100%',
