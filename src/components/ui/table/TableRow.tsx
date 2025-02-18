@@ -8,6 +8,7 @@ interface TableRowProps {
   handleCheckboxChange?: (id: number, event: boolean) => void
   handleLeavesData?: () => void
   idColumn?: Boolean
+  employeeIdLink?: boolean
 }
 
 export const TableRow: React.FC<TableRowProps> = ({
@@ -64,7 +65,7 @@ export const TableRow: React.FC<TableRowProps> = ({
             return (
               <td
                 key={'table-data' + key + i}
-                className={`whitespace-nowrap px-3 py-4 ${key === 'email' ? 'lowercase' : ''} ${
+                className={`whitespace-nowrap px-3 py-1 ${key === 'email' ? 'lowercase' : ''} ${
                   i !== Object.keys(item).length - 1 ?
                     'cs-transition border-divider-200 hover:border-forground-100 group-hover/tr:border-forground-100 border-r-2 border-double'
                   : ''
@@ -76,7 +77,9 @@ export const TableRow: React.FC<TableRowProps> = ({
                   key !== 'name' &&
                   key !== 'first_name' &&
                   (highlightText(value) ?? '-')}
-                {key === 'employeeId' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
+                {key === 'employeeId' && (
+                  <Link to={`/users/user-data/?id=${item.employeeId % 100}`}>{highlightText(value) ?? '-'} </Link>
+                )}
                 {key === 'first_name' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'name' && <Link to={`users/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
                 {key === 'isCheckInEnabled' && (

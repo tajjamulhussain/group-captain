@@ -27,6 +27,9 @@ export const SidebarLink = ({
 
   const leavesNo = leaveHistory?.filter((leave) => leave.status === 'pending')
 
+  function addSpaceBeforeCapital(str: string) {
+    return str.replace(/([A-Z])/g, ' $1')
+  }
   return (
     <Button
       size='xs'
@@ -48,7 +51,7 @@ export const SidebarLink = ({
             transition={{ duration: 0.3, ease: 'easeInOut' }}
             className={cn('inline-block whitespace-pre transition-all duration-300 ease-in-out', open ? 'block' : 'hidden')}
           >
-            {link.label}
+            {addSpaceBeforeCapital(link.label)}
           </M.span>
           {link.label === 'LeavesApproval' && role && leavesNo?.length > 0 && (
             <h1 className='rounded-full px-2 font-mono text-sm'>{leavesNo && leavesNo?.length}</h1>

@@ -22,7 +22,7 @@ export const LeaveTable = () => {
   }, [user])
 
   const tableHeadData: any = {
-    No: '',
+    // No: '',
     'Employee Id': 0,
     'First Name': '',
     'Leave Type': '',
@@ -34,9 +34,9 @@ export const LeaveTable = () => {
     'Status Button': '',
   }
   const employeeUserFilteredData = leaveHistory?.map(
-    ({ user, leave_type, start_date, end_date, days_requested, status, reason, status_button, id }) => {
+    ({ user, leave_type, start_date, end_date, days_requested, status, reason, status_button }) => {
       return {
-        id,
+        // id,
         employeeId: user?.employee_id,
         firstName: user?.first_name,
         leave_type,
