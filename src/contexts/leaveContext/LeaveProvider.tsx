@@ -33,7 +33,7 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
     console.log(data)
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
-        toast.success(res.message)
+        // toast.success(res.message)
 
         if (res.code === 200) {
           toast.success(res.message)

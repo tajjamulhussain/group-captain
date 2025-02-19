@@ -10,6 +10,7 @@ import { useDepartments } from '@src/hooks/useDepartments'
 import { useDesignation } from '@src/hooks/useDesignation'
 import { useRoles } from '@src/hooks/useRoles'
 import { statusData } from '@src/pages/(root)/users/data'
+// import { CsrDropdown } from '@src/components/csrDropdown/CsrDropdown'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Input } from '@src/components/ui/input/Input'
@@ -318,6 +319,9 @@ const page = ({ permissions }: PageProps) => {
                   name='lastDate'
                 />
               </div>
+              {/* <div className='col-span-12 sm:col-span-6'>
+                <CsrDropdown />
+              </div> */}
 
               <div className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}></div>
               <Button
