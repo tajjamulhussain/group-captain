@@ -30,17 +30,19 @@ export const UserTable = () => {
 
   const DEFAULT_VALUE = '-'
 
-  const employeeUserFilteredData =
+  const employeeData =
     history?.attendanceHistory?.map(({ check_in_time, check_out_time }) => {
       const checkInDate = check_in_time ? new Date(check_in_time) : null
       const checkOutDate = check_out_time ? new Date(check_out_time) : null
 
       const date = checkInDate ? checkInDate.toISOString().split('T')[0] : ''
       const day = checkInDate ? checkInDate.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
+
       const checkInTime =
         checkInDate ?
           `${String(checkInDate.getUTCHours()).padStart(2, '0')}:${String(checkInDate.getUTCMinutes()).padStart(2, '0')}`
         : ''
+
       const checkOutTime =
         checkOutDate ?
           `${String(checkOutDate.getUTCHours()).padStart(2, '0')}:${String(checkOutDate.getUTCMinutes()).padStart(2, '0')}`
@@ -58,8 +60,8 @@ export const UserTable = () => {
       return {
         Date: date,
         Day: day,
-        'Check In': checkInTime,
-        'Check Out': checkOutTime,
+        CheckIn: checkInTime,
+        CheckOut: checkOutTime,
         'Break In': DEFAULT_VALUE,
         'Break Out': DEFAULT_VALUE,
         WorkedHrs: workedTime,
@@ -69,7 +71,6 @@ export const UserTable = () => {
       }
     }) || []
 
-  console.log('employee user filtered data', employeeUserFilteredData)
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-base font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
@@ -77,7 +78,7 @@ export const UserTable = () => {
       </h3>
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow data={employeeUserFilteredData} searchQuery={''} tdPaddingSmall={true} trBgColor={true}></TableRow>
+        <TableRow data={employeeData} searchQuery={''} tdPaddingSmall={true} trBgColor={true}></TableRow>
       </Table>
     </div>
   )

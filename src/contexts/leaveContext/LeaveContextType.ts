@@ -36,15 +36,3 @@ export interface LeaveContextType {
 export interface LeaveProviderProps {
   children: ReactNode
 }
-// export interface leaveHistoryIdType {
-//   check_in_time: string
-//   check_out_time: string
-//   id: number
-//   user_id: number
-//   status: string
-//   user: {
-//     employee_id: number
-//     first_name: string
-//     id: number
-//   }
-// }

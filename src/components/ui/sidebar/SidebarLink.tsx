@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { motion as M } from 'framer-motion'
 import dynamicIconImports from 'lucide-react/dynamicIconImports'
 import { Link, LinkProps } from 'react-router-dom'
@@ -22,8 +23,13 @@ export const SidebarLink = ({
 }) => {
   const { user } = useAuth()
   const { open } = useSidebar()
-  const { leaveHistory } = useLeave()
-  const role = user?.roles[0].name === 'admin' || user?.designation === 'Team Lead'
+  const { leaveHistory, fetchAllLeaveRecord } = useLeave()
+
+  const role = user?.roles[0].name === 'admin' || user?.designation === 'Team Lead' || user?.roles[0].name === 'manager'
+
+  useEffect(() => {
+    if (role) fetchAllLeaveRecord('leaves/history')
+  }, [])
 
   const leavesNo = leaveHistory?.filter((leave) => leave.status === 'pending')
 

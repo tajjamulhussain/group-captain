@@ -10,6 +10,7 @@ import { useDepartments } from '@src/hooks/useDepartments'
 import { useDesignation } from '@src/hooks/useDesignation'
 import { useRoles } from '@src/hooks/useRoles'
 import { statusData } from '@src/pages/(root)/users/data'
+// import { CsrDropdown } from '@src/components/csrDropdown/CsrDropdown'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Input } from '@src/components/ui/input/Input'
@@ -73,7 +74,6 @@ const page = ({ permissions }: PageProps) => {
 
   const handleChange = (e: { name: string; value: any } | React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     if ('name' in e) {
-      // For custom inputs like PhoneInput
       const { name, value } = e
 
       if (name === 'phone') {
@@ -319,6 +319,9 @@ const page = ({ permissions }: PageProps) => {
                   name='lastDate'
                 />
               </div>
+              {/* <div className='col-span-12 sm:col-span-6'>
+                <CsrDropdown />
+              </div> */}
 
               <div className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}></div>
               <Button
@@ -348,34 +351,3 @@ const page = ({ permissions }: PageProps) => {
 }
 
 export default page
-// const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement> | any) => {
-//   const { name, value } = e.target
-
-//   if (name === 'roleId') {
-//     const role = roles?.find((role) => role?.name === value)
-//     const roleId = role ? [role?.id] : []
-//     setFormData((prevFormData) => ({
-//       ...prevFormData,
-//       [name]: roleId,
-//     }))
-//   } else if (name === 'department') {
-//     const dept = departments?.find((dept: any) => dept?.name === value)
-//     const deptt = dept ? [dept?.id] : []
-//     setFormData((prevFormData) => ({
-//       ...prevFormData,
-//       [name]: deptt,
-//     }))
-//   } else if (name === 'designation') {
-//     const desig = designations.find((desig) => desig?.name === value)
-//     const desigg = desig ? desig?.id : ''
-//     setFormData((prevFormData) => ({
-//       ...prevFormData,
-//       [name]: desigg,
-//     }))
-//   } else {
-//     setFormData((prevFormData) => ({
-//       ...prevFormData,
-//       [name]: value,
-//     }))
-//   }
-// }

@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-// import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Employement } from '@src/components/admin/dashboard/employement/Employement'
 import { Header } from '@src/components/admin/dashboard/header/Header'

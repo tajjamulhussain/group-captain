@@ -22,6 +22,7 @@ export default function page({ permissions }: PageProps) {
   useEffect(() => {
     fetchAllDepartments('departments')
   }, [])
+
   return (
     <>
       <div className='space-y-5 font-primary'>

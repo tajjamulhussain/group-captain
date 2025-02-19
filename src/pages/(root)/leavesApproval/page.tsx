@@ -1,15 +1,12 @@
 import { useAuth } from '@src/hooks'
 import { LeaveTable } from '@src/components/admin/leaveTable/LeaveTable'
 
-export const meta = {}
-
-const page = () => {
+const Page = () => {
   const { user } = useAuth()
 
-  const adminRole = !!user?.roles.find((rol) => rol.name === 'admin')
-  const teamLeadRole = !!user?.roles.find((rol) => rol.name === 'team')
-  const mangerRole = !!user?.roles.find((rol) => rol.name === 'manager')
-  return <>{(adminRole || teamLeadRole || mangerRole) && <LeaveTable />}</>
+  const hasAccess = user?.roles.some((role) => ['admin', 'team', 'manager'].includes(role.name))
+
+  return hasAccess ? <LeaveTable /> : null
 }
 
-export default page
+export default Page
