@@ -5,7 +5,7 @@ export const DesignationTable = () => {
   const { designations } = useDesignation()
 
   const tableHeadData: any = {
-    id: 0,
+    // id: 0,
     Name: '',
   }
   const departmentData = designations?.map(({ id, name }) => {

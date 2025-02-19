@@ -108,7 +108,7 @@ export default function UsersPage({ permissions }: PageProps) {
     }
     return idB - idA
   })
-  console.log('object', employeeUserFilteredData)
+
   const toggleSortOrder = () => {
     setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
   }

@@ -3,11 +3,11 @@ import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
 
 interface TableRowProps {
-  data: any
+  data: any[]
   searchQuery: string
   handleCheckboxChange?: (id: number, event: boolean) => void
   handleLeavesData?: () => void
-  idColumn?: Boolean
+  idColumn?: boolean
   employeeIdLink?: boolean
   trBgColor?: boolean
   tdPaddingSmall?: boolean
@@ -24,6 +24,7 @@ export const TableRow: React.FC<TableRowProps> = ({
 }) => {
   const { handleUpdateRecord } = useCheckin()
 
+  // Highlight matched text in the table cells
   const highlightText = (text: any) => {
     if (!searchQuery) return text
 
@@ -31,8 +32,8 @@ export const TableRow: React.FC<TableRowProps> = ({
     const regex = new RegExp(`(${searchQuery})`, 'gi')
     const parts = textStr.split(regex)
 
-    return parts.map((part: any, index: any) =>
-      part.toLowerCase() === searchQuery ?
+    return parts.map((part: string, index: number) =>
+      part.toLowerCase() === searchQuery.toLowerCase() ?
         <span key={index} style={{ backgroundColor: 'yellow' }}>
           {part}
         </span>
@@ -40,40 +41,41 @@ export const TableRow: React.FC<TableRowProps> = ({
     )
   }
 
+  // Handle approval and rejection of statuses
   const handleStatusApprove = async (id: any, status: string) => {
     try {
-      if (status === 'approve') {
-        await handleUpdateRecord(`leaves/approve/${id}`)
-        handleLeavesData?.()
-      } else if (status === 'reject') {
-        await handleUpdateRecord(`leaves/reject/${id}`)
-        handleLeavesData?.()
-      } else {
-        console.log('Invalid status')
-      }
+      const endpoint = status === 'approve' ? `leaves/approve/${id}` : `leaves/reject/${id}`
+      await handleUpdateRecord(endpoint)
+      handleLeavesData?.()
     } catch (error) {
       console.error('Error handling status update:', error)
     }
   }
-  function isWorkedHoursGreaterThan9(workedHours: any) {
+
+  // Helper to determine background color based on worked hours
+  const isWorkedHoursGreaterThan9 = (workedHours: any) => {
     const hours = parseFloat(workedHours)
     return hours >= 9
   }
 
   return (
     <tbody>
-      {data?.map((item: any, idx: any) => (
+      {data.map((item, idx) => (
         <tr
-          key={'table-row' + idx}
+          key={`table-row-${idx}`}
           className={`group/tr bg-bg-variant text-forground hover:bg-background-accent-400 border-b border-divider capitalize`}
         >
-          {Object.entries(item)?.map(([key, value], i) => {
-            if (key === 'id') return null
-            if (i === 0 && idColumn !== idColumn) return null
+          {Object.entries(item).map(([key, value], i) => {
+            // Skip rendering for `id` key
+            if (key === 'id' || key === 'user_id') return null
 
+            // Skip first column if idColumn is false
+            if (i === 0 && !idColumn) return null
+
+            // Dynamic rendering based on the key
             return (
               <td
-                key={'table-data' + key + i}
+                key={`table-data-${key}-${i}`}
                 className={`whitespace-nowrap px-3 ${
                   trBgColor ?
                     isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-[#99ff99]'
@@ -85,42 +87,50 @@ export const TableRow: React.FC<TableRowProps> = ({
                   : ''
                 }`}
               >
-                {key !== 'isCheckInEnabled' &&
-                  key !== 'employeeId' &&
-                  key !== 'status_button' &&
-                  key !== 'name' &&
-                  key !== 'first_name' &&
-                  (highlightText(value) ?? '-')}
-                {key === 'employeeId' && <Link to={`/users/user-data/?id=${item?.id}`}>{highlightText(value) ?? '-'} </Link>}
-                {key === 'first_name' && <Link to={`/users/user-data/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
-                {key === 'name' && <Link to={`users/?id=${item.id}`}>{highlightText(value) ?? '-'} </Link>}
-                {key === 'isCheckInEnabled' && (
-                  <div>
-                    <label htmlFor={`checkbox-${item?.id}`} className='flex cursor-pointer'>
-                      <input
-                        type='checkbox'
-                        value=''
-                        id={`checkbox-${item?.id}`}
-                        // defaultChecked={item.isCheckInEnabled}
-                        checked={item.isCheckInEnabled}
-                        className='peer sr-only'
-                        onChange={(e) => handleCheckboxChange?.(item.id, e.target.checked)}
-                      />
-                      <div className="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"></div>
-                      <p className='ms-3 text-sm font-medium'> {item.isCheckInEnabled ? 'Enable' : 'Disable'} </p>
-                    </label>
-                  </div>
-                )}
-                {key === 'status_button' && (
-                  <div className='space-x-1'>
-                    <Button className='font-primary' onClick={() => handleStatusApprove(item?.id, 'approve')} size='xs'>
-                      Accept
-                    </Button>
-                    <Button className='font-primary' onClick={() => handleStatusApprove(item?.id, 'reject')} size='xs'>
-                      Reject
-                    </Button>
-                  </div>
-                )}
+                {(() => {
+                  switch (key) {
+                    case 'employeeId':
+                    case 'first_name':
+                    case 'name':
+                      const link =
+                        key === 'name' ? `users/?id=${item.id}`
+                        : key === 'employeeId' ? `/users/user-data/?id=${item.user_id ?? item.id}`
+                        : `/users/user-data/?id=${item.id}`
+                      return <Link to={link}>{highlightText(value) ?? '-'}</Link>
+
+                    case 'isCheckInEnabled':
+                      return (
+                        <div>
+                          <label htmlFor={`checkbox-${item?.id}`} className='flex cursor-pointer'>
+                            <input
+                              type='checkbox'
+                              id={`checkbox-${item?.id}`}
+                              checked={item.isCheckInEnabled}
+                              className='peer sr-only'
+                              onChange={(e) => handleCheckboxChange?.(item.id, e.target.checked)}
+                            />
+                            <div className="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"></div>
+                            <p className='ms-3 text-sm font-medium'>{item.isCheckInEnabled ? 'Enable' : 'Disable'}</p>
+                          </label>
+                        </div>
+                      )
+
+                    case 'status_button':
+                      return (
+                        <div className='space-x-1'>
+                          <Button className='font-primary' onClick={() => handleStatusApprove(item?.id, 'approve')} size='xs'>
+                            Accept
+                          </Button>
+                          <Button className='font-primary' onClick={() => handleStatusApprove(item?.id, 'reject')} size='xs'>
+                            Reject
+                          </Button>
+                        </div>
+                      )
+
+                    default:
+                      return highlightText(value) ?? '-'
+                  }
+                })()}
               </td>
             )
           })}

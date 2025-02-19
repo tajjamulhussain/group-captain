@@ -33,10 +33,12 @@ export const LeaveTable = () => {
     Reason: '',
     'Status Button': '',
   }
+
   const employeeUserFilteredData = leaveHistory?.map(
-    ({ id, user, leave_type, start_date, end_date, days_requested, status, reason, status_button }) => {
+    ({ user_id, id, user, leave_type, start_date, end_date, days_requested, status, reason, status_button }) => {
       return {
         id,
+        user_id,
         employeeId: user?.employee_id,
         firstName: user?.first_name,
         leave_type,
@@ -49,7 +51,7 @@ export const LeaveTable = () => {
       }
     },
   )
-  console.log('employee ', employeeUserFilteredData)
+
   const filteredData = employeeUserFilteredData.filter((request) => request.status === 'pending')
   return (
     <>
