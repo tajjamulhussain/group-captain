@@ -7,6 +7,7 @@ import { departmentProviderProps, departmentType } from '@src/contexts/departmen
 export const DepartmentProvider = ({ children }: departmentProviderProps) => {
   const [departments, setDepartments] = useState<departmentType[]>([])
   const [singleDepartment, setSingleDepartment] = useState<departmentType | null>(null)
+
   const fetchAllDepartments = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)

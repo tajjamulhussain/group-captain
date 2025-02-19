@@ -14,17 +14,12 @@ export const Header = () => {
   const approvedRecount = Array.isArray(allUsers) ? leaveHistory.filter((user) => user?.status === 'approved').length : 0
 
   const activeEmployees = allUsers.filter(
-    (user) =>
-      Array.isArray(user.roles) &&
-      user.roles.every((role) => role.name !== 'admin') &&
-      (user.employee_status === 'Active' || user.employee_status === 'Active'),
+    (user) => Array.isArray(user.roles) && user.roles.every((role) => role.name !== 'admin') && user.employee_status === 'Active',
   ).length
 
   const InActiveEmployees = allUsers.filter(
     (user) =>
-      Array.isArray(user.roles) &&
-      user.roles.every((role) => role.name !== 'admin') &&
-      (user.employee_status === 'Inactive' || user.employee_status === 'InActive' || user.employee_status === 'inactive'),
+      Array.isArray(user.roles) && user.roles.every((role) => role.name !== 'admin') && user.employee_status === 'Inactive',
   ).length
 
   const totalEmployees = InActiveEmployees + activeEmployees
@@ -58,10 +53,3 @@ export const Header = () => {
     </div>
   )
 }
-// const totalEmployees =
-//   Array.isArray(allUsers) ? allUsers.filter((user) => user.roles.some((role) => role.name === 'employee')).length : 0
-// const InActiveEmployees =
-//   Array.isArray(allUsers) ?
-//     allUsers.filter((user) => user.roles.some((role) => role.name === 'employee') && user.employeeStatus === 'inactive').length
-//   : 0
-//

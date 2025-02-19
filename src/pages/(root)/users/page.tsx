@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown01, ArrowDown10, Plus, Search } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-// import { departmentIdData } from '@src/constants/data'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useDepartments } from '@src/hooks/useDepartments'

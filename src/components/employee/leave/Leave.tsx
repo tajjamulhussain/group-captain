@@ -14,17 +14,14 @@ export const Leave = () => {
     fetchAllLeaveRecord(`leaves/my-leaves`)
   }
 
-  //
   return (
-    <div>
-      <div className='mt-5 space-y-5'>
-        <div className='space-y-4'>
-          <h1 className='text-center font-primary text-lg font-bold'> Apply Leave </h1>
-          <LeaveForm handleLeavesData={handleLeavesData} />
-        </div>
-        <div className='space-y-3'>
-          <LeaveStatus />
-        </div>
+    <div className='mt-5 space-y-5'>
+      <div className='space-y-4'>
+        <h1 className='text-center font-primary text-lg font-bold'> Apply Leave </h1>
+        <LeaveForm handleLeavesData={handleLeavesData} />
+      </div>
+      <div className='space-y-3'>
+        <LeaveStatus />
       </div>
     </div>
   )

@@ -73,7 +73,6 @@ const page = ({ permissions }: PageProps) => {
 
   const handleChange = (e: { name: string; value: any } | React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     if ('name' in e) {
-      // For custom inputs like PhoneInput
       const { name, value } = e
 
       if (name === 'phone') {
@@ -348,34 +347,3 @@ const page = ({ permissions }: PageProps) => {
 }
 
 export default page
-// const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement> | any) => {
-//   const { name, value } = e.target
-
-//   if (name === 'roleId') {
-//     const role = roles?.find((role) => role?.name === value)
-//     const roleId = role ? [role?.id] : []
-//     setFormData((prevFormData) => ({
-//       ...prevFormData,
-//       [name]: roleId,
-//     }))
-//   } else if (name === 'department') {
-//     const dept = departments?.find((dept: any) => dept?.name === value)
-//     const deptt = dept ? [dept?.id] : []
-//     setFormData((prevFormData) => ({
-//       ...prevFormData,
-//       [name]: deptt,
-//     }))
-//   } else if (name === 'designation') {
-//     const desig = designations.find((desig) => desig?.name === value)
-//     const desigg = desig ? desig?.id : ''
-//     setFormData((prevFormData) => ({
-//       ...prevFormData,
-//       [name]: desigg,
-//     }))
-//   } else {
-//     setFormData((prevFormData) => ({
-//       ...prevFormData,
-//       [name]: value,
-//     }))
-//   }
-// }

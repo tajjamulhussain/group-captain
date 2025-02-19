@@ -46,14 +46,6 @@ const Page = () => {
                 <h4 className='text-lg font-bold'>Team Lead :</h4>
                 <p className='font-semibold capitalize'>{team_lead}</p>
               </div>
-              {/* <div className='col-span-4 flex items-center gap-3'>
-                <h4 className='text-lg font-bold'>Manger :</h4>
-                <p className='font-semibold capitalize'> {manager} </p>
-              </div> */}
-              {/* <div className='col-span-12 flex items-center gap-3'>
-                <h4 className='text-lg font-semibold'>Description :</h4>
-                <p className='font-bold capitalize'> {description} </p>
-              </div> */}
             </div>
 
             <Table>
