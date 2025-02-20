@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import { Keyboard } from 'lucide-react'
 import { Button } from '@src/components/ui/button/Button'
 
 export const CsrDropdown = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [selectedOptions, setSelectedOptions] = useState<string[]>([])
 
-  const options = ['Option 1', 'Option 2', 'Option 3', 'Option 4']
+  const options = ['Laptop', 'Desktop', 'Headphone', 'Keyboard', ' Mouse', 'Web Cam ', 'LCD']
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen)
@@ -18,7 +19,7 @@ export const CsrDropdown = () => {
   return (
     <div className='relative w-full'>
       {/* Dropdown Button */}
-      <Button onClick={toggleDropdown} fullWidth className=''>
+      <Button onClick={toggleDropdown} fullWidth className='bg-white font-medium text-foreground'>
         {selectedOptions.length > 0 ? `${selectedOptions.length} Selected` : 'Select Options'}
         <svg
           xmlns='http://www.w3.org/2000/svg'
@@ -36,7 +37,7 @@ export const CsrDropdown = () => {
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className='absolute z-50 mt-2 max-h-60 w-full overflow-y-auto rounded-lg border border-gray-300 bg-white shadow-lg'>
+        <div className='absolute z-50 mt-2 max-h-60 w-full overflow-y-auto rounded-lg border border-gray-300 bg-white font-primary tracking-wide shadow-lg'>
           {options.map((option) => (
             <label key={option} className='flex cursor-pointer items-center gap-2 p-3 hover:bg-gray-100'>
               <input
@@ -45,6 +46,7 @@ export const CsrDropdown = () => {
                 onChange={() => handleCheckboxChange(option)}
                 className='text-foreground-varient block rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
               />
+              <Keyboard />
               {option}
             </label>
           ))}

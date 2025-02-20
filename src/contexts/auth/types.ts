@@ -54,6 +54,8 @@ export interface User {
   lastDate: string | null
   cnicNumber: string | null
   department?: string | null | any
+  casualLeaveBalance?: number | null | any
+  annualLeaveBalance?: number | null | any
 }
 
 export interface AuthContextType {

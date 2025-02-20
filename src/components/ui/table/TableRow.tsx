@@ -9,7 +9,7 @@ interface TableRowProps {
   handleLeavesData?: () => void
   idColumn?: boolean
   employeeIdLink?: boolean
-  trBgColor?: boolean
+  // trBgColor?: boolean
   tdPaddingSmall?: boolean
 }
 
@@ -19,7 +19,7 @@ export const TableRow: React.FC<TableRowProps> = ({
   handleCheckboxChange,
   handleLeavesData,
   tdPaddingSmall = false,
-  trBgColor = false,
+  // trBgColor = false,
   idColumn = true,
 }) => {
   const { handleUpdateRecord } = useCheckin()
@@ -72,7 +72,7 @@ export const TableRow: React.FC<TableRowProps> = ({
               <td
                 key={`table-data-${key}-${i}`}
                 className={`whitespace-nowrap px-3 ${
-                  trBgColor && item.CheckIn && item?.CheckOut ?
+                  item.status === 'checked-out-missing' || item.status === 'checked-out' ?
                     isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-[#99ff99]'
                     : 'bg-[#ff000057]'
                   : ''
@@ -86,10 +86,13 @@ export const TableRow: React.FC<TableRowProps> = ({
                   switch (key) {
                     case 'employeeId':
                     case 'first_name':
-                    case 'name':
+                      // case 'status':
+                      // case 'name':
                       const link =
-                        key === 'name' ? `users/?id=${item.id}`
-                        : key === 'employeeId' ? `/users/user-data/?id=${item.user_id ?? item.id}`
+                        // key === 'name' ? `users/?id=${item.id}`
+                        // :
+                        key === 'employeeId' ?
+                          `/users/user-data/?id=${item.user_id ?? item.id}`
                         : `/users/user-data/?id=${item.id}`
                       return <Link to={link}>{highlightText(value) ?? '-'}</Link>
 
