@@ -1,7 +1,7 @@
 export const LeaveTypeData = [
   // { id: 1, name: 'Select leave type' },
-  { id: 2, name: 'Annual Leave' },
-  { id: 3, name: 'Casual Leave' },
+  { id: 2, name: 'annual' },
+  { id: 3, name: 'casual' },
 ]
 export const ReasonTypeData = [
   // { id: 1, name: 'Select reason' },
