@@ -25,13 +25,14 @@ export const UserTable = () => {
     'Worked Hrs': 0,
     'Break Time': '',
     'Office Hrs': '',
+    Status: '',
     Remarks: '',
   }
 
   const DEFAULT_VALUE = '-'
 
   const employeeData =
-    history?.attendanceHistory?.map(({ check_in_time, check_out_time }) => {
+    history?.attendanceHistory?.map(({ check_in_time, check_out_time, status }) => {
       const checkInDate = check_in_time ? new Date(check_in_time) : null
       const checkOutDate = check_out_time ? new Date(check_out_time) : null
 
@@ -67,10 +68,11 @@ export const UserTable = () => {
         WorkedHrs: workedTime,
         'Break Time': DEFAULT_VALUE,
         'Office Hrs': 9,
+        status: status,
         Remarks: DEFAULT_VALUE,
       }
     }) || []
-
+  console.log('employee data', employeeData)
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-base font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
@@ -78,7 +80,12 @@ export const UserTable = () => {
       </h3>
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow data={employeeData} searchQuery={''} tdPaddingSmall={true} trBgColor={true}></TableRow>
+        <TableRow
+          data={employeeData}
+          searchQuery={''}
+          tdPaddingSmall={true}
+          //  trBgColor={true}
+        ></TableRow>
       </Table>
     </div>
   )
