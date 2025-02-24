@@ -56,7 +56,7 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
     handleLeavesData?.()
     setLeaveForm(leaveInitialData)
   }
-  console.log('leave form>>', leaveForm)
+
   return (
     <div>
       <div className='grid grid-cols-12 gap-4'>

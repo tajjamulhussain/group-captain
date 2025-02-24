@@ -48,6 +48,8 @@ export interface User {
   employeeStatus: any
   isCheckInEnabled: boolean
   checkInTime: string | null
+  brakeInTime?: string | null
+  brakeOutTime?: string | null
   checkOutTime: string | null
   departmentId: number | null
   joiningDate: string | null

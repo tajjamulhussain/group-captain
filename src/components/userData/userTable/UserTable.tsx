@@ -32,9 +32,11 @@ export const UserTable = () => {
   const DEFAULT_VALUE = '-'
 
   const employeeData =
-    history?.attendanceHistory?.map(({ check_in_time, check_out_time, status }) => {
+    history?.attendanceHistory?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status }) => {
       const checkInDate = check_in_time ? new Date(check_in_time) : null
       const checkOutDate = check_out_time ? new Date(check_out_time) : null
+      const breakInDate = break_in_time ? new Date(break_in_time) : null
+      const breakOutDate = break_out_time ? new Date(break_out_time) : null
 
       const date = checkInDate ? checkInDate.toISOString().split('T')[0] : ''
       const day = checkInDate ? checkInDate.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
@@ -49,7 +51,18 @@ export const UserTable = () => {
           `${String(checkOutDate.getUTCHours()).padStart(2, '0')}:${String(checkOutDate.getUTCMinutes()).padStart(2, '0')}`
         : ''
 
+      const breakInTime =
+        breakInDate ?
+          `${String(breakInDate.getUTCHours()).padStart(2, '0')}:${String(breakInDate.getUTCMinutes()).padStart(2, '0')}`
+        : ''
+
+      const breakOutTime =
+        breakOutDate ?
+          `${String(breakOutDate.getUTCHours()).padStart(2, '0')}:${String(breakOutDate.getUTCMinutes()).padStart(2, '0')}`
+        : ''
+
       let workedTime = DEFAULT_VALUE
+      let breakTime = DEFAULT_VALUE
 
       if (checkInDate && checkOutDate) {
         const diffMs = checkOutDate.getTime() - checkInDate.getTime()
@@ -58,20 +71,28 @@ export const UserTable = () => {
         workedTime = `${String(diffHrs).padStart(2, '0')}:${String(diffMins).padStart(2, '0')}`
       }
 
+      if (breakInDate && breakOutDate) {
+        const breakDiffMs = breakOutDate.getTime() - breakInDate.getTime()
+        const breakDiffHrs = Math.floor(breakDiffMs / (1000 * 60 * 60))
+        const breakDiffMins = Math.floor((breakDiffMs % (1000 * 60 * 60)) / (1000 * 60))
+        breakTime = `${String(breakDiffHrs).padStart(2, '0')}:${String(breakDiffMins).padStart(2, '0')}`
+      }
+
       return {
         Date: date,
         Day: day,
         CheckIn: checkInTime,
         CheckOut: checkOutTime,
-        'Break In': DEFAULT_VALUE,
-        'Break Out': DEFAULT_VALUE,
+        'Break In': breakInTime,
+        'Break Out': breakOutTime,
         WorkedHrs: workedTime,
-        'Break Time': DEFAULT_VALUE,
+        'Break Time': breakTime,
         'Office Hrs': 9,
         status: status,
         Remarks: DEFAULT_VALUE,
       }
     }) || []
+
   console.log('employee data', employeeData)
   return (
     <div>
