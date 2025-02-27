@@ -1,80 +1,67 @@
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { Button } from '@src/components/ui/button'
+import { CheckComponent } from '@src/components/employee/checkInCheckOut/checkComponent/CheckComponent'
 
 export const CheckInCheckOut = () => {
   const { user, handleAuthentication } = useAuth()
   const { handleAddRecord, fetchHistory } = useCheckin()
 
-  function formatTimeFromTimestamp(timestamp: any) {
+  const formatTimeFromTimestamp = (timestamp: any) => {
+    if (!timestamp) return ''
     const date = new Date(timestamp)
-
     const hours = date.getUTCHours().toString().padStart(2, '0')
     const minutes = date.getUTCMinutes().toString().padStart(2, '0')
     return `${hours}:${minutes}`
   }
 
-  const handleCheckin = async () => {
-    await handleAddRecord(`/attendence/check-in/${user?.id}`)
-    fetchHistory(`attendence/history/${user?.id}`)
-    handleAuthentication()
-  }
-
-  const handleCheckout = async () => {
-    await handleAddRecord(`/attendence/check-out/${user?.id}`)
+  const handleAttendanceAction = async (action: string) => {
+    await handleAddRecord(`/attendence/${action}/${user?.id}`)
     fetchHistory(`attendence/history/${user?.id}`)
     handleAuthentication()
   }
 
   return (
     <div>
-      <div className='m-auto flex max-w-[50%] gap-6'>
-        <div className='flex w-full flex-col space-y-4'>
-          <Button
-            shadow='sm'
-            size='sm'
-            onClick={handleCheckin}
-            icon='log-in'
+      <div className='m-auto grid grid-cols-12 gap-5 lg:max-w-[70%]'>
+        <div className='col-span-12 lg:col-span-4'>
+          <CheckComponent
             disabled={!user?.isCheckInEnabled || user?.checkInTime}
-          >
-            Check in
-          </Button>
-
-          <div
-            className={`-translate-x-full transform opacity-0 transition-all duration-200 ease-in-out ${
-              user?.checkInTime ? 'translate-x-0 opacity-100' : ''
-            }`}
-          >
-            {user?.checkInTime && (
-              <div className={`rounded-3xl border bg-[#90EE90] py-2 text-center font-primary font-semibold dark-theme:bg-black`}>
-                Checked In at <span className='font-bold'> {formatTimeFromTimestamp(user.checkInTime)} </span>
-              </div>
-            )}
-          </div>
+            labelText='Check in'
+            handleOnClick={() => handleAttendanceAction('check-in')}
+            textBeforeTime='Checked in at '
+            time={formatTimeFromTimestamp(user?.checkInTime)}
+            timeDisplay={user?.checkInTime}
+          />
         </div>
-        <div className='flex w-full flex-col space-y-4'>
-          <Button
-            shadow='sm'
-            size='sm'
-            type='submit'
-            icon='log-out'
-            onClick={handleCheckout}
-            disabled={!user?.isCheckInEnabled || user.checkOutTime}
-          >
-            Checkout
-          </Button>
-
-          <div
-            className={`transform transition-all duration-200 ease-in-out ${user?.checkOutTime ? '-translate-x-1 opacity-100' : 'translate-x-full opacity-0'}`}
-          >
-            {user?.checkOutTime && (
-              <div
-                className={`} rounded-3xl border bg-[#90EE90] py-2 text-center font-primary font-semibold dark-theme:bg-black`}
-              >
-                Checked Out at <span className='font-bold'> {formatTimeFromTimestamp(user.checkOutTime)} </span>
-              </div>
-            )}
-          </div>
+        <div className='col-span-8 max-lg:col-start-3 lg:col-span-2'>
+          <CheckComponent
+            disabled={!user?.isCheckInEnabled || user?.brakeInTime}
+            labelText='Break in'
+            handleOnClick={() => handleAttendanceAction('break-in')}
+            textBeforeTime='Started at '
+            time={formatTimeFromTimestamp(user?.brakeInTime)}
+            timeDisplay={user?.brakeInTime}
+          />
+        </div>
+        <div className='col-span-8 max-lg:col-start-3 lg:col-span-2'>
+          <CheckComponent
+            disabled={!user?.isCheckInEnabled || user?.brakeOutTime}
+            labelText='Break end'
+            handleOnClick={() => handleAttendanceAction('break-out')}
+            textBeforeTime='Ended at '
+            time={formatTimeFromTimestamp(user?.brakeOutTime)}
+            timeDisplay={user?.brakeOutTime}
+          />
+        </div>
+        <div className='col-span-12 lg:col-span-4'>
+          <CheckComponent
+            disabled={!user?.isCheckInEnabled || user?.checkOutTime}
+            labelText='Check out'
+            handleOnClick={() => handleAttendanceAction('check-out')}
+            textBeforeTime='Checked out at '
+            time={formatTimeFromTimestamp(user?.checkOutTime)}
+            timeDisplay={user?.checkOutTime}
+          />
         </div>
       </div>
     </div>

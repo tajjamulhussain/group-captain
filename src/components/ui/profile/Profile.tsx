@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 // import { useOutsideClick } from '@src/hooks'
 import { Divider } from '@src/components/ui/divider'
@@ -11,7 +11,7 @@ export const Profile: React.FC<ProfileProps> = () => {
   const [open, setOpen] = useState<boolean>(false)
   const { user, handleLogout } = useAuth()
 
-  // const navigate = useNavigate()
+  const navigate = useNavigate()
 
   const handleOnClick = () => {
     // if (user?.roles[0].name !== 'employee') {
@@ -32,6 +32,10 @@ export const Profile: React.FC<ProfileProps> = () => {
         <Divider />
         <ProfileButton icon='log-out' onClick={handleLogout}>
           Sign Out
+        </ProfileButton>
+        <Divider />
+        <ProfileButton icon='calendar-1' onClick={() => navigate('calender')}>
+          Calender
         </ProfileButton>
 
         <Link to='/password-reset' className='block text-center text-sm text-blue-500 underline hover:text-blue-700'>

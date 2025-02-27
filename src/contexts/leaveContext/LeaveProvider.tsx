@@ -29,6 +29,13 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
     })
   }
 
+  //   const fetchHolidayRecord = async (endpoint:string) => {
+  // await getRecordsApi(endpoint).then((res:any)=> {
+  //   if(res) {}
+  // })
+
+  //   }
+
   const handleAddRecord = async (endpoint: string, data?: any) => {
     console.log(data)
     try {
