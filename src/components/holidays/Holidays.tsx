@@ -20,7 +20,7 @@ export const Holidays = () => {
 
   const handleDateClick = (info: { dateStr: string }) => {
     if (adminRole) {
-      console.log('date str,,,..>>>', info.dateStr)
+      console.log('date str,,,..>>>', typeof info.dateStr)
       const newEventTitle = prompt('Enter event title:', 'New Event')
       if (newEventTitle) {
         setEvents((prevEvents) => [...prevEvents, { title: newEventTitle, date: info.dateStr }])
