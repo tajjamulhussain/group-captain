@@ -38,6 +38,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     await getRecordsApi(endpoint).then((res: any) => {
       if (res.data) {
         setHistory(res.data)
+        console.log('res.data', res.data)
       }
     })
   }

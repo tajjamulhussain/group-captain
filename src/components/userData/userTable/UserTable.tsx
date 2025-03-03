@@ -32,14 +32,20 @@ export const UserTable = () => {
   const DEFAULT_VALUE = '-'
 
   const employeeData =
-    history?.attendanceHistory?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status }) => {
+    history?.attendanceHistory?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status, created_at }) => {
       const checkInDate = check_in_time ? new Date(check_in_time) : null
       const checkOutDate = check_out_time ? new Date(check_out_time) : null
       const breakInDate = break_in_time ? new Date(break_in_time) : null
       const breakOutDate = break_out_time ? new Date(break_out_time) : null
 
-      const date = checkInDate ? checkInDate.toISOString().split('T')[0] : ''
-      const day = checkInDate ? checkInDate.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
+      // Determine the date and day based on the status
+      const dateTime =
+        status === 'holiday' || status === 'Holiday' ?
+          created_at ? new Date(created_at)
+          : null
+        : checkInDate
+      const date = dateTime ? dateTime.toISOString().split('T')[0] : ''
+      const day = dateTime ? dateTime.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
 
       const checkInTime =
         checkInDate ?
@@ -78,6 +84,28 @@ export const UserTable = () => {
         breakTime = `${String(breakDiffHrs).padStart(2, '0')}:${String(breakDiffMins).padStart(2, '0')}`
       }
 
+      const timeStringToMinutes = (time: string): number => {
+        const [hours, minutes] = time.split(':').map(Number)
+        return hours * 60 + minutes
+      }
+
+      let totalWorkedTime: string | null = DEFAULT_VALUE
+
+      if (workedTime !== DEFAULT_VALUE) {
+        const workedMinutes = timeStringToMinutes(workedTime)
+        let totalMinutes = workedMinutes
+
+        if (breakTime !== DEFAULT_VALUE) {
+          const breakMinutes = timeStringToMinutes(breakTime)
+          totalMinutes = workedMinutes - breakMinutes
+        }
+
+        const totalHrs = Math.floor(totalMinutes / 60)
+        const totalMins = totalMinutes % 60
+
+        totalWorkedTime = `${String(totalHrs).padStart(2, '0')}:${String(totalMins).padStart(2, '0')}`
+      }
+
       return {
         Date: date,
         Day: day,
@@ -85,15 +113,16 @@ export const UserTable = () => {
         CheckOut: checkOutTime,
         'Break In': breakInTime,
         'Break Out': breakOutTime,
-        WorkedHrs: workedTime,
+        WorkedHrs: totalWorkedTime,
         'Break Time': breakTime,
-        'Office Hrs': 9,
+        'Office Hrs': status === 'Holiday' ? '-' : 9,
         status: status,
         Remarks: DEFAULT_VALUE,
       }
     }) || []
 
-  console.log('employee data', employeeData)
+  console.log('employeess>>>>', employeeData)
+
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-base font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
@@ -101,12 +130,7 @@ export const UserTable = () => {
       </h3>
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow
-          data={employeeData}
-          searchQuery={''}
-          tdPaddingSmall={true}
-          //  trBgColor={true}
-        ></TableRow>
+        <TableRow data={employeeData} searchQuery={''} tdPaddingSmall={true}></TableRow>
       </Table>
     </div>
   )

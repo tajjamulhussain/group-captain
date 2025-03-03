@@ -10,7 +10,6 @@ import { useDepartments } from '@src/hooks/useDepartments'
 import { useDesignation } from '@src/hooks/useDesignation'
 import { useRoles } from '@src/hooks/useRoles'
 import { statusData } from '@src/pages/(root)/users/data'
-// import { CsrDropdown } from '@src/components/csrDropdown/CsrDropdown'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Input } from '@src/components/ui/input/Input'
@@ -143,7 +142,6 @@ const page = ({ permissions }: PageProps) => {
     navigate('/users')
   }
 
-  console.log('form data', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {(createUsers || updateUsers) && (
@@ -204,15 +202,6 @@ const page = ({ permissions }: PageProps) => {
                 />
               </div>
 
-              {/* <Input
-                  id='phone'
-                  name='phone'
-                  type='tel'
-                  label='Phone'
-                  value={formData?.phone}
-                  placeholder='Phone'
-                  onChange={handleChange}
-                /> */}
               <div className='col-span-12 sm:col-span-6'>
                 <h4 className='mb-1 ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
                   Enter Your Phone Number
@@ -319,9 +308,6 @@ const page = ({ permissions }: PageProps) => {
                   name='lastDate'
                 />
               </div>
-              {/* <div className='col-span-12 sm:col-span-6'>
-                <CsrDropdown />
-              </div> */}
 
               <div className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}></div>
               <Button

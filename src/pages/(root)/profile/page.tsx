@@ -12,6 +12,7 @@ const page = () => {
   useEffect(() => {
     fetchSingleRecord(`users/${user?.id}`)
   }, [user])
+
   return (
     <>
       {/*  */}
