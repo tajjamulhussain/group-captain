@@ -115,7 +115,7 @@ export const UserTable = () => {
         'Break Out': breakOutTime,
         WorkedHrs: totalWorkedTime,
         'Break Time': breakTime,
-        'Office Hrs': 9,
+        'Office Hrs': status === 'Holiday' ? '-' : 9,
         status: status,
         Remarks: DEFAULT_VALUE,
       }
