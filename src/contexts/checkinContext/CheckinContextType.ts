@@ -90,6 +90,7 @@ interface attendenceHistory {
   check_out_time: string
   break_in_time: string
   break_out_time: string
+  created_at?: string
   status: string
   user: {
     id: number

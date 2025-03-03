@@ -32,14 +32,20 @@ export const UserTable = () => {
   const DEFAULT_VALUE = '-'
 
   const employeeData =
-    history?.attendanceHistory?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status }) => {
+    history?.attendanceHistory?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status, created_at }) => {
       const checkInDate = check_in_time ? new Date(check_in_time) : null
       const checkOutDate = check_out_time ? new Date(check_out_time) : null
       const breakInDate = break_in_time ? new Date(break_in_time) : null
       const breakOutDate = break_out_time ? new Date(break_out_time) : null
 
-      const date = checkInDate ? checkInDate.toISOString().split('T')[0] : ''
-      const day = checkInDate ? checkInDate.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
+      // Determine the date and day based on the status
+      const dateTime =
+        status === 'holiday' || status === 'Holiday' ?
+          created_at ? new Date(created_at)
+          : null
+        : checkInDate
+      const date = dateTime ? dateTime.toISOString().split('T')[0] : ''
+      const day = dateTime ? dateTime.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
 
       const checkInTime =
         checkInDate ?
