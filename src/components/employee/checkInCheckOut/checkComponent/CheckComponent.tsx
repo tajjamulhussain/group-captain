@@ -28,7 +28,7 @@ export const CheckComponent = ({
 
       <div>
         {timeDisplay && (
-          <div className={`rounded-3xl border bg-[#90EE90] py-2 text-center font-primary font-semibold dark-theme:bg-black`}>
+          <div className={`rounded-3xl border bg-success-400 py-2 text-center font-primary font-semibold dark-theme:bg-black`}>
             {textBeforeTime} <span className='font-bold'> {time} </span>
           </div>
         )}

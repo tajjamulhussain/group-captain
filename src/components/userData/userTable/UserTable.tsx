@@ -77,23 +77,27 @@ export const UserTable = () => {
         const breakDiffMins = Math.floor((breakDiffMs % (1000 * 60 * 60)) / (1000 * 60))
         breakTime = `${String(breakDiffHrs).padStart(2, '0')}:${String(breakDiffMins).padStart(2, '0')}`
       }
+
       const timeStringToMinutes = (time: string): number => {
         const [hours, minutes] = time.split(':').map(Number)
         return hours * 60 + minutes
       }
+
       let totalWorkedTime: string | null = DEFAULT_VALUE
 
-      if (workedTime !== DEFAULT_VALUE && breakTime !== DEFAULT_VALUE) {
+      if (workedTime !== DEFAULT_VALUE) {
         const workedMinutes = timeStringToMinutes(workedTime)
-        const breakMinutes = timeStringToMinutes(breakTime)
+        let totalMinutes = workedMinutes
 
-        const totalMinutes = workedMinutes - breakMinutes
+        if (breakTime !== DEFAULT_VALUE) {
+          const breakMinutes = timeStringToMinutes(breakTime)
+          totalMinutes = workedMinutes - breakMinutes
+        }
+
         const totalHrs = Math.floor(totalMinutes / 60)
         const totalMins = totalMinutes % 60
 
         totalWorkedTime = `${String(totalHrs).padStart(2, '0')}:${String(totalMins).padStart(2, '0')}`
-      } else {
-        totalWorkedTime = DEFAULT_VALUE
       }
 
       return {
@@ -110,6 +114,7 @@ export const UserTable = () => {
         Remarks: DEFAULT_VALUE,
       }
     }) || []
+
   console.log('employeess>>>>', employeeData)
 
   return (

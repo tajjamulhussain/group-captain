@@ -72,10 +72,11 @@ export const TableRow: React.FC<TableRowProps> = ({
               <td
                 key={`table-data-${key}-${i}`}
                 className={`whitespace-nowrap px-3 ${
-                  item.status === 'checked-out-missing' || item.status === 'checked-out' ?
-                    isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-[#99ff99]'
-                    : 'bg-[#ff000057]'
+                  item.status === 'checked-out-missing' || item.status === 'checked-out' || item.status === 'holiday' ?
+                    isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-success-400'
+                    : 'bg-danger-100'
                   : ''
+                  // bg-[#ff000057]
                 } ${tdPaddingSmall ? 'py-1' : 'py-3'} ${key === 'email' ? 'lowercase' : ''} ${
                   i !== Object.keys(item).length - 1 ?
                     'cs-transition border-divider-200 hover:border-forground-100 group-hover/tr:border-forground-100 border-r-2 border-double'
