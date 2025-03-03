@@ -12,7 +12,6 @@ interface Event {
 
 export const Holidays = () => {
   const { user } = useAuth()
-  // const [holidays, setHolidays] = useState<Event[]>([])
 
   const [events, setEvents] = useState<Event[]>([])
 

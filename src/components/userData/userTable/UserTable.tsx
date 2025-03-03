@@ -110,8 +110,8 @@ export const UserTable = () => {
         Remarks: DEFAULT_VALUE,
       }
     }) || []
+  console.log('employeess>>>>', employeeData)
 
-  console.log('employee data', employeeData)
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-base font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
