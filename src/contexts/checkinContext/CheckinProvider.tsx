@@ -23,6 +23,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       const res: any = await getRecordsApi(endpoint)
       if (res.users || res.result) {
         setAllUsers(res.users || res.result)
+        console.log('res', res)
       }
     } catch (error) {
       toast.success((error as Error)?.message)

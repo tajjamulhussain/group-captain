@@ -21,7 +21,7 @@ export const Holidays = () => {
   }, [holidayHistory])
 
   const handleAction = async (action: 'add' | 'delete' | 'update', eventId?: string, newTitle?: string) => {
-    if (!adminRole) return toast.error('You do not have permission to perform this action.')
+    if (!adminRole) return
 
     try {
       if (action === 'add') {
@@ -68,12 +68,13 @@ export const Holidays = () => {
   )
 
   return (
-    <div className='mx-auto w-full max-w-screen-lg p-2 sm:p-4 md:p-6 lg:p-8 xl:p-10'>
+    <div className={`mx-auto w-full max-w-screen-lg p-2 sm:p-4 md:p-6 lg:p-8 xl:p-10 ${!adminRole ? 'cursor-not-allowed' : ''}`}>
       <FullCalendar
         plugins={[dayGridPlugin, interactionPlugin]}
         initialView='dayGridMonth'
         editable={false}
-        selectable={true}
+        selectable={adminRole}
+        // dateClick={adminRole ? (info) => handleAction('add', info.dateStr) : undefined}
         events={events}
         dateClick={(info) => handleAction('add', info.dateStr)}
         eventContent={renderEventContent}
