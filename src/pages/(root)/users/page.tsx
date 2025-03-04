@@ -5,7 +5,7 @@ import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useDepartments } from '@src/hooks/useDepartments'
 import { searchData, tableHeadData } from '@src/pages/(root)/users/data'
-import { formatDate } from '@src/components/functions/functions'
+import { formatDate, formatTimeFromTimestamp } from '@src/components/functions/functions'
 import { Button } from '@src/components/ui/button/Button'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
@@ -87,11 +87,13 @@ export default function UsersPage({ permissions }: PageProps) {
     employeeId: employee.employee_id,
     firstName: employee.first_name,
     lastName: employee.last_name,
-    phone: employee.phone,
+    Checkin: formatTimeFromTimestamp(employee.check_in_time),
+    Checkout: formatTimeFromTimestamp(employee.check_out_time),
+    // phone: employee.phone,
     email: employee.email,
     designation: employee.designation,
     department: employee.department?.name || employee.department?.[0]?.name || user?.department?.name,
-    cnicNumber: employee.cnic_number,
+    // cnicNumber: employee.cnic_number,
     joiningDate: employee.joining_date ? formatDate(employee.joining_date) : null,
     lastDate: employee.last_date ? formatDate(employee.last_date) : null,
     employeeStatus: employee.employee_status,

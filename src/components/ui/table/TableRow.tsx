@@ -76,6 +76,7 @@ export const TableRow: React.FC<TableRowProps> = ({
                     isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-success-400'
                     : 'bg-danger-100'
                   : item?.status === 'Holiday' ? 'bg-red-500'
+                  : item?.status === 'on-leave' ? 'bg-yellow-200'
                   : ''
                   // bg-[#ff000057]
                 } ${tdPaddingSmall ? 'py-1' : 'py-3'} ${key === 'email' ? 'lowercase' : ''} ${
