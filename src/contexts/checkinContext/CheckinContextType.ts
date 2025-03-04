@@ -58,6 +58,8 @@ export interface userDataType {
   employee_id?: number | null
   role_id: number[]
   department_id?: any
+  casual_leave_balance?: number | undefined | any
+  annual_leave_balance?: number | undefined | any
 }
 interface permission {
   id: number
@@ -82,6 +84,8 @@ export interface formDataType {
   employeeStatus: string | any
   joiningDate: string | null | any
   lastDate: string | null | any
+  casualLeaveBalance?: number | null
+  annualLeaveBalance?: number | null
 }
 interface attendenceHistory {
   id: number

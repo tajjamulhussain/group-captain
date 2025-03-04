@@ -65,6 +65,8 @@ const page = ({ permissions }: PageProps) => {
         employeeStatus: userData.employee_status,
         joiningDate: userData.joining_date,
         lastDate: userData.last_date,
+        annualLeaveBalance: userData?.annual_leave_balance,
+        casualLeaveBalance: userData?.casual_leave_balance,
       }))
     } else if (id === null) {
       setFormData(initialFormData)
@@ -74,7 +76,7 @@ const page = ({ permissions }: PageProps) => {
   const handleChange = (e: { name: string; value: any } | React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     if ('name' in e) {
       const { name, value } = e
-
+      console.log('value', value)
       if (name === 'phone') {
         setFormData((prevFormData) => ({
           ...prevFormData,
@@ -105,6 +107,13 @@ const page = ({ permissions }: PageProps) => {
           ...prevFormData,
           [name]: desigg,
         }))
+      } else if (name === 'annualLeaveBalance' || name === 'casualLeaveBalance') {
+        // Handle empty input (e.g., backspace)
+        const numericValue = value === '' ? 0 : Number(value)
+        setFormData((prevFormData) => ({
+          ...prevFormData,
+          [name]: numericValue,
+        }))
       } else {
         setFormData((prevFormData) => ({
           ...prevFormData,
@@ -121,16 +130,20 @@ const page = ({ permissions }: PageProps) => {
   const handleLastDate = (e: any) => {
     setFormData({ ...formData, lastDate: e.toString() })
   }
-
   const handleSubmit = async (e: any) => {
     e.preventDefault()
+
+    // Ensure profilePic is set correctly
     if (!formData.profilePic?.trim()) {
       setFormData({ ...formData, profilePic: formData?.profilePic })
     }
+
+    // Create updated form data with consistent property names
     const updatedFormData = {
       ...formData,
     }
 
+    // Submit the form data
     if (id === null) {
       await createUser('auth/admin/register', updatedFormData)
     } else {
@@ -141,7 +154,7 @@ const page = ({ permissions }: PageProps) => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
-
+  console.log('formData', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {(createUsers || updateUsers) && (
@@ -309,7 +322,29 @@ const page = ({ permissions }: PageProps) => {
                 />
               </div>
 
-              <div className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}></div>
+              <div className={` ${id === null ? 'hidden' : 'col-span-12 sm:col-span-6'}`}>
+                <Input
+                  id='casualLeaveBalance'
+                  name='casualLeaveBalance'
+                  type='text'
+                  label='casual Leave balance '
+                  value={formData?.casualLeaveBalance}
+                  placeholder='casual Leave balance'
+                  onChange={handleChange}
+                />
+              </div>
+              <div className={` ${id === null ? 'hidden' : 'col-span-12 sm:col-span-6'}`}>
+                <Input
+                  id='annualLeaveBalance'
+                  name='annualLeaveBalance'
+                  type='text'
+                  label='annual leave balance '
+                  value={formData?.annualLeaveBalance}
+                  placeholder='annual leave balance'
+                  onChange={handleChange}
+                />
+              </div>
+              <div className={` ${id === null ? 'hidden' : 'col-span-12 sm:col-span-6'}`}></div>
               <Button
                 onClick={handleDeleteUser}
                 className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}
