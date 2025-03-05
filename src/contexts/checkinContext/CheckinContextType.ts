@@ -30,6 +30,7 @@ export interface user {
   status: any
   name?: string
   departmentId?: number
+  updated_at?: string
 }
 export interface departmentType {
   id: number

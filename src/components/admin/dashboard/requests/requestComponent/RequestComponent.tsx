@@ -1,7 +1,7 @@
 interface RequestComponentPropsType {
   icon: React.ReactNode
   RequestName: string
-  count: string
+  count: string | number
 }
 export const RequestComponent = ({ icon, RequestName, count }: RequestComponentPropsType) => {
   return (
