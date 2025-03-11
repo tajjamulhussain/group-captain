@@ -172,8 +172,7 @@ const page = () => {
           </div>
           <div className='col-span-12'>
             <Button className='' fullWidth shadow='sm' type='submit' size='xs'>
-              {/* {id === null ? 'Create user' : 'Update'} */}
-              Create
+              {id === null ? 'Create' : 'Update'}
             </Button>
           </div>
         </form>
