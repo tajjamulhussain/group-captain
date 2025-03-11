@@ -20,7 +20,7 @@ const page = () => {
     (user?.roles[0]?.name === 'manager' && user.department?.name === 'MSI')
 
   useEffect(() => {
-    if (id) fetchSingleMsiRecord(`/equipments/api/${id}`)
+    if (id) fetchSingleMsiRecord(`/equipments/${id}`)
   }, [id])
 
   useEffect(() => {
