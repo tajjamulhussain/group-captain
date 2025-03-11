@@ -327,7 +327,7 @@ const page = ({ permissions }: PageProps) => {
                   id='casualLeaveBalance'
                   name='casualLeaveBalance'
                   type='text'
-                  label='casual Leave balance '
+                  label='Casual Leave balance '
                   value={formData?.casualLeaveBalance}
                   placeholder='casual Leave balance'
                   onChange={handleChange}
@@ -338,9 +338,9 @@ const page = ({ permissions }: PageProps) => {
                   id='annualLeaveBalance'
                   name='annualLeaveBalance'
                   type='text'
-                  label='annual leave balance '
+                  label='Annual leave balance '
                   value={formData?.annualLeaveBalance}
-                  placeholder='annual leave balance'
+                  placeholder='Annual leave balance'
                   onChange={handleChange}
                 />
               </div>
