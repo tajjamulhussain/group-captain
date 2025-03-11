@@ -3,7 +3,7 @@ import { LayoutGroup, motion as M } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { type MainRoutes, generateRoutes } from '@src/layouts/rootLayout/generateRoutes'
-import { admin, employee, hr, manger, teamLead } from '@src/layouts/rootLayout/sidebarData'
+import { admin, employee, hr, manger, msiManger, teamLead } from '@src/layouts/rootLayout/sidebarData'
 import { Logo, LogoIcon } from '@src/components/logo/logo'
 import { Navbar } from '@src/components/ui/navbar'
 import { Sidebar, SidebarBody, SidebarLink } from '@src/components/ui/sidebar'
@@ -13,14 +13,17 @@ export function RootLayout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const { user } = useAuth()
+  const a = user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI'
+  console.log('a', a)
 
   const role =
     user?.roles.find((rol) => rol.name === 'admin') ? admin
     : user?.roles.find((rol) => rol.name === 'employee') ? employee
     : user?.roles.find((rol) => rol.name === 'team') ? teamLead
     : user?.roles.find((rol) => rol.name === 'hr') ? hr
-    : user?.roles.find((rol) => rol.name === 'manager') ? manger
+    : user?.roles.find((rol) => rol.name === 'manager') && user.department.name !== 'MSI' ? manger
     : user?.roles.find((rol) => rol.name === 'accounts') ? employee
+    : user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI' ? msiManger
     : employee
 
   const sidebarData: MainRoutes[] = generateRoutes(role)

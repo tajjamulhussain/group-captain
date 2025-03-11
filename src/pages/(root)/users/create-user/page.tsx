@@ -344,6 +344,7 @@ const page = ({ permissions }: PageProps) => {
                   onChange={handleChange}
                 />
               </div>
+
               <div className={` ${id === null ? 'hidden' : 'col-span-12 sm:col-span-6'}`}></div>
               <Button
                 onClick={handleDeleteUser}

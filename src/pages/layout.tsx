@@ -4,6 +4,7 @@ import { DepartmentProvider } from '@src/contexts/departmentContext/DepartmentPr
 import { DesignationProvider } from '@src/contexts/designantionContext/DesignationProvider'
 import { HolidayProvider } from '@src/contexts/holidayContext/HolidayProvider'
 import { LeaveProvider } from '@src/contexts/leaveContext/LeaveProvider'
+import { MsiProvider } from '@src/contexts/msiContext/MsiProvider'
 import { PermissionProvider } from '@src/contexts/permissionContext/permissionProvider'
 import { RolesProvider } from '@src/contexts/rolesContext/RolesProvider'
 import { TeamProvider } from '@src/contexts/teamsContext/TeamProvider'
@@ -20,10 +21,12 @@ export default function layout() {
               <RolesProvider>
                 <DesignationProvider>
                   <TeamProvider>
-                    <HolidayProvider>
-                      <ScrollToTop />
-                      <BaseLayout />
-                    </HolidayProvider>
+                    <MsiProvider>
+                      <HolidayProvider>
+                        <ScrollToTop />
+                        <BaseLayout />
+                      </HolidayProvider>
+                    </MsiProvider>
                   </TeamProvider>
                 </DesignationProvider>
               </RolesProvider>

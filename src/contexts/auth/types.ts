@@ -1,4 +1,5 @@
 import { Dispatch, ReactNode } from 'react'
+import { msiDataType } from '@src/contexts/msiContext/MsiContextType'
 
 export interface AuthAction {
   type: string
@@ -58,6 +59,7 @@ export interface User {
   department?: string | null | any
   casualLeaveBalance?: number | null | any
   annualLeaveBalance?: number | null | any
+  equipment: msiDataType[]
 }
 
 export interface AuthContextType {

@@ -109,8 +109,83 @@ const UserData = () => {
                     <strong className=''>Join Date:</strong>
                     <p> {formatDate(userData?.joining_date) || ''} </p>
                   </li>
+                  <li className='col-span-6'>
+                    <strong className=''>Join Date:</strong>
+                    <p> {formatDate(userData?.last_date) || ''} </p>
+                  </li>
                 </ul>
               </div>
+
+              {/* leaves Balance */}
+              <div className='col-span-12 py-3'>
+                <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
+                  Leaves Balance
+                </h3>
+                <ul className='mt-4 grid grid-cols-12 space-y-2 px-3 capitalize'>
+                  <li className='col-span-6'>
+                    <strong className='text-lg'>Annual Leave Balance</strong>
+                    <p> {userData?.annual_leave_balance} </p>
+                  </li>
+                  <li className='col-span-6'>
+                    <strong className='text-lg'>Casual Leave Balance</strong>
+                    <p> {userData?.casual_leave_balance} </p>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Equipment Information */}
+              <div className='col-span-12 py-3'>
+                <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
+                  Equipment Information
+                </h3>
+                <ul className='mt-4 grid grid-cols-12 space-y-2 px-3 capitalize'>
+                  <li className='col-span-6 lg:col-span-4'>
+                    <strong className=''>System Type</strong>
+                    <p> {user?.equipment[0].type || ''} </p>
+                  </li>
+                  <li className='col-span-6 lg:col-span-4'>
+                    <strong className=''>Brand</strong>
+                    <p> {user?.equipment[0].brand || ''} </p>
+                  </li>
+                  <li className='col-span-6 lg:col-span-4'>
+                    <strong className=''>Serial No</strong>
+                    <p> {user?.equipment[0].serial_number || ''} </p>
+                  </li>
+                  <li className='col-span-6 lg:col-span-4'>
+                    <strong className=''>Hard</strong>
+                    <p> {user?.equipment[0].hard || ''} </p>
+                  </li>
+                  <li className='col-span-6 lg:col-span-4'>
+                    <strong className=''>Ram</strong>
+                    <p> {user?.equipment[0].ram || ''} </p>
+                  </li>
+                  <li className='col-span-6 lg:col-span-4'>
+                    <strong className=''> Lcd</strong>
+                    <p> {user?.equipment[0].lcd || ''} </p>
+                  </li>
+                  <li className='col-span-6 lg:col-span-4'>
+                    <strong className=''> Lcd Serial No </strong>
+                    <p> {user?.equipment[0].lcd_serial_number || ''} </p>
+                  </li>
+                  <li className='col-span-6 lg:col-span-4'>
+                    <strong className=''>Mouse</strong>
+                    <p> {user?.equipment[0].mouse || ''} </p>
+                  </li>
+                  <li className='col-span-6 lg:col-span-4'>
+                    <strong className=''>Keyboard</strong>
+                    <p> {user?.equipment[0].keyboard || ''} </p>
+                  </li>
+                  <li className='col-span-6 lg:col-span-4'>
+                    <strong className=''>Head Phone</strong>
+                    <p> {user?.equipment[0].head_phone || ''} </p>
+                  </li>
+                  <li className='col-span-6 lg:col-span-4'>
+                    <strong className=''>Web Cam</strong>
+                    <p> {user?.equipment[0].web_cam || ''} </p>
+                  </li>
+                </ul>
+              </div>
+
               {/* employee status  */}
 
               <div className='col-span-12 py-3'>

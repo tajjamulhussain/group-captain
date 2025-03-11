@@ -1,7 +1,9 @@
 // import { useEffect } from 'react'
+// import { useEffect } from 'react'
 import { BarElement, CategoryScale, Chart as ChartJS, Legend, LinearScale, Title, Tooltip } from 'chart.js'
 import { Bar } from 'react-chartjs-2'
 import { useTheme } from '@src/hooks'
+// import { useCheckin } from '@src/hooks/useCheckin'
 // import { useCheckin } from '@src/hooks/useCheckin'
 import { RemoteOnsite } from '@src/components/remoteOnsite/RemoteOnsite'
 
@@ -10,10 +12,12 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend)
 export const EmployeeChart = () => {
   const { theme } = useTheme()
   // const { fetchHistory, history } = useCheckin()
+
   // useEffect(() => {
   //   fetchHistory('/attendence/history')
   // }, [])
-  // console.log('all users>>>>', history)
+
+  // console.log('all users history>>>>', history)
   const data = {
     labels: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     datasets: [

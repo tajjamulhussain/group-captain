@@ -9,7 +9,7 @@ interface TableRowProps {
   handleLeavesData?: () => void
   idColumn?: boolean
   employeeIdLink?: boolean
-  // trBgColor?: boolean
+  // msi?: boolean
   tdPaddingSmall?: boolean
 }
 
@@ -19,7 +19,7 @@ export const TableRow: React.FC<TableRowProps> = ({
   handleCheckboxChange,
   handleLeavesData,
   tdPaddingSmall = false,
-  // trBgColor = false,
+  // msi = false,
   idColumn = true,
 }) => {
   const { handleUpdateRecord } = useCheckin()
@@ -87,7 +87,11 @@ export const TableRow: React.FC<TableRowProps> = ({
               >
                 {(() => {
                   switch (key) {
+                    case 'employee_id':
+                      const linkk = key === 'employee_id' ? `/msi/msi-form?id=${item.id}` : ''
+                      return <Link to={linkk}>{highlightText(value) ?? '-'}</Link>
                     case 'employeeId':
+                    // case 'employee_id':
                     case 'first_name':
                       // case 'status':
                       // case 'name':
@@ -97,6 +101,7 @@ export const TableRow: React.FC<TableRowProps> = ({
                         key === 'employeeId' ?
                           `/users/user-data/?id=${item.user_id ?? item.id}`
                         : `/users/user-data/?id=${item.id}`
+
                       return <Link to={link}>{highlightText(value) ?? '-'}</Link>
 
                     case 'isCheckInEnabled':
