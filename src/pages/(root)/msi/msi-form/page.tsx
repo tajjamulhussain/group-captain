@@ -10,7 +10,7 @@ const page = () => {
   const { msiForm, setMsiForm, handleAddMsiRecord, fetchSingleMsiRecord, singleMsi, handleUpdateMsiRecord } = useMsi()
 
   const { user } = useAuth()
-
+  console.log('singleMsi', singleMsi)
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
 
