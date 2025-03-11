@@ -64,9 +64,9 @@ const page = () => {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (id) {
-      await handleUpdateMsiRecord(`/equipments/api/${id}`, msiForm)
+      await handleUpdateMsiRecord(`/equipments/${id}`, msiForm)
     } else {
-      await handleAddMsiRecord('/equipments/api', msiForm)
+      await handleAddMsiRecord('/equipments', msiForm)
     }
   }
   return (
@@ -137,8 +137,8 @@ const page = () => {
           </div>
           <div className='col-span-12 sm:col-span-6'>
             <Input
-              id='LcdSerialNumber'
-              name='LcdSerialNumber'
+              id='lcdSerialNumber'
+              name='lcdSerialNumber'
               type='text'
               label='Lcd Serial Number '
               value={msiForm?.lcdSerialNumber || ''}

@@ -6,7 +6,7 @@ export const MsiTable = () => {
   const { MsiRecord, fetchAllMsiRecord } = useMsi()
 
   useEffect(() => {
-    fetchAllMsiRecord('/equipments/api')
+    fetchAllMsiRecord('/equipments')
   }, [])
 
   const tableHeadData: any = {
