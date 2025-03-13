@@ -9,10 +9,12 @@ interface eodType {
   isOpen: boolean
   setIsOpen: Dispatch<SetStateAction<boolean>>
 }
-interface reportType {
-  project_title: string
-  spent_hours: string
-}
+// interface reportType {
+//   project_title: string
+//   spent_hours: string
+//   notes:''
+
+// }
 export const EodReport = ({ setIsOpen }: eodType) => {
   const [report, setReport] = useState<string>('<h2 >Todays Activities:</h2>')
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
