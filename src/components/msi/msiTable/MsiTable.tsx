@@ -8,7 +8,6 @@ export const MsiTable = () => {
   useEffect(() => {
     fetchAllMsiRecord('/equipments')
   }, [])
-
   const tableHeadData: any = {
     // id: '',
     'Employee Id': '',

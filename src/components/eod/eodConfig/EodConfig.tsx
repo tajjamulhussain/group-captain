@@ -3,6 +3,7 @@ import { Editor } from 'primereact/editor'
 import { eodSections, planTomorrow } from '@src/components/eod/eodConfig/data'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
+import { EodReport } from '../eodReport/EodReport'
 
 interface EodType {
   id?: number
@@ -17,7 +18,7 @@ interface EodType {
   signature: string
 }
 interface sectionsEodType {
-  project_title: boolean
+  projectTitle: boolean
   target_title: boolean
   timing: boolean
   notes: boolean
@@ -43,7 +44,7 @@ export const EodConfig = () => {
     signature: '',
   })
   const [sections, setSections] = useState<sectionsEodType>({
-    project_title: false,
+    projectTitle: false,
     target_title: false,
     timing: false,
     notes: false,
@@ -89,16 +90,6 @@ export const EodConfig = () => {
     <>
       <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-5'>
         <div className='col-span-12 space-y-4 lg:col-span-6'>
-          <Input
-            id='project'
-            name='project_title'
-            type='text'
-            label='Project'
-            value={sections.project_title}
-            placeholder='Project'
-            required={true}
-            onChange={handleChange}
-          />
           <Input
             id='from'
             name='from'
@@ -218,6 +209,7 @@ export const EodConfig = () => {
             </Button>
           </div>
         </div>
+        <EodReport />
       </form>
     </>
   )

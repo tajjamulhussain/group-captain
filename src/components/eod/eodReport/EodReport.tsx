@@ -12,7 +12,7 @@ export const EodReport = () => {
 
   return (
     <>
-      <dialog className='space-y-6'>
+      <dialog open className='space-y-6 bg-slate-100 p-4'>
         <h1 className='font-primary text-medium font-semibold'>End of Day Report</h1>
         <div className='flex items-center space-x-2'>
           <label htmlFor='date-picker' className='font-semibold'>

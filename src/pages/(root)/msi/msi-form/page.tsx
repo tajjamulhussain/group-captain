@@ -1,6 +1,6 @@
 import { FormEvent, useEffect } from 'react'
 import { useAuth } from '@src/hooks'
-import { useCheckin } from '@src/hooks/useCheckin'
+// import { useCheckin } from '@src/hooks/useCheckin'
 import { useMsi } from '@src/hooks/useMsi'
 import { booleanData, systemType } from '@src/pages/(root)/msi/msi-form/data'
 import { Button } from '@src/components/ui/button'
@@ -8,7 +8,7 @@ import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 
 const page = () => {
-  const { fetchAllRecord } = useCheckin()
+  // const { fetchAllRecord } = useCheckin()
   const { user } = useAuth()
   const {
     msiForm,
@@ -30,7 +30,7 @@ const page = () => {
     (user?.roles[0]?.name === 'manager' && user.department?.name === 'MSI')
 
   useEffect(() => {
-    fetchAllRecord('users')
+    // fetchAllRecord('users')
     fetchAllMsiIds('equipments/get-all-emplyee-id')
   }, [])
 
