@@ -52,12 +52,12 @@ export const MsiTable = () => {
         serial_number,
         ram,
         hard,
-        lcd,
+        lcd: lcd ? 'Alloted' : 'Not Alloted',
         lcd_serial_number,
-        head_phone,
-        mouse,
-        keyboard: keyboard,
-        web_cam,
+        head_phone: head_phone ? 'Alloted' : 'Not Alloted',
+        mouse: mouse ? 'Alloted' : 'Not Alloted',
+        keyboard: keyboard ? 'Alloted' : 'Not Alloted',
+        web_cam: web_cam ? 'Alloted' : 'Not Alloted',
       }
     },
   )

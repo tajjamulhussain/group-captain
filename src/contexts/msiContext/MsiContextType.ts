@@ -38,7 +38,11 @@ export interface msiDataType {
   employee_id: number
   employee?: employee
 }
-
+interface allEmployessIds {
+  id: number
+  name: string
+  employee_id: number
+}
 export interface MsiContextype {
   MsiRecord: msiDataType[]
   singleMsi: msiDataType | undefined
@@ -48,6 +52,8 @@ export interface MsiContextype {
   fetchSingleMsiRecord: (endpoint: string) => void
   handleUpdateMsiRecord: (endpoint: string, data?: any) => void
   fetchAllMsiRecord: (endpoint: string) => void
+  fetchAllMsiIds: (endpoint: string) => void
+  allEmployeesId: allEmployessIds[] | null
   handleDeleteMsiRecord: (id: any) => void
 }
 

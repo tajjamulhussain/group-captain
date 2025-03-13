@@ -32,6 +32,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   }
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
+      console.log('userDATAAA', res.result)
       setUserData(res.result)
     })
   }

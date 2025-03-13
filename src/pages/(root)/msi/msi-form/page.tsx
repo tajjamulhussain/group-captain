@@ -1,5 +1,6 @@
 import { FormEvent, useEffect } from 'react'
 import { useAuth } from '@src/hooks'
+import { useCheckin } from '@src/hooks/useCheckin'
 import { useMsi } from '@src/hooks/useMsi'
 import { booleanData, systemType } from '@src/pages/(root)/msi/msi-form/data'
 import { Button } from '@src/components/ui/button'
@@ -7,10 +8,19 @@ import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 
 const page = () => {
-  const { msiForm, setMsiForm, handleAddMsiRecord, fetchSingleMsiRecord, singleMsi, handleUpdateMsiRecord } = useMsi()
-
+  const { fetchAllRecord } = useCheckin()
   const { user } = useAuth()
-  console.log('singleMsi', singleMsi)
+  const {
+    msiForm,
+    setMsiForm,
+    handleAddMsiRecord,
+    fetchSingleMsiRecord,
+    singleMsi,
+    handleUpdateMsiRecord,
+    fetchAllMsiIds,
+    allEmployeesId,
+  } = useMsi()
+
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
 
@@ -18,6 +28,11 @@ const page = () => {
     user?.roles[0]?.name === 'admin' ||
     user?.roles[0]?.name === 'hr' ||
     (user?.roles[0]?.name === 'manager' && user.department?.name === 'MSI')
+
+  useEffect(() => {
+    fetchAllRecord('users')
+    fetchAllMsiIds('equipments/get-all-emplyee-id')
+  }, [])
 
   useEffect(() => {
     if (id) fetchSingleMsiRecord(`/equipments/${id}`)
@@ -48,7 +63,10 @@ const page = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target
     let updatedValue: string | number | boolean = value
-    if (type === 'number') {
+
+    if (name === 'employeeId') {
+      updatedValue = parseInt(value, 10)
+    } else if (type === 'number') {
       updatedValue = parseFloat(value)
     } else if (value === 'true' || value === 'false') {
       updatedValue = value === 'true'
@@ -59,8 +77,7 @@ const page = () => {
       [name]: updatedValue,
     }))
   }
-  console.log('msiForm', msiForm)
-  console.log('type', typeof msiForm?.keyboard)
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (id) {
@@ -69,19 +86,21 @@ const page = () => {
       await handleAddMsiRecord('/equipments', msiForm)
     }
   }
+  console.log('msiForm', msiForm)
   return (
     <>
       {MsiTableAcess && (
         <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-x-1 gap-y-5'>
           <div className='col-span-12 sm:col-span-6'>
-            <Input
-              id='employeeId'
-              name='employeeId'
-              type='number'
+            <Select
               label='Employee id '
+              name='employeeId'
               value={msiForm?.employeeId || ''}
-              placeholder='Employee Id'
-              onChange={handleChange}
+              options={allEmployeesId}
+              id={true}
+              disabled={id ? true : false}
+              selectText='Select ID'
+              handleChange={handleChange}
             />
           </div>
           <div className='col-span-12 sm:col-span-6'>

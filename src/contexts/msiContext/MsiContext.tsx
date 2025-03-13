@@ -8,6 +8,8 @@ export const MsiContext = createContext<MsiContextype>({
   setMsiForm: () => {},
   fetchSingleMsiRecord: async () => {},
   fetchAllMsiRecord: async () => {},
+  fetchAllMsiIds: async () => {},
+  allEmployeesId: null,
   handleAddMsiRecord: async () => {},
   handleUpdateMsiRecord: async () => {},
   handleDeleteMsiRecord: async () => {},

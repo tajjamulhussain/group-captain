@@ -8,12 +8,26 @@ export const MsiProvider = ({ children }: msiProviderProps) => {
   const [MsiRecord, setMsiRecord] = useState<msiDataType[]>([])
   const [singleMsi, setSingleMsi] = useState<msiDataType | undefined>(undefined)
   const [msiForm, setMsiForm] = useState<msiDataType | null | any>(null)
+  const [allEmployeesId, setAllEmployeesId] = useState([])
 
   const fetchAllMsiRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
       if (res.data) {
         setMsiRecord(res.data)
+      }
+      // if (res.result) {
+      //   setAllEmployeesId(res.result)
+      // }
+    } catch (error) {
+      toast.success((error as Error)?.message)
+    }
+  }
+  const fetchAllMsiIds = async (endpoint: string) => {
+    try {
+      const res: any = await getRecordsApi(endpoint)
+      if (res.result) {
+        setAllEmployeesId(res.result)
       }
     } catch (error) {
       toast.success((error as Error)?.message)
@@ -74,6 +88,8 @@ export const MsiProvider = ({ children }: msiProviderProps) => {
         MsiRecord,
         singleMsi,
         msiForm,
+        fetchAllMsiIds,
+        allEmployeesId,
         setMsiForm,
         fetchSingleMsiRecord,
         fetchAllMsiRecord,

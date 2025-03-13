@@ -3,7 +3,7 @@ import { Eye, EyeOff } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 interface InputProps {
-  id: string
+  id: string | number | any
   name: string
   inputHeight?: string
   type?: 'tel' | 'url' | 'text' | 'email' | 'number' | 'search' | 'password' | 'checkbox'
@@ -17,6 +17,7 @@ interface InputProps {
   value?: any
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void
   error?: { name: string; state: boolean; message: string }
+  checked?: boolean
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -32,6 +33,7 @@ export const Input: React.FC<InputProps> = ({
   type = 'text',
   forget = true,
   required = false,
+  checked,
   error = { name: '', state: false, message: '' },
   inputHeight,
 }) => {
@@ -93,16 +95,19 @@ export const Input: React.FC<InputProps> = ({
             )}
           </div>
         </div>
-      : <div className='input flex items-center'>
+      : <div className='input flex items-center justify-center'>
           <input
             id={name}
             name={name}
             type={type}
             onChange={onChange}
-            defaultChecked={false}
+            checked={checked}
             className='h-4 w-4 appearance-none border border-primary'
           />
-          <label htmlFor={name} className={`ms-2 text-nowrap ${state ? 'text-foreground' : 'text-foreground/10'} text-sm`}>
+          <label
+            htmlFor={name}
+            className={`ms-2 text-nowrap font-primary !text-base !font-semibold !text-black ${state ? 'text-foreground' : 'text-foreground/10'} text-sm`}
+          >
             {label}
           </label>
         </div>

@@ -4,6 +4,21 @@ import { useCheckin } from '@src/hooks/useCheckin'
 import { formatDate } from '@src/components/functions/functions'
 import dp from '@src/assets/images/dpp.webp'
 
+type UserDetail = {
+  id: number
+  name: string
+  value: string | number | boolean | null | undefined
+  type?: 'boolean' | 'equipment'
+}
+
+type UserInformationSection = {
+  heading: string
+  type?: 'equipment'
+  userDetails: UserDetail[]
+}
+
+type UserInformationType = UserInformationSection[]
+
 const Page = () => {
   const { user } = useAuth()
   const { fetchSingleRecord } = useCheckin()
@@ -14,7 +29,7 @@ const Page = () => {
     }
   }, [])
 
-  const personalInformation = [
+  const personalInformation: UserInformationType = [
     {
       heading: 'Personal Information',
       userDetails: [
@@ -34,18 +49,19 @@ const Page = () => {
     },
     {
       heading: 'Equipment Information',
+      type: 'equipment',
       userDetails: [
         { id: 1, name: 'Type', value: user?.equipment[0].type },
         { id: 2, name: 'Brand', value: user?.equipment[0].brand },
-        { id: 3, name: 'Serial Number', value: user?.equipment[0].serial_number },
+        { id: 3, name: ' Serial Number', value: user?.equipment[0].serial_number },
         { id: 4, name: 'Ram', value: user?.equipment[0].ram },
         { id: 5, name: 'Hard', value: user?.equipment[0].hard },
-        { id: 6, name: 'Lcd', value: user?.equipment[0].lcd },
+        { id: 6, name: 'Lcd', value: user?.equipment[0].lcd, type: 'boolean' },
         { id: 7, name: 'Lcd Serial Number', value: user?.equipment[0].lcd_serial_number },
-        { id: 8, name: 'Head Phone', value: user?.equipment[0].head_phone },
-        { id: 9, name: 'Mouse', value: user?.equipment[0].mouse },
-        { id: 10, name: 'Keyboard', value: user?.equipment[0].keyboard },
-        { id: 11, name: 'WebCam', value: user?.equipment[0].web_cam },
+        { id: 8, name: 'Head Phone', value: user?.equipment[0].head_phone, type: 'boolean' },
+        { id: 9, name: 'Mouse', value: user?.equipment[0].mouse, type: 'boolean' },
+        { id: 10, name: 'Keyboard', value: user?.equipment[0].keyboard, type: 'boolean' },
+        { id: 11, name: 'WebCam', value: user?.equipment[0].web_cam, type: 'boolean' },
       ],
     },
   ]
@@ -70,23 +86,27 @@ const Page = () => {
           <p className='capitalize'>{user.designation}</p>
         </div>
       </div>
-      {/* User Information */}
+
       <div className=''>
         {personalInformation.map((info) => (
-          <div key={info.heading} className='py-3'>
+          <div key={info.heading} className='space-y-4 py-3'>
             <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
               {info.heading}
             </h3>
-            {info.userDetails.map((detail) => (
-              <div key={detail.id} className='flex justify-center'>
-                <ul className='mt-4 grid w-full grid-cols-12 space-y-2 px-3'>
-                  <li className='col-span-6'>
-                    <strong className='text-lg'>{detail.name}</strong>
-                    <p>{detail.value || '-'}</p>
-                  </li>
-                </ul>
-              </div>
-            ))}
+            <ul className='grid grid-cols-12 gap-5'>
+              {info.userDetails.map((detail) => (
+                <li className={`col-span-6 space-y-2 lg:col-span-4`}>
+                  <strong className='text-lg'>{detail.name}</strong>
+                  <p>
+                    {detail.type === 'boolean' ?
+                      detail.value ?
+                        'Alloted'
+                      : 'Not Alloted'
+                    : detail.value}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
