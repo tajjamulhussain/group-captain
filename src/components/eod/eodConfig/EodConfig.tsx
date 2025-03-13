@@ -12,23 +12,20 @@ interface EodType {
   cc: string
   bcc: string
   subject: string
+  general_worklogs: string
+  spent_hours: string
+  notes: string
+  project_title: string
   plan_for_tomorrow: string
   targets_title: string
   greetings: string
   signature: string
 }
 interface sectionsEodType {
-  projectTitle: boolean
-  target_title: boolean
-  timing: boolean
-  notes: boolean
-  attachments: boolean
-  comments: boolean
-  activity: boolean
-  spent_hours: boolean
   general_worklogs: boolean
-  confirm_send_eod: boolean
-  eod_for_individual_projects: boolean
+  spent_hours: boolean
+  notes: boolean
+  projectTitle: boolean
 }
 
 export const EodConfig = () => {
@@ -38,25 +35,22 @@ export const EodConfig = () => {
     cc: '',
     bcc: '',
     subject: '',
+    general_worklogs: '',
+    spent_hours: '',
+    notes: '',
+    project_title: '',
     plan_for_tomorrow: '',
     targets_title: '',
     greetings: '',
     signature: '',
   })
   const [sections, setSections] = useState<sectionsEodType>({
-    projectTitle: false,
-    target_title: false,
-    timing: false,
-    notes: false,
-    attachments: false,
-    comments: false,
-    activity: false,
-    spent_hours: false,
     general_worklogs: false,
-    confirm_send_eod: false,
-    eod_for_individual_projects: false,
+    spent_hours: false,
+    notes: false,
+    projectTitle: false,
   })
-
+  const [isOpen, setIsOpen] = useState(false)
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target
     if (name in sections) {
@@ -83,12 +77,13 @@ export const EodConfig = () => {
     e.preventDefault()
 
     console.log('Form Submitted:', eodForm)
+    setIsOpen(true)
   }
   console.log('eodForm', eodForm)
   console.log('sections', sections)
   return (
     <>
-      <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-5'>
+      <form onSubmit={handleSubmit} className={`grid grid-cols-12 gap-5 ${isOpen ? 'blur-sm' : 'blur-none'}`}>
         <div className='col-span-12 space-y-4 lg:col-span-6'>
           <Input
             id='from'
@@ -209,8 +204,8 @@ export const EodConfig = () => {
             </Button>
           </div>
         </div>
-        <EodReport />
       </form>
+      {isOpen && <EodReport isOpen={isOpen} setIsOpen={setIsOpen} />}
     </>
   )
 }

@@ -1,19 +1,26 @@
-import { useState } from 'react'
+import { Dispatch, SetStateAction, useState } from 'react'
 import { Calendar } from 'lucide-react'
 import { Editor } from 'primereact/editor'
 import DatePicker from 'react-datepicker'
 import 'react-datepicker/dist/react-datepicker.css'
 import { Button } from '@src/components/ui/button'
 
-export const EodReport = () => {
+interface eodType {
+  isOpen: boolean
+  setIsOpen: Dispatch<SetStateAction<boolean>>
+}
+interface reportType {
+  project_title: string
+  spent_hours: string
+}
+export const EodReport = ({ setIsOpen }: eodType) => {
   const [report, setReport] = useState<string>('<h2 >Todays Activities:</h2>')
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
-  const [isOpen, setIsOpen] = useState(true)
 
   return (
     <>
-      <dialog open className='space-y-6 bg-slate-100 px-7 py-4'>
-        <h1 className='font-primary text-medium font-semibold'>End of Day Report</h1>
+      <dialog open className='space-y-6 rounded-lg border bg-gray-50 px-7 py-4 font-primary'>
+        <h1 className='text-center font-primary text-medium font-semibold'>End of Day Report</h1>
         <div className='flex items-center space-x-2'>
           <label htmlFor='date-picker' className='font-semibold'>
             Select Date:
@@ -40,7 +47,7 @@ export const EodReport = () => {
           />
         </div>
         <div className='flex justify-end gap-3'>
-          <Button className='px-4 py-2 text-xs' shadow='sm' onClick={() => setIsOpen(!isOpen)} size='xs'>
+          <Button className='px-4 py-2 text-xs' shadow='sm' onClick={() => setIsOpen(false)} size='xs'>
             Close
           </Button>
           <Button className='px-3 py-1' shadow='sm' type='submit' size='xs'>
