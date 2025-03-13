@@ -12,7 +12,7 @@ export const EodReport = () => {
 
   return (
     <>
-      <dialog open className='space-y-6 bg-slate-100 p-4'>
+      <dialog open className='space-y-6 bg-slate-100 px-7 py-4'>
         <h1 className='font-primary text-medium font-semibold'>End of Day Report</h1>
         <div className='flex items-center space-x-2'>
           <label htmlFor='date-picker' className='font-semibold'>
@@ -39,12 +39,14 @@ export const EodReport = () => {
             aria-label='End of Day Report Editor'
           />
         </div>
-        <Button className='px-6 py-2 text-sm' shadow='sm' onClick={() => setIsOpen(!isOpen)} size='xs'>
-          Close
-        </Button>
-        <Button className='px-6 py-2 text-sm' shadow='sm' type='submit' size='xs'>
-          SUBMIT EOD
-        </Button>
+        <div className='flex justify-end gap-3'>
+          <Button className='px-4 py-2 text-xs' shadow='sm' onClick={() => setIsOpen(!isOpen)} size='xs'>
+            Close
+          </Button>
+          <Button className='px-3 py-1' shadow='sm' type='submit' size='xs'>
+            SUBMIT EOD
+          </Button>
+        </div>
       </dialog>
     </>
   )

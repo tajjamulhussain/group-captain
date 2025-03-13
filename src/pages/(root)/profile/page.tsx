@@ -51,17 +51,17 @@ const Page = () => {
       heading: 'Equipment Information',
       type: 'equipment',
       userDetails: [
-        { id: 1, name: 'Type', value: user?.equipment[0].type },
-        { id: 2, name: 'Brand', value: user?.equipment[0].brand },
-        { id: 3, name: ' Serial Number', value: user?.equipment[0].serial_number },
-        { id: 4, name: 'Ram', value: user?.equipment[0].ram },
-        { id: 5, name: 'Hard', value: user?.equipment[0].hard },
-        { id: 6, name: 'Lcd', value: user?.equipment[0].lcd, type: 'boolean' },
-        { id: 7, name: 'Lcd Serial Number', value: user?.equipment[0].lcd_serial_number },
-        { id: 8, name: 'Head Phone', value: user?.equipment[0].head_phone, type: 'boolean' },
-        { id: 9, name: 'Mouse', value: user?.equipment[0].mouse, type: 'boolean' },
-        { id: 10, name: 'Keyboard', value: user?.equipment[0].keyboard, type: 'boolean' },
-        { id: 11, name: 'WebCam', value: user?.equipment[0].web_cam, type: 'boolean' },
+        { id: 1, name: 'Type', value: user?.equipment[0]?.type },
+        { id: 2, name: 'Brand', value: user?.equipment[0]?.brand },
+        { id: 3, name: ' Serial Number', value: user?.equipment[0]?.serial_number },
+        { id: 4, name: 'Ram', value: user?.equipment[0]?.ram },
+        { id: 5, name: 'Hard', value: user?.equipment[0]?.hard },
+        { id: 6, name: 'Lcd', value: user?.equipment[0]?.lcd, type: 'boolean' },
+        { id: 7, name: 'Lcd Serial Number', value: user?.equipment[0]?.lcd_serial_number },
+        { id: 8, name: 'Head Phone', value: user?.equipment[0]?.head_phone, type: 'boolean' },
+        { id: 9, name: 'Mouse', value: user?.equipment[0]?.mouse, type: 'boolean' },
+        { id: 10, name: 'Keyboard', value: user?.equipment[0]?.keyboard, type: 'boolean' },
+        { id: 11, name: 'WebCam', value: user?.equipment[0]?.web_cam, type: 'boolean' },
       ],
     },
   ]
@@ -102,7 +102,7 @@ const Page = () => {
                       detail.value ?
                         'Alloted'
                       : 'Not Alloted'
-                    : detail.value}
+                    : detail.value || '-'}
                   </p>
                 </li>
               ))}
