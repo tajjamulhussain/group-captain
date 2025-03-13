@@ -79,17 +79,17 @@ const UserData = () => {
       heading: 'Equipment Information',
       type: 'equipment',
       userDetails: [
-        { id: 1, name: 'Type', value: userData?.equipment[0].type },
-        { id: 2, name: 'Brand', value: userData?.equipment[0].brand },
-        { id: 3, name: 'Serial Number', value: userData?.equipment[0].serial_number },
-        { id: 4, name: 'Ram', value: userData?.equipment[0].ram },
-        { id: 5, name: 'Hard', value: userData?.equipment[0].hard },
-        { id: 6, name: 'Lcd', value: userData?.equipment[0].lcd, type: 'boolean' },
-        { id: 7, name: 'Lcd Serial Number', value: userData?.equipment[0].lcd_serial_number },
-        { id: 8, name: 'Head Phone', value: userData?.equipment[0].head_phone, type: 'boolean' },
-        { id: 9, name: 'Mouse', value: userData?.equipment[0].mouse, type: 'boolean' },
-        { id: 10, name: 'Keyboard', value: userData?.equipment[0].keyboard, type: 'boolean' },
-        { id: 11, name: 'WebCam', value: userData?.equipment[0].web_cam, type: 'boolean' },
+        { id: 1, name: 'Type', value: userData?.equipment[0]?.type },
+        { id: 2, name: 'Brand', value: userData?.equipment[0]?.brand },
+        { id: 3, name: 'Serial Number', value: userData?.equipment[0]?.serial_number },
+        { id: 4, name: 'Ram', value: userData?.equipment[0]?.ram },
+        { id: 5, name: 'Hard', value: userData?.equipment[0]?.hard },
+        { id: 6, name: 'Lcd', value: userData?.equipment[0]?.lcd, type: 'boolean' },
+        { id: 7, name: 'Lcd Serial Number', value: userData?.equipment[0]?.lcd_serial_number },
+        { id: 8, name: 'Head Phone', value: userData?.equipment[0]?.head_phone, type: 'boolean' },
+        { id: 9, name: 'Mouse', value: userData?.equipment[0]?.mouse, type: 'boolean' },
+        { id: 10, name: 'Keyboard', value: userData?.equipment[0]?.keyboard, type: 'boolean' },
+        { id: 11, name: 'WebCam', value: userData?.equipment[0]?.web_cam, type: 'boolean' },
       ],
     },
   ]
@@ -138,7 +138,7 @@ const UserData = () => {
                             details.value ?
                               'Alloted'
                             : 'Not Alloted'
-                          : details.value}
+                          : details.value || '-'}
                         </p>
                       </li>
                     ))}

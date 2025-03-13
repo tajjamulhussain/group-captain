@@ -47,7 +47,7 @@ export const Select = ({
       {options?.map((option: any, index: any) => {
         return (
           <option key={`${name}-${index}`} value={id ? option.employee_id : option.name}>
-            {id && option.employee_id} {option.name}
+            {id && option.employee_id} &nbsp; {option.name}
           </option>
         )
       })}

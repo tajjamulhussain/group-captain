@@ -13,8 +13,7 @@ export function RootLayout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const { user } = useAuth()
-  const a = user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI'
-  console.log('a', a)
+  // const a = user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI'
 
   const role =
     user?.roles.find((rol) => rol.name === 'admin') ? admin
