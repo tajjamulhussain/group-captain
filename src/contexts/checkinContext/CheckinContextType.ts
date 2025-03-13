@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { msiDataType } from '@src/contexts/msiContext/MsiContextType'
 
 export interface CheckinData {
   data: any
@@ -61,6 +62,7 @@ export interface userDataType {
   department_id?: any
   casual_leave_balance?: number | undefined | any
   annual_leave_balance?: number | undefined | any
+  equipment: msiDataType[]
 }
 interface permission {
   id: number
