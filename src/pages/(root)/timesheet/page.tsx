@@ -1,7 +1,7 @@
-import { Eod } from '@src/components/eod/Eod'
+import { EodConfig } from '@src/components/eod/eodConfig/EodConfig'
 
 const page = () => {
-  return <Eod />
+  return <EodConfig />
 }
 
 export default page

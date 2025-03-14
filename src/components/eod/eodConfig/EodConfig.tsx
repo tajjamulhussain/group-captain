@@ -1,62 +1,31 @@
 import { useState } from 'react'
 import { Editor } from 'primereact/editor'
-import { eodSections, planTomorrow } from '@src/components/eod/eodConfig/data'
+import { eodType } from '@src/contexts/eodContext/eodContextType'
+import { useEod } from '@src/hooks/useEod'
+import { eodSections } from '@src/components/eod/eodConfig/data'
+import { EodReport } from '@src/components/eod/eodReport/EodReport'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
-import { EodReport } from '../eodReport/EodReport'
 
-interface EodType {
-  id?: number
-  from: string
-  to: string
-  cc: string
-  bcc: string
-  subject: string
-  plan_for_tomorrow: string
-  targets_title: string
-  greetings: string
-  signature: string
-}
 interface sectionsEodType {
-  projectTitle: boolean
-  target_title: boolean
-  timing: boolean
-  notes: boolean
-  attachments: boolean
-  comments: boolean
-  activity: boolean
-  spent_hours: boolean
   general_worklogs: boolean
-  confirm_send_eod: boolean
-  eod_for_individual_projects: boolean
+  spent_hours: boolean
+  notes: boolean
+  project_title: boolean
+  plan_for_tomorrow: boolean
 }
 
 export const EodConfig = () => {
-  const [eodForm, setEodForm] = useState<EodType>({
-    from: '',
-    to: '',
-    cc: '',
-    bcc: '',
-    subject: '',
-    plan_for_tomorrow: '',
-    targets_title: '',
-    greetings: '',
-    signature: '',
-  })
+  const { eodForm, setEodForm } = useEod()
   const [sections, setSections] = useState<sectionsEodType>({
-    projectTitle: false,
-    target_title: false,
-    timing: false,
-    notes: false,
-    attachments: false,
-    comments: false,
-    activity: false,
-    spent_hours: false,
     general_worklogs: false,
-    confirm_send_eod: false,
-    eod_for_individual_projects: false,
+    spent_hours: false,
+    notes: false,
+    project_title: false,
+    plan_for_tomorrow: false,
   })
 
+  const [isOpen, setIsOpen] = useState(false)
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target
     if (name in sections) {
@@ -65,37 +34,42 @@ export const EodConfig = () => {
         [name]: type === 'checkbox' ? checked : value,
       }))
     } else {
-      setEodForm((prevState) => ({
-        ...prevState,
-        [name]: type === 'checkbox' ? checked : value,
-      }))
+      setEodForm(
+        (prevState) =>
+          ({
+            ...prevState,
+            [name]: type === 'checkbox' ? checked : value,
+          }) as eodType,
+      )
     }
   }
 
   const handleEditorChange = (e: any, field: string) => {
-    setEodForm((prevState) => ({
-      ...prevState,
-      [field]: e.textValue,
-    }))
+    setEodForm(
+      (prevState) =>
+        ({
+          ...prevState,
+          [field]: e.htmlValue,
+        }) as eodType,
+    )
   }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
-    console.log('Form Submitted:', eodForm)
+    setIsOpen(true)
   }
   console.log('eodForm', eodForm)
-  console.log('sections', sections)
   return (
     <>
-      <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-5'>
+      <form onSubmit={handleSubmit} className={`grid grid-cols-12 gap-5 ${isOpen ? '' : 'blur-none'}`}>
         <div className='col-span-12 space-y-4 lg:col-span-6'>
           <Input
             id='from'
             name='from'
-            type='text'
+            type='email'
             label='From'
-            value={eodForm.from}
+            value={eodForm?.from || ''}
             placeholder='From'
             required={true}
             onChange={handleChange}
@@ -103,9 +77,9 @@ export const EodConfig = () => {
           <Input
             id='to'
             name='to'
-            type='text'
+            type='email'
             label='To'
-            value={eodForm.to}
+            value={eodForm?.to || ''}
             placeholder='To'
             required={true}
             onChange={handleChange}
@@ -113,9 +87,9 @@ export const EodConfig = () => {
           <Input
             id='cc'
             name='cc'
-            type='text'
+            type='email'
             label='Cc'
-            value={eodForm.cc}
+            value={eodForm?.cc || ''}
             placeholder='Cc'
             required={true}
             onChange={handleChange}
@@ -123,11 +97,10 @@ export const EodConfig = () => {
           <Input
             id='bcc'
             name='bcc'
-            type='text'
+            type='email'
             label='Bcc'
-            value={eodForm.bcc}
+            value={eodForm?.bcc || ''}
             placeholder='Bcc'
-            required={true}
             onChange={handleChange}
           />
           <Input
@@ -135,7 +108,7 @@ export const EodConfig = () => {
             name='subject'
             type='text'
             label='Subject'
-            value={eodForm.subject}
+            value={eodForm?.subject || ''}
             placeholder='Subject'
             required={true}
             onChange={handleChange}
@@ -159,30 +132,13 @@ export const EodConfig = () => {
               </div>
             ))}
           </div>
-          <div className='!mt-9 grid grid-cols-12 gap-4'>
-            <div className='col-span-12 flex items-center'>
-              <h3 className='font-primary text-lg font-semibold'>Plan for Tomorrow</h3>
-            </div>
-            {planTomorrow.map((check) => (
-              <div key={check.id} className='col-span-4 flex items-start'>
-                <Input
-                  type='checkbox'
-                  onChange={handleChange}
-                  checked={Boolean(eodForm[check.name as keyof EodType])}
-                  name={check.name}
-                  id={check.name}
-                  label={check.label}
-                />
-              </div>
-            ))}
-          </div>
         </div>
         <div className='col-span-12 space-y-6 lg:col-span-6'>
           <div className='space-y-3 overflow-hidden'>
             <h3 className='font-bold'>Greetings*</h3>
             <div className='flex items-center'>
               <Editor
-                value={eodForm.greetings}
+                value={eodForm?.greetings}
                 name='greetings'
                 onTextChange={(e) => handleEditorChange(e, 'greetings')}
                 className='h-[250px] w-full resize border-b'
@@ -193,7 +149,7 @@ export const EodConfig = () => {
             <h3 className='font-bold'>Signature*</h3>
             <div className='flex items-center'>
               <Editor
-                value={eodForm.signature}
+                value={eodForm?.signature}
                 name='signature'
                 onTextChange={(e) => handleEditorChange(e, 'signature')}
                 className='h-[300px] w-full resize border-b'
@@ -209,8 +165,9 @@ export const EodConfig = () => {
             </Button>
           </div>
         </div>
-        <EodReport />
       </form>
+      {isOpen && <div className='absolute inset-0 bg-black bg-opacity-70'> </div>}
+      {isOpen && <EodReport isOpen={isOpen} setIsOpen={setIsOpen} sections={sections} />}
     </>
   )
 }
