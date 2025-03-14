@@ -2,6 +2,7 @@ import { AuthProvider } from '@src/contexts/auth/AuthProvider'
 import { CheckinProvider } from '@src/contexts/checkinContext/CheckinProvider'
 import { DepartmentProvider } from '@src/contexts/departmentContext/DepartmentProvider'
 import { DesignationProvider } from '@src/contexts/designantionContext/DesignationProvider'
+import { EodProvider } from '@src/contexts/eodContext/EodProvider'
 import { HolidayProvider } from '@src/contexts/holidayContext/HolidayProvider'
 import { LeaveProvider } from '@src/contexts/leaveContext/LeaveProvider'
 import { MsiProvider } from '@src/contexts/msiContext/MsiProvider'
@@ -22,10 +23,12 @@ export default function layout() {
                 <DesignationProvider>
                   <TeamProvider>
                     <MsiProvider>
-                      <HolidayProvider>
-                        <ScrollToTop />
-                        <BaseLayout />
-                      </HolidayProvider>
+                      <EodProvider>
+                        <HolidayProvider>
+                          <ScrollToTop />
+                          <BaseLayout />
+                        </HolidayProvider>
+                      </EodProvider>
                     </MsiProvider>
                   </TeamProvider>
                 </DesignationProvider>
