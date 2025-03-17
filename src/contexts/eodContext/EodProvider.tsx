@@ -3,11 +3,12 @@ import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from
 import { toast } from 'react-toastify'
 import { EodContext } from '@src/contexts/eodContext/EodContext'
 import { eodProviderProps, eodType } from '@src/contexts/eodContext/eodContextType'
+import { initialData } from '@src/contexts/eodContext/initialData'
 
 export const EodProvider = ({ children }: eodProviderProps) => {
   const [allEod, setAllEod] = useState([])
   const [singleEod, setSingleEod] = useState<eodType | null>(null)
-  const [eodForm, setEodForm] = useState<eodType | undefined>(undefined)
+  const [eodForm, setEodForm] = useState<eodType>(initialData)
 
   const fetchAllEod = async (endpoint: string) => {
     try {
@@ -22,8 +23,8 @@ export const EodProvider = ({ children }: eodProviderProps) => {
 
   const fetchSingleEod = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      if (res.data) {
-        setSingleEod(res.data)
+      if (res.result) {
+        setSingleEod(res.result)
       }
     })
   }

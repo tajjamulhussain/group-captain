@@ -20,12 +20,12 @@ export const EodReport = () => {
           Select Date:
         </label>
       </div>
-      <div className='overflow-hidden'>
+      <div className='h-full overflow-hidden'>
         <Editor
           value={eodForm?.general_worklogs}
           name='eod-report'
           onTextChange={(e) => setEodForm({ ...eodForm, general_worklogs: e.htmlValue || '' } as eodType)}
-          className='h-[400px] resize border-b'
+          className='h-[500px] resize border-b'
           aria-label='End of Day Report Editor'
         />
       </div>
@@ -37,37 +37,3 @@ export const EodReport = () => {
     </div>
   )
 }
-// let general_worklogs = '<h2> General worklogs : </h2> </br>'
-// let spent_hours = '<h2> Spent Hours : </h2> </br>'
-// let notes = '<h2> Notes : </h2> </br>'
-// let project_title = '<h2> Project Title : </h2> </br>'
-// let plan_for_tomorrow = '<h2>Plan for Tomorrow :</h2>'
-
-// useEffect(() => {
-//   const sectionsContent = [
-//     sections.general_worklogs ? general_worklogs : '',
-//     sections.spent_hours ? spent_hours : '',
-//     sections.notes ? notes : '',
-//     sections.project_title ? project_title : '',
-//     sections.plan_for_tomorrow ? plan_for_tomorrow : '',
-//   ]
-//   setEodForm(
-//     (prev) =>
-//       ({
-//         ...prev,
-//         general_worklogs: sectionsContent.join('<br />'),
-//       }) as eodType,
-//   )
-// }, [sections])
-
-// interface eodTypee {
-//   isOpen: boolean
-//   setIsOpen: Dispatch<SetStateAction<boolean>>
-//   sections: {
-//     general_worklogs: boolean
-//     spent_hours: boolean
-//     notes: boolean
-//     project_title: boolean
-//     plan_for_tomorrow: boolean
-//   }
-// }

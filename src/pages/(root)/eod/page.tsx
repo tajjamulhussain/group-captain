@@ -5,11 +5,14 @@ import { Button } from '@src/components/ui/button'
 
 const page = () => {
   const navigate = useNavigate()
+
   return (
     <>
-      <Button className='uppercase' onClick={() => navigate('eod-config')}>
-        EOD Configurations
-      </Button>
+      <div className='flex justify-end'>
+        <Button className='uppercase' onClick={() => navigate('eod-config')}>
+          EOD Configurations
+        </Button>
+      </div>
       <div className='mt-4 grid grid-cols-12 gap-5'>
         <div className='col-span-6'>
           <PlanTomorrow />
