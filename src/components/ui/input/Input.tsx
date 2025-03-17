@@ -18,6 +18,7 @@ interface InputProps {
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void
   error?: { name: string; state: boolean; message: string }
   checked?: boolean
+  borderb?: boolean
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -33,6 +34,7 @@ export const Input: React.FC<InputProps> = ({
   type = 'text',
   forget = true,
   required = false,
+  borderb,
   checked,
   error = { name: '', state: false, message: '' },
   inputHeight,
@@ -76,7 +78,7 @@ export const Input: React.FC<InputProps> = ({
               type={type === 'password' ? password : type}
               autoComplete={type === 'password' ? 'off' : 'new-password'}
               maxLength={maxLength}
-              className={`placeholder:text-foreground-varient block ${inputHeight} w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6 ${
+              className={`placeholder:text-foreground-varient block ${inputHeight} w-full rounded-md ${borderb ? 'border-b' : 'border'} bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6 ${
                 error.name === name && error.state ? 'border-danger' : 'border-divider'
               }`}
             />

@@ -3,7 +3,6 @@ import { Editor } from 'primereact/editor'
 import { eodType } from '@src/contexts/eodContext/eodContextType'
 import { useEod } from '@src/hooks/useEod'
 import { eodSections } from '@src/components/eod/eodConfig/data'
-import { EodReport } from '@src/components/eod/eodReport/EodReport'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 
@@ -166,8 +165,6 @@ export const EodConfig = () => {
           </div>
         </div>
       </form>
-      {isOpen && <div className='absolute inset-0 bg-black bg-opacity-70'> </div>}
-      {isOpen && <EodReport isOpen={isOpen} setIsOpen={setIsOpen} sections={sections} />}
     </>
   )
 }
