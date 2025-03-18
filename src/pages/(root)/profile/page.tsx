@@ -100,8 +100,8 @@ const Page = () => {
                   <p>
                     {detail.type === 'boolean' ?
                       detail.value ?
-                        'Alloted'
-                      : 'Not Alloted'
+                        'Allotted'
+                      : 'Not Allotted'
                     : detail.value || '-'}
                   </p>
                 </li>

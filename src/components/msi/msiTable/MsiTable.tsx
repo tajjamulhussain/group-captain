@@ -1,70 +1,48 @@
 import { useEffect } from 'react'
+import { useCheckin } from '@src/hooks/useCheckin'
 import { useMsi } from '@src/hooks/useMsi'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const MsiTable = () => {
-  const { MsiRecord, fetchAllMsiRecord } = useMsi()
+  const { fetchAllMsiRecord } = useMsi()
+  const { fetchAllRecord, allUsers } = useCheckin()
 
   useEffect(() => {
     fetchAllMsiRecord('/equipments')
+    fetchAllRecord(`/users`)
   }, [])
-  const tableHeadData: any = {
-    // id: '',
-    'Employee Id': '',
-    Name: '',
-    Type: '',
-    Brand: '',
-    ' Serial Number': '',
-    Ram: '',
-    Hard: '',
-    Lcd: '',
-    'Lcd Serial Number': '',
-    'Head Phone': '',
-    Mouse: '',
-    Keyboard: '',
-    ' Web Cam ': '',
+
+  const allUsersHeadData: any = {
+    'Employee Id': undefined,
+    'First Name': '',
+    'Last Name': '',
+    Phone: '',
+    Email: '',
+    Designation: '',
+    Department: { id: null, name: '' },
+    'Cnic Number': '',
+    'Employee Status': '',
   }
 
-  const userMsiData = MsiRecord?.map(
-    ({
-      id,
-      employee_id,
-      type,
-      brand,
-      serial_number,
-      ram,
-      hard,
-      lcd,
-      lcd_serial_number,
-      head_phone,
-      mouse,
-      keyboard,
-      web_cam,
-      employee,
-    }) => {
-      return {
-        id,
-        employee_id,
-        name: employee?.first_name,
-        type,
-        brand,
-        serial_number,
-        ram,
-        hard,
-        lcd: lcd ? 'Alloted' : 'Not Alloted',
-        lcd_serial_number,
-        head_phone: head_phone ? 'Alloted' : 'Not Alloted',
-        mouse: mouse ? 'Alloted' : 'Not Alloted',
-        keyboard: keyboard ? 'Alloted' : 'Not Alloted',
-        web_cam: web_cam ? 'Alloted' : 'Not Alloted',
-      }
-    },
-  )
+  const employeeUserFilteredData = allUsers?.map((employee: any) => ({
+    idd: employee?.id,
+    employeeId: employee.employee_id,
+    firstName: employee.first_name,
+    lastName: employee.last_name,
+    phone: employee.phone,
+    email: employee.email,
+    designation: employee.designation,
+    department: employee.department?.name || employee.department?.[0]?.name,
+    cnicNumber: employee.cnic_number,
+    employeeStatus: employee.employee_status,
+  }))
 
   return (
-    <Table>
-      <TableHead data={tableHeadData} />
-      <TableRow data={userMsiData} searchQuery={''} idColumn={false}></TableRow>
-    </Table>
+    <>
+      <Table>
+        <TableHead data={allUsersHeadData} />
+        <TableRow data={employeeUserFilteredData} searchQuery={''} idColumn={false}></TableRow>
+      </Table>
+    </>
   )
 }

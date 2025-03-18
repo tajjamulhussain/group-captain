@@ -21,7 +21,7 @@ export interface eodContextType {
   singleEod: eodType | null
   eodForm: eodType
   setEodForm: React.Dispatch<React.SetStateAction<eodType>>
-  createEod: (endpoint: string, data: any) => void
+  createEod: (endpoint: string, data?: any) => void
   fetchSingleEod: (endpoint: string) => void
   handleUpdateEod: (endpoint: string, data?: any) => void
   fetchAllEod: (endpoint: string) => void
