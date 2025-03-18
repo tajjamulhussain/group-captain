@@ -7,12 +7,11 @@ export interface eodType {
   cc: string
   bcc: string
   subject: string
-  general_worklogs: string
-  spent_hours: string
-  notes: string
-  project_title: string
-  plan_for_tomorrow: string
-  targets_title: string
+  general_worklogs: boolean
+  spent_hours: boolean
+  notes: boolean
+  project_title: boolean
+  plan_for_tomorrow: boolean
   greetings: string
   signature: string
 }
@@ -20,9 +19,9 @@ export interface eodType {
 export interface eodContextType {
   allEod: eodType[]
   singleEod: eodType | null
-  eodForm: eodType | undefined
-  setEodForm: React.Dispatch<React.SetStateAction<eodType | undefined>>
-  createEod: (endpoint: string, data: any) => void
+  eodForm: eodType
+  setEodForm: React.Dispatch<React.SetStateAction<eodType>>
+  createEod: (endpoint: string, data?: any) => void
   fetchSingleEod: (endpoint: string) => void
   handleUpdateEod: (endpoint: string, data?: any) => void
   fetchAllEod: (endpoint: string) => void

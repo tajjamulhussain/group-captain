@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
 
@@ -9,7 +9,6 @@ interface TableRowProps {
   handleLeavesData?: () => void
   idColumn?: boolean
   employeeIdLink?: boolean
-  // msi?: boolean
   tdPaddingSmall?: boolean
 }
 
@@ -19,11 +18,11 @@ export const TableRow: React.FC<TableRowProps> = ({
   handleCheckboxChange,
   handleLeavesData,
   tdPaddingSmall = false,
-  // msi = false,
   idColumn = true,
 }) => {
   const { handleUpdateRecord } = useCheckin()
-
+  const { pathname } = useLocation()
+  console.log('pathname', pathname)
   const highlightText = (text: any) => {
     if (!searchQuery) return text
 
@@ -87,22 +86,14 @@ export const TableRow: React.FC<TableRowProps> = ({
               >
                 {(() => {
                   switch (key) {
-                    case 'employee_id':
-                      const linkk = key === 'employee_id' ? `/msi/msi-form?id=${item.id}` : ''
-                      return <Link to={linkk}>{highlightText(value) ?? '-'}</Link>
                     case 'employeeId':
-                    // case 'employee_id':
                     case 'first_name':
-                      // case 'status':
-                      // case 'name':
-                      const link =
-                        // key === 'name' ? `users/?id=${item.id}`
-                        // :
-                        key === 'employeeId' ?
-                          `/users/user-data/?id=${item.user_id ?? item.id}`
-                        : `/users/user-data/?id=${item.id}`
+                      const linkl =
+                        key === 'employeeId' && pathname !== '/msi' ? `/users/user-data/?id=${item.user_id ?? item.id}`
+                        : key === 'employeeId' && pathname === '/msi' ? `msi-form/?id=${item.employeeId}`
+                        : `/users/user-dataa/?id=${item.id}`
 
-                      return <Link to={link}>{highlightText(value) ?? '-'}</Link>
+                      return <Link to={linkl}>{highlightText(value) ?? '-'}</Link>
 
                     case 'isCheckInEnabled':
                       return (

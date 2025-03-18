@@ -1,6 +1,6 @@
 import { FormEvent, useEffect } from 'react'
 import { useAuth } from '@src/hooks'
-// import { useCheckin } from '@src/hooks/useCheckin'
+import { useCheckin } from '@src/hooks/useCheckin'
 import { useMsi } from '@src/hooks/useMsi'
 import { booleanData, systemType } from '@src/pages/(root)/msi/msi-form/data'
 import { Button } from '@src/components/ui/button'
@@ -8,17 +8,18 @@ import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 
 const page = () => {
-  // const { fetchAllRecord } = useCheckin()
   const { user } = useAuth()
+  const { allUsers, fetchAllRecord } = useCheckin()
   const {
     msiForm,
+    MsiRecord,
     setMsiForm,
     handleAddMsiRecord,
     fetchSingleMsiRecord,
     singleMsi,
     handleUpdateMsiRecord,
     fetchAllMsiIds,
-    allEmployeesId,
+    fetchAllMsiRecord,
   } = useMsi()
 
   const queryParams = new URLSearchParams(window.location.search)
@@ -30,19 +31,22 @@ const page = () => {
     (user?.roles[0]?.name === 'manager' && user.department?.name === 'MSI')
 
   useEffect(() => {
-    // fetchAllRecord('users')
+    fetchAllRecord('users')
     fetchAllMsiIds('equipments/get-all-emplyee-id')
+    fetchAllMsiRecord('equipments')
   }, [])
 
+  const numericId = Number(id)
+  const userMsiRec = MsiRecord.find((user) => user.employee_id === numericId)
   useEffect(() => {
-    if (id) fetchSingleMsiRecord(`/equipments/${id}`)
-  }, [id])
+    if (userMsiRec) fetchSingleMsiRecord(`/equipments/${id}`)
+  }, [id, allUsers])
 
   useEffect(() => {
-    if (singleMsi && id !== null) {
+    if (userMsiRec && singleMsi && id !== null) {
       setMsiForm((prevFormData: any) => ({
         ...prevFormData,
-        employeeId: singleMsi.employee_id,
+        // employeeId: singleMsi.employee_id,
         brand: singleMsi.brand,
         type: singleMsi.type,
         hard: singleMsi.hard,
@@ -55,8 +59,8 @@ const page = () => {
         serialNumber: singleMsi.serial_number,
         webCam: singleMsi.web_cam ? true : false,
       }))
-    } else if (id === null) {
-      setMsiForm(null)
+    } else if (!userMsiRec) {
+      setMsiForm({ employeeId: id })
     }
   }, [singleMsi, id])
 
@@ -64,9 +68,7 @@ const page = () => {
     const { name, value, type } = e.target
     let updatedValue: string | number | boolean = value
 
-    if (name === 'employeeId') {
-      updatedValue = parseInt(value, 10)
-    } else if (type === 'number') {
+    if (type === 'number') {
       updatedValue = parseFloat(value)
     } else if (value === 'true' || value === 'false') {
       updatedValue = value === 'true'
@@ -80,7 +82,7 @@ const page = () => {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (id) {
+    if (userMsiRec) {
       await handleUpdateMsiRecord(`/equipments/${id}`, msiForm)
     } else {
       await handleAddMsiRecord('/equipments', msiForm)
@@ -91,20 +93,21 @@ const page = () => {
     <>
       {MsiTableAcess && (
         <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-x-1 gap-y-5'>
+          {!userMsiRec && (
+            <div className='col-span-12 sm:col-span-6'>
+              <Input
+                id='employeeId'
+                name='employeeId'
+                type='text'
+                label='Employee Id '
+                value={msiForm?.employeeId || id || ''}
+                placeholder='Employee Id'
+                onChange={handleChange}
+              />
+            </div>
+          )}
           <div className='col-span-12 sm:col-span-6'>
-            <Select
-              label='Employee id '
-              name='employeeId'
-              value={msiForm?.employeeId || ''}
-              options={allEmployeesId}
-              id={true}
-              disabled={id ? true : false}
-              selectText='Select ID'
-              handleChange={handleChange}
-            />
-          </div>
-          <div className='col-span-12 sm:col-span-6'>
-            <Select label='Status' name='type' value={msiForm?.type || ''} options={systemType} handleChange={handleChange} />
+            <Select label='Type' name='type' value={msiForm?.type || ''} options={systemType} handleChange={handleChange} />
           </div>
           <div className='col-span-12 sm:col-span-6'>
             <Input

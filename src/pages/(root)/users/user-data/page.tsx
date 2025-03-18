@@ -115,7 +115,9 @@ const UserData = () => {
                 className='h-32 w-32 transform object-cover transition duration-300 hover:scale-110'
               />
               <div className=''>
-                <h2 className='text-3xl font-semibold capitalize'>{userData?.first_name}</h2>
+                <h2 className='text-3xl font-semibold capitalize'>
+                  {userData?.first_name} {userData?.last_name}
+                </h2>
                 <p className='capitalize'> {userData?.designation} </p>
                 <p className='capitalize'>{userData?.department?.description && userData?.department?.description}</p>
               </div>
@@ -136,8 +138,8 @@ const UserData = () => {
                         <p>
                           {details.type === 'boolean' ?
                             details.value ?
-                              'Alloted'
-                            : 'Not Alloted'
+                              'Allotted'
+                            : 'Not Allotted'
                           : details.value || '-'}
                         </p>
                       </li>

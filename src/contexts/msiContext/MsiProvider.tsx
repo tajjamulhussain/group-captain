@@ -37,7 +37,9 @@ export const MsiProvider = ({ children }: msiProviderProps) => {
   const fetchSingleMsiRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       console.log('res', res)
-      if (res.result) setSingleMsi(res.result)
+      if (res.code === 200) {
+        setSingleMsi(res.result)
+      }
     })
   }
 

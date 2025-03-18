@@ -8,9 +8,10 @@ export const ReasonTypeData = [
   // { id: 1, name: 'Select reason' },
   { id: 2, name: 'Sick Leave' },
   { id: 3, name: 'Urgent work' },
-  { id: 3, name: 'Medical Issue' },
-  { id: 3, name: 'Wedding' },
-  { id: 3, name: 'Maternity ' },
+  { id: 4, name: 'Medical Issue' },
+  { id: 5, name: 'Wedding' },
+  { id: 6, name: 'Maternity ' },
+  { id: 7, name: 'Umrah' },
 ]
 export const formatDate = (date: any) => {
   const dt = new Date(date)

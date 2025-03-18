@@ -12,5 +12,3 @@ export const eodSections = [
   // { id: 9, name: 'eod_for_individual_projects', label: 'Eod Individual' },
   // { id: 11, name: 'confirm_send_eod', label: 'Confirm Send Eod' },
 ]
-
-export const planTomorrow = [{ id: 1, name: 'plan_for_tomorrow', label: 'Plan for Tomorrow' }]
