@@ -91,7 +91,7 @@ export const TableRow: React.FC<TableRowProps> = ({
                       const linkl =
                         key === 'employeeId' && pathname !== '/msi' ? `/users/user-data/?id=${item.user_id ?? item.id}`
                         : key === 'employeeId' && pathname === '/msi' ? `msi-form/?id=${item.employeeId}`
-                        : `/users/user-dataa/?id=${item.id}`
+                        : `/users/user-data/?id=${item.id}`
 
                       return <Link to={linkl}>{highlightText(value) ?? '-'}</Link>
 

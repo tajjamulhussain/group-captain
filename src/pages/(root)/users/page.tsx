@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown01, ArrowDown10, Plus, Search } from 'lucide-react'
+import { ArrowDown01, ArrowDown10, Plus } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useDepartments } from '@src/hooks/useDepartments'
-import { searchData, tableHeadData } from '@src/pages/(root)/users/data'
+import { tableHeadData } from '@src/pages/(root)/users/data'
 import { formatDate, formatTimeFromTimestamp } from '@src/components/functions/functions'
+import { Search } from '@src/components/search/Search'
 import { Button } from '@src/components/ui/button/Button'
-import { Input } from '@src/components/ui/input/Input'
-import { Select } from '@src/components/ui/select/Select'
 import { Sorting } from '@src/components/ui/sorting/Sorting'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { hasPermission } from '@src/utils/validations/hasPermission'
@@ -20,8 +19,10 @@ export const meta = {
 export default function UsersPage({ permissions }: PageProps) {
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
   const [isChecked, setIsChecked] = useState(false)
-  const [categorySearch, setcategorySearch] = useState<number | string>('searchTerm')
-  const [searchText, setSearchText] = useState<string>('')
+  const [searchParams, setSearchParams] = useState({
+    category: 'searchTerm',
+    text: '',
+  })
 
   const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
 
@@ -29,9 +30,10 @@ export default function UsersPage({ permissions }: PageProps) {
   const { handleAuthentication, user } = useAuth()
   const navigate = useNavigate()
 
-  const departmentSearch = departments.find((dept) => dept.name.toLowerCase() === searchText.toLowerCase())?.id || searchText
-  const search = categorySearch === 'departmentId' ? departmentSearch : searchText
-  const url = categorySearch && searchText ? `/search?${categorySearch}=${search}` : ''
+  const departmentSearch =
+    departments.find((dept) => dept.name.toLowerCase() === searchParams.text.toLowerCase())?.id || searchParams.text
+  const search = searchParams.category === 'departmentId' ? departmentSearch : searchParams.text
+  const url = searchParams.category && searchParams.text ? `/search?${searchParams.category}=${search}` : ''
 
   const viewUserAccess = hasPermission(permissions, 'view:user')
   const viewDepartmentAccess = hasPermission(permissions, 'view:department')
@@ -40,12 +42,12 @@ export default function UsersPage({ permissions }: PageProps) {
   const adminHr = user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr'
 
   useEffect(() => {
-    if (searchText === '' && adminHr) {
+    if (searchParams.text === '' && adminHr) {
       fetchAllRecord('/users')
-    } else if (searchText === '' && user?.roles[0].name === 'manager') {
+    } else if (searchParams.text === '' && user?.roles[0].name === 'manager') {
       fetchAllDepartments('/departments')
     }
-  }, [searchText])
+  }, [searchParams.text])
 
   const handleSearch = () => {
     if (adminHr) {
@@ -56,9 +58,9 @@ export default function UsersPage({ permissions }: PageProps) {
   }
 
   useEffect(() => {
-    if (searchText === '' && adminHr) {
+    if (searchParams.text === '' && adminHr) {
       fetchAllRecord(`/users`)
-    } else if (searchText === '' && user?.roles[0].name === 'manager') {
+    } else if (searchParams.text === '' && user?.roles[0].name === 'manager') {
       fetchAllDepartments('/departments')
     }
   }, [isChecked])
@@ -99,8 +101,8 @@ export default function UsersPage({ permissions }: PageProps) {
     employeeStatus: employee.employee_status,
     isCheckInEnabled: employee.is_check_in_enabled,
   }))
-
-  const sortedEmployees = Sorting({ sortOrder, data: employeeUserFilteredData })
+  const activeEmployees = employeeUserFilteredData.filter((activeUsers) => activeUsers.employeeStatus === 'Active')
+  const sortedEmployees = Sorting({ sortOrder, data: activeEmployees })
 
   const toggleSortOrder = () => {
     setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
@@ -119,22 +121,7 @@ export default function UsersPage({ permissions }: PageProps) {
             </Button>
 
             {user?.roles[0].name === 'admin' && (
-              <div className='flex w-full max-w-[50%] items-center justify-center gap-2 px-2'>
-                <div>
-                  <Input id='' value={searchText} type='text' name='searchText' onChange={(e) => setSearchText(e.target.value)} />
-                </div>
-                <div>
-                  <Select
-                    handleChange={(e) => setcategorySearch(e.target.value)}
-                    options={searchData}
-                    value={categorySearch}
-                    name='categorySearch'
-                  />
-                </div>
-                <Button size='sm' className='mt-1.5' onClick={handleSearch}>
-                  <Search size={18} /> Search
-                </Button>
-              </div>
+              <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
             )}
 
             {createUserAcess && (
