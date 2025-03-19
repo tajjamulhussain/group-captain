@@ -8,4 +8,5 @@ export const allUsersHeadData: any = {
   Department: { id: null, name: '' },
   'Cnic Number': '',
   'Employee Status': '',
+  // 'Employee Status': '',
 }
