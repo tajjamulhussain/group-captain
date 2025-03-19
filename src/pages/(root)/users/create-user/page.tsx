@@ -154,6 +154,7 @@ const page = ({ permissions }: PageProps) => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
+
   console.log('formData', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>

@@ -9,6 +9,7 @@ import { formatDate, formatTimeFromTimestamp } from '@src/components/functions/f
 import { Button } from '@src/components/ui/button/Button'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
+import { Sorting } from '@src/components/ui/sorting/Sorting'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { hasPermission } from '@src/utils/validations/hasPermission'
 
@@ -93,22 +94,13 @@ export default function UsersPage({ permissions }: PageProps) {
     email: employee.email,
     designation: employee.designation,
     department: employee.department?.name || employee.department?.[0]?.name || user?.department?.name,
-    // cnicNumber: employee.cnic_number,
     joiningDate: employee.joining_date ? formatDate(employee.joining_date) : null,
     lastDate: employee.last_date ? formatDate(employee.last_date) : null,
     employeeStatus: employee.employee_status,
     isCheckInEnabled: employee.is_check_in_enabled,
   }))
 
-  const sortedEmployees = [...employeeUserFilteredData].sort((a, b) => {
-    const idA = Number(a.employeeId)
-    const idB = Number(b.employeeId)
-
-    if (sortOrder === 'asc') {
-      return idA - idB
-    }
-    return idB - idA
-  })
+  const sortedEmployees = Sorting({ sortOrder, data: employeeUserFilteredData })
 
   const toggleSortOrder = () => {
     setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
@@ -125,6 +117,7 @@ export default function UsersPage({ permissions }: PageProps) {
               : <ArrowDown01 size={18} />}
               Sorting
             </Button>
+
             {user?.roles[0].name === 'admin' && (
               <div className='flex w-full max-w-[50%] items-center justify-center gap-2 px-2'>
                 <div>
