@@ -28,7 +28,7 @@ export const TeamTable = () => {
   return (
     <div>
       {team.map(({ id, name, users, team_lead }) => {
-        const teamData = users.map(({ id, first_name, last_name, email, department, designation }) => ({
+        const teamData = users?.map(({ id, first_name, last_name, email, department, designation }) => ({
           id,
           first_name,
           last_name,
@@ -38,7 +38,7 @@ export const TeamTable = () => {
         }))
 
         const allMangers = allUsers.filter((user) => user.roles[0].name === 'manager')
-        const departmentManger = allMangers.find((use) => use.department?.name === teamData[0].department)
+        const departmentManger = allMangers.find((use) => use?.department?.name === teamData[0]?.department)
 
         return (
           <div key={id} className='mb-7 space-y-5'>
@@ -53,7 +53,7 @@ export const TeamTable = () => {
                 <p className='font-semibold capitalize'>{team_lead}</p>
               </div>
               <div className='col-span-4 flex items-center gap-3'>
-                <h4 className='text-lg font-bold'>Manger :</h4>
+                <h4 className='text-lg font-bold'>Manager :</h4>
                 <p className='font-semibold capitalize'> {departmentManger?.first_name} </p>
               </div>
             </div>

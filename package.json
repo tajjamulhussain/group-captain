@@ -15,6 +15,7 @@
     "@fullcalendar/daygrid": "^6.1.15",
     "@fullcalendar/interaction": "^6.1.15",
     "@fullcalendar/react": "^6.1.15",
+    "@million/lint": "^1.0.14",
     "@tailwindcss/typography": "^0.5.16",
     "axios": "^1.7.7",
     "chart.js": "^4.4.7",
