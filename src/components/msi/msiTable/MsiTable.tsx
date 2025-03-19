@@ -1,27 +1,37 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { ArrowDown01, ArrowDown10 } from 'lucide-react'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useMsi } from '@src/hooks/useMsi'
+import { allUsersHeadData } from '@src/components/msi/msiTable/data'
+import { Search } from '@src/components/search/Search'
+import { Button } from '@src/components/ui/button'
+import { Sorting } from '@src/components/ui/sorting/Sorting'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const MsiTable = () => {
   const { fetchAllMsiRecord } = useMsi()
   const { fetchAllRecord, allUsers } = useCheckin()
 
+  const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
+
+  const [searchParams, setSearchParams] = useState({
+    category: 'searchTerm',
+    text: '',
+  })
+
   useEffect(() => {
     fetchAllMsiRecord('/equipments')
     fetchAllRecord(`/users`)
   }, [])
 
-  const allUsersHeadData: any = {
-    'Employee Id': undefined,
-    'First Name': '',
-    'Last Name': '',
-    Phone: '',
-    Email: '',
-    Designation: '',
-    Department: { id: null, name: '' },
-    'Cnic Number': '',
-    'Employee Status': '',
+  useEffect(() => {
+    if (searchParams.text === '') {
+      fetchAllRecord(`/users`)
+    }
+  }, [searchParams.text])
+
+  const handleSearch = () => {
+    fetchAllRecord(`/users/search?${searchParams.category}=${searchParams.text}`)
   }
 
   const employeeUserFilteredData = allUsers?.map((employee: any) => ({
@@ -37,11 +47,26 @@ export const MsiTable = () => {
     employeeStatus: employee.employee_status,
   }))
 
+  const sortedEmployees = Sorting({ sortOrder, data: employeeUserFilteredData })
+
+  const toggleSortOrder = () => {
+    setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
+  }
+
   return (
     <>
+      <div className='flex flex-row justify-between'>
+        <Button className='text-sm' shadow='sm' size='xs' onClick={toggleSortOrder}>
+          {sortOrder === 'asc' ?
+            <ArrowDown10 size={18} />
+          : <ArrowDown01 size={18} />}
+          Sorting
+        </Button>
+        <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
+      </div>
       <Table>
         <TableHead data={allUsersHeadData} />
-        <TableRow data={employeeUserFilteredData} searchQuery={''} idColumn={false}></TableRow>
+        <TableRow data={sortedEmployees} searchQuery={''} idColumn={false}></TableRow>
       </Table>
     </>
   )

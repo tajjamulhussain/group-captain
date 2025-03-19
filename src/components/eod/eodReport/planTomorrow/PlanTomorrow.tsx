@@ -7,12 +7,10 @@
 // export const PlanTomorrow = () => {
 //   const { eodForm, setEodForm } = useEod()
 //   const handleChange = () => {}
-//   // const handleEmail = () => {
-//   //   createEod('eod-config/send-email')
-//   // }
+
 //   return (
 //     <>
-//       <div className='space-y-6 px-3 py-5 shadow-lg'>
+//       <div className='space-y-6 border px-3 py-5 shadow-lg'>
 //         <div className='flex flex-col gap-4'>
 //           <h3 className='text-lg font-semibold'> Report of 04,March,2025</h3>
 //           <label htmlFor='project' className='font-semibold'>
@@ -25,7 +23,7 @@
 //             <Button> Add More</Button>
 //           </div>
 //         </div>
-//         <div>
+//         <div className='space-y-3'>
 //           <h3 className='text-lg font-semibold'>Notes</h3>
 //           <div className='overflow-hidden'>
 //             <Editor
@@ -38,9 +36,6 @@
 //           </div>
 //         </div>
 //       </div>
-//       {/* <Button className='mt-4' onClick={handleEmail}>
-//         Send EOD
-//       </Button> */}
 //     </>
 //   )
 // }

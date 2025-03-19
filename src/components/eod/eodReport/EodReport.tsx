@@ -26,7 +26,7 @@
 //           />
 //         </div>
 //       </div>
-//       <div>
+//       <div className='mt-5 flex justify-end'>
 //         <Button className=''>Send EOD</Button>
 //       </div>
 //     </>
