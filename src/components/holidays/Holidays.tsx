@@ -15,10 +15,14 @@ export const Holidays = () => {
     { id?: any; title: string; start: string; end?: string; backgroundColor?: string; extendedProps?: any }[]
   >([])
   const adminRole = user?.roles?.[0]?.name === 'admin' || user?.roles?.[0]?.name === 'hr'
+  const mangerRole = user?.roles?.[0]?.name === 'manager'
+  console.log('user', user)
 
   useEffect(() => {
     fetchAllHolidayRecord('/holidays')
-    if (adminRole) fetchAllLeaveRecord('leaves/history')
+    if (adminRole || mangerRole) {
+      fetchAllLeaveRecord('leaves/history')
+    }
   }, [])
 
   useEffect(() => {
@@ -122,7 +126,7 @@ export const Holidays = () => {
   }
 
   return (
-    <div className={`mx-auto w-full max-w-screen-xl p-2 sm:p-4 md:p-6 lg:p-8 xl:p-10 ${!adminRole ? 'cursor-not-allowed' : ''}`}>
+    <div className={`mx-auto w-full max-w-screen-2xl p-2 sm:p-4 md:p-6 lg:p-8 xl:p-10 ${!adminRole ? 'cursor-not-allowed' : ''}`}>
       <div className='overflow-x-auto'>
         <FullCalendar
           plugins={[dayGridPlugin, interactionPlugin]}
