@@ -27,7 +27,7 @@ export const Holidays = () => {
         id: holiday.id,
         title: holiday.name,
         start: holiday.date,
-        backgroundColor: '#f6c23e', // Example color for holidays
+        backgroundColor: '#f6c23e',
         extendedProps: { type: 'holiday' },
         className: 'holiday-event ',
       }))
@@ -35,8 +35,8 @@ export const Holidays = () => {
       const leaveEvents = approvedLeaves.map((leave) => ({
         title: leave.user.first_name,
         start: leave.start_date,
-        end: leave.end_date,
-        // backgroundColor: '#FFF59D',
+        // end: leave.end_date,
+        end: new Date(new Date(leave.end_date).getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0],
         className: 'leave-event',
         extendedProps: {
           type: 'leave',
