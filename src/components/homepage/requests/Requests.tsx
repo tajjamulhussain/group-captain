@@ -1,6 +1,6 @@
 import { BriefcaseBusiness, BriefcaseMedical, Luggage, UserPen } from 'lucide-react'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { RequestComponent } from '@src/components/admin/dashboard/requests/requestComponent/RequestComponent'
+import { RequestComponent } from '@src/components/homepage/requests/requestComponent/RequestComponent'
 
 export const Requests = () => {
   const { allUsers } = useCheckin()

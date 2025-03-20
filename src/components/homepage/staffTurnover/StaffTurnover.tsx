@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react'
-import { StaffChart } from '@src/components/admin/dashboard/staffTurnover/staffChart/StaffChart'
+import { StaffChart } from '@src/components/homepage/staffTurnover/staffChart/StaffChart'
 
 export const StaffTurnover = () => {
   return (

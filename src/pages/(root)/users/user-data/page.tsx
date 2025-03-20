@@ -4,7 +4,7 @@ import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useUserData } from '@src/hooks/useUserData'
 import { Button } from '@src/components/ui/button'
-import { UserTable } from '@src/components/userData/userTable/UserTable'
+import { UserTable } from '@src/components/userHomePage/userTable/UserTable'
 import dp from '@src/assets/images/dpp.webp'
 
 const UserData = () => {
