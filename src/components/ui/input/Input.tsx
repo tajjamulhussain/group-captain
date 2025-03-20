@@ -6,7 +6,7 @@ interface InputProps {
   id: string | number | any
   name: string
   inputHeight?: string
-  type?: 'tel' | 'url' | 'text' | 'email' | 'number' | 'search' | 'password' | 'checkbox'
+  type?: 'tel' | 'url' | 'text' | 'email' | 'number' | 'search' | 'password' | 'checkbox' | any
   state?: string
   label?: string
   forget?: boolean
