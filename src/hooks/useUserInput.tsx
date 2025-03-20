@@ -1,7 +1,7 @@
+import { useCheckin } from '@src/hooks/useCheckin'
+import { useDepartments } from '@src/hooks/useDepartments'
+import { useDesignation } from '@src/hooks/useDesignation'
 import { statusData } from '@src/pages/(root)/users/data'
-import { useCheckin } from './useCheckin'
-import { useDepartments } from './useDepartments'
-import { useDesignation } from './useDesignation'
 import { useRoles } from './useRoles'
 
 export const useUserInput = (id: any) => {
@@ -10,7 +10,6 @@ export const useUserInput = (id: any) => {
   const { departments } = useDepartments()
   const { roles } = useRoles()
 
-  console.log('id???', id)
   const desigValue =
     designations?.find((desig: any) => desig?.id === formData.designation)?.name ||
     (userData && id !== null && userData?.designation) ||
@@ -62,6 +61,14 @@ export const useUserInput = (id: any) => {
       placeholder: 'Password',
       required: false,
       inputType: 'input',
+    },
+    {
+      id: 'phone',
+      name: 'phone',
+      label: 'Phone Number',
+      value: formData?.phone || '',
+      required: true,
+      inputType: 'phoneInput',
     },
     {
       id: 'cnicNumber',

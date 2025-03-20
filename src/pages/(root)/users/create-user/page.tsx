@@ -99,13 +99,6 @@ const page = ({ permissions }: PageProps) => {
           ...prevFormData,
           [name]: roleId,
         }))
-      } else if (name === 'annualLeaveBalance' || name === 'casualLeaveBalance') {
-        // Handle empty input (e.g., backspace)
-        const numericValue = value === '' ? 0 : Number(value)
-        setFormData((prevFormData) => ({
-          ...prevFormData,
-          [name]: numericValue,
-        }))
       } else {
         let zzz = name === 'annualLeaveBalance' || name === 'casualLeaveBalance' ? Number(value) : value
         setFormData((prevFormData) => ({
@@ -208,7 +201,7 @@ const page = ({ permissions }: PageProps) => {
                     </h4>
                     <PhoneInput
                       country={'Pakistan'}
-                      value={formData?.phone}
+                      value={userinput.value}
                       onChange={(value) => handleChange({ name: 'phone', value })}
                       inputStyle={{
                         width: '100%',
@@ -223,7 +216,7 @@ const page = ({ permissions }: PageProps) => {
                   </div>,
               )}
 
-              <div className={` ${id ? 'hidden' : 'col-span-12 sm:col-span-6'}`}></div>
+              <div className={` ${id === null ? 'hidden' : 'col-span-12 sm:col-span-6'}`}></div>
               <Button
                 onClick={handleDeleteUser}
                 className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}
