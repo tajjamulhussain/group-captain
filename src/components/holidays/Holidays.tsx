@@ -88,9 +88,9 @@ export const Holidays = () => {
 
     if (extendedProps?.type === 'leave') {
       return (
-        <div className='flex flex-col items-start rounded bg-yellow-200 p-1 pl-3 text-black'>
-          <span className='font-bold uppercase'>{eventInfo.event.title}</span>
-          <span className='text-sm font-medium'>{`${extendedProps.startDate} to ${extendedProps.endDate}`}</span>
+        <div className='flex flex-col items-start rounded bg-yellow-200 pl-3 text-black'>
+          <span className='text-sm uppercase'>{eventInfo.event.title}</span>
+          {/* <span className='text-sm font-medium'>{`${extendedProps.startDate} to ${extendedProps.endDate}`}</span> */}
         </div>
       )
     }
