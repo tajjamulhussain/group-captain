@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown01, ArrowDown10, Plus } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useDepartments } from '@src/hooks/useDepartments'
@@ -20,6 +20,9 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const { handleAuthentication, user } = useAuth()
 
   const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const inActiveUserPath = pathname === '/inactiveusers'
+  console.log('inActiveUserPath', inActiveUserPath)
 
   let permision = user?.roles[0].permissions
 
@@ -114,7 +117,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     <div>
       {(viewUserAccess || viewDepartmentAccess) && (
         <div className='space-y-3'>
-          <div className='flex flex-row justify-between'>
+          <div className='flex flex-row justify-evenly gap-4'>
             <Button className='text-sm' shadow='sm' size='xs' onClick={toggleSortOrder}>
               {sortOrder === 'asc' ?
                 <ArrowDown10 size={18} />
@@ -125,7 +128,14 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
             {user?.roles[0].name === 'admin' && (
               <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
             )}
-
+            <Button
+              className='text-sm'
+              shadow='sm'
+              size='xs'
+              onClick={() => navigate(inActiveUserPath ? '/users' : '/inactiveusers')}
+            >
+              {inActiveUserPath ? 'Active Users' : '  Inactive Users'}
+            </Button>
             {createUserAcess && (
               <Button className='text-sm' shadow='sm' size='xs' onClick={() => navigate('create-user')}>
                 <Plus size={18} /> Create User
