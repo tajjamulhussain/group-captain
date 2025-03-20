@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLeave } from '@src/hooks/useLeave'
-import { LeaveForm } from '@src/components/employee/leave/leaveForm/LeaveForm'
-import { LeaveStatus } from '@src/components/employee/leave/leaveStatus/LeaveStatus'
+import { LeaveForm } from '@src/components/leaves /leaveForm/LeaveForm'
+import { LeaveStatus } from '@src/components/leaves /leaveStatus/LeaveStatus'
 
 export const Leave = () => {
   const { fetchAllLeaveRecord } = useLeave()

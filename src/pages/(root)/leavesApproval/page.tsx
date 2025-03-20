@@ -1,5 +1,5 @@
 import { useAuth } from '@src/hooks'
-import { LeaveTable } from '@src/components/admin/leaveTable/LeaveTable'
+import { LeaveTable } from '@src/components/leavesApproval/leaveTable/LeaveTable'
 
 const Page = () => {
   const { user } = useAuth()

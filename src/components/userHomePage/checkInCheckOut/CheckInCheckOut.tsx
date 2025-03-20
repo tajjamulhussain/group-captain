@@ -1,6 +1,6 @@
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { CheckComponent } from '@src/components/employee/checkInCheckOut/checkComponent/CheckComponent'
+import { CheckComponent } from '@src/components/userHomePage/checkInCheckOut/checkComponent/CheckComponent'
 
 export const CheckInCheckOut = () => {
   const { user, handleAuthentication } = useAuth()

@@ -1,5 +1,6 @@
-import { Dashboard } from '@src/components/admin/dashboard/Dashboard'
-import { Employee } from '@src/components/employee/Employee'
+import '@src/index.css'
+import { HomePagee } from '@src/components/homepage/HomePagee'
+import { UserHomePage } from '@src/components/userHomePage/UserHomePage'
 
 export const meta = {
   roles: ['manager', 'admin', 'employee', 'team', 'hr', 'accounts'],
@@ -10,8 +11,8 @@ export default function HomePage({ roles }: PageProps) {
 
   return (
     <>
-      {dashboardAcess && <Dashboard />}
-      {dashboardAcess === false && <Employee />}
+      {dashboardAcess && <HomePagee />}
+      {dashboardAcess === false && <UserHomePage />}
     </>
   )
 }
