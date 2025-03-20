@@ -6,7 +6,7 @@ interface InputProps {
   id: string | number | any
   name: string
   inputHeight?: string
-  type?: 'tel' | 'url' | 'text' | 'email' | 'number' | 'search' | 'password' | 'checkbox'
+  type?: 'tel' | 'url' | 'text' | 'email' | 'number' | 'search' | 'password' | 'checkbox' | any
   state?: string
   label?: string
   forget?: boolean
@@ -99,7 +99,7 @@ export const Input: React.FC<InputProps> = ({
         </div>
       : <div className='input flex items-center justify-center'>
           <input
-            id={name}
+            id={id}
             name={name}
             type={type}
             onChange={onChange}
@@ -107,7 +107,7 @@ export const Input: React.FC<InputProps> = ({
             className='h-4 w-4 appearance-none border border-primary'
           />
           <label
-            htmlFor={name}
+            htmlFor={id}
             className={`ms-2 text-nowrap font-primary !text-base !font-semibold !text-black ${state ? 'text-foreground' : 'text-foreground/10'} text-sm`}
           >
             {label}

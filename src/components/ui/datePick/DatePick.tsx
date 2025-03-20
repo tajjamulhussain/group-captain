@@ -4,7 +4,7 @@ import 'react-datepicker/dist/react-datepicker.css'
 interface datePickPropsType {
   label: string
   selectedDate: string | null
-  handleChange: (date: Date | null) => void
+  handleChange: any
   name: string
   placeholder: string
 }

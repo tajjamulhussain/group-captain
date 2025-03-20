@@ -3,11 +3,9 @@ import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
-// import { useLeave } from '@src/hooks/useLeave'
-
 export const UserTable = () => {
   const { history, fetchHistory } = useCheckin()
-  // const {fetchSingleRecord ,myLeaves} =useLeave()
+
   const { user } = useAuth()
 
   const queryParams = new URLSearchParams(window.location.search)
