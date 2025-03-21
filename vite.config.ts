@@ -1,12 +1,12 @@
 import MillionLint from '@million/lint'
-// import react from '@vitejs/plugin-react'
+import react from '@vitejs/plugin-react'
 import path from 'path'
 import { defineConfig } from 'vite'
 
 export default defineConfig(() => {
   return {
     // plugins: [react()],
-    plugins: [MillionLint.vite()],
+    plugins: [react(), MillionLint.vite()],
     resolve: {
       alias: [
         {

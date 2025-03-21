@@ -88,24 +88,30 @@ const page = () => {
       await handleAddMsiRecord('/equipments', msiForm)
     }
   }
+
   console.log('msiForm', msiForm)
+
   return (
     <>
+      <div>
+        <h3 className='text-center font-primary text-lg font-semibold uppercase'>
+          {singleMsi?.employee?.first_name} {singleMsi?.employee?.last_name}
+        </h3>
+      </div>
       {MsiTableAcess && (
         <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-x-1 gap-y-5'>
-          {!userMsiRec && (
-            <div className='col-span-12 sm:col-span-6'>
-              <Input
-                id='employeeId'
-                name='employeeId'
-                type='text'
-                label='Employee Id '
-                value={msiForm?.employeeId || id || ''}
-                placeholder='Employee Id'
-                onChange={handleChange}
-              />
-            </div>
-          )}
+          <div className='col-span-12 sm:col-span-6'>
+            <Input
+              id='employeeId'
+              name='employeeId'
+              type='text'
+              label='Employee Id '
+              value={id || ''}
+              placeholder='Employee Id'
+              onChange={handleChange}
+            />
+          </div>
+
           <div className='col-span-12 sm:col-span-6'>
             <Select label='Type' name='type' value={msiForm?.type || ''} options={systemType} handleChange={handleChange} />
           </div>

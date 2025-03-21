@@ -1,9 +1,9 @@
-import { Holidays } from '@src/components/holidays/Holidays'
+import { Calender } from '@src/components/calender/Calender'
 
 const page = () => {
   return (
     <>
-      <Holidays />
+      <Calender />
     </>
   )
 }
