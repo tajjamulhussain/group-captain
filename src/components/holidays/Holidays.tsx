@@ -45,16 +45,17 @@ export const Holidays = () => {
         title: leave.user.first_name,
         start: leave.start_date,
         // end: leave.end_date,
-        userid: leave.user_id,
+        // id: leave.user_id,
         end: new Date(new Date(leave.end_date).getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0],
         className: 'leave-event',
         extendedProps: {
           type: 'leave',
           startDate: leave.start_date,
           endDate: leave.end_date,
+          useridd: leave.user_id,
         },
       }))
-
+      console.log('leaveEvents', leaveEvents)
       setEvents([...holidayEvents, ...leaveEvents])
     } else {
       const holidayEvents = holidayHistory.map((holiday) => ({
@@ -69,7 +70,7 @@ export const Holidays = () => {
       setEvents(holidayEvents)
     }
   }, [adminRole, holidayHistory, leaveHistory])
-
+  console.log('events', events)
   const handleAction = async (action: 'add' | 'delete' | 'update', eventId?: string, newTitle?: string) => {
     if (!adminRole) return
 
@@ -97,7 +98,7 @@ export const Holidays = () => {
         <div className='flex flex-col items-start rounded bg-yellow-200 pl-3 text-black'>
           <span
             className='cursor-pointer text-sm uppercase'
-            onClick={() => navigate(`/users/user-data/?id=${eventInfo.event.userid}`)}
+            onClick={() => navigate(`/users/user-data/?id=${eventInfo.event.extendedProps.useridd}`)}
           >
             {eventInfo.event.title}
           </span>
