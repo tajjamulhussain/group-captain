@@ -8,7 +8,7 @@ import { useAuth } from '@src/hooks'
 import { useHoliday } from '@src/hooks/useHoliday'
 import { useLeave } from '@src/hooks/useLeave'
 
-export const Holidays = () => {
+export const Calender = () => {
   const { user } = useAuth()
   const { fetchAllHolidayRecord, holidayHistory, handleAddHoliday, handleDeleteHoliday, handleUpdateHoliday } = useHoliday()
 
@@ -108,7 +108,7 @@ export const Holidays = () => {
 
     return (
       <div className='ml-1 items-center rounded-md text-sm max-xl:text-xs xl:flex'>
-        <span className='font-primary'>{eventInfo.event.title}</span>
+        <span className='font-primary uppercase'>{eventInfo.event.title}</span>
         {adminRole && (
           <div className='flex w-full items-center'>
             <button
