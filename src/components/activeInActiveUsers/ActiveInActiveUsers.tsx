@@ -22,7 +22,6 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const inActiveUserPath = pathname === '/inactiveusers'
-  console.log('inActiveUserPath', inActiveUserPath)
 
   let permision = user?.roles[0].permissions
 

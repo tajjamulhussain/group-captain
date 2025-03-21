@@ -22,7 +22,7 @@ export const TableRow: React.FC<TableRowProps> = ({
 }) => {
   const { handleUpdateRecord } = useCheckin()
   const { pathname } = useLocation()
-  console.log('pathname', pathname)
+
   const highlightText = (text: any) => {
     if (!searchQuery) return text
 

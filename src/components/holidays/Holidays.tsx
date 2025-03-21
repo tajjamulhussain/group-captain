@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import interactionPlugin from '@fullcalendar/interaction'
 import FullCalendar from '@fullcalendar/react'
+import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { useAuth } from '@src/hooks'
 import { useHoliday } from '@src/hooks/useHoliday'
@@ -10,13 +11,16 @@ import { useLeave } from '@src/hooks/useLeave'
 export const Holidays = () => {
   const { user } = useAuth()
   const { fetchAllHolidayRecord, holidayHistory, handleAddHoliday, handleDeleteHoliday, handleUpdateHoliday } = useHoliday()
+
   const { leaveHistory, fetchAllLeaveRecord } = useLeave()
   const [events, setEvents] = useState<
-    { id?: any; title: string; start: string; end?: string; backgroundColor?: string; extendedProps?: any }[]
+    { id?: any; userid?: any; title: string; start: string; end?: string; backgroundColor?: string; extendedProps?: any }[]
   >([])
+
+  const navigate = useNavigate()
+
   const adminRole = user?.roles?.[0]?.name === 'admin' || user?.roles?.[0]?.name === 'hr'
   const mangerRole = user?.roles?.[0]?.name === 'manager'
-  console.log('user', user)
 
   useEffect(() => {
     fetchAllHolidayRecord('/holidays')
@@ -31,15 +35,17 @@ export const Holidays = () => {
         id: holiday.id,
         title: holiday.name,
         start: holiday.date,
-        backgroundColor: '#f6c23e',
+        // backgroundColor: '#f6c23e',
         extendedProps: { type: 'holiday' },
         className: 'holiday-event ',
       }))
+
       const approvedLeaves = leaveHistory.filter((leave) => leave.status === 'approved')
       const leaveEvents = approvedLeaves.map((leave) => ({
         title: leave.user.first_name,
         start: leave.start_date,
         // end: leave.end_date,
+        userid: leave.user_id,
         end: new Date(new Date(leave.end_date).getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0],
         className: 'leave-event',
         extendedProps: {
@@ -55,7 +61,7 @@ export const Holidays = () => {
         id: holiday.id,
         title: holiday.name,
         start: holiday.date,
-        backgroundColor: '#f6c23e',
+        // backgroundColor: '#f6c23e',
         extendedProps: { type: 'holiday' },
         className: 'holiday-event ',
       }))
@@ -83,22 +89,25 @@ export const Holidays = () => {
     }
   }
 
-  const renderEventContent = (eventInfo: { event: { id?: string; title: string; extendedProps?: any } }) => {
+  const renderEventContent = (eventInfo: { event: { id: any; userid: any; title: string; extendedProps?: any } }) => {
     const { extendedProps } = eventInfo.event
 
     if (extendedProps?.type === 'leave') {
       return (
         <div className='flex flex-col items-start rounded bg-yellow-200 pl-3 text-black'>
-          <span className='text-sm uppercase'>{eventInfo.event.title}</span>
-          {/* <span className='text-sm font-medium'>{`${extendedProps.startDate} to ${extendedProps.endDate}`}</span> */}
+          <span
+            className='cursor-pointer text-sm uppercase'
+            onClick={() => navigate(`/users/user-data/?id=${eventInfo.event.userid}`)}
+          >
+            {eventInfo.event.title}
+          </span>
         </div>
       )
     }
 
-    // Default holiday rendering with buttons
     return (
-      <div className='flex items-center gap-2 rounded-md p-1'>
-        <span className='font-semibold'>{eventInfo.event.title}</span>
+      <div className='ml-1 items-center rounded-md text-sm max-xl:text-xs xl:flex'>
+        <span className='font-primary'>{eventInfo.event.title}</span>
         {adminRole && (
           <div className='flex w-full items-center'>
             <button
@@ -106,7 +115,7 @@ export const Holidays = () => {
                 e.stopPropagation()
                 handleAction('update', eventInfo.event.id, eventInfo.event.title)
               }}
-              className='ml-2'
+              className='ml-2 cursor-pointer'
             >
               ✏️
             </button>
@@ -138,6 +147,7 @@ export const Holidays = () => {
           eventContent={renderEventContent}
           headerToolbar={{ start: 'prev,next', center: 'title', end: 'prevYear,nextYear' }}
           aspectRatio={1.5}
+          handleWindowResize={true}
         />
       </div>
     </div>
