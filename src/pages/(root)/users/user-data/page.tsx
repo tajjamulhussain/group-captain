@@ -4,6 +4,7 @@ import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useUserData } from '@src/hooks/useUserData'
 import { Button } from '@src/components/ui/button'
+import { Heading } from '@src/components/userData/heading/Heading'
 import { UserTable } from '@src/components/userHomePage/userTable/UserTable'
 import dp from '@src/assets/images/dpp.webp'
 
@@ -56,10 +57,7 @@ const UserData = () => {
               {/* Personal Information */}
               {userInformation.map((info) => (
                 <div className='py-3'>
-                  <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
-                    {info.heading}
-                  </h3>
-
+                  <Heading heading={info.heading} />
                   <ul className='mt-4 grid w-full grid-cols-12 space-y-2 px-3'>
                     {info.userDetails.map((details) => (
                       <li className='col-span-6'>
