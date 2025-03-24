@@ -6,9 +6,11 @@ import { Card } from '@src/components/card/Card'
 export const Header = () => {
   const { allUsers } = useCheckin()
   const { fetchAllLeaveRecord, leaveHistory } = useLeave()
+  const { fetchAllRecord } = useCheckin()
 
   useEffect(() => {
     fetchAllLeaveRecord(`leaves/history`)
+    fetchAllRecord('users')
   }, [])
 
   const approvedRecount = Array.isArray(allUsers) ? leaveHistory.filter((user) => user?.status === 'approved').length : 0

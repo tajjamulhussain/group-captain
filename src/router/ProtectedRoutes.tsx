@@ -20,7 +20,12 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ roles = [], chil
   const [permissions, setPermissions] = useState<Permission[]>([])
 
   useEffect(() => {
+    const publicPaths = ['/forget-password']
     const check = async () => {
+      if (publicPaths.includes(location.pathname)) {
+        setIsAuthorized(true)
+        return
+      }
       if (token) {
         setIsLoading(true)
         await handleAuthentication()

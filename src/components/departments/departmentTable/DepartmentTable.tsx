@@ -3,18 +3,20 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const DepartmentTable = () => {
   const { departments } = useDepartments()
+
   const tableHeadData: any = {
     // id: 0,
     Name: 0,
     Description: '',
     'No Of Users': '',
   }
+  console.log('departments', departments)
   const departmentData = departments?.map(({ id, name, description, employees }) => {
     return {
       id,
       name,
       description,
-      employees: employees.length,
+      employees: employees.filter((emp) => emp?.employee_status === 'Active').length,
     }
   })
   return (
