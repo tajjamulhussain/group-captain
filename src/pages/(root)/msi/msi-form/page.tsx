@@ -94,14 +94,14 @@ const page = () => {
 
   return (
     <>
-      <div>
-        <h3 className='text-center font-primary text-lg font-semibold uppercase'>
-          {empName?.first_name} {empName?.last_name}
-          {/* {singleMsi?.employee?.first_name} {singleMsi?.employee?.last_name} */}
-        </h3>
-      </div>
       {MsiTableAcess && (
         <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-x-1 gap-y-5'>
+          <div className='col-span-12'>
+            <h3 className='text-center font-primary text-lg font-bold uppercase'>
+              {empName?.first_name} {empName?.last_name}
+              {/* {singleMsi?.employee?.first_name} {singleMsi?.employee?.last_name} */}
+            </h3>
+          </div>
           <div className='col-span-12 sm:col-span-6'>
             <Input
               id='employeeId'

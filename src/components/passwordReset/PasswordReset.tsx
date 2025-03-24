@@ -42,7 +42,7 @@ export const PasswordReset = () => {
     setPassword('')
     setConfirmPassword('')
   }
-
+  console.log('user.status', user)
   return (
     <div>
       <div className='flex h-screen items-center justify-center'>
@@ -75,10 +75,10 @@ export const PasswordReset = () => {
                 onChange={(e) => setConfirmPassword(e.target.value)}
               />
             </div>
-            <div className='flex items-center justify-center gap-3'>
-              {user?.status === true ? null : (
+            <div className='mx-auto bg-yellow-200 lg:max-w-[50%]'>
+              {/* {user?.status === true ? null : (
                 <Button
-                  className='flex-1 font-sans'
+                  className={`flex-1 font-sans ${!user?.status ? 'hidden' : ''}`}
                   shadow='sm'
                   onClick={() => {
                     user?.status ? navigate('/') : navigate('/login')
@@ -86,10 +86,12 @@ export const PasswordReset = () => {
                 >
                   {user?.status ? 'Home' : 'Login'}
                 </Button>
-              )}
-              <Button shadow='sm' type='submit' className='flex-1 font-sans'>
-                Change Password
-              </Button>
+              )} */}
+              <div className=''>
+                <Button shadow='sm' fullWidth type='submit' className='flex-1 font-sans'>
+                  Change Password
+                </Button>
+              </div>
             </div>
           </form>
         </div>
