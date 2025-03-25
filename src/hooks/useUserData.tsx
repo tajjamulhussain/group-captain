@@ -5,7 +5,7 @@ type UserDetail = {
   id: number
   name: string
   value: string | number | boolean | null | undefined
-  type?: 'boolean' | 'equipment'
+  type?: 'boolean' | 'equipment' | 'notBoolean' | 'Enable Check' | any
 }
 
 type UserInformationSection = {
@@ -42,7 +42,7 @@ export const useUserData = () => {
       heading: 'Employee Status',
       userDetails: [
         { id: 1, name: ' Employee status', value: userData?.employee_status },
-        { id: 2, name: 'Enable Check ', value: userData?.is_check_in_enabled },
+        { id: 2, name: 'Enable Check ', value: userData?.is_check_in_enabled, type: 'Enable Check' },
       ],
     },
     {
@@ -56,13 +56,13 @@ export const useUserData = () => {
       heading: 'Equipment Information',
       type: 'equipment',
       userDetails: [
-        { id: 1, name: 'Type', value: userData?.equipment[0]?.type },
-        { id: 2, name: 'Brand', value: userData?.equipment[0]?.brand },
-        { id: 3, name: 'Serial Number', value: userData?.equipment[0]?.serial_number },
-        { id: 4, name: 'Ram', value: userData?.equipment[0]?.ram },
-        { id: 5, name: 'Hard', value: userData?.equipment[0]?.hard },
+        { id: 1, name: 'Type', value: userData?.equipment[0]?.type, type: 'notBoolean' },
+        { id: 2, name: 'Brand', value: userData?.equipment[0]?.brand, type: 'notBoolean' },
+        { id: 3, name: 'Serial Number', value: userData?.equipment[0]?.serial_number, type: 'notBoolean' },
+        { id: 4, name: 'Ram', value: userData?.equipment[0]?.ram, type: 'notBoolean' },
+        { id: 5, name: 'Hard', value: userData?.equipment[0]?.hard, type: 'notBoolean' },
         { id: 6, name: 'Lcd', value: userData?.equipment[0]?.lcd, type: 'boolean' },
-        { id: 7, name: 'Lcd Serial Number', value: userData?.equipment[0]?.lcd_serial_number },
+        { id: 7, name: 'Lcd Serial Number', value: userData?.equipment[0]?.lcd_serial_number, type: 'notBoolean' },
         { id: 8, name: 'Head Phone', value: userData?.equipment[0]?.head_phone, type: 'boolean' },
         { id: 9, name: 'Mouse', value: userData?.equipment[0]?.mouse, type: 'boolean' },
         { id: 10, name: 'Keyboard', value: userData?.equipment[0]?.keyboard, type: 'boolean' },
