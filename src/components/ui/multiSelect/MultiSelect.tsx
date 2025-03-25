@@ -9,6 +9,7 @@ interface MultiSelectProps {
 
 const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange, teamStateUsers }) => {
   const [selectedOptions, setSelectedOptions] = useState<number[]>(teamStateUsers || [])
+  const [searchQuery, setSearchQuery] = useState<string>('')
 
   useEffect(() => {
     setSelectedOptions(teamStateUsers || [])
@@ -22,73 +23,43 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange, teamStateU
     onChange(updatedSelectedOptions)
   }
 
+  const filteredOptions = options.filter((option) =>
+    `${option.first_name} ${option.last_name}`.toLowerCase().includes(searchQuery.toLowerCase()),
+  )
+
   return (
-    <div className='w-full rounded-2xl bg-white p-4 shadow-md'>
-      <h2 className='mb-4 text-lg font-semibold text-gray-800'>Select Team Members</h2>
-      <div className='space-y-3'>
-        {options.map((option) => (
-          <div key={option.id} className='flex items-center rounded-lg bg-gray-50 p-3 transition-colors hover:bg-gray-100'>
-            <input
-              type='checkbox'
-              id={`checkbox-${option.id}`}
-              checked={selectedOptions.includes(option.id)}
-              onChange={() => handleCheckboxChange(option.id)}
-              className='rounded border-gray-300 text-blue-600 focus:ring-blue-500'
-            />
-            <label htmlFor={`checkbox-${option.id}`} className='ml-3 w-full text-sm font-medium text-gray-700'>
-              {option.first_name} {option.last_name}
-            </label>
-          </div>
-        ))}
+    <div className='w-full select-none rounded-2xl py-2 shadow-md'>
+      <h2 className='mb-4 text-lg font-semibold'>Select Team Members</h2>
+      <input
+        type='text'
+        placeholder='Search team members...'
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className='placeholder:text-foreground-varient block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
+      />
+      <div className='mt-2 space-y-3'>
+        {filteredOptions.length > 0 ?
+          filteredOptions.map((option) => (
+            <div
+              key={option.id}
+              className='flex items-center rounded-lg bg-gray-50 p-3 hover:bg-gray-100 dark-theme:bg-[#18181B]'
+            >
+              <input
+                type='checkbox'
+                id={`checkbox-${option.id}`}
+                checked={selectedOptions.includes(option.id)}
+                onChange={() => handleCheckboxChange(option.id)}
+                className='rounded border-gray-300 text-blue-600 focus:ring-blue-500'
+              />
+              <label htmlFor={`checkbox-${option.id}`} className='ml-3 w-full text-sm font-medium capitalize text-gray-700'>
+                {option.first_name} {option.last_name}
+              </label>
+            </div>
+          ))
+        : <p className='text-sm text-gray-500'>No team members found.</p>}
       </div>
     </div>
   )
 }
 
 export default MultiSelect
-
-// import { useState } from 'react'
-// import { user } from '@src/contexts/checkinContext/CheckinContextType'
-
-// interface MultiSelectProps {
-//   options: user[]
-//   teamStateUsers: any
-//   onChange: (selectedIds: number[]) => void
-// }
-
-// const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange, teamStateUsers }) => {
-//   const [selectedOptions, setSelectedOptions] = useState<number[]>([])
-
-//   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-//     const selected = Array.from(event.target.selectedOptions, (option) => Number(option.value))
-//     setSelectedOptions(selected)
-//     onChange(selected)
-//     console.log('e', event.target.selectedOptions)
-//   }
-
-//   return (
-//     <div className='w-full space-y-2'>
-//       <label
-//         htmlFor='multi-select'
-//         className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'
-//       >
-//         Select Team Members
-//       </label>
-//       <select
-//         id='multi-select'
-//         multiple
-//         value={teamStateUsers}
-//         onChange={handleChange}
-//         className='w-full rounded-lg border border-gray-300 p-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500'
-//       >
-//         {options.map((option) => (
-//           <option key={option.id} className='py-2' value={option.id}>
-//             {option.first_name} {option.last_name}
-//           </option>
-//         ))}
-//       </select>
-//     </div>
-//   )
-// }
-
-// export default MultiSelect
