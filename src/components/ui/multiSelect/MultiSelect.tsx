@@ -29,7 +29,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange, teamStateU
 
   return (
     <div className='w-full select-none rounded-2xl py-2 shadow-md'>
-      <h2 className='mb-4 text-lg font-semibold text-gray-800'>Select Team Members</h2>
+      <h2 className='mb-4 text-lg font-semibold'>Select Team Members</h2>
       <input
         type='text'
         placeholder='Search team members...'
