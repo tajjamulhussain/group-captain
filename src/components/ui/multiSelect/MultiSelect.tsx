@@ -28,7 +28,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange, teamStateU
   )
 
   return (
-    <div className='w-full rounded-2xl bg-white py-2 shadow-md'>
+    <div className='w-full select-none rounded-2xl py-2 shadow-md'>
       <h2 className='mb-4 text-lg font-semibold text-gray-800'>Select Team Members</h2>
       <input
         type='text'
@@ -37,7 +37,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange, teamStateU
         onChange={(e) => setSearchQuery(e.target.value)}
         className='placeholder:text-foreground-varient ${inputHeight} block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
       />
-      <div className='space-y-3'>
+      <div className='mt-2 space-y-3'>
         {filteredOptions.length > 0 ?
           filteredOptions.map((option) => (
             <div key={option.id} className='flex items-center rounded-lg bg-gray-50 p-3 transition-colors hover:bg-gray-100'>
