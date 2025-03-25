@@ -35,12 +35,15 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange, teamStateU
         placeholder='Search team members...'
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        className='placeholder:text-foreground-varient ${inputHeight} block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
+        className='placeholder:text-foreground-varient block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
       />
       <div className='mt-2 space-y-3'>
         {filteredOptions.length > 0 ?
           filteredOptions.map((option) => (
-            <div key={option.id} className='flex items-center rounded-lg bg-gray-50 p-3 transition-colors hover:bg-gray-100'>
+            <div
+              key={option.id}
+              className='flex items-center rounded-lg bg-gray-50 p-3 hover:bg-gray-100 dark-theme:bg-[#18181B]'
+            >
               <input
                 type='checkbox'
                 id={`checkbox-${option.id}`}
