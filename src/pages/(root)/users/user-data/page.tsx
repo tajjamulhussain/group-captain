@@ -23,7 +23,7 @@ const UserData = () => {
   useEffect(() => {
     fetchSingleRecord(`users/${id}`)
   }, [])
-
+  console.log('user', userData)
   return (
     <div>
       {userDataAcess && (
@@ -56,20 +56,41 @@ const UserData = () => {
             <div className=''>
               {/* Personal Information */}
               {userInformation.map((info) => (
-                <div className='py-3'>
+                <div className='py-3' key={info.heading}>
                   <Heading heading={info.heading} />
                   <ul className='mt-4 grid w-full grid-cols-12 space-y-2 px-3'>
                     {info.userDetails.map((details) => (
-                      <li className='col-span-6'>
+                      <li className='col-span-6' key={details.id}>
                         <strong className='text-lg'> {details.name}</strong>
                         <p>
-                          {details.type === 'boolean' ?
+                          {/* {details.type === 'boolean' ?
                             details.value ?
                               'Allotted'
                             : 'Not Allotted'
                           : details.name === 'Enable Check ' ?
                             'Enable'
-                          : details.value || '-'}
+                          : details.value || '-'} */}
+                          {/*  */}
+                          {/* {details.type === 'boolean' ?
+                            details.value ?
+                              'Allotted'
+                            : 'Not Allotted'
+                          : ''}
+                          {details.type === 'Enable Check' ?
+                            details.value ?
+                              'Enable'
+                            : 'Disabled'
+                          : ''}
+                          {details.type !== 'Enable Check' && details.type !== 'Enable Check' ? details.value : ''} */}
+                          {(() => {
+                            if (details.type === 'boolean') {
+                              return details.value ? 'Allotted' : 'Not Allotted'
+                            }
+                            if (details.type === 'Enable Check') {
+                              return details.value ? 'Enable' : 'Disabled'
+                            }
+                            return details.value
+                          })()}
                         </p>
                       </li>
                     ))}
