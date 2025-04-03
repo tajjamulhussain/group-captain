@@ -126,7 +126,7 @@ export const useUserInput = (id: any) => {
       label: 'Department',
       value: departmentValue || '',
       placeholder: 'Select Department',
-      required: false,
+      required: true,
       inputType: 'select',
       selectOptions: departments,
     },

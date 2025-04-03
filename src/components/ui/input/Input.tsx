@@ -56,7 +56,9 @@ export const Input: React.FC<InputProps> = ({
               error.name === name && error.state ? 'text-danger' : 'text-black'
             }`}
           >
-            <span>{label}</span>
+            <span>
+              {label} {required || type === 'password' ? '*' : ''}{' '}
+            </span>
             {type === 'password' && forget && (
               <Link
                 to='/forget-password'

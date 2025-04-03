@@ -28,6 +28,7 @@ export const Calender = () => {
       fetchAllLeaveRecord('leaves/history')
     }
   }, [])
+  console.log('leaveHistory', leaveHistory)
 
   useEffect(() => {
     if (adminRole) {

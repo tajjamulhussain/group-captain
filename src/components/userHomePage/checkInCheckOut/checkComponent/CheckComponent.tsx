@@ -18,8 +18,6 @@ export const CheckComponent = ({
   timeDisplay,
   handleOnClick,
 }: checkComponentPropsType) => {
-  //   const { user } = useAuth()
-
   return (
     <div className='flex w-full flex-col space-y-4'>
       <Button shadow='sm' size='sm' onClick={handleOnClick} icon='log-in' disabled={disabled}>

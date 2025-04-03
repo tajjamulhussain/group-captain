@@ -1,45 +1,47 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { Pagination } from '@mui/material'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
+import { tableHeadData } from '@src/components/userHomePage/userTable/data'
 
 export const UserTable = () => {
   const { history, fetchHistory } = useCheckin()
-
   const { user } = useAuth()
+  const [page, setPage] = useState(1)
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
   const idd = id ? id : user?.id
 
+  const itemsPerPage = 7
+
+  // Calculate total pages
+
   useEffect(() => {
     fetchHistory(`attendence/history/${idd}`)
   }, [id])
+  console.log('history', history)
+  const attendanceHistory = history?.attendanceHistory ?? []
+  const count = Math.ceil(attendanceHistory.length / itemsPerPage)
 
-  const tableHeadData = {
-    Date: '',
-    Day: '',
-    'Check In': '',
-    'Check Out': '',
-    'Break In': '',
-    'Break Out': '',
-    'Worked Hrs': 0,
-    'Break Time': '',
-    'Office Hrs': '',
-    Status: '',
-    Remarks: '',
+  const currentData = attendanceHistory.slice((page - 1) * itemsPerPage, page * itemsPerPage)
+  console.log('currentData', currentData)
+
+  const handleChange = (_event: React.ChangeEvent<unknown>, value: number) => {
+    setPage(value)
+    fetchHistory(`attendence/history/${idd}`)
+    console.log('Page changed to:', value)
   }
 
   const DEFAULT_VALUE = '-'
-
   const employeeData =
-    history?.attendanceHistory?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status, created_at }) => {
+    currentData?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status, created_at }) => {
       const checkInDate = check_in_time ? new Date(check_in_time) : null
       const checkOutDate = check_out_time ? new Date(check_out_time) : null
       const breakInDate = break_in_time ? new Date(break_in_time) : null
       const breakOutDate = break_out_time ? new Date(break_out_time) : null
 
-      // Determine the date and day based on the status
       const dateTime =
         status === 'holiday' || status === 'Holiday' || status === 'on-leave' ?
           created_at ? new Date(created_at)
@@ -48,25 +50,13 @@ export const UserTable = () => {
       const date = dateTime ? dateTime.toISOString().split('T')[0] : ''
       const day = dateTime ? dateTime.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
 
-      const checkInTime =
-        checkInDate ?
-          `${String(checkInDate.getUTCHours()).padStart(2, '0')}:${String(checkInDate.getUTCMinutes()).padStart(2, '0')}`
-        : ''
+      const formatTime = (date: Date | null): string =>
+        date ? `${String(date.getUTCHours()).padStart(2, '0')}:${String(date.getUTCMinutes()).padStart(2, '0')}` : ''
 
-      const checkOutTime =
-        checkOutDate ?
-          `${String(checkOutDate.getUTCHours()).padStart(2, '0')}:${String(checkOutDate.getUTCMinutes()).padStart(2, '0')}`
-        : ''
-
-      const breakInTime =
-        breakInDate ?
-          `${String(breakInDate.getUTCHours()).padStart(2, '0')}:${String(breakInDate.getUTCMinutes()).padStart(2, '0')}`
-        : ''
-
-      const breakOutTime =
-        breakOutDate ?
-          `${String(breakOutDate.getUTCHours()).padStart(2, '0')}:${String(breakOutDate.getUTCMinutes()).padStart(2, '0')}`
-        : ''
+      const checkInTime = formatTime(checkInDate)
+      const checkOutTime = formatTime(checkOutDate)
+      const breakInTime = formatTime(breakInDate)
+      const breakOutTime = formatTime(breakOutDate)
 
       let workedTime = DEFAULT_VALUE
       let breakTime = DEFAULT_VALUE
@@ -80,6 +70,7 @@ export const UserTable = () => {
 
       if (breakInDate && breakOutDate) {
         const breakDiffMs = breakOutDate.getTime() - breakInDate.getTime()
+
         const breakDiffHrs = Math.floor(breakDiffMs / (1000 * 60 * 60))
         const breakDiffMins = Math.floor((breakDiffMs % (1000 * 60 * 60)) / (1000 * 60))
         breakTime = `${String(breakDiffHrs).padStart(2, '0')}:${String(breakDiffMins).padStart(2, '0')}`
@@ -127,10 +118,14 @@ export const UserTable = () => {
       <h3 className='bg-black px-3 py-1 font-primary text-base font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
         Check in Check out History
       </h3>
+
       <Table>
         <TableHead data={tableHeadData} />
         <TableRow data={employeeData} searchQuery={''} tdPaddingSmall={true}></TableRow>
       </Table>
+      <div className='mt-4 flex justify-center'>
+        <Pagination className={`px-2 py-2 dark-theme:bg-[#E7E7E7]`} count={count} page={page} onChange={handleChange} />
+      </div>
     </div>
   )
 }
