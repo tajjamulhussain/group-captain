@@ -63,25 +63,6 @@ const UserData = () => {
                       <li className='col-span-6' key={details.id}>
                         <strong className='text-lg'> {details.name}</strong>
                         <p>
-                          {/* {details.type === 'boolean' ?
-                            details.value ?
-                              'Allotted'
-                            : 'Not Allotted'
-                          : details.name === 'Enable Check ' ?
-                            'Enable'
-                          : details.value || '-'} */}
-                          {/*  */}
-                          {/* {details.type === 'boolean' ?
-                            details.value ?
-                              'Allotted'
-                            : 'Not Allotted'
-                          : ''}
-                          {details.type === 'Enable Check' ?
-                            details.value ?
-                              'Enable'
-                            : 'Disabled'
-                          : ''}
-                          {details.type !== 'Enable Check' && details.type !== 'Enable Check' ? details.value : ''} */}
                           {(() => {
                             if (details.type === 'boolean') {
                               return details.value ? 'Allotted' : 'Not Allotted'

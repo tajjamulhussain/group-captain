@@ -205,7 +205,7 @@ const page = ({ permissions }: PageProps) => {
                       onChange={(value) => handleChange({ name: 'phone', value })}
                       inputStyle={{
                         width: '100%',
-                        height: '40px',
+                        // height: '40px',
                         borderRadius: '6px',
                       }}
                       containerStyle={{

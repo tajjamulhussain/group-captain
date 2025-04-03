@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
+// import { useHoliday } from '@src/hooks/useHoliday'
 import { Divider } from '@src/components/ui/divider'
 import { ProfileBody, ProfileButton, ProfileHead } from '@src/components/ui/profile'
 
@@ -10,6 +11,12 @@ export const Profile: React.FC<ProfileProps> = () => {
   const [open, setOpen] = useState<boolean>(false)
   const { user, handleLogout } = useAuth()
 
+  // const { fetchAllHolidayRecord, holidayHistory } = useHoliday()
+  // useEffect(() => {
+  //   fetchAllHolidayRecord('holidays')
+  // }, [])
+  // let holidayCount = holidayHistory.length
+  // console.log('holidayHistory', holidayHistory)
   const navigate = useNavigate()
 
   const ref = useRef<HTMLDivElement>(null)
@@ -22,6 +29,7 @@ export const Profile: React.FC<ProfileProps> = () => {
       <ProfileBody email={`${user?.email}`} open={open}>
         <ProfileButton icon='calendar-1' onClick={() => navigate('calender')}>
           Calender
+          {/* <h1 className='rounded-full px-2 font-mono text-sm'>{holidayCount}</h1> */}
         </ProfileButton>
         <Divider />
 

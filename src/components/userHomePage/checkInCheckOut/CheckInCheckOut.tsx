@@ -19,50 +19,66 @@ export const CheckInCheckOut = () => {
     fetchHistory(`attendence/history/${user?.id}`)
     handleAuthentication()
   }
+  const checkData = [
+    {
+      disabled: !user?.isCheckInEnabled || user?.checkInTime,
+      labelText: 'Check in',
+      textBeforeTime: 'Checked in at',
+      time: formatTimeFromTimestamp(user?.checkInTime),
+      timeDisplay: user?.checkInTime,
+      value: 'check-in',
+      type: 'check',
+    },
+    {
+      disabled: !user?.isCheckInEnabled || user?.brakeInTime,
+      labelText: 'Break in',
+      textBeforeTime: 'Started at',
+      time: formatTimeFromTimestamp(user?.brakeInTime),
+      timeDisplay: user?.brakeInTime,
+      value: 'break-in',
+      type: 'break',
+    },
+    {
+      disabled: !user?.isCheckInEnabled || user?.brakeOutTime,
+      labelText: 'Break end',
+      textBeforeTime: 'Ended at ',
+      time: formatTimeFromTimestamp(user?.brakeOutTime),
+      timeDisplay: user?.brakeOutTime,
+      value: 'break-out',
+      type: 'break',
+    },
+    {
+      disabled: !user?.isCheckInEnabled || user?.checkOutTime,
+      labelText: 'Check out',
+      textBeforeTime: 'Checked out at ',
+      time: formatTimeFromTimestamp(user?.checkOutTime),
+      timeDisplay: user?.checkOutTime,
+      value: 'check-out',
+      type: 'check',
+    },
+  ]
 
   return (
     <div>
       <div className='m-auto grid grid-cols-12 gap-5 lg:max-w-[70%]'>
-        <div className='col-span-12 lg:col-span-4'>
-          <CheckComponent
-            disabled={!user?.isCheckInEnabled || user?.checkInTime}
-            labelText='Check in'
-            handleOnClick={() => handleAttendanceAction('check-in')}
-            textBeforeTime='Checked in at '
-            time={formatTimeFromTimestamp(user?.checkInTime)}
-            timeDisplay={user?.checkInTime}
-          />
-        </div>
-        <div className='col-span-8 max-lg:col-start-3 lg:col-span-2'>
-          <CheckComponent
-            disabled={!user?.isCheckInEnabled || user?.brakeInTime}
-            labelText='Break in'
-            handleOnClick={() => handleAttendanceAction('break-in')}
-            textBeforeTime='Started at '
-            time={formatTimeFromTimestamp(user?.brakeInTime)}
-            timeDisplay={user?.brakeInTime}
-          />
-        </div>
-        <div className='col-span-8 max-lg:col-start-3 lg:col-span-2'>
-          <CheckComponent
-            disabled={!user?.isCheckInEnabled || user?.brakeOutTime}
-            labelText='Break end'
-            handleOnClick={() => handleAttendanceAction('break-out')}
-            textBeforeTime='Ended at '
-            time={formatTimeFromTimestamp(user?.brakeOutTime)}
-            timeDisplay={user?.brakeOutTime}
-          />
-        </div>
-        <div className='col-span-12 lg:col-span-4'>
-          <CheckComponent
-            disabled={!user?.isCheckInEnabled || user?.checkOutTime}
-            labelText='Check out'
-            handleOnClick={() => handleAttendanceAction('check-out')}
-            textBeforeTime='Checked out at '
-            time={formatTimeFromTimestamp(user?.checkOutTime)}
-            timeDisplay={user?.checkOutTime}
-          />
-        </div>
+        {checkData.map((check) => (
+          <div
+            className={` ${
+              check.type === 'check' ? 'col-span-12 lg:col-span-4'
+              : check.type === 'break' ? 'col-span-8 max-lg:col-start-3 lg:col-span-2'
+              : ''
+            }`}
+          >
+            <CheckComponent
+              disabled={check.disabled}
+              labelText={check.labelText}
+              handleOnClick={() => handleAttendanceAction(check.value)}
+              textBeforeTime={check.textBeforeTime}
+              time={check.time}
+              timeDisplay={check.timeDisplay}
+            />
+          </div>
+        ))}
       </div>
     </div>
   )
