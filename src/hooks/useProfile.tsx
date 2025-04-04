@@ -5,7 +5,7 @@ type UserDetail = {
   id: number
   name: string
   value: string | number | boolean | null | undefined
-  type?: 'boolean' | 'equipment'
+  type?: 'boolean' | 'equipment' | 'Enable Check'
 }
 
 type UserInformationSection = {
