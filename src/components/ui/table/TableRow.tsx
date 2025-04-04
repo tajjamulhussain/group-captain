@@ -94,7 +94,13 @@ export const TableRow: React.FC<TableRowProps> = ({
                         : `/users/user-data/?id=${item.id}`
 
                       return <Link to={linkl}>{highlightText(value) ?? '-'}</Link>
-
+                    case `employees`:
+                      return (
+                        <Link to='users' state={{ department: item.name }}>
+                          {' '}
+                          {highlightText(value) ?? '-'}{' '}
+                        </Link>
+                      )
                     case 'isCheckInEnabled':
                       return (
                         <div>

@@ -44,7 +44,7 @@ const Page = () => {
             </h3>
             <ul className='grid grid-cols-12 gap-5'>
               {info.userDetails.map((detail) => (
-                <li className={`col-span-6 space-y-2 lg:col-span-4`}>
+                <li className={`col-span-6 space-y-2 lg:col-span-4 ${detail.value ? '' : 'hidden'}`}>
                   <strong className='text-lg'>{detail.name}</strong>
                   <p>
                     {detail.type === 'boolean' ?

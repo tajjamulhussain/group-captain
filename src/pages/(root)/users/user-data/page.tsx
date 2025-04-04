@@ -60,7 +60,7 @@ const UserData = () => {
                   <Heading heading={info.heading} />
                   <ul className='mt-4 grid w-full grid-cols-12 space-y-2 px-3'>
                     {info.userDetails.map((details) => (
-                      <li className='col-span-6' key={details.id}>
+                      <li className={`col-span-6 ${details.value ? '' : 'hidden'}`} key={details.id}>
                         <strong className='text-lg'> {details.name}</strong>
                         <p>
                           {(() => {
