@@ -6,7 +6,7 @@ import { useUserData } from '@src/hooks/useUserData'
 import { Button } from '@src/components/ui/button'
 import { Heading } from '@src/components/userData/heading/Heading'
 import { UserTable } from '@src/components/userHomePage/userTable/UserTable'
-import dp from '@src/assets/images/dpp.webp'
+import dp from '@src/assets/images/profile pic.webp'
 
 const UserData = () => {
   const { user } = useAuth()
@@ -40,7 +40,7 @@ const UserData = () => {
             {/* Profile Header */}
             <div className='flex items-center gap-4 py-5'>
               <img
-                src={dp}
+                src={userData?.profile_pic || dp}
                 alt='User Avatar'
                 className='h-32 w-32 transform object-cover transition duration-300 hover:scale-110'
               />
