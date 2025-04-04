@@ -44,20 +44,22 @@ const Page = () => {
             </h3>
             <ul className='grid grid-cols-12 gap-5'>
               {info.userDetails.map((details) => (
-                <div>
-                  <strong className='text-lg'> {details.name}</strong>
-                  <p>
-                    {(() => {
-                      if (details.type === 'boolean') {
-                        return details.value ? 'Allotted' : 'Not Allotted'
-                      }
-                      if (details.type === 'Enable Check') {
-                        return details.value ? 'Enable' : 'Disabled'
-                      }
-                      return details.value
-                    })()}
-                  </p>
-                </div>
+                <li className={`col-span-6 ${details.value ? '' : 'hidden'}`} key={details.id}>
+                  <div>
+                    <strong className='text-lg'> {details.name}</strong>
+                    <p>
+                      {(() => {
+                        if (details.type === 'boolean') {
+                          return details.value ? 'Allotted' : 'Not Allotted'
+                        }
+                        if (details.type === 'Enable Check') {
+                          return details.value ? 'Enable' : 'Disabled'
+                        }
+                        return details.value
+                      })()}
+                    </p>
+                  </div>
+                </li>
               ))}
             </ul>
           </div>
