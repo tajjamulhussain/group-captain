@@ -12,7 +12,7 @@ import { useRoles } from '@src/hooks/useRoles'
 import { useUserInput } from '@src/hooks/useUserInput'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
-// import { FileUpload } from '@src/components/ui/fileUpload/FileUpload'
+import { FileUpload } from '@src/components/ui/fileUpload/FileUpload'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 import { hasPermission } from '@src/utils/validations/hasPermission'
@@ -216,9 +216,9 @@ const page = ({ permissions }: PageProps) => {
                     />
                   </div>,
               )}
-              {/* <div className='col-span-12'>
+              <div className='col-span-12'>
                 <FileUpload name='profilePic' onChange={handleChange} />
-              </div> */}
+              </div>
               <div className={` ${id === null ? 'hidden' : 'col-span-12 sm:col-span-6'}`}></div>
               <Button
                 onClick={handleDeleteUser}
