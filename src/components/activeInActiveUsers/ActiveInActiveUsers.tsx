@@ -23,6 +23,9 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const { pathname } = useLocation()
   const inActiveUserPath = pathname === '/inactiveusers'
 
+  const location = useLocation()
+  const department = location.state?.department
+
   let permision = user?.roles[0].permissions
 
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
@@ -33,6 +36,8 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   })
 
   const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
+
+  let filterDepartmentUser = department ? allUsers.filter((useer) => useer.department?.name === department) : allUsers
 
   const departmentSearch =
     departments.find((dept) => dept.name.toLowerCase() === searchParams.text.toLowerCase())?.id || searchParams.text
@@ -78,8 +83,10 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     }
   }
 
-  const employeesUser = allUsers?.filter((user) => Array.isArray(user.roles) && !user.roles.some((role) => role.name == 'admin'))
-  const rolee = url ? allUsers : employeesUser
+  const employeesUser = filterDepartmentUser?.filter(
+    (user) => Array.isArray(user.roles) && !user.roles.some((role) => role.name == 'admin'),
+  )
+  const rolee = url ? filterDepartmentUser : employeesUser
 
   const departmentUsers = departments?.flatMap((dept: any) => dept?.employees?.map((employee: any) => ({ ...employee })))
 

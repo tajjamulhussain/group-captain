@@ -6,7 +6,7 @@ import { useUserData } from '@src/hooks/useUserData'
 import { Button } from '@src/components/ui/button'
 import { Heading } from '@src/components/userData/heading/Heading'
 import { UserTable } from '@src/components/userHomePage/userTable/UserTable'
-import dp from '@src/assets/images/dpp.webp'
+import dp from '@src/assets/images/profile pic.webp'
 
 const UserData = () => {
   const { user } = useAuth()
@@ -40,9 +40,10 @@ const UserData = () => {
             {/* Profile Header */}
             <div className='flex items-center gap-4 py-5'>
               <img
-                src={dp}
+                src={userData?.profile_pic || dp}
+                // src={userData?.profile_pic ? `https://abend-bucket.abendltd.com/${userData.profile_pic}` : dp}
                 alt='User Avatar'
-                className='h-32 w-32 transform object-cover transition duration-300 hover:scale-110'
+                className='h-32 w-32'
               />
               <div className=''>
                 <h2 className='text-3xl font-semibold capitalize'>
@@ -60,19 +61,21 @@ const UserData = () => {
                   <Heading heading={info.heading} />
                   <ul className='mt-4 grid w-full grid-cols-12 space-y-2 px-3'>
                     {info.userDetails.map((details) => (
-                      <li className='col-span-6' key={details.id}>
-                        <strong className='text-lg'> {details.name}</strong>
-                        <p>
-                          {(() => {
-                            if (details.type === 'boolean') {
-                              return details.value ? 'Allotted' : 'Not Allotted'
-                            }
-                            if (details.type === 'Enable Check') {
-                              return details.value ? 'Enable' : 'Disabled'
-                            }
-                            return details.value
-                          })()}
-                        </p>
+                      <li className={`col-span-6 ${details.value ? '' : 'hidden'}`} key={details.id}>
+                        <div>
+                          <strong className='text-lg'> {details.name}</strong>
+                          <p>
+                            {(() => {
+                              if (details.type === 'boolean') {
+                                return details.value ? 'Allotted' : 'Not Allotted'
+                              }
+                              if (details.type === 'Enable Check') {
+                                return details.value ? 'Enable' : 'Disabled'
+                              }
+                              return details.value
+                            })()}
+                          </p>
+                        </div>
                       </li>
                     ))}
                   </ul>

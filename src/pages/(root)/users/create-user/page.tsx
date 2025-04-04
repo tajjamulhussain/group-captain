@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { User } from 'lucide-react'
 import 'react-datepicker/dist/react-datepicker.css'
 import PhoneInput from 'react-phone-input-2'
@@ -12,6 +12,7 @@ import { useRoles } from '@src/hooks/useRoles'
 import { useUserInput } from '@src/hooks/useUserInput'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
+import { FileUpload } from '@src/components/ui/fileUpload/FileUpload'
 import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 import { hasPermission } from '@src/utils/validations/hasPermission'
@@ -25,6 +26,8 @@ const page = ({ permissions }: PageProps) => {
   const { fetchAllRoles, roles } = useRoles()
   const { designations, fetchAllDesignation } = useDesignation()
   const { fetchAllDepartments, departments } = useDepartments()
+
+  const [imageUrl, setImageUrl] = useState<string | null>('')
 
   const createUsers = hasPermission(permissions, 'create:user')
   const updateUsers = hasPermission(permissions, 'update:user')
@@ -136,6 +139,7 @@ const page = ({ permissions }: PageProps) => {
 
     if (id === null) {
       await createUser('auth/admin/register', updatedFormData)
+      await setImageUrl('')
     } else {
       await handleUpdateRecord(`users/${id}`, updatedFormData)
     }
@@ -215,8 +219,16 @@ const page = ({ permissions }: PageProps) => {
                     />
                   </div>,
               )}
-
-              <div className={` ${id === null ? 'hidden' : 'col-span-12 sm:col-span-6'}`}></div>
+              <div className='col-span-12'>
+                <FileUpload
+                  name='profilePic'
+                  onChange={handleChange}
+                  defaultvalue={formData.profilePic}
+                  imageUrl={imageUrl}
+                  setImageUrl={setImageUrl}
+                />
+              </div>
+              <div className={` ${id === null ? 'hidden' : 'col-span-12'}`}></div>
               <Button
                 onClick={handleDeleteUser}
                 className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}

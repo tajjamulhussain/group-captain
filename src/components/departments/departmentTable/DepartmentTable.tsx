@@ -10,7 +10,7 @@ export const DepartmentTable = () => {
     Description: '',
     'No Of Users': '',
   }
-  console.log('departments', departments)
+
   const departmentData = departments?.map(({ id, name, description, employees }) => {
     return {
       id,

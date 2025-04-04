@@ -1,18 +1,21 @@
 import { ChangeEvent, DragEvent, useCallback, useEffect, useState } from 'react'
 import { createRecordApi } from '@src/api/endpoints'
 import { MonitorUp } from 'lucide-react'
-import { Image } from '@src/components/ui/fileUpload/Image'
+
+// import { Image } from '@src/components/ui/fileUpload/Image'
 
 interface FileInputProps {
   name: string
   label?: string
   onChange?: any
   defaultvalue?: string | null
+  imageUrl?: string | null
+  setImageUrl?: any
 }
 
-export const FileUpload: React.FC<FileInputProps> = ({ name, label, onChange, defaultvalue }) => {
+export const FileUpload: React.FC<FileInputProps> = ({ name, label, onChange, defaultvalue, imageUrl, setImageUrl }) => {
   const [isDragOver, setIsDragOver] = useState(false)
-  const [imageUrl, setImageUrl] = useState<string | null>('')
+  // const [imageUrl, setImageUrl] = useState<string | null>('')
 
   const handleChange = useCallback(async (e: ChangeEvent<HTMLInputElement>) => {
     const { files } = e.currentTarget
@@ -85,8 +88,8 @@ export const FileUpload: React.FC<FileInputProps> = ({ name, label, onChange, de
   }, [name, imageUrl])
   return (
     <div className='grid grid-cols-1 items-center gap-4 sm:grid-cols-4'>
-      {defaultvalue && !imageUrl && <Image src={defaultvalue} className='mt-4 rounded-lg object-cover p-2 shadow-lg' />}
-      {imageUrl && <Image src={imageUrl} className='mt-4 rounded-lg object-cover p-2 shadow-lg' />}
+      {defaultvalue && !imageUrl && <h3 className='text-center font-primary font-semibold'> Image Uploaded </h3>}
+      {imageUrl && <h3 className='text-center font-primary font-semibold'> Image Uploaded </h3>}
 
       <div className={`flex h-full w-full flex-col gap-1.5 ${!defaultvalue && !imageUrl ? 'sm:col-span-4' : 'sm:col-span-3'}`}>
         <p className='ml-1 flex items-center justify-between font-sans text-sm tracking-wide text-foreground'>{label}</p>
