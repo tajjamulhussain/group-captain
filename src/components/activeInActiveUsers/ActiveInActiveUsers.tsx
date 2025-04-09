@@ -14,6 +14,11 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 interface propsType {
   employeeStatus: string
 }
+interface AttendanceItem {
+  user_id: number
+  check_in_time: string | null
+  check_out_time: string | null
+}
 
 const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const { fetchAllDepartments, departments } = useDepartments()
@@ -30,12 +35,13 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
 
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
   const [isChecked, setIsChecked] = useState(false)
+  const [attendanceHistory, setAttendanceHistory] = useState<AttendanceItem[]>([])
   const [searchParams, setSearchParams] = useState({
     category: 'searchTerm',
     text: '',
   })
 
-  const { fetchAllRecord, allUsers, handleUpdateRecord } = useCheckin()
+  const { fetchAllRecord, allUsers, handleUpdateRecord, fetchHistory,history } = useCheckin()
 
   let filterDepartmentUser = department ? allUsers.filter((useer) => useer.department?.name === department) : allUsers
 
@@ -83,6 +89,22 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     }
   }
 
+  useEffect(() => {
+    if (user?.roles[0]?.name === 'manager') {
+      const fetchAttendanceHistory = async () => {
+        try {
+          await fetchHistory('/attendence/history')
+          console.log(history)
+          setAttendanceHistory(history?.attendanceHistory || [])
+        } catch (error) {
+          console.error('Error fetching attendance history:', error)
+        }
+      }
+ 
+      fetchAttendanceHistory()
+    }
+  }, [user])
+
   const employeesUser = filterDepartmentUser?.filter(
     (user) => Array.isArray(user.roles) && !user.roles.some((role) => role.name == 'admin'),
   )
@@ -95,14 +117,18 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     if (['admin', 'hr'].includes(user?.roles[0]?.name ?? '')) return rolee
     return []
   })()
-
+  console.log(attendanceHistory)
   const employeeUserFilteredData = usersTableData?.map((employee: any) => ({
     id: employee?.id,
     employeeId: employee.employee_id,
     firstName: employee.first_name,
     lastName: employee.last_name,
-    Checkin: formatTimeFromTimestamp(employee.check_in_time) || '-',
-    Checkout: formatTimeFromTimestamp(employee.check_out_time) || '-',
+   Checkin: formatTimeFromTimestamp(
+      attendanceHistory.find((a: any) => a.user_id === employee?.id)?.check_in_time || employee.check_in_time
+    ) || '-',
+    Checkout: formatTimeFromTimestamp(
+      attendanceHistory.find((a: any) => a.user_id === employee?.id)?.check_out_time || employee.check_out_time
+    ) || '-',
     // phone: employee.phone,
     email: employee.email,
     designation: employee.designation,

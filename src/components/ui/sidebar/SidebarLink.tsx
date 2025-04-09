@@ -25,7 +25,7 @@ export const SidebarLink = ({
   const { open } = useSidebar()
   const { leaveHistory, fetchAllLeaveRecord } = useLeave()
 
-  const role = user?.roles[0].name === 'admin' || user?.designation === 'Team Lead' || user?.roles[0].name === 'manager'
+  const role = user?.roles[0].name === 'admin' || user?.designation === 'Team Lead' || user?.roles[0].name === 'manager' || user?.roles[0].name === 'hr'
 
   useEffect(() => {
     if (role) fetchAllLeaveRecord('leaves/history')
