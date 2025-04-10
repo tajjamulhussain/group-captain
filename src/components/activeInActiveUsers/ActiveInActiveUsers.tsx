@@ -41,7 +41,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     text: '',
   })
 
-  const { fetchAllRecord, allUsers, handleUpdateRecord, fetchHistory,history } = useCheckin()
+  const { fetchAllRecord, allUsers, handleUpdateRecord, fetchHistory, history } = useCheckin()
 
   let filterDepartmentUser = department ? allUsers.filter((useer) => useer.department?.name === department) : allUsers
 
@@ -90,7 +90,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   }
 
   useEffect(() => {
-    if (user?.roles[0]?.name === 'manager') {
+    if (user?.roles[0]?.name == 'manager' || 'hr') {
       const fetchAttendanceHistory = async () => {
         try {
           await fetchHistory('/attendence/history')
@@ -110,7 +110,13 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   )
   const rolee = url ? filterDepartmentUser : employeesUser
 
-  const departmentUsers = departments?.flatMap((dept: any) => dept?.employees?.map((employee: any) => ({ ...employee })))
+  const managerDept = user?.department?.name?.toLowerCase()
+
+  const departmentUsers = departments?.flatMap((dept: any) =>
+    dept?.name?.toLowerCase() === managerDept
+      ? dept?.employees?.map((employee: any) => ({ ...employee }))
+      : []
+  )
 
   const usersTableData = (() => {
     if (user?.roles[0]?.name === 'manager') return departmentUsers
