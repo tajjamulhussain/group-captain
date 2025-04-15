@@ -64,7 +64,7 @@ const page = ({ permissions }: PageProps) => {
         phone: userData.phone ?? '',
         designation: designations.find((desig) => desig?.name === userData.designation)?.id || '',
         cnicNumber: userData.cnic_number ?? '',
-        profilePic: userData.profile_pic,
+        profilePic: imageUrl ?? '',
         department: [userData?.department?.id],
         roleId: [userData?.roles[0]?.id],
         employeeStatus: userData.employee_status,

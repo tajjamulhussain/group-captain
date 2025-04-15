@@ -21,10 +21,9 @@ export const Profile: React.FC<ProfileProps> = () => {
 
   const ref = useRef<HTMLDivElement>(null)
   // useOutsideClick(ref, () => setOpen(false))
-
   return (
     <div ref={ref} className='relative inline-flex'>
-      <ProfileHead name={`${user?.firstName}`} open={open} setOpen={setOpen} />
+      <ProfileHead name={`${user?.firstName}`} open={open} setOpen={setOpen} image={user?.profilePic} />
 
       <ProfileBody email={`${user?.email}`} open={open}>
         <ProfileButton icon='calendar-1' onClick={() => navigate('calender')}>

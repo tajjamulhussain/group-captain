@@ -25,13 +25,13 @@ export const FileUpload: React.FC<FileInputProps> = ({ name, label, onChange, de
         try {
           const url: any = await createRecordApi(
             'https://upload-service.abendltd.com/api/v1/uploads',
-            { file: files[0], directory: 'uploads' },
+            { file: files[0], directory: 'profile' },
             {
               headers: { 'Content-Type': 'multipart/form-data' },
             },
           )
 
-          const fullUrl = url.data
+          const fullUrl = uploadUrl + url.data
           setImageUrl(fullUrl)
         } catch (err) {
           console.error('Upload error:', err)
