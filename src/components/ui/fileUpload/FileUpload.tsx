@@ -1,8 +1,9 @@
 import { ChangeEvent, DragEvent, useCallback, useEffect, useState } from 'react'
 import { createRecordApi } from '@src/api/endpoints'
 import { MonitorUp } from 'lucide-react'
+import { Env } from '@src/constants/environments'
 
-// import { Image } from '@src/components/ui/fileUpload/Image'
+const { uploadUrl } = Env
 
 interface FileInputProps {
   name: string
@@ -17,21 +18,29 @@ export const FileUpload: React.FC<FileInputProps> = ({ name, label, onChange, de
   const [isDragOver, setIsDragOver] = useState(false)
   // const [imageUrl, setImageUrl] = useState<string | null>('')
 
-  const handleChange = useCallback(async (e: ChangeEvent<HTMLInputElement>) => {
-    const { files } = e.currentTarget
-    if (files?.[0]) {
-      const url: any = await createRecordApi(
-        '/upload',
-        { file: files[0], directory: 'profileDp' },
-        {
-          headers: { 'Content-Type': 'multipart/form-data' },
-        },
-      )
-      setImageUrl(url.data)
-      console.log('url', url, 'url >>>>>')
-    }
-  }, [])
-  console.log(imageUrl, 'image urlllllllllll')
+  const handleChange = useCallback(
+    async (e: ChangeEvent<HTMLInputElement>) => {
+      const { files } = e.currentTarget
+      if (files?.[0]) {
+        try {
+          const url: any = await createRecordApi(
+            'https://upload-service.abendltd.com/api/v1/uploads',
+            { file: files[0], directory: 'uploads' },
+            {
+              headers: { 'Content-Type': 'multipart/form-data' },
+            },
+          )
+
+          const fullUrl = url.data
+          setImageUrl(fullUrl)
+        } catch (err) {
+          console.error('Upload error:', err)
+        }
+      }
+    },
+    [setImageUrl],
+  )
+
   useEffect(() => {
     if (imageUrl !== null) {
       onChange({ target: { name: name, value: imageUrl } })
