@@ -100,7 +100,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
           console.error('Error fetching attendance history:', error)
         }
       }
- 
+
       fetchAttendanceHistory()
     }
   }, [user])
@@ -113,9 +113,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const managerDept = user?.department?.name?.toLowerCase()
 
   const departmentUsers = departments?.flatMap((dept: any) =>
-    dept?.name?.toLowerCase() === managerDept
-      ? dept?.employees?.map((employee: any) => ({ ...employee }))
-      : []
+    dept?.name?.toLowerCase() === managerDept ? dept?.employees?.map((employee: any) => ({ ...employee })) : [],
   )
 
   const usersTableData = (() => {
@@ -129,12 +127,14 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     employeeId: employee.employee_id,
     firstName: employee.first_name,
     lastName: employee.last_name,
-   Checkin: formatTimeFromTimestamp(
-      attendanceHistory.find((a: any) => a.user_id === employee?.id)?.check_in_time || employee.check_in_time
-    ) || '-',
-    Checkout: formatTimeFromTimestamp(
-      attendanceHistory.find((a: any) => a.user_id === employee?.id)?.check_out_time || employee.check_out_time
-    ) || '-',
+    Checkin:
+      formatTimeFromTimestamp(
+        attendanceHistory.find((a: any) => a.user_id === employee?.id)?.check_in_time || employee.check_in_time,
+      ) || '-',
+    Checkout:
+      formatTimeFromTimestamp(
+        attendanceHistory.find((a: any) => a.user_id === employee?.id)?.check_out_time || employee.check_out_time,
+      ) || '-',
     // phone: employee.phone,
     email: employee.email,
     designation: employee.designation,
@@ -155,7 +155,9 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     <div>
       {(viewUserAccess || viewDepartmentAccess) && (
         <div className='space-y-3'>
-          <div className='flex flex-row justify-evenly gap-4'>
+          <div
+            className={`flex flex-row gap-4 ${user?.roles[0].name === 'admin' || 'hr' ? 'justify-between' : 'justify-evenly'}`}
+          >
             <Button className='text-sm' shadow='sm' size='xs' onClick={toggleSortOrder}>
               {sortOrder === 'asc' ?
                 <ArrowDown10 size={18} />
@@ -163,22 +165,24 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
               Sorting
             </Button>
 
-            {user?.roles[0].name === 'admin' && (
+            {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') && (
               <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
             )}
-            <Button
-              className='text-sm'
-              shadow='sm'
-              size='xs'
-              onClick={() => navigate(inActiveUserPath ? '/users' : '/inactiveusers')}
-            >
-              {inActiveUserPath ? 'Active Users' : '  Inactive Users'}
-            </Button>
-            {createUserAcess && (
-              <Button className='text-sm' shadow='sm' size='xs' onClick={() => navigate('create-user')}>
-                <Plus size={18} /> Create User
+            <div className='flex gap-4'>
+              <Button
+                className='text-sm'
+                shadow='sm'
+                size='xs'
+                onClick={() => navigate(inActiveUserPath ? '/users' : '/inactiveusers')}
+              >
+                {inActiveUserPath ? 'Active Users' : '  Inactive Users'}
               </Button>
-            )}
+              {createUserAcess && (
+                <Button className='text-sm' shadow='sm' size='xs' onClick={() => navigate('create-user')}>
+                  <Plus size={18} /> Create User
+                </Button>
+              )}
+            </div>
           </div>
           <Table>
             <TableHead data={tableHeadData} />
