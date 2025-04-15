@@ -24,7 +24,7 @@ const Page = () => {
       {/* Profile Header */}
       <div className='flex items-center gap-4 py-5'>
         <img
-          src={dp}
+          src={user.profilePic ? user.profilePic : dp}
           alt={`${user.firstName} ${user.lastName}'s Avatar`}
           className='h-32 w-32 transform object-cover transition duration-300 hover:scale-110'
         />
