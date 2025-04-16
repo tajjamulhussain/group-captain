@@ -6,7 +6,9 @@ import { Input } from '@src/components/ui/input/Input'
 import MultiSelect from '@src/components/ui/multiSelect/MultiSelect'
 
 export const CreateTeam = () => {
-  const { allUsers: options } = useCheckin()
+  const { allUsers } = useCheckin()
+  const options = allUsers?.filter((user) => user.employee_status == 'Active') || []
+
   const { createTeamApi } = useTeam()
   const [teamState, setTeamState] = useState({
     name: '',

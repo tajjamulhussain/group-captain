@@ -28,14 +28,16 @@ export const TeamTable = () => {
   return (
     <div>
       {team.map(({ id, name, users, team_lead }) => {
-        const teamData = users?.map(({ id, first_name, last_name, email, department, designation }) => ({
-          id,
-          first_name,
-          last_name,
-          email,
-          department: department?.[0]?.name || '-',
-          designation: designation || '-',
-        }))
+        const teamData = users
+          ?.filter((user) => user.employee_status === 'Active')
+          .map(({ id, first_name, last_name, email, department, designation }) => ({
+            id,
+            first_name,
+            last_name,
+            email,
+            department: department?.[0]?.name || '-',
+            designation: designation || '-',
+          }))
 
         const allMangers = allUsers.filter((user) => user.roles[0].name === 'manager')
         const departmentManger = allMangers.find((use) => use?.department?.name === teamData[0]?.department)

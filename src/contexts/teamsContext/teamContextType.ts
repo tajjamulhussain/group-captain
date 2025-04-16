@@ -13,6 +13,7 @@ export interface teamType {
     last_name: string
     email: string
     designation: string
+    employee_status: string
     department: { id: number; name: string }[]
   }[]
 }

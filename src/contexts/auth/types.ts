@@ -65,6 +65,7 @@ export interface User {
 export interface AuthContextType {
   user: User | null
   state: AuthState
+  setUser: React.Dispatch<React.SetStateAction<User | null>>
   handleLogout: () => void
   dispatch: Dispatch<AuthAction>
   handleAuthentication: () => Promise<void>
