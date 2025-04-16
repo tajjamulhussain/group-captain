@@ -12,7 +12,7 @@ import { ACCESS_TOKEN } from '@src/utils/storage/variables'
 export const AuthProvider = ({ children }: AuthProviderProps) => {
   const navigate = useNavigate()
   const [state, dispatch] = useReducer(authReducer, initialState)
-  const [user, serUser] = useState<User | null>(null)
+  const [user, setUser] = useState<User | null>(null)
 
   // handle authentication
   const handleAuthentication = async () => {
@@ -20,18 +20,18 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       try {
         await authenticationApi('/auth').then((res: any) => {
           if (res.code === 200) {
-            serUser(res.data.user as User)
+            setUser(res.data.user as User)
           } else {
             storage.remove(ACCESS_TOKEN)
-            serUser(null)
+            setUser(null)
           }
         })
       } catch (error) {
         storage.remove(ACCESS_TOKEN)
-        serUser(null)
+        setUser(null)
       }
     } else {
-      serUser(null)
+      setUser(null)
     }
   }
 
@@ -75,6 +75,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     <AuthContext.Provider
       value={{
         user,
+        setUser,
         state,
         dispatch,
         handleLogin,

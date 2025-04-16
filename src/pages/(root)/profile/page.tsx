@@ -1,13 +1,22 @@
-import { useEffect } from 'react'
+import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react'
+import { createRecordApi } from '@src/api/endpoints'
+import { Env } from '@src/constants/environments'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useProfile } from '@src/hooks/useProfile'
+import { Icon } from '@src/components/ui/icon'
 import dp from '@src/assets/images/dpp.webp'
 
+const { uploadUrl } = Env
+
 const Page = () => {
-  const { user } = useAuth()
-  const { fetchSingleRecord } = useCheckin()
+  const [isUploading, setIsUploading] = useState(false)
+  const { user, setUser } = useAuth()
+  const { fetchSingleRecord, handleUpdateRecord } = useCheckin()
   const profileData = useProfile()
+  console.log(isUploading)
+
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (user?.id) {
@@ -15,18 +24,62 @@ const Page = () => {
     }
   }, [])
 
+  const handleIconClick = () => {
+    fileInputRef.current?.click()
+  }
+
+  const handleChange = useCallback(
+    async (e: ChangeEvent<HTMLInputElement>) => {
+      const { files } = e.currentTarget
+      if (files?.[0]) {
+        setIsUploading(true)
+        try {
+          const response: any = await createRecordApi(
+            'https://upload-service.abendltd.com/api/v1/uploads',
+            { file: files[0], directory: 'profile' },
+            {
+              headers: { 'Content-Type': 'multipart/form-data' },
+            },
+          )
+
+          const fullUrl = uploadUrl + response.data
+
+          // Update in database
+          await handleUpdateRecord(`users/${user?.id}`, {
+            profilePic: fullUrl,
+          })
+
+          // Update user in context
+          setUser({
+            ...user!,
+            profilePic: fullUrl,
+          })
+        } catch (err) {
+          console.error('Upload error:', err)
+        } finally {
+          setIsUploading(false)
+        }
+      }
+    },
+    [setUser, user],
+  )
+
   if (!user) {
-    return <div>Loading...</div> // Add a loading state
+    return <div>Loading...</div>
   }
 
   return (
     <div className='rounded-lg default:bg-white'>
       {/* Profile Header */}
-      <div className='flex items-center gap-4 py-5'>
+      <div className='relative flex items-center gap-4 py-5'>
+        <div className='absolute -left-2 top-3 z-10 cursor-pointer rounded-full bg-blue-700 p-1' onClick={handleIconClick}>
+          <Icon name='pencil' size={14} />
+        </div>
+        <input type='file' ref={fileInputRef} style={{ display: 'none' }} accept='image/*' onChange={handleChange} />
         <img
           src={user.profilePic ? user.profilePic : dp}
           alt={`${user.firstName} ${user.lastName}'s Avatar`}
-          className='h-32 w-32 transform object-cover transition duration-300 hover:scale-110'
+          className='h-32 w-32 object-cover'
         />
         <div>
           <h2 className='text-3xl font-semibold capitalize'>

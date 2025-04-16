@@ -76,27 +76,31 @@ export const UserTable = () => {
         breakTime = `${String(breakDiffHrs).padStart(2, '0')}:${String(breakDiffMins).padStart(2, '0')}`
       }
 
-      const timeStringToMinutes = (time: string): number => {
-        const [hours, minutes] = time.split(':').map(Number)
-        return hours * 60 + minutes
-      }
+      // const timeStringToMinutes = (time: string): number => {
+      //   const [hours, minutes] = time.split(':').map(Number)
+      //   return hours * 60 + minutes
+      // }
 
       let totalWorkedTime: string | null = DEFAULT_VALUE
 
       if (workedTime !== DEFAULT_VALUE) {
-        const workedMinutes = timeStringToMinutes(workedTime)
-        let totalMinutes = workedMinutes
-
-        if (breakTime !== DEFAULT_VALUE) {
-          const breakMinutes = timeStringToMinutes(breakTime)
-          totalMinutes = workedMinutes - breakMinutes
-        }
-
-        const totalHrs = Math.floor(totalMinutes / 60)
-        const totalMins = totalMinutes % 60
-
-        totalWorkedTime = `${String(totalHrs).padStart(2, '0')}:${String(totalMins).padStart(2, '0')}`
+        totalWorkedTime = workedTime
       }
+
+      // if (workedTime !== DEFAULT_VALUE) {
+      //   const workedMinutes = timeStringToMinutes(workedTime)
+      //   let totalMinutes = workedMinutes
+
+      //   if (breakTime !== DEFAULT_VALUE) {
+      //     const breakMinutes = timeStringToMinutes(breakTime)
+      //     totalMinutes = workedMinutes - breakMinutes
+      //   }
+
+      //   const totalHrs = Math.floor(totalMinutes / 60)
+      //   const totalMins = totalMinutes % 60
+
+      //   totalWorkedTime = `${String(totalHrs).padStart(2, '0')}:${String(totalMins).padStart(2, '0')}`
+      // }
 
       return {
         Date: date,

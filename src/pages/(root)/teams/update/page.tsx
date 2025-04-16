@@ -8,6 +8,7 @@ import MultiSelect from '@src/components/ui/multiSelect/MultiSelect'
 const Page = () => {
   const { handleUpdateTeam, team, fetchAllTeam, fetchTeam, teamMembers } = useTeam()
   const { fetchAllRecord, allUsers } = useCheckin()
+  const options = allUsers?.filter((user) => user.employee_status == 'Active') || []
   const [teamId, setTeamId] = useState<number | string>('')
   const [teamState, setTeamState] = useState({
     name: '',
@@ -120,7 +121,7 @@ const Page = () => {
 
       {/* MultiSelect */}
       <div className='col-span-12'>
-        <MultiSelect teamStateUsers={teamState.users} options={allUsers} onChange={handleSelectionChange} />
+        <MultiSelect teamStateUsers={teamState.users} options={options} onChange={handleSelectionChange} />
       </div>
 
       {/* Selected Members */}
