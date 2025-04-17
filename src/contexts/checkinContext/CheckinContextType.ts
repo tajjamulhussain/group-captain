@@ -90,7 +90,7 @@ export interface formDataType {
   casualLeaveBalance?: number | null
   annualLeaveBalance?: number | null
 }
-interface attendenceHistory {
+export interface attendenceHistory {
   id: number
   user_id: number
   check_in_time: string
@@ -105,11 +105,19 @@ interface attendenceHistory {
     first_name: string
   }
 }
+export interface attendenceHistoryPagination {
+  total: number
+  per_page: number
+  current_page: number
+  last_page: number
+  first_page: number
+}
 
 export interface historyType {
   leaveHistory: []
   totalLeavesApplied: number
   attendanceHistory: attendenceHistory[]
+  attendenceHistoryPagination: attendenceHistoryPagination
 }
 
 export interface CheckinContextType {
@@ -117,6 +125,7 @@ export interface CheckinContextType {
   userData: userDataType | null
   formData: formDataType
   userResponse: any
+  pagination: attendenceHistoryPagination | null
   history: historyType | null
   fetchHistory: (endpoint: string) => void
   setFormData: React.Dispatch<React.SetStateAction<formDataType>>

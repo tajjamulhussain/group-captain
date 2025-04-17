@@ -72,7 +72,10 @@ const Page = () => {
     <div className='rounded-lg default:bg-white'>
       {/* Profile Header */}
       <div className='relative flex items-center gap-4 py-5'>
-        <div className='absolute -left-2 top-3 z-10 cursor-pointer rounded-full bg-blue-700 p-1' onClick={handleIconClick}>
+        <div
+          className='absolute -left-2 top-3 z-10 cursor-pointer rounded-full bg-blue-700 p-1 text-white transition-all hover:scale-105'
+          onClick={handleIconClick}
+        >
           <Icon name='pencil' size={14} />
         </div>
         <input type='file' ref={fileInputRef} style={{ display: 'none' }} accept='image/*' onChange={handleChange} />

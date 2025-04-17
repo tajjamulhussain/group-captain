@@ -9,6 +9,7 @@ export const CheckinContext = createContext<CheckinContextType>({
   userData: null,
   formData: initialFormData,
   setFormData: () => {},
+  pagination: null,
   history: null,
   fetchSingleRecord: async () => {},
   fetchHistory: async () => {},

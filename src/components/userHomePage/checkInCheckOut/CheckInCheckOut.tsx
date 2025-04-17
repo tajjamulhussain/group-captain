@@ -23,7 +23,7 @@ export const CheckInCheckOut = () => {
     {
       disabled: !user?.isCheckInEnabled || user?.checkInTime,
       labelText: 'Check in',
-      textBeforeTime: 'Checked in at',
+      textBeforeTime: 'Check in',
       time: formatTimeFromTimestamp(user?.checkInTime),
       timeDisplay: user?.checkInTime,
       value: 'check-in',
@@ -32,7 +32,7 @@ export const CheckInCheckOut = () => {
     {
       disabled: !user?.isCheckInEnabled || user?.brakeInTime,
       labelText: 'Break in',
-      textBeforeTime: 'Started at',
+      textBeforeTime: 'Start',
       time: formatTimeFromTimestamp(user?.brakeInTime),
       timeDisplay: user?.brakeInTime,
       value: 'break-in',
@@ -41,7 +41,7 @@ export const CheckInCheckOut = () => {
     {
       disabled: !user?.isCheckInEnabled || user?.brakeOutTime,
       labelText: 'Break end',
-      textBeforeTime: 'Ended at ',
+      textBeforeTime: 'End',
       time: formatTimeFromTimestamp(user?.brakeOutTime),
       timeDisplay: user?.brakeOutTime,
       value: 'break-out',
@@ -50,7 +50,7 @@ export const CheckInCheckOut = () => {
     {
       disabled: !user?.isCheckInEnabled || user?.checkOutTime,
       labelText: 'Check out',
-      textBeforeTime: 'Checked out at ',
+      textBeforeTime: 'Check out',
       time: formatTimeFromTimestamp(user?.checkOutTime),
       timeDisplay: user?.checkOutTime,
       value: 'check-out',

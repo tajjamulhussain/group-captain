@@ -4,8 +4,9 @@ import { toast } from 'react-toastify'
 import { CheckinContext } from '@src/contexts/checkinContext/CheckinContext'
 import {
   CheckinProviderProps,
+  attendenceHistoryPagination,
   formDataType,
-  historyType, // teamLeadType,
+  historyType,
   user,
   userDataType,
 } from '@src/contexts/checkinContext/CheckinContextType'
@@ -17,6 +18,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const [formData, setFormData] = useState<formDataType>(initialFormData)
   const [userResponse, setUserResponse] = useState({})
   const [history, setHistory] = useState<historyType | null>(null)
+  const [pagination, setPagination] = useState<attendenceHistoryPagination | null>(null)
 
   const fetchAllRecord = async (endpoint: string) => {
     try {
@@ -38,7 +40,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     await getRecordsApi(endpoint).then((res: any) => {
       if (res.data) {
         setHistory(res.data)
-        console.log('res.data', res.data)
+        setPagination(res.meta)
       }
     })
   }
@@ -110,6 +112,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
         formData,
         setFormData,
         userResponse,
+        pagination,
         history,
         fetchHistory,
         setAllUsers,
