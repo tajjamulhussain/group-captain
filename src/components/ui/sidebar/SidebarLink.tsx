@@ -5,6 +5,7 @@ import { Link, LinkProps } from 'react-router-dom'
 import { Links } from '@src/contexts/sidebarContext'
 import { useAuth, useSidebar } from '@src/hooks'
 import { useLeave } from '@src/hooks/useLeave'
+import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
 import { Button } from '@src/components/ui/button'
 import { cn } from '@src/utils/styles'
 
@@ -24,6 +25,7 @@ export const SidebarLink = ({
   const { user } = useAuth()
   const { open } = useSidebar()
   const { leaveHistory, fetchAllLeaveRecord } = useLeave()
+  const { wfhHistory, fetchAllRecord } = useWorkFromHome()
 
   const role =
     user?.roles[0].name === 'admin' ||
@@ -33,9 +35,11 @@ export const SidebarLink = ({
 
   useEffect(() => {
     if (role) fetchAllLeaveRecord('leaves/history')
+    if (role) fetchAllRecord('work-from-home/history')
   }, [])
 
-  const leavesNo = leaveHistory?.filter((leave) => leave.status === 'pending')
+  const leavesCount = leaveHistory?.filter((leave) => leave.status === 'pending')
+  const WfhCount = wfhHistory?.filter((wfh) => wfh.status === 'pending')
 
   function addSpaceBeforeCapital(str: string) {
     return str.replace(/([A-Z])/g, ' $1')
@@ -61,10 +65,17 @@ export const SidebarLink = ({
             transition={{ duration: 0.3, ease: 'easeInOut' }}
             className={cn('inline-block whitespace-pre transition-all duration-300 ease-in-out', open ? 'block' : 'hidden')}
           >
-            {link.label.toLowerCase() === 'msi' ? link.label.toUpperCase() : addSpaceBeforeCapital(link.label)}
+            {link.label.toLowerCase() === 'msi' ?
+              link.label.toUpperCase()
+            : link.label === 'WfhApproval' ?
+              'WFH Approval'
+            : addSpaceBeforeCapital(link.label)}
           </M.span>
-          {link.label === 'LeavesApproval' && role && leavesNo?.length > 0 && (
-            <h1 className='rounded-full px-2 font-mono text-sm'>{leavesNo && leavesNo?.length}</h1>
+          {link.label === 'LeavesApproval' && role && leavesCount?.length > 0 && (
+            <h1 className='rounded-full px-2 font-mono text-sm'>{leavesCount?.length}</h1>
+          )}
+          {link.label === 'WfhApproval' && role && WfhCount?.length > 0 && (
+            <h1 className='rounded-full px-2 font-mono text-sm'>{WfhCount?.length}</h1>
           )}
         </div>
       )}

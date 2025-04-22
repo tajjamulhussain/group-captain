@@ -1,0 +1,64 @@
+import { useEffect } from 'react'
+import { useAuth } from '@src/hooks'
+import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
+import { Table, TableHead, TableRow } from '@src/components/ui/table'
+
+export const WorkFromHomeTable = () => {
+  const { user } = useAuth()
+  const { fetchAllRecord, wfhHistory } = useWorkFromHome()
+
+  const wfhApprovalRole = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'team' || rol.name === 'manager')
+
+  useEffect(() => {
+    wfhApprovalRole && fetchAllRecord(`work-from-home/history`)
+  }, [])
+
+  const handleWfhData = () => {
+    wfhApprovalRole ? fetchAllRecord(`work-from-home/history`) : fetchAllRecord(`work-from-home/my-work-from-home`)
+  }
+
+  useEffect(() => {
+    handleWfhData()
+  }, [user])
+
+  const tableHeadData: any = {
+    'Employee Id': 0,
+    'First Name': '',
+    'Start Date': '',
+    'End Date': '',
+    'Days Requested': 0,
+    Status: '',
+    Reason: '',
+    'Status Button': '',
+  }
+
+  const employeeUserFilteredData = wfhHistory?.map(
+    ({ user_id, id, user, start_date, end_date, days_requested, status, reason, status_button }) => {
+      return {
+        id,
+        user_id,
+        employeeId: user?.employee_id,
+        firstName: user?.first_name,
+        start_date,
+        end_date,
+        days_requested,
+        status,
+        reason,
+        status_button,
+      }
+    },
+  )
+
+  const filteredData = employeeUserFilteredData.filter((request) => request.status === 'pending')
+  return (
+    <>
+      <Table>
+        <TableHead data={tableHeadData} />
+        <TableRow handleLeavesData={handleWfhData} data={filteredData} idColumn={false} searchQuery={''}></TableRow>
+      </Table>
+      {filteredData.length === 0 ?
+        <h6 className='text-center text-sm font-bold'> Empty </h6>
+      : ''}
+    </>
+  )
+}

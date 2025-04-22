@@ -1,17 +1,15 @@
 import { useEffect } from 'react'
-import { useLeave } from '@src/hooks/useLeave'
+import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
-export const LeaveStatus = () => {
-  const { fetchAllLeaveRecord, myLeaves } = useLeave()
+export const WorkFromHomeStatus = () => {
+  const { fetchSingleRecord, workFromHome } = useWorkFromHome()
 
   useEffect(() => {
-    fetchAllLeaveRecord(`leaves/my-leaves`)
+    fetchSingleRecord(`work-from-home/my-work-from-home`)
   }, [])
 
   const tableHeadData: any = {
-    // id: '',
-    'Leave Type': '',
     'Start Date': '',
     'End Date': '',
     'No of Days': 0,
@@ -20,11 +18,10 @@ export const LeaveStatus = () => {
   }
 
   const employeeUserFilteredData =
-    myLeaves &&
-    myLeaves?.map(({ id, leave_type, start_date, end_date, days_requested, status, reason }) => {
+    workFromHome &&
+    workFromHome?.map(({ id, start_date, end_date, days_requested, status, reason }) => {
       return {
         id,
-        leave_type,
         start_date,
         end_date,
         days_requested,
@@ -37,7 +34,7 @@ export const LeaveStatus = () => {
 
   return (
     <div className='space-y-3'>
-      <h1 className='text-center font-primary text-lg font-bold'> Leaves Status </h1>
+      <h1 className='text-center font-primary text-lg font-bold'> WFH Status </h1>
       <Table>
         <TableHead data={tableHeadData} />
         <TableRow data={sortedData} searchQuery={''}></TableRow>

@@ -42,8 +42,13 @@ export const TableRow: React.FC<TableRowProps> = ({
   // Handle approval and rejection of statuses
   const handleStatusApprove = async (id: any, status: string) => {
     try {
-      const endpoint = status === 'approve' ? `leaves/approve/${id}` : `leaves/reject/${id}`
-      await handleUpdateRecord(endpoint)
+      if (pathname === '/leavesapproval') {
+        const endpoint = status === 'approve' ? `leaves/approve/${id}` : `leaves/reject/${id}`
+        await handleUpdateRecord(endpoint)
+      } else {
+        const endpoint = status === 'approve' ? `work-from-home/approve/${id}` : `work-from-home/reject/${id}`
+        await handleUpdateRecord(endpoint)
+      }
       handleLeavesData?.()
     } catch (error) {
       console.error('Error handling status update:', error)

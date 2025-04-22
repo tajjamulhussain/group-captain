@@ -15,7 +15,7 @@ export const formatDate = (date: any) => {
   // return `${month}-${day}-${year}`
   return `${year}-${month}-${day}`
 }
-export const leaveInitialData = {
+export const wfhInitialData = {
   reason: '',
   startDate: '',
   endDate: '',

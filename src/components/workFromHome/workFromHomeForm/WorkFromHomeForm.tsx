@@ -4,18 +4,18 @@ import { ReasonTypeData } from '@src/components/leaves /leaveForm/data'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Select } from '@src/components/ui/select/Select'
-import { formatDate, leaveInitialData } from '@src/components/workFromHome/workFromHomeForm/data'
+import { formatDate, wfhInitialData } from '@src/components/workFromHome/workFromHomeForm/data'
 
 export const WorkFromHomeForm = () => {
-  const [leaveForm, setLeaveForm] = useState(leaveInitialData)
+  const [wfhForm, setWfhForm] = useState(wfhInitialData)
   const [daysCount, setDaysCount] = useState(0)
 
-  const { handleAddRecord } = useWorkFromHome()
+  const { handleAddRecord, fetchSingleRecord } = useWorkFromHome()
 
   useEffect(() => {
-    if (leaveForm.startDate && leaveForm.endDate) {
-      const startDate = new Date(leaveForm.startDate)
-      const endDate = new Date(leaveForm.endDate)
+    if (wfhForm.startDate && wfhForm.endDate) {
+      const startDate = new Date(wfhForm.startDate)
+      const endDate = new Date(wfhForm.endDate)
 
       if (!isNaN(startDate.getTime()) && !isNaN(endDate.getTime())) {
         if (endDate.getTime() >= startDate.getTime()) {
@@ -31,25 +31,26 @@ export const WorkFromHomeForm = () => {
     } else {
       setDaysCount(0)
     }
-  }, [leaveForm.startDate, leaveForm.endDate])
+  }, [wfhForm.startDate, wfhForm.endDate])
 
   const handleChange = (e: any) => {
     if (e?.target) {
       const { name, value } = e.target
-      setLeaveForm({ ...leaveForm, [name]: value })
+      setWfhForm({ ...wfhForm, [name]: value })
     }
   }
-  console.log(leaveForm)
+  console.log(wfhForm)
   const handleJoinDate = (e: any) => {
-    setLeaveForm({ ...leaveForm, startDate: formatDate(e) })
+    setWfhForm({ ...wfhForm, startDate: formatDate(e) })
   }
 
   const handleLastDate = (e: any) => {
-    setLeaveForm({ ...leaveForm, endDate: formatDate(e) })
+    setWfhForm({ ...wfhForm, endDate: formatDate(e) })
   }
 
   const handleSubmit = async () => {
-    await handleAddRecord('work-from-home/apply', leaveForm)
+    await handleAddRecord('work-from-home/apply', wfhForm)
+    await fetchSingleRecord(`work-from-home/my-work-from-home`)
   }
 
   return (
@@ -59,7 +60,7 @@ export const WorkFromHomeForm = () => {
           <Select
             label='Reason'
             name='reason'
-            value={leaveForm.reason}
+            value={wfhForm.reason}
             options={ReasonTypeData}
             handleChange={handleChange}
             required={true}
@@ -71,7 +72,7 @@ export const WorkFromHomeForm = () => {
             handleChange={handleJoinDate}
             label='Start Date *'
             placeholder='Start Date'
-            selectedDate={leaveForm?.startDate}
+            selectedDate={wfhForm?.startDate}
             name='startDate'
           />
         </div>
@@ -81,7 +82,7 @@ export const WorkFromHomeForm = () => {
             handleChange={handleLastDate}
             label='End Date *'
             placeholder='End Date'
-            selectedDate={leaveForm?.endDate}
+            selectedDate={wfhForm?.endDate}
             name='endDate'
           />
         </div>

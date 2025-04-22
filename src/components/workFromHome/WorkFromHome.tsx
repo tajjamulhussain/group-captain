@@ -1,4 +1,5 @@
 import { WorkFromHomeForm } from './workFromHomeForm/WorkFromHomeForm'
+import { WorkFromHomeStatus } from './workFromHomeStatus/WorkFromHomeStatus'
 
 export const WorkFromHome = () => {
   return (
@@ -6,6 +7,9 @@ export const WorkFromHome = () => {
       <div className='space-y-4'>
         <h1 className='text-center font-primary text-lg font-bold'> Apply Wrok From Home </h1>
         <WorkFromHomeForm />
+      </div>
+      <div className='space-y-3'>
+        <WorkFromHomeStatus />
       </div>
     </div>
   )

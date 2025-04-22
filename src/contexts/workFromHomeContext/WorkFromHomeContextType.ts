@@ -8,13 +8,21 @@ export interface WorkFromHomeDataType {
   days_requested: number
   status: string
   reason: string
+  status_button: string
+
+  user: {
+    employee_id: number
+    first_name: string
+    id: number
+  }
 }
 export interface WorkFromHomeContextType {
-  leaveHistory: WorkFromHomeDataType[]
+  wfhHistory: WorkFromHomeDataType[]
   workFromHome: WorkFromHomeDataType[]
   handleAddRecord: (endpoint: string, data?: any) => void
+  fetchSingleRecord: (endpoint: string, data?: any) => void
   handleUpdateRecord: (endpoint: string, data?: any) => void
-  fetchAllLeaveRecord: (endpoint: string) => void
+  fetchAllRecord: (endpoint: string) => void
 }
 
 export interface WorkFromHomeProviderProps {
