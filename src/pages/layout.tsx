@@ -9,34 +9,37 @@ import { MsiProvider } from '@src/contexts/msiContext/MsiProvider'
 import { PermissionProvider } from '@src/contexts/permissionContext/permissionProvider'
 import { RolesProvider } from '@src/contexts/rolesContext/RolesProvider'
 import { TeamProvider } from '@src/contexts/teamsContext/TeamProvider'
+import { WorkFromHomeProvider } from '@src/contexts/workFromHomeContext/WorkFromHomeProvider'
 import { BaseLayout } from '@src/layouts/BaseLayout'
 import { ScrollToTop } from '@src/components/scrollToTop'
 
 export default function layout() {
   return (
     <AuthProvider>
-      <CheckinProvider>
-        <LeaveProvider>
-          <DepartmentProvider>
-            <PermissionProvider>
-              <RolesProvider>
-                <DesignationProvider>
-                  <TeamProvider>
-                    <MsiProvider>
-                      <EodProvider>
-                        <HolidayProvider>
-                          <ScrollToTop />
-                          <BaseLayout />
-                        </HolidayProvider>
-                      </EodProvider>
-                    </MsiProvider>
-                  </TeamProvider>
-                </DesignationProvider>
-              </RolesProvider>
-            </PermissionProvider>
-          </DepartmentProvider>
-        </LeaveProvider>
-      </CheckinProvider>
+      <WorkFromHomeProvider>
+        <CheckinProvider>
+          <LeaveProvider>
+            <DepartmentProvider>
+              <PermissionProvider>
+                <RolesProvider>
+                  <DesignationProvider>
+                    <TeamProvider>
+                      <MsiProvider>
+                        <EodProvider>
+                          <HolidayProvider>
+                            <ScrollToTop />
+                            <BaseLayout />
+                          </HolidayProvider>
+                        </EodProvider>
+                      </MsiProvider>
+                    </TeamProvider>
+                  </DesignationProvider>
+                </RolesProvider>
+              </PermissionProvider>
+            </DepartmentProvider>
+          </LeaveProvider>
+        </CheckinProvider>
+      </WorkFromHomeProvider>
     </AuthProvider>
   )
 }

@@ -25,7 +25,11 @@ export const SidebarLink = ({
   const { open } = useSidebar()
   const { leaveHistory, fetchAllLeaveRecord } = useLeave()
 
-  const role = user?.roles[0].name === 'admin' || user?.designation === 'Team Lead' || user?.roles[0].name === 'manager' || user?.roles[0].name === 'hr'
+  const role =
+    user?.roles[0].name === 'admin' ||
+    user?.designation === 'Team Lead' ||
+    user?.roles[0].name === 'manager' ||
+    user?.roles[0].name === 'hr'
 
   useEffect(() => {
     if (role) fetchAllLeaveRecord('leaves/history')
@@ -57,7 +61,7 @@ export const SidebarLink = ({
             transition={{ duration: 0.3, ease: 'easeInOut' }}
             className={cn('inline-block whitespace-pre transition-all duration-300 ease-in-out', open ? 'block' : 'hidden')}
           >
-            {addSpaceBeforeCapital(link.label)}
+            {link.label.toLowerCase() === 'msi' ? link.label.toUpperCase() : addSpaceBeforeCapital(link.label)}
           </M.span>
           {link.label === 'LeavesApproval' && role && leavesNo?.length > 0 && (
             <h1 className='rounded-full px-2 font-mono text-sm'>{leavesNo && leavesNo?.length}</h1>

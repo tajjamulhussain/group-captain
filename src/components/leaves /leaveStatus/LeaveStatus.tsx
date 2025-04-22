@@ -15,19 +15,23 @@ export const LeaveStatus = () => {
     'Start Date': '',
     'End Date': '',
     'No of Days': 0,
+    'Approved By': '',
+    'Rejected By': '',
     Status: '',
     Reason: '',
   }
 
   const employeeUserFilteredData =
     myLeaves &&
-    myLeaves?.map(({ id, leave_type, start_date, end_date, days_requested, status, reason }) => {
+    myLeaves?.map(({ id, leave_type, start_date, end_date, approved_by, rejected_by, days_requested, status, reason }) => {
       return {
         id,
         leave_type,
         start_date,
         end_date,
         days_requested,
+        approved_by,
+        rejected_by,
         status,
         reason,
       }

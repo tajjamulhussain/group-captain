@@ -15,4 +15,5 @@ export const initialFormData = {
   employeeStatus: 'Active',
   joiningDate: null,
   lastDate: null,
+  addWorkingDays: '',
 }

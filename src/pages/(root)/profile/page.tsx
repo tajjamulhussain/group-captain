@@ -44,12 +44,10 @@ const Page = () => {
 
           const fullUrl = uploadUrl + response.data
 
-          // Update in database
           await handleUpdateRecord(`users/${user?.id}`, {
             profilePic: fullUrl,
           })
 
-          // Update user in context
           setUser({
             ...user!,
             profilePic: fullUrl,

@@ -72,6 +72,7 @@ const page = ({ permissions }: PageProps) => {
         lastDate: userData.last_date,
         annualLeaveBalance: userData?.annual_leave_balance,
         casualLeaveBalance: userData?.casual_leave_balance,
+        addWorkingDays: userData?.add_working_days,
       }))
     } else if (id === null) {
       setFormData(initialFormData)
@@ -135,6 +136,7 @@ const page = ({ permissions }: PageProps) => {
 
     const updatedFormData = {
       ...formData,
+      addWorkingDays: `${formData.workFrom} to ${formData.workTo}`,
     }
 
     if (id === null) {

@@ -16,6 +16,10 @@ export interface leaveDataType {
   status_button: string
   check_in_time?: string
   check_out_time?: string
+  approved_by: number
+  approvedBy: number
+  rejected_by: number
+  rejectedBy: number
 
   user: {
     employee_id: number

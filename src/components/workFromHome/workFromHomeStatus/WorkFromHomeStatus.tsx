@@ -1,0 +1,47 @@
+import { useEffect } from 'react'
+import { useLeave } from '@src/hooks/useLeave'
+import { Table, TableHead, TableRow } from '@src/components/ui/table'
+
+export const LeaveStatus = () => {
+  const { fetchAllLeaveRecord, myLeaves } = useLeave()
+
+  useEffect(() => {
+    fetchAllLeaveRecord(`leaves/my-leaves`)
+  }, [])
+
+  const tableHeadData: any = {
+    // id: '',
+    'Leave Type': '',
+    'Start Date': '',
+    'End Date': '',
+    'No of Days': 0,
+    Status: '',
+    Reason: '',
+  }
+
+  const employeeUserFilteredData =
+    myLeaves &&
+    myLeaves?.map(({ id, leave_type, start_date, end_date, days_requested, status, reason }) => {
+      return {
+        id,
+        leave_type,
+        start_date,
+        end_date,
+        days_requested,
+        status,
+        reason,
+      }
+    })
+
+  const sortedData = employeeUserFilteredData?.sort((a, b) => Number(b.id) - Number(a.id))
+
+  return (
+    <div className='space-y-3'>
+      <h1 className='text-center font-primary text-lg font-bold'> Leaves Status </h1>
+      <Table>
+        <TableHead data={tableHeadData} />
+        <TableRow data={sortedData} searchQuery={''}></TableRow>
+      </Table>
+    </div>
+  )
+}

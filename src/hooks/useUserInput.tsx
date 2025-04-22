@@ -10,6 +10,16 @@ export const useUserInput = (id: any) => {
   const { departments } = useDepartments()
   const { roles } = useRoles()
 
+  const weekdays = [
+    { name: 'Monday', value: 'monday' },
+    { name: 'Tuesday', value: 'tuesday' },
+    { name: 'Wednesday', value: 'wednesday' },
+    { name: 'Thursday', value: 'thursday' },
+    { name: 'Friday', value: 'friday' },
+    { name: 'Saturday', value: 'saturday' },
+    { name: 'Sunday', value: 'sunday' },
+  ]
+
   const desigValue =
     designations?.find((desig: any) => desig?.id === formData.designation)?.name ||
     (userData && id !== null && userData?.designation) ||
@@ -154,6 +164,26 @@ export const useUserInput = (id: any) => {
       selectedDate: formData?.lastDate,
       name: 'lastDate',
       inputType: 'datePicker',
+    },
+    {
+      id: 'from',
+      name: 'workFrom',
+      label: 'Work From',
+      value: formData?.workFrom || (userData && id && userData?.workFrom) || '',
+      placeholder: 'Select Day',
+      required: false,
+      inputType: 'select',
+      selectOptions: weekdays,
+    },
+    {
+      id: 'to',
+      name: 'workTo',
+      label: 'Work To',
+      value: formData?.workTo || (userData && id && userData?.workTo) || '',
+      placeholder: 'Select Day',
+      required: false,
+      inputType: 'select',
+      selectOptions: weekdays,
     },
   ]
 }
