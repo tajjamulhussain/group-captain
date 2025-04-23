@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
 
@@ -10,6 +10,7 @@ interface TableRowProps {
   idColumn?: boolean
   employeeIdLink?: boolean
   tdPaddingSmall?: boolean
+  rowClickNavigatePath?: string
 }
 
 export const TableRow: React.FC<TableRowProps> = ({
@@ -19,9 +20,11 @@ export const TableRow: React.FC<TableRowProps> = ({
   handleLeavesData,
   tdPaddingSmall = false,
   idColumn = true,
+  rowClickNavigatePath,
 }) => {
   const { handleUpdateRecord } = useCheckin()
   const { pathname } = useLocation()
+  const navigate = useNavigate()
 
   const highlightText = (text: any) => {
     if (!searchQuery) return text
@@ -75,7 +78,7 @@ export const TableRow: React.FC<TableRowProps> = ({
             return (
               <td
                 key={`table-data-${key}-${i}`}
-                className={`whitespace-nowrap px-3 ${
+                className={`whitespace-nowrap px-3 ${rowClickNavigatePath ? 'cursor-pointer' : ''} ${
                   item.status === 'checked-out-missing' || item.status === 'checked-out' ?
                     isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-success-400'
                     : 'bg-danger-100'
@@ -88,6 +91,11 @@ export const TableRow: React.FC<TableRowProps> = ({
                     'cs-transition border-divider-200 hover:border-forground-100 group-hover/tr:border-forground-100 border-r-2 border-double'
                   : ''
                 }`}
+                onClick={() => {
+                  if (rowClickNavigatePath) {
+                    navigate(`${rowClickNavigatePath}?id=${item.id}`)
+                  }
+                }}
               >
                 {(() => {
                   switch (key) {

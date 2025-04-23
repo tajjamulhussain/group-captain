@@ -32,7 +32,7 @@ export const UserTable = () => {
 
   const DEFAULT_VALUE = '-'
   const employeeData =
-    attendanceHistory?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status, created_at }) => {
+    attendanceHistory?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status, created_at, id }) => {
       const checkInDate = check_in_time ? new Date(check_in_time) : null
       const checkOutDate = check_out_time ? new Date(check_out_time) : null
       const breakInDate = break_in_time ? new Date(break_in_time) : null
@@ -99,6 +99,7 @@ export const UserTable = () => {
       // }
 
       return {
+        id,
         Date: date,
         Day: day,
         CheckIn: checkInTime,
@@ -134,7 +135,7 @@ export const UserTable = () => {
 
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow data={employeeData} searchQuery={''} tdPaddingSmall={true}></TableRow>
+        <TableRow data={employeeData} rowClickNavigatePath='/attendance' searchQuery={''} tdPaddingSmall={true}></TableRow>
       </Table>
       <div className='mt-4 flex justify-center gap-2 text-white'>
         <Button

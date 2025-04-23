@@ -55,7 +55,6 @@ const UserData = () => {
   const filteredLeaves = employeeUserFilteredData?.filter((leave) => leave.user_id === Number(id) && leave.status === 'approved')
 
   const sortedData = filteredLeaves?.sort((a, b) => Number(b.id) - Number(a.id))
-  console.log(sortedData)
 
   const userDataAcess = user?.roles.find((rol) => ['admin', 'hr', 'team', 'manager'].includes(rol.name))
 

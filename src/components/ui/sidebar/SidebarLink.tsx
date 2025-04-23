@@ -69,6 +69,8 @@ export const SidebarLink = ({
               link.label.toUpperCase()
             : link.label === 'WfhApproval' ?
               'WFH Approval'
+            : link.label === 'WfhRequest' ?
+              'WFH Request'
             : addSpaceBeforeCapital(link.label)}
           </M.span>
           {link.label === 'LeavesApproval' && role && leavesCount?.length > 0 && (

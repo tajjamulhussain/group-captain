@@ -44,7 +44,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       }
     })
   }
-
   const handleAddRecord = async (endpoint: string, data?: any) => {
     console.log(data)
     try {
@@ -82,7 +81,6 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       }
     }
   }
-
   const handleUpdateRecord = async (endpoint: string, data?: any) => {
     try {
       await updateRecordApi(endpoint, data).then((res: any) => {
