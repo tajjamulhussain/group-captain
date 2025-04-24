@@ -24,6 +24,13 @@ const AttendanceUpdatePage = ({ permissions }: PageProps) => {
     breakOutTime: '',
     status: '',
   })
+  const [originalData, setOriginalData] = useState({
+    checkInTime: '',
+    checkOutTime: '',
+    breakInTime: '',
+    breakOutTime: '',
+    status: '',
+  })
 
   const updateAttendance = hasPermission(permissions, 'update:user')
   const queryParams = new URLSearchParams(window.location.search)
@@ -44,19 +51,21 @@ const AttendanceUpdatePage = ({ permissions }: PageProps) => {
     const match = options.find((opt) => opt.name === name)
     return match?.value || ''
   }
+  const formatForDisplay = (datetime: string | null) => (datetime ? datetime.replace('T', ' ').slice(0, 19) : '')
 
   useEffect(() => {
     if (history?.attendanceHistory && id) {
       const record = history.attendanceHistory.find((entry) => entry.id === Number(id))
       if (record) {
-        const getTime = (datetime: string | null) => (datetime ? datetime.slice(11, 19) : '')
-        setFormData({
-          checkInTime: getTime(record.check_in_time),
-          checkOutTime: getTime(record.check_out_time),
-          breakInTime: getTime(record.break_in_time),
-          breakOutTime: getTime(record.break_out_time),
+        const newData = {
+          checkInTime: formatForDisplay(record.check_in_time),
+          checkOutTime: formatForDisplay(record.check_out_time),
+          breakInTime: formatForDisplay(record.break_in_time),
+          breakOutTime: formatForDisplay(record.break_out_time),
           status: getStatusNameFromValue(record.status || ''),
-        })
+        }
+        setFormData(newData)
+        setOriginalData(newData)
       }
     }
   }, [history, id])
@@ -69,16 +78,43 @@ const AttendanceUpdatePage = ({ permissions }: PageProps) => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!id) return
+
     const payload: Record<string, any> = {}
 
-    if (formData.checkInTime.trim()) payload.newCheckInTime = formData.checkInTime
-    if (formData.checkOutTime.trim()) payload.newCheckOutTime = formData.checkOutTime
-    if (formData.breakInTime.trim()) payload.newBreakInTime = formData.breakInTime
-    if (formData.breakOutTime.trim()) payload.newBreakOutTime = formData.breakOutTime
-    if (formData.status) payload.status = getStatusValueFromName(formData.status)
+    const formatForSubmit = (value: string) => {
+      if (!value.trim()) return null
+      return value.trim().replace(' ', 'T') + '+05:00'
+    }
 
-    await handleUpdateRecord(`attendence/update/${id}`, payload)
-    await fetchHistory(`attendence/${id}`)
+    // Only add fields that have changed
+    if (formData.checkInTime !== originalData.checkInTime) {
+      payload.newCheckInTime = formatForSubmit(formData.checkInTime)
+    }
+
+    if (formData.checkOutTime !== originalData.checkOutTime) {
+      payload.newCheckOutTime = formatForSubmit(formData.checkOutTime)
+    }
+
+    if (formData.breakInTime !== originalData.breakInTime) {
+      payload.newBreakInTime = formatForSubmit(formData.breakInTime)
+    }
+
+    if (formData.breakOutTime !== originalData.breakOutTime) {
+      payload.newBreakOutTime = formatForSubmit(formData.breakOutTime)
+    }
+
+    if (formData.status !== originalData.status) {
+      payload.status = getStatusValueFromName(formData.status)
+    }
+
+    console.log('Payload with only changed fields:', payload)
+
+    if (Object.keys(payload).length > 0) {
+      await handleUpdateRecord(`attendence/update/${id}`, payload)
+      await fetchHistory(`attendence/${id}`)
+    } else {
+      console.log('No fields were changed')
+    }
   }
 
   return (
