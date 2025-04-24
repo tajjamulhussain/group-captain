@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
-import { Input } from '@src/components/ui/input/Input'
+import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Select } from '@src/components/ui/select/Select'
 import { hasPermission } from '@src/utils/validations/hasPermission'
 
@@ -83,7 +83,13 @@ const AttendanceUpdatePage = ({ permissions }: PageProps) => {
 
     const formatForSubmit = (value: string) => {
       if (!value.trim()) return null
-      return value.trim().replace(' ', 'T') + '+05:00'
+      const offset = -new Date().getTimezoneOffset()
+      const hours = Math.floor(offset / 60)
+      const minutes = offset % 60
+      const formattedOffset = `${hours >= 0 ? '+' : '-'}${Math.abs(hours)
+        .toString()
+        .padStart(2, '0')}:${Math.abs(minutes).toString().padStart(2, '0')}`
+      return value.trim().replace(' ', 'T') + formattedOffset
     }
 
     // Only add fields that have changed
@@ -122,43 +128,99 @@ const AttendanceUpdatePage = ({ permissions }: PageProps) => {
           </div>
           <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-x-1 gap-y-5'>
             <div className='col-span-12 sm:col-span-6'>
-              <Input
-                id='checkin'
+              <DatePick
                 label='Check In Time'
                 placeholder='Enter Check In Time'
-                value={formData.checkInTime}
                 name='checkInTime'
-                onChange={handleChange}
+                handleChange={(date: any) => {
+                  if (!date) {
+                    setFormData((prev) => ({ ...prev, checkInTime: '' }))
+                    return
+                  }
+
+                  const year = date.getFullYear()
+                  const month = String(date.getMonth() + 1).padStart(2, '0')
+                  const day = String(date.getDate()).padStart(2, '0')
+                  const hours = String(date.getHours()).padStart(2, '0')
+                  const minutes = String(date.getMinutes()).padStart(2, '0')
+
+                  const localDateTime = `${year}-${month}-${day} ${hours}:${minutes}`
+                  setFormData((prev) => ({ ...prev, checkInTime: localDateTime }))
+                }}
+                selectedDate={formData.checkInTime}
+                showTime={true}
               />
             </div>
             <div className='col-span-12 sm:col-span-6'>
-              <Input
-                id='checkout'
+              <DatePick
                 label='Check Out Time'
                 placeholder='Enter Check Out Time'
-                value={formData.checkOutTime}
                 name='checkOutTime'
-                onChange={handleChange}
+                handleChange={(date: any) => {
+                  if (!date) {
+                    setFormData((prev) => ({ ...prev, checkOutTime: '' }))
+                    return
+                  }
+
+                  const year = date.getFullYear()
+                  const month = String(date.getMonth() + 1).padStart(2, '0')
+                  const day = String(date.getDate()).padStart(2, '0')
+                  const hours = String(date.getHours()).padStart(2, '0')
+                  const minutes = String(date.getMinutes()).padStart(2, '0')
+
+                  const localDateTime = `${year}-${month}-${day} ${hours}:${minutes}`
+                  setFormData((prev) => ({ ...prev, checkOutTime: localDateTime }))
+                }}
+                selectedDate={formData.checkOutTime}
+                showTime={true}
               />
             </div>
             <div className='col-span-12 sm:col-span-6'>
-              <Input
-                id='breakin'
+              <DatePick
                 label='Break In Time'
                 placeholder='Enter Break In Time'
-                value={formData.breakInTime}
                 name='breakInTime'
-                onChange={handleChange}
+                handleChange={(date: any) => {
+                  if (!date) {
+                    setFormData((prev) => ({ ...prev, breakInTime: '' }))
+                    return
+                  }
+
+                  const year = date.getFullYear()
+                  const month = String(date.getMonth() + 1).padStart(2, '0')
+                  const day = String(date.getDate()).padStart(2, '0')
+                  const hours = String(date.getHours()).padStart(2, '0')
+                  const minutes = String(date.getMinutes()).padStart(2, '0')
+
+                  const localDateTime = `${year}-${month}-${day} ${hours}:${minutes}`
+                  setFormData((prev) => ({ ...prev, breakInTime: localDateTime }))
+                }}
+                selectedDate={formData.breakInTime}
+                showTime={true}
               />
             </div>
             <div className='col-span-12 sm:col-span-6'>
-              <Input
-                id='breakout'
+              <DatePick
                 label='Break Out Time'
                 placeholder='Enter Break Out Time'
-                value={formData.breakOutTime}
                 name='breakOutTime'
-                onChange={handleChange}
+                handleChange={(date: any) => {
+                  if (!date) {
+                    setFormData((prev) => ({ ...prev, breakOutTime: '' }))
+                    return
+                  }
+
+                  const year = date.getFullYear()
+                  const month = String(date.getMonth() + 1).padStart(2, '0')
+                  const day = String(date.getDate()).padStart(2, '0')
+                  const hours = String(date.getHours()).padStart(2, '0')
+                  const minutes = String(date.getMinutes()).padStart(2, '0')
+
+                  const localDateTime = `${year}-${month}-${day} ${hours}:${minutes}`
+                  setFormData((prev) => ({ ...prev, breakOutTime: localDateTime }))
+                }}
+                selectedDate={formData.breakOutTime}
+                showTime={true}
               />
             </div>
             <div className='col-span-12 sm:col-span-6'>

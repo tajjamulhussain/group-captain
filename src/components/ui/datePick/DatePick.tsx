@@ -7,9 +7,10 @@ interface datePickPropsType {
   handleChange: any
   name: string
   placeholder: string
+  showTime?: boolean
 }
 
-export const DatePick = ({ selectedDate, handleChange, label, name, placeholder }: datePickPropsType) => {
+export const DatePick = ({ selectedDate, handleChange, label, name, placeholder, showTime = false }: datePickPropsType) => {
   return (
     <div className='space-y-1.5'>
       <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
@@ -20,8 +21,11 @@ export const DatePick = ({ selectedDate, handleChange, label, name, placeholder 
         className='text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
         onChange={handleChange}
         name={name}
+        showTimeSelect={showTime}
+        timeIntervals={5}
+        timeCaption='Time'
         // dateFormat='yyyy/MM/dd'
-        dateFormat='dd/MMM/yyyy' // Format for 04/Sept/2023
+        dateFormat={showTime ? 'dd/MMM/yyyy h:mm' : 'dd/MMM/yyyy'}
         placeholderText={placeholder}
       />
     </div>
