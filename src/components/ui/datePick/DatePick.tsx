@@ -25,6 +25,7 @@ export const DatePick = ({ selectedDate, handleChange, label, name, placeholder,
         timeIntervals={5}
         timeCaption='Time'
         // dateFormat='yyyy/MM/dd'
+        autoComplete='false'
         dateFormat={showTime ? 'dd/MMM/yyyy h:mm' : 'dd/MMM/yyyy'}
         placeholderText={placeholder}
       />
