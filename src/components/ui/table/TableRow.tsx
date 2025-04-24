@@ -1,5 +1,8 @@
+import { useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
+import { useRoles } from '@src/hooks/useRoles'
 import { Button } from '@src/components/ui/button'
 
 interface TableRowProps {
@@ -22,10 +25,14 @@ export const TableRow: React.FC<TableRowProps> = ({
   idColumn = true,
   rowClickNavigatePath,
 }) => {
+  const { fetchAllRoles, roles } = useRoles()
+  const { user } = useAuth()
   const { handleUpdateRecord } = useCheckin()
   const { pathname } = useLocation()
   const navigate = useNavigate()
-
+  useEffect(() => {
+    fetchAllRoles('roles')
+  }, [])
   const highlightText = (text: any) => {
     if (!searchQuery) return text
 
@@ -78,7 +85,7 @@ export const TableRow: React.FC<TableRowProps> = ({
             return (
               <td
                 key={`table-data-${key}-${i}`}
-                className={`whitespace-nowrap px-3 ${rowClickNavigatePath ? 'cursor-pointer' : ''} ${
+                className={`whitespace-nowrap px-3 ${rowClickNavigatePath && roles[0]?.id === user?.id ? 'cursor-pointer' : ''} ${
                   item.status === 'checked-out-missing' || item.status === 'checked-out' ?
                     isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-success-400'
                     : 'bg-danger-100'
@@ -92,7 +99,7 @@ export const TableRow: React.FC<TableRowProps> = ({
                   : ''
                 }`}
                 onClick={() => {
-                  if (rowClickNavigatePath) {
+                  if (rowClickNavigatePath && roles[0]?.id === user?.id) {
                     navigate(`${rowClickNavigatePath}?id=${item.id}`)
                   }
                 }}

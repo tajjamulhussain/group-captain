@@ -107,13 +107,9 @@ const AttendanceUpdatePage = ({ permissions }: PageProps) => {
       payload.status = getStatusValueFromName(formData.status)
     }
 
-    console.log('Payload with only changed fields:', payload)
-
     if (Object.keys(payload).length > 0) {
       await handleUpdateRecord(`attendence/update/${id}`, payload)
       await fetchHistory(`attendence/${id}`)
-    } else {
-      console.log('No fields were changed')
     }
   }
 

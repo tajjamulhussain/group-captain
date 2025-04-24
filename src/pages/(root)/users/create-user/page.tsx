@@ -151,7 +151,6 @@ const page = ({ permissions }: PageProps) => {
     navigate('/users')
   }
 
-  console.log('formData', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {(createUsers || updateUsers) && (
