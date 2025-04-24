@@ -9,6 +9,18 @@ export interface WorkFromHomeDataType {
   status: string
   reason: string
   status_button: string
+  approved_by?: {
+    id: number
+    first_name: string
+    last_name: string
+    employee_id: number
+  } | null
+  rejected_by?: {
+    id: number
+    first_name: string
+    last_name: string
+    employee_id: number
+  } | null
 
   user: {
     employee_id: number
