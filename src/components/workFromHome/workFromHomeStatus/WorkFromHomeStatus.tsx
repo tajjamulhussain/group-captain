@@ -13,24 +13,25 @@ export const WorkFromHomeStatus = () => {
     'Start Date': '',
     'End Date': '',
     'No of Days': 0,
-    'Approved By': '',
-    'Rejected By': '',
     Status: '',
     Reason: '',
+    Remarks: '',
   }
 
   const employeeUserFilteredData =
     workFromHome &&
     workFromHome?.map(({ id, start_date, end_date, days_requested, approved_by, rejected_by, status, reason }) => {
+      let remarks = ''
+      if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
+      if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
       return {
         id,
         start_date,
         end_date,
         days_requested,
-        approved_by: approved_by ? `${approved_by.first_name} ${approved_by.last_name}` : '-',
-        rejected_by: rejected_by ? `${rejected_by.first_name} ${rejected_by.last_name}` : '-',
         status,
         reason,
+        remarks: remarks.trim(),
       }
     })
 

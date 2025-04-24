@@ -124,7 +124,7 @@ const UserData = () => {
           </div>
           <UserTable />
           <div className='space-y-3 pt-3'>
-            <h1 className='text-center font-primary text-lg font-bold'> Leaves Status </h1>
+            <h1 className='text-center font-primary text-lg font-bold'> Leaves History </h1>
             <Table>
               <TableHead data={tableHeadData} />
               <TableRow data={sortedData} searchQuery={''}></TableRow>
