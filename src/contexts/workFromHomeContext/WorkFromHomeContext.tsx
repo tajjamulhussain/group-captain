@@ -4,6 +4,7 @@ import { WorkFromHomeContextType } from '@src/contexts/workFromHomeContext/WorkF
 export const WorkFromHomeContext = createContext<WorkFromHomeContextType>({
   wfhHistory: [],
   workFromHome: [],
+  pagination: null,
   handleAddRecord: async () => {},
   fetchAllRecord: async () => {},
   fetchSingleRecord: async () => {},
