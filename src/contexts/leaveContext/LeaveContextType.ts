@@ -35,9 +35,17 @@ export interface leaveDataType {
     id: number
   }
 }
+export interface leaveHistoryPagination {
+  total: number
+  per_page: number
+  current_page: number
+  last_page: number
+  first_page: number
+}
 export interface LeaveContextType {
   leaveHistory: leaveDataType[]
   myLeaves: leaveDataType[]
+  pagination: leaveHistoryPagination | null
   handleAddRecord: (endpoint: string, data?: any) => void
   fetchSingleRecord: (endpoint: string) => void
   handleUpdateRecord: (endpoint: string, data?: any) => void

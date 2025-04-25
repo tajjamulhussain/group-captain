@@ -8,8 +8,7 @@ import { tableHeadData } from '@src/components/userHomePage/userTable/data'
 export const UserTable = () => {
   const { history, fetchHistory, pagination } = useCheckin()
   const { user } = useAuth()
-  const initialPage = parseInt(new URLSearchParams(window.location.search).get('page') || '1', 10)
-  const [page, setPage] = useState(initialPage)
+  const [page, setPage] = useState(1)
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
@@ -21,8 +20,6 @@ export const UserTable = () => {
     const newUrl = `${window.location.pathname}?${params.toString()}`
     window.history.pushState({}, '', newUrl)
   }, [page])
-
-  // Calculate total pages
 
   useEffect(() => {
     fetchHistory(`attendence/history/${idd}?page=${page}`)

@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { LeaveContext } from '@src/contexts/leaveContext/LeaveContext'
-import { LeaveProviderProps, leaveDataType } from '@src/contexts/leaveContext/LeaveContextType'
+import { LeaveProviderProps, leaveDataType, leaveHistoryPagination } from '@src/contexts/leaveContext/LeaveContextType'
 
 export const LeaveProvider = ({ children }: LeaveProviderProps) => {
   const [leaveHistory, setleaveHistory] = useState<leaveDataType[]>([])
   const [myLeaves, setMyLeaves] = useState<leaveDataType[]>([])
+  const [pagination, setPagination] = useState<leaveHistoryPagination | null>(null)
 
   const fetchAllLeaveRecord = async (endpoint: string) => {
     try {
@@ -14,6 +15,7 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
 
       if (res.leaveHistory) {
         setleaveHistory(res.leaveHistory)
+        setPagination(res.meta)
       } else if (res.myLeaves || res.result || res.myleaves) {
         setMyLeaves(res.myLeaves || res.result || res.myleaves)
       }
@@ -84,6 +86,7 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
       value={{
         leaveHistory,
         myLeaves,
+        pagination,
         fetchSingleRecord,
         fetchAllLeaveRecord,
         handleAddRecord,

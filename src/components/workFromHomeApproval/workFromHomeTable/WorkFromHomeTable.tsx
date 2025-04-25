@@ -7,7 +7,9 @@ export const WorkFromHomeTable = () => {
   const { user } = useAuth()
   const { fetchAllRecord, wfhHistory } = useWorkFromHome()
 
-  const wfhApprovalRole = user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'team' || rol.name === 'manager')
+  const wfhApprovalRole = user?.roles.find(
+    (rol) => rol.name === 'admin' || rol.name === 'team' || rol.name === 'manager' || rol.name === 'hr',
+  )
 
   useEffect(() => {
     wfhApprovalRole && fetchAllRecord(`work-from-home/history`)

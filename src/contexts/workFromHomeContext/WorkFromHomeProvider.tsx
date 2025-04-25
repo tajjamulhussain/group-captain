@@ -2,11 +2,16 @@ import { useState } from 'react'
 import { createRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { WorkFromHomeContext } from '@src/contexts/workFromHomeContext/WorkFromHomeContext'
-import { WorkFromHomeDataType, WorkFromHomeProviderProps } from '@src/contexts/workFromHomeContext/WorkFromHomeContextType'
+import {
+  WorkFromHomeDataType,
+  WorkFromHomeProviderProps,
+  wfhHistoryPagination,
+} from '@src/contexts/workFromHomeContext/WorkFromHomeContextType'
 
 export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) => {
   const [wfhHistory, setWfhHistory] = useState<WorkFromHomeDataType[]>([])
   const [workFromHome, setWorkFromHome] = useState<WorkFromHomeDataType[]>([])
+  const [pagination, setPagination] = useState<wfhHistoryPagination | null>(null)
 
   const fetchAllRecord = async (endpoint: string) => {
     try {
@@ -14,6 +19,10 @@ export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) =>
 
       if (res.wfhHistory) {
         setWfhHistory(res.wfhHistory)
+      }
+      if (res.WorkFromHomeHistory) {
+        setWfhHistory(res.WorkFromHomeHistory)
+        setPagination(res.meta)
       }
     } catch (error) {
       toast.success((error as Error)?.message)
@@ -62,6 +71,7 @@ export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) =>
       value={{
         wfhHistory,
         workFromHome,
+        pagination,
         fetchAllRecord,
         fetchSingleRecord,
         handleAddRecord,

@@ -28,9 +28,17 @@ export interface WorkFromHomeDataType {
     id: number
   }
 }
+export interface wfhHistoryPagination {
+  total: number
+  per_page: number
+  current_page: number
+  last_page: number
+  first_page: number
+}
 export interface WorkFromHomeContextType {
   wfhHistory: WorkFromHomeDataType[]
   workFromHome: WorkFromHomeDataType[]
+  pagination: wfhHistoryPagination | null
   handleAddRecord: (endpoint: string, data?: any) => void
   fetchSingleRecord: (endpoint: string, data?: any) => void
   handleUpdateRecord: (endpoint: string, data?: any) => void
