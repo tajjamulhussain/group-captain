@@ -52,16 +52,6 @@ export const WorkFromHomeHistory = () => {
 
   const totalPages = pagination?.last_page ?? 1
 
-  const getVisiblePages = (current: number, total: number) => {
-    if (total <= 3) return [...Array(total)].map((_, i) => i + 1)
-
-    if (current <= 2) return [1, 2, 3]
-    if (current >= total - 1) return [total - 2, total - 1, total]
-
-    return [current - 1, current, current + 1]
-  }
-
-  const visiblePages = getVisiblePages(page, totalPages)
   return (
     <>
       <Table>
@@ -82,19 +72,15 @@ export const WorkFromHomeHistory = () => {
           disabled={page === 1}
         />
 
-        {visiblePages.map((pageNum) => (
-          <Button
-            key={pageNum}
-            onClick={() => setPage(pageNum)}
-            className={`rounded px-3 py-1 ${page === pageNum ? 'bg-foreground text-background' : ''} border-none transition`}
-            size='xs'
-            shadow='md'
-            variant='flat'
-            rounded='full'
-          >
-            {pageNum}
-          </Button>
-        ))}
+        <Button
+          className={`cursor-default rounded border-none bg-foreground px-3 py-1 text-background transition`}
+          size='xs'
+          shadow='md'
+          variant='flat'
+          rounded='full'
+        >
+          {pagination?.current_page}
+        </Button>
 
         <Button
           icon={'chevron-right'}
