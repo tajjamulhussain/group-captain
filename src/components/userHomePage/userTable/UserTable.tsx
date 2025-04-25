@@ -15,13 +15,6 @@ export const UserTable = () => {
   const idd = id ? id : user?.id
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    params.set('page', page.toString())
-    const newUrl = `${window.location.pathname}?${params.toString()}`
-    window.history.pushState({}, '', newUrl)
-  }, [page])
-
-  useEffect(() => {
     fetchHistory(`attendence/history/${idd}?page=${page}`)
   }, [id, page])
 
