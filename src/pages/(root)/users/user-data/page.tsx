@@ -32,9 +32,9 @@ const UserData = () => {
 
   useEffect(() => {
     fetchAllLeaveRecord(`leaves/history/${id}?page=${page}`)
-  }, [page])
+  }, [page, id])
 
-  const employeeUserFilteredData =
+  const leavesData =
     leaveHistory &&
     leaveHistory?.map(
       ({ id, user_id, leave_type, start_date, end_date, approved_by, rejected_by, days_requested, status, reason }) => {
@@ -54,10 +54,6 @@ const UserData = () => {
         }
       },
     )
-
-  const filteredLeaves = employeeUserFilteredData?.filter((leave) => leave.user_id === Number(id))
-
-  const sortedData = filteredLeaves?.sort((a, b) => Number(b.id) - Number(a.id))
 
   const userDataAcess = user?.roles.find((rol) => ['admin', 'hr', 'team', 'manager'].includes(rol.name))
 
@@ -133,7 +129,7 @@ const UserData = () => {
             <h1 className='text-center font-primary text-lg font-bold'> Leaves History </h1>
             <Table>
               <TableHead data={tableHeadData} />
-              <TableRow data={sortedData} searchQuery={''}></TableRow>
+              <TableRow data={leavesData} searchQuery={''}></TableRow>
             </Table>
             <div className='mt-4 flex justify-center gap-2 text-white'>
               <Button
@@ -167,7 +163,7 @@ const UserData = () => {
               />
             </div>
           </div>
-          <div className='space-y-3 pt-5'>
+          <div className='space-y-3 pt-3'>
             <h1 className='text-center font-primary text-lg font-bold'> WFH History </h1>
             <WorkFromHomeHistory />
           </div>

@@ -17,7 +17,7 @@ export const WorkFromHomeHistory = () => {
 
   useEffect(() => {
     wfhApprovalRole && fetchAllRecord(`work-from-home/history/${id}?page=${page}`)
-  }, [page])
+  }, [page, id])
 
   const tableHeadData: any = {
     'Start Date': '',
@@ -28,7 +28,7 @@ export const WorkFromHomeHistory = () => {
     Remarks: '',
   }
 
-  const employeeUserFilteredData = wfhHistory?.map(
+  const wfhData = wfhHistory?.map(
     ({ user_id, id, start_date, end_date, days_requested, status, reason, approved_by, rejected_by }) => {
       let remarks = ''
       if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
@@ -46,19 +46,15 @@ export const WorkFromHomeHistory = () => {
     },
   )
 
-  const filteredLeaves = employeeUserFilteredData?.filter((wfh) => wfh.user_id === Number(id))
-
-  const sortedData = filteredLeaves?.sort((a, b) => Number(b.id) - Number(a.id))
-
   const totalPages = pagination?.last_page ?? 1
 
   return (
     <>
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow data={sortedData} searchQuery={''}></TableRow>
+        <TableRow data={wfhData} searchQuery={''}></TableRow>
       </Table>
-      {sortedData.length === 0 ?
+      {wfhData.length === 0 ?
         <h6 className='text-center text-sm font-bold'> Empty </h6>
       : ''}
       <div className='mt-4 flex justify-center gap-2 text-white'>
