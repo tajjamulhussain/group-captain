@@ -45,8 +45,10 @@ export interface leaveHistoryPagination {
 export interface LeaveContextType {
   leaveHistory: leaveDataType[]
   myLeaves: leaveDataType[]
+  userHistory: leaveDataType[]
   pagination: leaveHistoryPagination | null
   handleAddRecord: (endpoint: string, data?: any) => void
+  fetchUsersLeaveRecords: (endpoint: string, data?: any) => void
   fetchSingleRecord: (endpoint: string) => void
   handleUpdateRecord: (endpoint: string, data?: any) => void
   fetchAllLeaveRecord: (endpoint: string) => void

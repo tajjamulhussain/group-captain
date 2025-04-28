@@ -4,8 +4,10 @@ import { LeaveContextType } from '@src/contexts/leaveContext/LeaveContextType'
 export const LeaveContext = createContext<LeaveContextType>({
   leaveHistory: [],
   myLeaves: [],
+  userHistory: [],
   pagination: null,
   fetchSingleRecord: async () => {},
+  fetchUsersLeaveRecords: async () => {},
   fetchAllLeaveRecord: async () => {},
   handleAddRecord: async () => {},
   handleUpdateRecord: async () => {},

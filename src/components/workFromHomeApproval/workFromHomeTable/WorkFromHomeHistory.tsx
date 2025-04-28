@@ -1,22 +1,16 @@
 import { useEffect, useState } from 'react'
-import { useAuth } from '@src/hooks'
 import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
 import { Button } from '@src/components/ui/button'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const WorkFromHomeHistory = () => {
-  const { user } = useAuth()
-  const { fetchAllRecord, wfhHistory, pagination } = useWorkFromHome()
+  const { fetchSingleUsersRecords, userHistory, pagination } = useWorkFromHome()
   const [page, setPage] = useState(1)
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
 
-  const wfhApprovalRole = user?.roles.find(
-    (rol) => rol.name === 'admin' || rol.name === 'team' || rol.name === 'manager' || rol.name === 'hr',
-  )
-
   useEffect(() => {
-    wfhApprovalRole && fetchAllRecord(`work-from-home/history/${id}?page=${page}`)
+    fetchSingleUsersRecords(`work-from-home/history/${id}?page=${page}`)
   }, [page, id])
 
   const tableHeadData: any = {
@@ -28,7 +22,7 @@ export const WorkFromHomeHistory = () => {
     Remarks: '',
   }
 
-  const wfhData = wfhHistory?.map(
+  const wfhData = userHistory?.map(
     ({ user_id, id, start_date, end_date, days_requested, status, reason, approved_by, rejected_by }) => {
       let remarks = ''
       if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`

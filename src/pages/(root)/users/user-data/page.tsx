@@ -24,19 +24,19 @@ const UserData = () => {
   const { user } = useAuth()
   const userInformation = useUserData()
   const { fetchSingleRecord, userData } = useCheckin()
-  const { fetchAllLeaveRecord, leaveHistory, pagination } = useLeave()
+  const { fetchUsersLeaveRecords, userHistory, pagination } = useLeave()
   const [page, setPage] = useState(1)
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
 
   useEffect(() => {
-    fetchAllLeaveRecord(`leaves/history/${id}?page=${page}`)
-  }, [page, id])
+    fetchUsersLeaveRecords(`leaves/history/${id}?page=${page}`)
+  }, [page])
 
   const leavesData =
-    leaveHistory &&
-    leaveHistory?.map(
+    userHistory &&
+    userHistory?.map(
       ({ id, user_id, leave_type, start_date, end_date, approved_by, rejected_by, days_requested, status, reason }) => {
         let remarks = ''
         if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`

@@ -10,6 +10,7 @@ import {
 
 export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) => {
   const [wfhHistory, setWfhHistory] = useState<WorkFromHomeDataType[]>([])
+  const [userHistory, setUserHistory] = useState<WorkFromHomeDataType[]>([])
   const [workFromHome, setWorkFromHome] = useState<WorkFromHomeDataType[]>([])
   const [pagination, setPagination] = useState<wfhHistoryPagination | null>(null)
 
@@ -17,11 +18,19 @@ export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) =>
     try {
       const res: any = await getRecordsApi(endpoint)
 
-      if (res.wfhHistory) {
-        setWfhHistory(res.wfhHistory)
-      }
       if (res.WorkFromHomeHistory) {
         setWfhHistory(res.WorkFromHomeHistory)
+      }
+    } catch (error) {
+      toast.success((error as Error)?.message)
+    }
+  }
+  const fetchSingleUsersRecords = async (endpoint: string) => {
+    try {
+      const res: any = await getRecordsApi(endpoint)
+
+      if (res.WorkFromHomeHistory) {
+        setUserHistory(res.WorkFromHomeHistory)
         setPagination(res.meta)
       }
     } catch (error) {
@@ -72,6 +81,8 @@ export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) =>
         wfhHistory,
         workFromHome,
         pagination,
+        userHistory,
+        fetchSingleUsersRecords,
         fetchAllRecord,
         fetchSingleRecord,
         handleAddRecord,
