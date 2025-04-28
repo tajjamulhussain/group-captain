@@ -27,6 +27,9 @@ const UserData = () => {
   const { fetchAllLeaveRecord, leaveHistory, pagination } = useLeave()
   const [page, setPage] = useState(1)
 
+  const queryParams = new URLSearchParams(window.location.search)
+  const id = queryParams.get('id')
+
   useEffect(() => {
     fetchAllLeaveRecord(`leaves/history/${id}?page=${page}`)
   }, [page])
@@ -51,9 +54,6 @@ const UserData = () => {
         }
       },
     )
-
-  const queryParams = new URLSearchParams(window.location.search)
-  const id = queryParams.get('id')
 
   const filteredLeaves = employeeUserFilteredData?.filter((leave) => leave.user_id === Number(id))
 

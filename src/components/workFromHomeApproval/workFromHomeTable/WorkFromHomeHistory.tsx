@@ -8,6 +8,8 @@ export const WorkFromHomeHistory = () => {
   const { user } = useAuth()
   const { fetchAllRecord, wfhHistory, pagination } = useWorkFromHome()
   const [page, setPage] = useState(1)
+  const queryParams = new URLSearchParams(window.location.search)
+  const id = queryParams.get('id')
 
   const wfhApprovalRole = user?.roles.find(
     (rol) => rol.name === 'admin' || rol.name === 'team' || rol.name === 'manager' || rol.name === 'hr',
@@ -43,8 +45,6 @@ export const WorkFromHomeHistory = () => {
       }
     },
   )
-  const queryParams = new URLSearchParams(window.location.search)
-  const id = queryParams.get('id')
 
   const filteredLeaves = employeeUserFilteredData?.filter((wfh) => wfh.user_id === Number(id))
 
