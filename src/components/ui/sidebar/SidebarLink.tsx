@@ -29,7 +29,7 @@ export const SidebarLink = ({
 
   const role =
     user?.roles[0].name === 'admin' ||
-    user?.designation === 'Team Lead' ||
+    user?.roles[0].name === 'team' ||
     user?.roles[0].name === 'manager' ||
     user?.roles[0].name === 'hr'
 
