@@ -21,11 +21,11 @@ export const ProfileHead: React.FC<ProfileHeadProps> = ({ open, setOpen, image, 
       aria-expanded='false'
       aria-label='Dropdown'
       onClick={() => setOpen(!open)}
-      className='hover:bg-content2 hover:before:bg-content2 hover:border-content2 hover:text-content2-foreground active:before:bg-content2 active:bg-content2 active:border-content2 border-divider py-1 pe-3 ps-1 shadow-small'
+      className='border-divider py-1 pe-3 ps-1 shadow-small hover:border-content2 hover:bg-content2 hover:text-foreground hover:before:bg-content2 active:border-content2 active:bg-content2 active:before:bg-content2'
     >
       {image ?
         <img alt={name} className='h-auto w-7 rounded-full' src={image} />
-      : <span className='bg-content4 flex h-7 w-7 items-center justify-center overflow-hidden rounded-full p-1'>
+      : <span className='flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-content4 p-1'>
           <Icon name='user-round' size={18} />
         </span>
       }

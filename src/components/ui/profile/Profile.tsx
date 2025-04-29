@@ -24,19 +24,16 @@ export const Profile: React.FC<ProfileProps> = () => {
   return (
     <div ref={ref} className='relative inline-flex'>
       <ProfileHead name={`${user?.firstName}`} open={open} setOpen={setOpen} image={user?.profilePic} />
-
       <ProfileBody email={`${user?.email}`} open={open}>
-        <ProfileButton icon='calendar-1' onClick={() => navigate('calender')}>
+        <ProfileButton icon='calendar-1' className='hover:text-foreground' onClick={() => navigate('calender')}>
           Calender
-          {/* <h1 className='rounded-full px-2 font-mono text-sm'>{holidayCount}</h1> */}
         </ProfileButton>
         <Divider />
-
-        <ProfileButton icon='lock' onClick={() => navigate('/password-reset')}>
+        <ProfileButton icon='lock' className='hover:text-foreground' onClick={() => navigate('/password-reset')}>
           Reset Password
         </ProfileButton>
         <Divider />
-        <ProfileButton icon='log-out' onClick={handleLogout}>
+        <ProfileButton icon='log-out' className='hover:text-foreground' onClick={handleLogout}>
           Sign Out
         </ProfileButton>
       </ProfileBody>
