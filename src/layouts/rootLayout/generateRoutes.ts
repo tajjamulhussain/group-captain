@@ -1,28 +1,38 @@
-import dynamicIconImports from 'lucide-react/dynamicIconImports'
+import { Icon } from '@src/components/ui/button'
 
 export interface MainRoutes {
   id: number
   label: string
   path: string
-  icon: keyof typeof dynamicIconImports
+  icon: Icon
   route: string
 }
 
-export const generateRoutes = (routes: string[]): MainRoutes[] => {
-  return routes.map((route: string, index: number) => {
+export interface Page {
+  page: string
+  icon: Icon
+  path: string
+}
+
+export const generateRoutes = (routes: any): MainRoutes[] => {
+  return routes.map((route: any, index: number) => {
     const id: number = index + 1
-    const label: string = route
+    const routePage: string = route.page || ''
+
+    const label: string = routePage
       .replace(/_/g, ' ')
       .split(' ')
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' ')
-    const path: string = index === 0 ? '/' : `/${route.replace(/_/g, '-').toLocaleLowerCase()}`
+
+    const path: string = index === 0 ? '/' : `/${routePage.replace(/_/g, '-').toLowerCase()}`
+
     return {
       id,
       label,
       path,
-      icon: 'database',
-      route,
+      icon: route.icon as Icon,
+      route: routePage,
     }
   })
 }
