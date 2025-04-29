@@ -41,12 +41,20 @@ const UserData = () => {
         let remarks = ''
         if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
         if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
+        const formatDate = (dateStr: string) => {
+          const date = new Date(dateStr)
+          const weekday = date.toLocaleDateString('en-US', { weekday: 'long' })
+          const day = date.getDate()
+          const month = date.toLocaleDateString('en-US', { month: 'long' })
+          const year = date.getFullYear()
+          return `${weekday} ${day}, ${month} ${year}`
+        }
         return {
           id,
           user_id,
           leave_type,
-          start_date,
-          end_date,
+          start_date: formatDate(start_date),
+          end_date: formatDate(end_date),
           days_requested,
           reason,
           status,
