@@ -6,6 +6,7 @@ export const LeaveContext = createContext<LeaveContextType>({
   myLeaves: [],
   userHistory: [],
   pagination: null,
+  singleLeave: null,
   fetchSingleRecord: async () => {},
   fetchUsersLeaveRecords: async () => {},
   fetchAllLeaveRecord: async () => {},

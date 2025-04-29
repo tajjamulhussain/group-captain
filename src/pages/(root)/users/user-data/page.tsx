@@ -129,7 +129,7 @@ const UserData = () => {
             <h1 className='text-center font-primary text-lg font-bold'> Leaves History </h1>
             <Table>
               <TableHead data={tableHeadData} />
-              <TableRow data={leavesData} searchQuery={''}></TableRow>
+              <TableRow data={leavesData} searchQuery={''} rowClickNavigatePath={'/leaves/update-leave'}></TableRow>
             </Table>
             <div className='mt-4 flex justify-center gap-2 text-white'>
               <Button

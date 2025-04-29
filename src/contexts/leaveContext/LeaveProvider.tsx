@@ -9,6 +9,7 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
   const [userHistory, setUserHistory] = useState<leaveDataType[]>([])
   const [myLeaves, setMyLeaves] = useState<leaveDataType[]>([])
   const [pagination, setPagination] = useState<leaveHistoryPagination | null>(null)
+  const [singleLeave, setSingleLeave] = useState<leaveDataType | null>(null)
 
   const fetchAllLeaveRecord = async (endpoint: string) => {
     try {
@@ -35,22 +36,16 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
       toast.success((error as Error)?.message)
     }
   }
-
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       if (res.myleaves || res.result) {
         setMyLeaves(res.myleaves || res.result)
       }
+      if (res.data.attendanceHistory) {
+        setSingleLeave(res.data.attendanceHistory[0])
+      }
     })
   }
-
-  //   const fetchHolidayRecord = async (endpoint:string) => {
-  // await getRecordsApi(endpoint).then((res:any)=> {
-  //   if(res) {}
-  // })
-
-  //   }
-
   const handleAddRecord = async (endpoint: string, data?: any) => {
     console.log(data)
     try {
@@ -71,7 +66,6 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
       }
     }
   }
-
   const handleUpdateRecord = async (endpoint: string, data?: any) => {
     try {
       await updateRecordApi(endpoint, data).then((res: any) => {
@@ -100,6 +94,7 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
         myLeaves,
         pagination,
         userHistory,
+        singleLeave,
         fetchUsersLeaveRecords,
         fetchSingleRecord,
         fetchAllLeaveRecord,

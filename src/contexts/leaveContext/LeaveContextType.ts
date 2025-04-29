@@ -46,6 +46,7 @@ export interface LeaveContextType {
   leaveHistory: leaveDataType[]
   myLeaves: leaveDataType[]
   userHistory: leaveDataType[]
+  singleLeave: leaveDataType | null
   pagination: leaveHistoryPagination | null
   handleAddRecord: (endpoint: string, data?: any) => void
   fetchUsersLeaveRecords: (endpoint: string, data?: any) => void

@@ -19,6 +19,7 @@ interface InputProps {
   error?: { name: string; state: boolean; message: string }
   checked?: boolean
   borderb?: boolean
+  disable?: boolean
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -38,6 +39,7 @@ export const Input: React.FC<InputProps> = ({
   checked,
   error = { name: '', state: false, message: '' },
   inputHeight,
+  disable,
 }) => {
   const [showPassword, setShowPassword] = useState(false)
   const [password, setPassword] = useState('password')
@@ -76,6 +78,7 @@ export const Input: React.FC<InputProps> = ({
               required={required}
               placeholder={placeholder}
               // defaultValue={defaultValue ?? ''}
+              disabled={disable}
               value={value}
               type={type === 'password' ? password : type}
               autoComplete={type === 'password' ? 'off' : 'new-password'}
