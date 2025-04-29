@@ -127,7 +127,7 @@ export const UserTable = () => {
           disabled={page === 1}
         />
         <Button
-          className={`rounded border-none bg-foreground px-3 py-1 text-background transition`}
+          className={`cursor-default rounded border-none bg-foreground px-3 py-1 text-background transition`}
           size='xs'
           shadow='md'
           variant='flat'

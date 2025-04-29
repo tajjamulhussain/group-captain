@@ -55,3 +55,16 @@ body {
 .react-datepicker__time-list li {
   @apply text-foreground !important;
 }
+
+.react-tel-input input,
+.react-tel-input .flag-dropdown,
+.react-tel-input .flag-dropdown:hover,
+.selected-flag:hover,
+.country-list,
+.country-list li,
+.selected-flag .open,
+.selected-flag,
+.flag-dropdown .open,
+.flag-dropdown {
+  @apply border-divider bg-content1 text-foreground !important;
+}

@@ -52,6 +52,7 @@ const page = ({ permissions }: PageProps) => {
       setFormData(initialFormData)
     }
   }, [id])
+  console.log('userData', userData)
 
   useEffect(() => {
     if (userData && id !== null) {
@@ -134,9 +135,12 @@ const page = ({ permissions }: PageProps) => {
       setFormData({ ...formData, profilePic: formData?.profilePic })
     }
 
-    const updatedFormData = {
-      ...formData,
-      addWorkingDays: `${formData.workFrom} to ${formData.workTo}`,
+    const updatedFormData: Record<string, any> = { ...formData }
+
+    if (formData.workFrom && formData.workTo) {
+      updatedFormData.addWorkingDays = `${formData.workFrom} to ${formData.workTo}`
+    } else {
+      delete updatedFormData.addWorkingDays
     }
 
     if (id === null) {
