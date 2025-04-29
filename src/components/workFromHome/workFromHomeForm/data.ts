@@ -19,4 +19,5 @@ export const wfhInitialData = {
   reason: '',
   startDate: '',
   endDate: '',
+  equipment: false,
 }

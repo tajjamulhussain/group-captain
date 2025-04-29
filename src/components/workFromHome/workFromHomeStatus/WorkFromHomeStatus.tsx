@@ -14,13 +14,14 @@ export const WorkFromHomeStatus = () => {
     'End Date': '',
     'No of Days': 0,
     Status: '',
+    Equipment: '',
     Reason: '',
     Remarks: '',
   }
-
+  console.log('workFromHome', workFromHome)
   const employeeUserFilteredData =
     workFromHome &&
-    workFromHome?.map(({ id, start_date, end_date, days_requested, approved_by, rejected_by, status, reason }) => {
+    workFromHome?.map(({ id, start_date, end_date, days_requested, approved_by, rejected_by, status, equipment, reason }) => {
       let remarks = ''
       if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
       if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
@@ -30,7 +31,9 @@ export const WorkFromHomeStatus = () => {
         end_date,
         days_requested,
         status,
+        equipment: equipment ? 'True' : 'False',
         reason,
+
         remarks: remarks.trim(),
       }
     })

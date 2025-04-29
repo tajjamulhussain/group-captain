@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
-import { ReasonTypeData } from '@src/components/leaves /leaveForm/data'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
-import { Select } from '@src/components/ui/select/Select'
+import { Input } from '@src/components/ui/input/Input'
 import { formatDate, wfhInitialData } from '@src/components/workFromHome/workFromHomeForm/data'
 
 export const WorkFromHomeForm = () => {
@@ -35,8 +34,11 @@ export const WorkFromHomeForm = () => {
 
   const handleChange = (e: any) => {
     if (e?.target) {
-      const { name, value } = e.target
-      setWfhForm({ ...wfhForm, [name]: value })
+      const { name, value, type, checked } = e.target
+      setWfhForm({
+        ...wfhForm,
+        [name]: type === 'checkbox' ? checked : value,
+      })
     }
   }
   console.log(wfhForm)
@@ -57,17 +59,6 @@ export const WorkFromHomeForm = () => {
     <div>
       <div className='grid grid-cols-12 gap-4'>
         <div className='col-span-12 sm:col-span-6'>
-          <Select
-            label='Reason'
-            name='reason'
-            value={wfhForm.reason}
-            options={ReasonTypeData}
-            handleChange={handleChange}
-            required={true}
-            selectText='Select Reason'
-          />
-        </div>
-        <div className='col-span-12 sm:col-span-6'>
           <DatePick
             handleChange={handleJoinDate}
             label='Start Date *'
@@ -86,6 +77,17 @@ export const WorkFromHomeForm = () => {
             name='endDate'
           />
         </div>
+        <div className='col-span-12 sm:col-span-6'>
+          <Input
+            id='reason'
+            name='reason'
+            label='Reason'
+            value={wfhForm.reason}
+            required={true}
+            placeholder='Select Reason'
+            onChange={handleChange}
+          />
+        </div>
 
         <div className='col-span-12 space-y-1.5 sm:col-span-6'>
           <h5 className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
@@ -95,7 +97,18 @@ export const WorkFromHomeForm = () => {
             No of Days for work from home: <span className='font-bold'> {daysCount} </span>
           </p>
         </div>
-
+        <div className='col-span-12 mt-2 sm:col-span-6'>
+          <label className='flex items-center space-x-3'>
+            <span className=''>Equipment Required</span>
+            <input
+              type='checkbox'
+              name='equipment'
+              checked={wfhForm.equipment}
+              onChange={handleChange}
+              className='h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary'
+            />
+          </label>
+        </div>
         <Button shadow='sm' className='col-span-12' fullWidth onClick={handleSubmit} size='xs'>
           Apply Work From Home
         </Button>

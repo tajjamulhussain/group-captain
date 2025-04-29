@@ -22,7 +22,7 @@ export const WorkFromHomeTable = () => {
   useEffect(() => {
     handleWfhData()
   }, [user])
-
+  console.log('wfhHistory', wfhHistory)
   const tableHeadData: any = {
     'Employee Id': 0,
     'First Name': '',
@@ -31,11 +31,12 @@ export const WorkFromHomeTable = () => {
     'Days Requested': 0,
     Status: '',
     Reason: '',
+    Equipment: '',
     'Status Button': '',
   }
 
   const employeeUserFilteredData = wfhHistory?.map(
-    ({ user_id, id, user, start_date, end_date, days_requested, status, reason, status_button }) => {
+    ({ user_id, id, user, start_date, equipment, end_date, days_requested, status, reason, status_button }) => {
       return {
         id,
         user_id,
@@ -46,6 +47,7 @@ export const WorkFromHomeTable = () => {
         days_requested,
         status,
         reason,
+        equipment: equipment ? 'True' : 'False',
         status_button,
       }
     },
