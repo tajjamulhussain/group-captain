@@ -22,23 +22,23 @@ export const Celebration = () => {
           <div key={index} className='flex justify-between border-b-1 py-4 last:border-b-0'>
             <div className='flex gap-3'>
               <div>
-                <img src={dp} alt='' className='h-12 w-12 object-cover' />
+                <img src={dp} alt='' className='h-10 w-10 rounded-lg object-cover' />
               </div>
               <div>
-                <h3 className='font-primary text-base font-semibold capitalize'>
+                <h3 className='font-primary text-sm font-semibold capitalize'>
                   <Link to={user?.roles[0].name === 'admin' ? `users/user-data/?id=${celebration.id}` : ''}>
                     {celebration.first_name} {celebration.last_name}
                   </Link>
                 </h3>
-                <p className='text-medium text-gray-700'>
+                <p className='text-medium text-sm text-gray-700'>
                   {celebration.celebrationDate} -&nbsp;
                   {celebration.title}
                 </p>
               </div>
             </div>
             {celebration.title === 'Anniversary' ?
-              <Calendar />
-            : <Cake />}
+              <Calendar size={'18px'} />
+            : <Cake size={'18px'} />}
           </div>
         ))}
       </div>
