@@ -32,7 +32,8 @@ export const useProfile = () => {
       userDetails: [
         { id: 1, name: 'Designation', value: user?.designation },
         { id: 2, name: 'Department', value: user?.department?.name },
-        { id: 3, name: 'Joining Date', value: formatDate(user?.joiningDate) },
+        { id: 3, name: 'Working Days', value: user?.addWorkingDays },
+        { id: 4, name: 'Joining Date', value: formatDate(user?.joiningDate) },
       ],
     },
     {

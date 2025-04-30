@@ -36,3 +36,35 @@ body {
 .react-datepicker__day:hover {
   @apply bg-content3 !important;
 }
+.react-datepicker__time-container,
+.react-datepicker__header .react-datepicker__header--time {
+  @apply bg-content1 text-foreground !important;
+}
+.react-datepicker-time__header {
+  @apply text-foreground !important;
+}
+.react-datepicker__time-list-item:hover {
+  @apply bg-content3 !important;
+}
+.react-datepicker__time {
+  @apply bg-content1 text-foreground !important;
+}
+.react-datepicker__time-list-item--selected {
+  @apply bg-content3 !important;
+}
+.react-datepicker__time-list li {
+  @apply text-foreground !important;
+}
+
+.react-tel-input input,
+.react-tel-input .flag-dropdown,
+.react-tel-input .flag-dropdown:hover,
+.selected-flag:hover,
+.country-list,
+.country-list li,
+.selected-flag .open,
+.selected-flag,
+.flag-dropdown .open,
+.flag-dropdown {
+  @apply border-divider bg-content1 text-foreground !important;
+}

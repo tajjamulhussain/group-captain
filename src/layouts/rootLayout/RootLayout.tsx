@@ -1,7 +1,9 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { LayoutGroup, motion as M } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
+import { useLeave } from '@src/hooks/useLeave'
+import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
 import { type MainRoutes, generateRoutes } from '@src/layouts/rootLayout/generateRoutes'
 import { admin, employee, hr, manger, msiManger, teamLead } from '@src/layouts/rootLayout/sidebarData'
 import { Logo, LogoIcon } from '@src/components/logo/logo'
@@ -13,7 +15,14 @@ export function RootLayout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const { user } = useAuth()
-  // const a = user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI'
+  const { fetchAllLeaveRecord } = useLeave()
+  const { fetchAllRecord } = useWorkFromHome()
+  // const a = user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI'7
+
+  useEffect(() => {
+    if (user?.roles.find((rol) => rol.name != 'employee')) fetchAllLeaveRecord('leaves/history')
+    if (user?.roles.find((rol) => rol.name != 'employee')) fetchAllRecord('work-from-home/history')
+  }, [])
 
   const role =
     user?.roles.find((rol) => rol.name === 'admin') ? admin

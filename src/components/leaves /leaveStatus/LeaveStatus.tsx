@@ -17,11 +17,15 @@ export const LeaveStatus = () => {
     'No of Days': 0,
     Status: '',
     Reason: '',
+    Remarks: '',
   }
 
   const employeeUserFilteredData =
     myLeaves &&
-    myLeaves?.map(({ id, leave_type, start_date, end_date, days_requested, status, reason }) => {
+    myLeaves.map(({ id, leave_type, start_date, end_date, approved_by, rejected_by, days_requested, status, reason }) => {
+      let remarks = ''
+      if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
+      if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
       return {
         id,
         leave_type,
@@ -30,6 +34,7 @@ export const LeaveStatus = () => {
         days_requested,
         status,
         reason,
+        remarks: remarks.trim(),
       }
     })
 

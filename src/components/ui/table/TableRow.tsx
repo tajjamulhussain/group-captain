@@ -1,5 +1,8 @@
-import { Link, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
+import { useRoles } from '@src/hooks/useRoles'
 import { Button } from '@src/components/ui/button'
 
 interface TableRowProps {
@@ -10,6 +13,7 @@ interface TableRowProps {
   idColumn?: boolean
   employeeIdLink?: boolean
   tdPaddingSmall?: boolean
+  rowClickNavigatePath?: string
 }
 
 export const TableRow: React.FC<TableRowProps> = ({
@@ -19,10 +23,16 @@ export const TableRow: React.FC<TableRowProps> = ({
   handleLeavesData,
   tdPaddingSmall = false,
   idColumn = true,
+  rowClickNavigatePath,
 }) => {
+  const { fetchAllRoles, roles } = useRoles()
+  const { user } = useAuth()
   const { handleUpdateRecord } = useCheckin()
   const { pathname } = useLocation()
-
+  const navigate = useNavigate()
+  useEffect(() => {
+    fetchAllRoles('roles')
+  }, [])
   const highlightText = (text: any) => {
     if (!searchQuery) return text
 
@@ -42,8 +52,13 @@ export const TableRow: React.FC<TableRowProps> = ({
   // Handle approval and rejection of statuses
   const handleStatusApprove = async (id: any, status: string) => {
     try {
-      const endpoint = status === 'approve' ? `leaves/approve/${id}` : `leaves/reject/${id}`
-      await handleUpdateRecord(endpoint)
+      if (pathname === '/leavesapproval') {
+        const endpoint = status === 'approve' ? `leaves/approve/${id}` : `leaves/reject/${id}`
+        await handleUpdateRecord(endpoint)
+      } else {
+        const endpoint = status === 'approve' ? `work-from-home/approve/${id}` : `work-from-home/reject/${id}`
+        await handleUpdateRecord(endpoint)
+      }
       handleLeavesData?.()
     } catch (error) {
       console.error('Error handling status update:', error)
@@ -70,7 +85,7 @@ export const TableRow: React.FC<TableRowProps> = ({
             return (
               <td
                 key={`table-data-${key}-${i}`}
-                className={`whitespace-nowrap px-3 ${
+                className={`whitespace-nowrap px-3 ${rowClickNavigatePath && roles[0]?.id === user?.id ? 'cursor-pointer' : ''} ${
                   item.status === 'checked-out-missing' || item.status === 'checked-out' ?
                     isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-success-400'
                     : 'bg-danger-100'
@@ -83,6 +98,11 @@ export const TableRow: React.FC<TableRowProps> = ({
                     'cs-transition border-divider-200 hover:border-forground-100 group-hover/tr:border-forground-100 border-r-2 border-double'
                   : ''
                 }`}
+                onClick={() => {
+                  if (rowClickNavigatePath && roles[0]?.id === user?.id) {
+                    navigate(`${rowClickNavigatePath}?id=${item.id}`)
+                  }
+                }}
               >
                 {(() => {
                   switch (key) {

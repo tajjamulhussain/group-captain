@@ -1,4 +1,5 @@
 import { AuthProvider } from '@src/contexts/auth/AuthProvider'
+import { CelebrationProvider } from '@src/contexts/celebrationContext/CelebrationProvider'
 import { CheckinProvider } from '@src/contexts/checkinContext/CheckinProvider'
 import { DepartmentProvider } from '@src/contexts/departmentContext/DepartmentProvider'
 import { DesignationProvider } from '@src/contexts/designantionContext/DesignationProvider'
@@ -9,34 +10,39 @@ import { MsiProvider } from '@src/contexts/msiContext/MsiProvider'
 import { PermissionProvider } from '@src/contexts/permissionContext/permissionProvider'
 import { RolesProvider } from '@src/contexts/rolesContext/RolesProvider'
 import { TeamProvider } from '@src/contexts/teamsContext/TeamProvider'
+import { WorkFromHomeProvider } from '@src/contexts/workFromHomeContext/WorkFromHomeProvider'
 import { BaseLayout } from '@src/layouts/BaseLayout'
 import { ScrollToTop } from '@src/components/scrollToTop'
 
 export default function layout() {
   return (
     <AuthProvider>
-      <CheckinProvider>
-        <LeaveProvider>
-          <DepartmentProvider>
-            <PermissionProvider>
-              <RolesProvider>
-                <DesignationProvider>
-                  <TeamProvider>
-                    <MsiProvider>
-                      <EodProvider>
-                        <HolidayProvider>
-                          <ScrollToTop />
-                          <BaseLayout />
-                        </HolidayProvider>
-                      </EodProvider>
-                    </MsiProvider>
-                  </TeamProvider>
-                </DesignationProvider>
-              </RolesProvider>
-            </PermissionProvider>
-          </DepartmentProvider>
-        </LeaveProvider>
-      </CheckinProvider>
+      <WorkFromHomeProvider>
+        <CheckinProvider>
+          <LeaveProvider>
+            <DepartmentProvider>
+              <PermissionProvider>
+                <RolesProvider>
+                  <DesignationProvider>
+                    <TeamProvider>
+                      <MsiProvider>
+                        <EodProvider>
+                          <HolidayProvider>
+                            <CelebrationProvider>
+                              <ScrollToTop />
+                              <BaseLayout />
+                            </CelebrationProvider>
+                          </HolidayProvider>
+                        </EodProvider>
+                      </MsiProvider>
+                    </TeamProvider>
+                  </DesignationProvider>
+                </RolesProvider>
+              </PermissionProvider>
+            </DepartmentProvider>
+          </LeaveProvider>
+        </CheckinProvider>
+      </WorkFromHomeProvider>
     </AuthProvider>
   )
 }

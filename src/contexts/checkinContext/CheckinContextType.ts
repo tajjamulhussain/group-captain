@@ -21,6 +21,7 @@ export interface user {
   employee_status: string
   joining_date: string | null
   last_date: string | null
+  add_working_days: string | null
   department?: {
     id: null | number
     name?: string
@@ -63,6 +64,9 @@ export interface userDataType {
   casual_leave_balance?: number | undefined | any
   annual_leave_balance?: number | undefined | any
   equipment: msiDataType[]
+  add_working_days: string | null
+  workFrom?: string | null
+  workTo?: string | null
 }
 interface permission {
   id: number
@@ -85,10 +89,14 @@ export interface formDataType {
   profilePic: string
   department: string | number[]
   employeeStatus: string | any
+  dateOfBirth: string | null | any
   joiningDate: string | null | any
   lastDate: string | null | any
   casualLeaveBalance?: number | null
   annualLeaveBalance?: number | null
+  addWorkingDays?: string | null
+  workFrom?: string | null
+  workTo?: string | null
 }
 export interface attendenceHistory {
   id: number

@@ -1,20 +1,67 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
+import { useLeave } from '@src/hooks/useLeave'
 import { useUserData } from '@src/hooks/useUserData'
 import { Button } from '@src/components/ui/button'
+import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { Heading } from '@src/components/userData/heading/Heading'
 import { UserTable } from '@src/components/userHomePage/userTable/UserTable'
+import { WorkFromHomeHistory } from '@src/components/workFromHomeApproval/workFromHomeTable/WorkFromHomeHistory'
 import dp from '@src/assets/images/profile pic.webp'
 
+const tableHeadData: any = {
+  'Leave Type': '',
+  'Start Date': '',
+  'End Date': '',
+  'No of Days': 0,
+  Reason: '',
+  Status: '',
+  Remarks: '',
+}
 const UserData = () => {
   const { user } = useAuth()
   const userInformation = useUserData()
   const { fetchSingleRecord, userData } = useCheckin()
+  const { fetchUsersLeaveRecords, userHistory, pagination } = useLeave()
+  const [page, setPage] = useState(1)
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
+
+  useEffect(() => {
+    fetchUsersLeaveRecords(`leaves/history/${id}?page=${page}`)
+  }, [page])
+
+  const leavesData =
+    userHistory &&
+    userHistory?.map(
+      ({ id, user_id, leave_type, start_date, end_date, approved_by, rejected_by, days_requested, status, reason }) => {
+        let remarks = ''
+        if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
+        if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
+        const formatDate = (dateStr: string) => {
+          const date = new Date(dateStr)
+          const weekday = date.toLocaleDateString('en-US', { weekday: 'long' })
+          const day = date.getDate()
+          const month = date.toLocaleDateString('en-US', { month: 'long' })
+          const year = date.getFullYear()
+          return `${weekday} ${day}, ${month} ${year}`
+        }
+        return {
+          id,
+          user_id,
+          leave_type,
+          start_date: formatDate(start_date),
+          end_date: formatDate(end_date),
+          days_requested,
+          reason,
+          status,
+          remarks: remarks.trim(),
+        }
+      },
+    )
 
   const userDataAcess = user?.roles.find((rol) => ['admin', 'hr', 'team', 'manager'].includes(rol.name))
 
@@ -23,7 +70,9 @@ const UserData = () => {
   useEffect(() => {
     fetchSingleRecord(`users/${id}`)
   }, [])
-  console.log('user', userData)
+
+  const totalPages = pagination?.last_page ?? 1
+
   return (
     <div>
       {userDataAcess && (
@@ -84,6 +133,48 @@ const UserData = () => {
             </div>
           </div>
           <UserTable />
+          <div className='space-y-3 pt-3'>
+            <h1 className='text-center font-primary text-lg font-bold'> Leaves History </h1>
+            <Table>
+              <TableHead data={tableHeadData} />
+              <TableRow data={leavesData} searchQuery={''} rowClickNavigatePath={'/leaves/update-leave'}></TableRow>
+            </Table>
+            <div className='mt-4 flex justify-center gap-2 text-white'>
+              <Button
+                icon={'chevron-left'}
+                size='xs'
+                shadow='md'
+                variant='flat'
+                rounded='md'
+                onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+                disabled={page === 1}
+              />
+
+              <Button
+                className={`cursor-default rounded border-none bg-foreground px-3 py-1 text-background transition`}
+                size='xs'
+                shadow='md'
+                variant='flat'
+                rounded='full'
+              >
+                {pagination?.current_page}
+              </Button>
+
+              <Button
+                icon={'chevron-right'}
+                size='xs'
+                shadow='md'
+                variant='flat'
+                rounded='md'
+                onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
+                disabled={page === totalPages}
+              />
+            </div>
+          </div>
+          <div className='space-y-3 pt-3'>
+            <h1 className='text-center font-primary text-lg font-bold'> WFH History </h1>
+            <WorkFromHomeHistory />
+          </div>
         </div>
       )}
     </div>

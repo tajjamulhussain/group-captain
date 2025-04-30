@@ -1,6 +1,57 @@
-export const employee: string[] = ['Dashboard', 'Profile', 'leaves']
-export const admin: string[] = ['Dashboard', 'Users', 'Teams', `leavesApproval`, 'Departments', 'Designation', 'msi']
-export const teamLead: string[] = ['Dashboard', 'profile', 'teamUsers', 'leaves', 'leavesApproval']
-export const hr: string[] = ['Dashboard', 'Profile', 'users', 'leaves', 'leavesApproval', 'msi']
-export const manger: string[] = ['Dashboard', 'Profile', 'users', 'TeamUsers', 'leaves', 'leavesApproval']
-export const msiManger = ['Dashboard', 'Profile', 'users', 'TeamUsers', 'leaves', 'leavesApproval', 'msi']
+export const employee: any = [
+  { page: 'Dashboard', icon: 'layout-dashboard' },
+  { page: 'Profile', icon: 'user' },
+  { page: 'leaves', icon: 'calendar-days' },
+  { page: 'wfhRequest', icon: 'house' },
+]
+export const admin: any = [
+  { page: 'Dashboard', icon: 'layout-dashboard' },
+  { page: 'Users', icon: 'users' },
+  { page: 'Teams', icon: 'users-round' },
+  { page: 'leavesApproval', icon: 'circle-check' },
+  { page: 'wfhApproval', icon: 'square-check' },
+  { page: 'Departments', icon: 'building' },
+  { page: 'Designation', icon: 'briefcase' },
+  { page: 'msi', icon: 'badge-check' },
+]
+export const teamLead: any = [
+  { page: 'Dashboard', icon: 'layout-dashboard' },
+  { page: 'profile', icon: 'user' },
+  { page: 'teamUsers', icon: 'users-round' },
+  { page: 'leaves', icon: 'calendar-days' },
+  { page: 'leavesApproval', icon: 'circle-check' },
+  { page: 'wfhRequest', icon: 'house' },
+  { page: 'wfhApproval', icon: 'square-check' },
+]
+export const hr: any = [
+  { page: 'Dashboard', icon: 'layout-dashboard' },
+  { page: 'Profile', icon: 'user' },
+  { page: 'users', icon: 'users' },
+  { page: 'leaves', icon: 'calendar-days' },
+  { page: 'leavesApproval', icon: 'circle-check' },
+  { page: 'wfhRequest', icon: 'house' },
+  { page: 'wfhApproval', icon: 'square-check' },
+  { page: 'msi', icon: 'badge-check' },
+]
+
+export const manger: any = [
+  { page: 'Dashboard', icon: 'layout-dashboard' },
+  { page: 'Profile', icon: 'user' },
+  { page: 'users', icon: 'users' },
+  { page: 'TeamUsers', icon: 'users-round' },
+  { page: 'leaves', icon: 'calendar-days' },
+  { page: 'leavesApproval', icon: 'circle-check' },
+  { page: 'wfhRequest', icon: 'house' },
+  { page: 'wfhApproval', icon: 'square-check' },
+]
+export const msiManger: any = [
+  { page: 'Dashboard', icon: 'layout-dashboard' },
+  { page: 'Profile', icon: 'user' },
+  { page: 'users', icon: 'users' },
+  { page: 'TeamUsers', icon: 'users-round' },
+  { page: 'leaves', icon: 'calendar-days' },
+  { page: 'leavesApproval', icon: 'circle-check' },
+  { page: 'wfhRequest', icon: 'house' },
+  { page: 'wfhApproval', icon: 'square-check' },
+  { page: 'msi', icon: 'badge-check' },
+]

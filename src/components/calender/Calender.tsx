@@ -12,7 +12,7 @@ export const Calender = () => {
   const { user } = useAuth()
   const { fetchAllHolidayRecord, holidayHistory, handleAddHoliday, handleDeleteHoliday, handleUpdateHoliday } = useHoliday()
 
-  const { leaveHistory, fetchAllLeaveRecord } = useLeave()
+  const { allLeaveHistory, fetchAllLeaveRecord } = useLeave()
   const [events, setEvents] = useState<
     { id?: any; userid?: any; title: string; start: string; end?: string; backgroundColor?: string; extendedProps?: any }[]
   >([])
@@ -20,58 +20,41 @@ export const Calender = () => {
   const navigate = useNavigate()
 
   const adminRole = user?.roles?.[0]?.name === 'admin' || user?.roles?.[0]?.name === 'hr'
-  const mangerRole = user?.roles?.[0]?.name === 'manager'
 
   useEffect(() => {
     fetchAllHolidayRecord('/holidays')
-    if (adminRole || mangerRole) {
-      fetchAllLeaveRecord('leaves/history')
-    }
+    fetchAllLeaveRecord('leaves/allleavehistory')
   }, [])
-  console.log('leaveHistory', leaveHistory)
 
   useEffect(() => {
-    if (adminRole) {
-      const holidayEvents = holidayHistory.map((holiday) => ({
-        id: holiday.id,
-        title: holiday.name,
-        start: holiday.date,
-        // backgroundColor: '#f6c23e',
-        extendedProps: { type: 'holiday' },
-        className: 'holiday-event ',
-      }))
+    const holidayEvents = holidayHistory.map((holiday) => ({
+      id: holiday.id,
+      title: holiday.name,
+      start: holiday.date,
+      // backgroundColor: '#f6c23e',
+      extendedProps: { type: 'holiday' },
+      className: 'holiday-event ',
+    }))
 
-      const approvedLeaves = leaveHistory.filter((leave) => leave.status === 'approved')
-      const leaveEvents = approvedLeaves.map((leave) => ({
-        title: leave.user.first_name,
-        start: leave.start_date,
-        // end: leave.end_date,
-        // id: leave.user_id,
-        end: new Date(new Date(leave.end_date).getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        className: 'leave-event',
-        extendedProps: {
-          type: 'leave',
-          startDate: leave.start_date,
-          endDate: leave.end_date,
-          useridd: leave.user_id,
-        },
-      }))
-      console.log('leaveEvents', leaveEvents)
-      setEvents([...holidayEvents, ...leaveEvents])
-    } else {
-      const holidayEvents = holidayHistory.map((holiday) => ({
-        id: holiday.id,
-        title: holiday.name,
-        start: holiday.date,
-        // backgroundColor: '#f6c23e',
-        extendedProps: { type: 'holiday' },
-        className: 'holiday-event ',
-      }))
+    const approvedLeaves = allLeaveHistory.filter((leave) => leave.status === 'approved')
+    const leaveEvents = approvedLeaves.map((leave) => ({
+      title: leave.user.first_name,
+      start: leave.start_date,
+      // end: leave.end_date,
+      // id: leave.user_id,
+      end: new Date(new Date(leave.end_date).getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+      className: 'leave-event',
+      extendedProps: {
+        type: 'leave',
+        startDate: leave.start_date,
+        endDate: leave.end_date,
+        useridd: leave.user_id,
+      },
+    }))
 
-      setEvents(holidayEvents)
-    }
-  }, [adminRole, holidayHistory, leaveHistory])
-  console.log('events', events)
+    setEvents([...holidayEvents, ...leaveEvents])
+  }, [adminRole, holidayHistory, allLeaveHistory])
+
   const handleAction = async (action: 'add' | 'delete' | 'update', eventId?: string, newTitle?: string) => {
     if (!adminRole) return
 

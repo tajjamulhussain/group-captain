@@ -52,6 +52,7 @@ const page = ({ permissions }: PageProps) => {
       setFormData(initialFormData)
     }
   }, [id])
+  console.log('userData', userData)
 
   useEffect(() => {
     if (userData && id !== null) {
@@ -72,6 +73,7 @@ const page = ({ permissions }: PageProps) => {
         lastDate: userData.last_date,
         annualLeaveBalance: userData?.annual_leave_balance,
         casualLeaveBalance: userData?.casual_leave_balance,
+        addWorkingDays: userData?.add_working_days,
       }))
     } else if (id === null) {
       setFormData(initialFormData)
@@ -119,11 +121,16 @@ const page = ({ permissions }: PageProps) => {
   const handleLastDate = (e: any) => {
     setFormData({ ...formData, lastDate: e.toString() })
   }
+  const handleDateOfBirth = (e: any) => {
+    setFormData({ ...formData, dateOfBirth: e.toString() })
+  }
   const handleDateChange = (name: string, date: Date) => {
     if (name === 'joiningDate') {
       handleJoinDate(date)
     } else if (name === 'lastDate') {
       handleLastDate(date)
+    } else if (name === 'dateOfBirth') {
+      handleDateOfBirth(date)
     }
   }
   const handleSubmit = async (e: any) => {
@@ -133,8 +140,12 @@ const page = ({ permissions }: PageProps) => {
       setFormData({ ...formData, profilePic: formData?.profilePic })
     }
 
-    const updatedFormData = {
-      ...formData,
+    const updatedFormData: Record<string, any> = { ...formData }
+
+    if (formData.workFrom && formData.workTo) {
+      updatedFormData.addWorkingDays = `${formData.workFrom} to ${formData.workTo}`
+    } else {
+      delete updatedFormData.addWorkingDays
     }
 
     if (id === null) {
@@ -148,7 +159,6 @@ const page = ({ permissions }: PageProps) => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
-
   console.log('formData', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>

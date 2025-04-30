@@ -8,21 +8,11 @@ import { tableHeadData } from '@src/components/userHomePage/userTable/data'
 export const UserTable = () => {
   const { history, fetchHistory, pagination } = useCheckin()
   const { user } = useAuth()
-  const initialPage = parseInt(new URLSearchParams(window.location.search).get('page') || '1', 10)
-  const [page, setPage] = useState(initialPage)
+  const [page, setPage] = useState(1)
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
   const idd = id ? id : user?.id
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    params.set('page', page.toString())
-    const newUrl = `${window.location.pathname}?${params.toString()}`
-    window.history.pushState({}, '', newUrl)
-  }, [page])
-
-  // Calculate total pages
 
   useEffect(() => {
     fetchHistory(`attendence/history/${idd}?page=${page}`)
@@ -32,7 +22,7 @@ export const UserTable = () => {
 
   const DEFAULT_VALUE = '-'
   const employeeData =
-    attendanceHistory?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status, created_at }) => {
+    attendanceHistory?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status, created_at, id }) => {
       const checkInDate = check_in_time ? new Date(check_in_time) : null
       const checkOutDate = check_out_time ? new Date(check_out_time) : null
       const breakInDate = break_in_time ? new Date(break_in_time) : null
@@ -99,6 +89,7 @@ export const UserTable = () => {
       // }
 
       return {
+        id,
         Date: date,
         Day: day,
         CheckIn: checkInTime,
@@ -115,17 +106,6 @@ export const UserTable = () => {
 
   const totalPages = pagination?.last_page ?? 1
 
-  const getVisiblePages = (current: number, total: number) => {
-    if (total <= 3) return [...Array(total)].map((_, i) => i + 1)
-
-    if (current <= 2) return [1, 2, 3]
-    if (current >= total - 1) return [total - 2, total - 1, total]
-
-    return [current - 1, current, current + 1]
-  }
-
-  const visiblePages = getVisiblePages(page, totalPages)
-
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-base font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
@@ -134,7 +114,7 @@ export const UserTable = () => {
 
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow data={employeeData} searchQuery={''} tdPaddingSmall={true}></TableRow>
+        <TableRow data={employeeData} rowClickNavigatePath='/attendance' searchQuery={''} tdPaddingSmall={true}></TableRow>
       </Table>
       <div className='mt-4 flex justify-center gap-2 text-white'>
         <Button
@@ -146,20 +126,15 @@ export const UserTable = () => {
           onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
           disabled={page === 1}
         />
-
-        {visiblePages.map((pageNum) => (
-          <Button
-            key={pageNum}
-            onClick={() => setPage(pageNum)}
-            className={`rounded px-3 py-1 ${page === pageNum ? 'bg-foreground text-background' : ''} border-none transition`}
-            size='xs'
-            shadow='md'
-            variant='flat'
-            rounded='full'
-          >
-            {pageNum}
-          </Button>
-        ))}
+        <Button
+          className={`cursor-default rounded border-none bg-foreground px-3 py-1 text-background transition`}
+          size='xs'
+          shadow='md'
+          variant='flat'
+          rounded='full'
+        >
+          {pagination?.current_page}
+        </Button>
 
         <Button
           icon={'chevron-right'}

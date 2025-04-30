@@ -47,6 +47,7 @@ export interface User {
   leaveBalance: number
   roles: Role[]
   employeeStatus: any
+  addWorkingDays: string | null
   isCheckInEnabled: boolean
   checkInTime: string | null
   brakeInTime?: string | null
