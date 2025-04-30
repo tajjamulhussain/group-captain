@@ -12,7 +12,7 @@ export const Calender = () => {
   const { user } = useAuth()
   const { fetchAllHolidayRecord, holidayHistory, handleAddHoliday, handleDeleteHoliday, handleUpdateHoliday } = useHoliday()
 
-  const { leaveHistory, fetchAllLeaveRecord } = useLeave()
+  const { allLeaveHistory, fetchAllLeaveRecord } = useLeave()
   const [events, setEvents] = useState<
     { id?: any; userid?: any; title: string; start: string; end?: string; backgroundColor?: string; extendedProps?: any }[]
   >([])
@@ -36,7 +36,7 @@ export const Calender = () => {
       className: 'holiday-event ',
     }))
 
-    const approvedLeaves = leaveHistory.filter((leave) => leave.status === 'approved')
+    const approvedLeaves = allLeaveHistory.filter((leave) => leave.status === 'approved')
     const leaveEvents = approvedLeaves.map((leave) => ({
       title: leave.user.first_name,
       start: leave.start_date,
@@ -53,7 +53,7 @@ export const Calender = () => {
     }))
 
     setEvents([...holidayEvents, ...leaveEvents])
-  }, [adminRole, holidayHistory, leaveHistory])
+  }, [adminRole, holidayHistory, allLeaveHistory])
 
   const handleAction = async (action: 'add' | 'delete' | 'update', eventId?: string, newTitle?: string) => {
     if (!adminRole) return

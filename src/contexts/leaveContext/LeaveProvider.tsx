@@ -6,6 +6,7 @@ import { LeaveProviderProps, leaveDataType, leaveHistoryPagination } from '@src/
 
 export const LeaveProvider = ({ children }: LeaveProviderProps) => {
   const [leaveHistory, setleaveHistory] = useState<leaveDataType[]>([])
+  const [allLeaveHistory, setAllLeaveHistory] = useState<leaveDataType[]>([])
   const [userHistory, setUserHistory] = useState<leaveDataType[]>([])
   const [myLeaves, setMyLeaves] = useState<leaveDataType[]>([])
   const [pagination, setPagination] = useState<leaveHistoryPagination | null>(null)
@@ -17,6 +18,8 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
 
       if (res.leaveHistory) {
         setleaveHistory(res.leaveHistory)
+      } else if (res.allLeaveHistory) {
+        setAllLeaveHistory(res.allLeaveHistory)
       } else if (res.myLeaves || res.result || res.myleaves) {
         setMyLeaves(res.myLeaves || res.result || res.myleaves)
       }
@@ -95,6 +98,7 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
         pagination,
         userHistory,
         singleLeave,
+        allLeaveHistory,
         fetchUsersLeaveRecords,
         fetchSingleRecord,
         fetchAllLeaveRecord,
