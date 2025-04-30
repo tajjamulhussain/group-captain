@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { motion as M } from 'framer-motion'
 import dynamicIconImports from 'lucide-react/dynamicIconImports'
 import { Link, LinkProps } from 'react-router-dom'
@@ -24,19 +23,14 @@ export const SidebarLink = ({
 }) => {
   const { user } = useAuth()
   const { open } = useSidebar()
-  const { leaveHistory, fetchAllLeaveRecord } = useLeave()
-  const { wfhHistory, fetchAllRecord } = useWorkFromHome()
+  const { leaveHistory } = useLeave()
+  const { wfhHistory } = useWorkFromHome()
 
   const role =
     user?.roles[0].name === 'admin' ||
     user?.roles[0].name === 'team' ||
     user?.roles[0].name === 'manager' ||
     user?.roles[0].name === 'hr'
-
-  useEffect(() => {
-    if (role) fetchAllLeaveRecord('leaves/history')
-    if (role) fetchAllRecord('work-from-home/history')
-  }, [])
 
   const leavesCount = leaveHistory?.filter((leave) => leave.status === 'pending')
   const WfhCount = wfhHistory?.filter((wfh) => wfh.status === 'pending')
