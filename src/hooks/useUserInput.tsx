@@ -91,6 +91,14 @@ export const useUserInput = (id: any) => {
       inputType: 'input',
     },
     {
+      id: 'dateOfBirth',
+      label: 'Date Of Birth ',
+      placeholder: 'Date of Birth ',
+      selectedDate: formData?.dateOfBirth,
+      name: 'dateOfBirth',
+      inputType: 'datePicker',
+    },
+    {
       id: 'casualLeaveBalance',
       name: 'casualLeaveBalance',
       label: 'Casual Leave Balance',

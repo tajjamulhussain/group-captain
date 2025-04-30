@@ -1,4 +1,5 @@
 import { AuthProvider } from '@src/contexts/auth/AuthProvider'
+import { CelebrationProvider } from '@src/contexts/celebrationContext/CelebrationProvider'
 import { CheckinProvider } from '@src/contexts/checkinContext/CheckinProvider'
 import { DepartmentProvider } from '@src/contexts/departmentContext/DepartmentProvider'
 import { DesignationProvider } from '@src/contexts/designantionContext/DesignationProvider'
@@ -27,8 +28,10 @@ export default function layout() {
                       <MsiProvider>
                         <EodProvider>
                           <HolidayProvider>
-                            <ScrollToTop />
-                            <BaseLayout />
+                            <CelebrationProvider>
+                              <ScrollToTop />
+                              <BaseLayout />
+                            </CelebrationProvider>
                           </HolidayProvider>
                         </EodProvider>
                       </MsiProvider>

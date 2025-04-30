@@ -89,6 +89,7 @@ export interface formDataType {
   profilePic: string
   department: string | number[]
   employeeStatus: string | any
+  dateOfBirth: string | null | any
   joiningDate: string | null | any
   lastDate: string | null | any
   casualLeaveBalance?: number | null

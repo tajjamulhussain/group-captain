@@ -121,11 +121,16 @@ const page = ({ permissions }: PageProps) => {
   const handleLastDate = (e: any) => {
     setFormData({ ...formData, lastDate: e.toString() })
   }
+  const handleDateOfBirth = (e: any) => {
+    setFormData({ ...formData, dateOfBirth: e.toString() })
+  }
   const handleDateChange = (name: string, date: Date) => {
     if (name === 'joiningDate') {
       handleJoinDate(date)
     } else if (name === 'lastDate') {
       handleLastDate(date)
+    } else if (name === 'dateOfBirth') {
+      handleDateOfBirth(date)
     }
   }
   const handleSubmit = async (e: any) => {
@@ -154,7 +159,7 @@ const page = ({ permissions }: PageProps) => {
     await handleDeleteRecord(`users/${id}`)
     navigate('/users')
   }
-
+  console.log('formData', formData)
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {(createUsers || updateUsers) && (
