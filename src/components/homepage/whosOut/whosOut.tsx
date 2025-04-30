@@ -19,7 +19,7 @@ export const WhosOut = () => {
           <div className='space-y-3'>
             <h3 className='font-primary text-base font-semibold'> Today ( {whosOut.todayLeaves.length} ) </h3>
             <div className='flex flex-row gap-4 overflow-x-auto'>
-              {whosOut.todayLeaves.map((todaydata) => (
+              {whosOut.todayLeaves.slice(0, 5).map((todaydata) => (
                 <>
                   <div className='min-w-20 space-y-2'>
                     <img src={todaydata.user.profile_pic ?? dp} alt='' className='m-auto h-16 w-16 rounded-full object-cover' />
@@ -31,8 +31,8 @@ export const WhosOut = () => {
           </div>
           <div className='space-y-3'>
             <h3 className='font-primary text-base font-semibold'> Tomorrow ( {whosOut.tomorrowLeaves.length} )</h3>
-            <div className='flex flex-row gap-4 overflow-x-auto'>
-              {whosOut.tomorrowLeaves.map((tomorrowdata) => (
+            <div className='flex flex-row gap-4'>
+              {whosOut.tomorrowLeaves.slice(0, 4).map((tomorrowdata) => (
                 <>
                   <div className='min-w-20 space-y-2'>
                     <img
