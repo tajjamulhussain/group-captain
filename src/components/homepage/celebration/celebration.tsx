@@ -8,7 +8,6 @@ import dp from '@src/assets/images/dpp.webp'
 export const Celebration = () => {
   const { celebrations, fetchAllCelebrations } = useCelebration()
   const { user } = useAuth()
-  console.log('user', user)
   useEffect(() => {
     fetchAllCelebrations('users/celebration/recent')
   }, [])
@@ -22,7 +21,11 @@ export const Celebration = () => {
           <div key={index} className='flex justify-between border-b-1 py-4 last:border-b-0'>
             <div className='flex gap-3'>
               <div>
-                <img src={dp} alt='' className='h-10 w-10 rounded-lg object-cover' />
+                <img
+                  src={celebration?.profile_pic ? celebration?.profile_pic : dp}
+                  alt=''
+                  className='h-10 w-10 rounded-lg object-cover'
+                />
               </div>
               <div>
                 <h3 className='font-primary text-sm font-semibold capitalize'>

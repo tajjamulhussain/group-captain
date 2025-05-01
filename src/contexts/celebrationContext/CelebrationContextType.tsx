@@ -10,7 +10,7 @@ export interface celebrationDataType {
   phone: string | null
   designation: string | number
   cnicNumber: string
-  profilePic: string
+  profile_pic: string
   department: string | number[]
   employeeStatus: string | any
   dateOfBirth: string | null | any
