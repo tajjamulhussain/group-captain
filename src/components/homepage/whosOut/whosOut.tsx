@@ -22,7 +22,11 @@ export const WhosOut = () => {
               {whosOut.todayLeaves.slice(0, 4).map((todaydata) => (
                 <>
                   <div className='space-y-2'>
-                    <img src={todaydata.user.profile_pic ?? dp} alt='' className='m-auto h-10 w-10 rounded-lg object-cover' />
+                    <img
+                      src={todaydata.user.profile_pic ? todaydata.user.profile_pic : dp}
+                      alt=''
+                      className='m-auto h-10 w-10 rounded-lg object-cover'
+                    />
                     <h3 className='text-center font-primary text-xs font-semibold capitalize'> {todaydata.user.first_name} </h3>
                   </div>
                 </>
@@ -40,7 +44,11 @@ export const WhosOut = () => {
               {whosOut.tomorrowLeaves.slice(0, 4).map((tomorrowdata) => (
                 <>
                   <div className='space-y-2'>
-                    <img src={tomorrowdata.user?.profile_pic ?? dp} alt='' className='m-auto h-10 w-10 rounded-lg object-cover' />
+                    <img
+                      src={tomorrowdata.user?.profile_pic ? tomorrowdata.user?.profile_pic : dp}
+                      alt=''
+                      className='m-auto h-10 w-10 rounded-lg object-cover'
+                    />
                     <h3 className='text-center font-primary text-xs font-semibold capitalize'>
                       {' '}
                       {tomorrowdata.user.first_name}{' '}
