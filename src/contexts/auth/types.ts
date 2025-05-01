@@ -61,6 +61,7 @@ export interface User {
   casualLeaveBalance?: number | null | any
   annualLeaveBalance?: number | null | any
   equipment: msiDataType[]
+  dateOfBirth: string | null
 }
 
 export interface AuthContextType {
