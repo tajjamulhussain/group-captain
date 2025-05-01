@@ -7,15 +7,16 @@ import { WhosOut } from '../homepage/whosOut/whosOut'
 
 export const UserHomePage = () => {
   return (
-    <div className='space-y-12'>
-      <div className='space-y-6'>
+    <div className='space-y-10'>
+      <div className='space-y-10'>
         <LeaveCards />
+        <CheckInCheckOut />
         <div className='grid grid-cols-12 gap-6'>
           <Celebration />
           <WhosOut />
         </div>
       </div>
-      <CheckInCheckOut />
+
       <UserTable />
     </div>
   )

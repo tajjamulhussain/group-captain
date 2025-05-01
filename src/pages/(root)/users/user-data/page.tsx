@@ -72,7 +72,7 @@ const UserData = () => {
   }, [])
 
   const totalPages = pagination?.last_page ?? 1
-
+  console.log('userData', userData)
   return (
     <div>
       {userDataAcess && (

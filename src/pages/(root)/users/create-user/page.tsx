@@ -67,6 +67,7 @@ const page = ({ permissions }: PageProps) => {
         cnicNumber: userData.cnic_number ?? '',
         profilePic: imageUrl ?? '',
         department: [userData?.department?.id],
+        dateOfBirth: userData.date_of_birth,
         roleId: [userData?.roles[0]?.id],
         employeeStatus: userData.employee_status,
         joiningDate: userData.joining_date,

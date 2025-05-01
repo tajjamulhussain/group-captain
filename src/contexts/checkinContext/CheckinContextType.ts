@@ -56,6 +56,7 @@ export interface userDataType {
   last_date?: string | null | any
   department: departmentType
   roles: roleType[]
+  date_of_birth: string | null | any
   password?: any
   //
   employee_id?: number | null

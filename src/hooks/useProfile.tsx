@@ -25,6 +25,7 @@ export const useProfile = () => {
         { id: 2, name: 'Phone', value: user?.phone },
         { id: 3, name: 'Email', value: user?.email },
         { id: 4, name: 'Cnic', value: user?.cnicNumber },
+        { id: 5, name: 'Date Of Birth', value: formatDate(user?.dateOfBirth) },
       ],
     },
     {

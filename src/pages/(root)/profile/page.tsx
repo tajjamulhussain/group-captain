@@ -1,5 +1,6 @@
 import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { createRecordApi } from '@src/api/endpoints'
+// import { Pen } from 'lucide-react'
 import { Env } from '@src/constants/environments'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
@@ -101,7 +102,7 @@ const Page = () => {
                 <li className={`col-span-6 ${details.value ? '' : 'hidden'}`} key={details.id}>
                   <div>
                     <strong className='text-lg'> {details.name}</strong>
-                    <p>
+                    <p className='flex gap-2'>
                       {(() => {
                         if (details.type === 'boolean') {
                           return details.value ? 'Allotted' : 'Not Allotted'
@@ -111,6 +112,12 @@ const Page = () => {
                         }
                         return details.value
                       })()}
+
+                      {/* {details.name === 'dateOfBirth' && (
+                        <span className='rounded-full bg-blue-700 p-1 text-white'>
+                          <Icon name='pencil' size={14} />
+                        </span>
+                      )} */}
                     </p>
                   </div>
                 </li>

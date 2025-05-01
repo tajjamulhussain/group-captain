@@ -26,6 +26,7 @@ export const useUserData = () => {
         { id: 2, name: 'Phone', value: userData?.phone },
         { id: 3, name: 'Email', value: userData?.email },
         { id: 4, name: 'Cnic', value: userData?.cnic_number },
+        { id: 5, name: 'Date Of Birth', value: formatDate(userData?.date_of_birth) },
       ],
     },
     {
