@@ -5,7 +5,7 @@ export const SidebarProvider = ({ children, open: openProp, setOpen: setOpenProp
   const [openState, setOpenState] = useState<boolean>(false)
 
   useEffect(() => {
-    !animate && setOpen(true)
+    if (window.innerWidth >= 768) !animate && setOpen(true)
   }, [])
 
   const open = openProp !== undefined ? openProp : openState
