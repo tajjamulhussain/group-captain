@@ -24,19 +24,19 @@ const Designation = ({ permissions }: PageProps) => {
 
   return (
     <>
-      <div className='flex justify-between'>
+      <div className='flex flex-wrap justify-center gap-2 sm:justify-between'>
         {createDesignationAccess && (
-          <Button className='text-sm' onClick={() => navigate('create')} shadow='sm' size='xs'>
+          <Button className='text-xs sm:text-sm' onClick={() => navigate('create')} shadow='sm' size='xs'>
             Create Designation
           </Button>
         )}
         {updateDesignationAccess && (
-          <Button className='text-sm' onClick={() => navigate('update')} shadow='sm' size='xs'>
+          <Button className='text-xs sm:text-sm' onClick={() => navigate('update')} shadow='sm' size='xs'>
             Update Designation
           </Button>
         )}
         {deleteDesignationAccess && (
-          <Button className='text-sm' onClick={() => navigate('delete')} shadow='sm' size='xs'>
+          <Button className='text-xs sm:text-sm' onClick={() => navigate('delete')} shadow='sm' size='xs'>
             Delete Designation
           </Button>
         )}

@@ -26,20 +26,20 @@ export default function page({ permissions }: PageProps) {
   return (
     <>
       <div className='space-y-5 font-primary'>
-        <div className='flex justify-between'>
+        <div className='flex flex-wrap justify-center gap-1 sm:justify-between'>
           {createDepartmentAccess && (
-            <Button className='text-sm' onClick={() => navigate('create')} shadow='sm' size='xs'>
+            <Button className='text-xs sm:text-sm' onClick={() => navigate('create')} shadow='sm' size='xs'>
               Create Department
             </Button>
           )}
           {updateDepartmentAccess && (
-            <Button className='text-sm' onClick={() => navigate('update')} shadow='sm' size='xs'>
+            <Button className='text-xs sm:text-sm' onClick={() => navigate('update')} shadow='sm' size='xs'>
               Update Department
             </Button>
           )}
 
           {deleteDepartmentAccess && (
-            <Button className='text-sm' onClick={() => navigate('delete')} shadow='sm' size='xs'>
+            <Button className='text-xs sm:text-sm' onClick={() => navigate('delete')} shadow='sm' size='xs'>
               Delete Department
             </Button>
           )}

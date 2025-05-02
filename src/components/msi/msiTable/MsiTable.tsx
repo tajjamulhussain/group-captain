@@ -55,11 +55,11 @@ export const MsiTable = () => {
 
   return (
     <>
-      <div className='flex flex-row justify-between'>
+      <div className='flex flex-col justify-between gap-3 sm:flex-row sm:gap-0'>
         <Button className='text-sm' shadow='sm' size='xs' onClick={toggleSortOrder}>
           {sortOrder === 'asc' ?
-            <ArrowDown10 size={18} />
-          : <ArrowDown01 size={18} />}
+            <ArrowDown10 size={15} />
+          : <ArrowDown01 size={15} />}
           Sorting
         </Button>
         <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
