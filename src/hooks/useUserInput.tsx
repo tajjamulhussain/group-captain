@@ -1,7 +1,7 @@
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useDepartments } from '@src/hooks/useDepartments'
 import { useDesignation } from '@src/hooks/useDesignation'
-import { statusData } from '@src/pages/(root)/users/data'
+import { employmentType, statusData } from '@src/pages/(root)/users/data'
 import { useRoles } from './useRoles'
 
 export const useUserInput = (id: any) => {
@@ -156,6 +156,15 @@ export const useUserInput = (id: any) => {
       required: false,
       inputType: 'select',
       selectOptions: statusData,
+    },
+    {
+      id: 'employmentType',
+      name: 'employmentType',
+      label: 'Employment Type',
+      value: formData?.employmentType || '',
+      required: false,
+      inputType: 'select',
+      selectOptions: employmentType,
     },
     {
       id: 'joiningDate',

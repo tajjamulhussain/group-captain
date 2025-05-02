@@ -71,6 +71,7 @@ const page = ({ permissions }: PageProps) => {
         dateOfBirth: userData.date_of_birth,
         roleId: [userData?.roles[0]?.id],
         employeeStatus: userData.employee_status,
+        employmentType: userData.employment_type,
         joiningDate: userData.joining_date,
         lastDate: userData.last_date,
         annualLeaveBalance: userData?.annual_leave_balance,

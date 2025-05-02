@@ -53,6 +53,7 @@ export interface userDataType {
   is_check_in_enabled?: boolean | null
   leave_balance: number
   employee_status?: string
+  employment_type?: string
   last_date?: string | null | any
   department: departmentType
   roles: roleType[]
@@ -90,6 +91,7 @@ export interface formDataType {
   profilePic: string
   department: string | number[]
   employeeStatus: string | any
+  employmentType: string | any
   dateOfBirth: string | null | any
   joiningDate: string | null | any
   lastDate: string | null | any

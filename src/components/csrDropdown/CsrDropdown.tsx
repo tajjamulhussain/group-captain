@@ -37,7 +37,7 @@ export const CsrDropdown = () => {
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className='absolute z-50 mt-2 max-h-60 w-full overflow-y-auto rounded-lg border border-gray-300 bg-white font-primary tracking-wide shadow-lg'>
+        <div className='absolute z-40 mt-2 max-h-60 w-full overflow-y-auto rounded-lg border border-gray-300 bg-white font-primary tracking-wide shadow-lg'>
           {options.map((option) => (
             <label key={option} className='flex cursor-pointer items-center gap-2 p-3 hover:bg-gray-100'>
               <input
