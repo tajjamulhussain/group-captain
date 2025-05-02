@@ -23,6 +23,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const fetchAllRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
+      console.log('res of all users>>>', res)
       if (res.users || res.result) {
         setAllUsers(res.users || res.result)
       }
@@ -38,6 +39,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   }
   const fetchHistory = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
+      console.log('res >>>', res)
       if (res.data) {
         setHistory(res.data)
         setPagination(res.meta)

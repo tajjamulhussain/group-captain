@@ -14,11 +14,11 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 interface propsType {
   employeeStatus: string
 }
-interface AttendanceItem {
-  user_id: number
-  check_in_time: string | null
-  check_out_time: string | null
-}
+// interface AttendanceItem {
+//   user_id: number
+//   check_in_time: string | null
+//   check_out_time: string | null
+// }
 
 const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const { fetchAllDepartments, departments } = useDepartments()
@@ -35,7 +35,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
 
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
   const [isChecked, setIsChecked] = useState(false)
-  const [attendanceHistory, setAttendanceHistory] = useState<AttendanceItem[]>([])
+  // const [attendanceHistory, setAttendanceHistory] = useState<AttendanceItem[]>([])
   const [searchParams, setSearchParams] = useState({
     category: 'searchTerm',
     text: '',
@@ -71,7 +71,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       fetchAllDepartments(`/users${url}`)
     }
   }
-
+  console.log('history', history)
   useEffect(() => {
     if (searchParams.text === '' && adminHr) {
       fetchAllRecord(`/users`)
@@ -91,19 +91,20 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
 
   useEffect(() => {
     if (user?.roles[0]?.name == 'manager' || 'hr') {
-      const fetchAttendanceHistory = async () => {
-        try {
-          await fetchHistory('/attendence/history')
-          console.log(history)
-          setAttendanceHistory(history?.attendanceHistory || [])
-        } catch (error) {
-          console.error('Error fetching attendance history:', error)
-        }
-      }
+      // const fetchAttendanceHistory = async () => {
+      //   try {
+      //     await fetchHistory('/attendence/history')
+      //     console.log(history)
+      //     setAttendanceHistory(history?.attendanceHistory || [])
+      //   } catch (error) {
+      //     console.error('Error fetching attendance history:', error)
+      //   }
+      // }
 
-      fetchAttendanceHistory()
+      // fetchAttendanceHistory()
+      fetchHistory('/attendence/history')
     }
-  }, [user])
+  }, [])
 
   const employeesUser = filterDepartmentUser?.filter(
     (user) => Array.isArray(user.roles) && !user.roles.some((role) => role.name == 'admin'),
@@ -121,36 +122,39 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     if (['admin', 'hr'].includes(user?.roles[0]?.name ?? '')) return rolee
     return []
   })()
-  console.log(attendanceHistory)
-  const employeeUserFilteredData = usersTableData?.map((employee: any) => ({
-    id: employee?.id,
-    employeeId: employee.employee_id,
-    firstName: employee.first_name,
-    lastName: employee.last_name,
-    Checkin:
-      formatTimeFromTimestamp(
-        attendanceHistory.find((a: any) => a.user_id === employee?.id)?.check_in_time || employee.check_in_time,
-      ) || '-',
-    Checkout:
-      formatTimeFromTimestamp(
-        attendanceHistory.find((a: any) => a.user_id === employee?.id)?.check_out_time || employee.check_out_time,
-      ) || '-',
-    // phone: employee.phone,
-    email: employee.email,
-    designation: employee.designation,
-    department: employee.department?.name || employee.department?.[0]?.name || user?.department?.name,
-    joiningDate: employee.joining_date ? formatDate(employee.joining_date) : null,
-    lastDate: employee.last_date ? formatDate(employee.last_date) : null,
-    employeeStatus: employee.employee_status,
-    isCheckInEnabled: employee.is_check_in_enabled,
-  }))
+
+  const employeeUserFilteredData = usersTableData?.map((employee: any) => {
+    // Get today's date in YYYY-MM-DD format for comparison
+    const today = new Date().toISOString().split('T')[0]
+
+    // Find today's attendance record
+    const todayAttendance = history?.attendanceHistory.find(
+      (a: any) => a.user_id === employee?.id && new Date(a.check_in_time).toISOString().split('T')[0] === today,
+    )
+
+    return {
+      id: employee?.id,
+      employeeId: employee.employee_id,
+      firstName: employee.first_name,
+      lastName: employee.last_name,
+      Checkin: todayAttendance ? formatTimeFromTimestamp(todayAttendance.check_in_time) : '-',
+      Checkout: todayAttendance?.check_out_time ? formatTimeFromTimestamp(todayAttendance.check_out_time) : '-',
+      email: employee.email,
+      designation: employee.designation,
+      department: employee.department?.name || employee.department?.[0]?.name || user?.department?.name,
+      joiningDate: employee.joining_date ? formatDate(employee.joining_date) : null,
+      lastDate: employee.last_date ? formatDate(employee.last_date) : null,
+      employeeStatus: employee.employee_status,
+      isCheckInEnabled: employee.is_check_in_enabled,
+    }
+  })
   const activeEmployees = employeeUserFilteredData.filter((activeUsers) => activeUsers.employeeStatus === employeeStatus)
   const sortedEmployees = Sorting({ sortOrder, data: activeEmployees })
 
   const toggleSortOrder = () => {
     setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
   }
-
+  console.log('allUsers', allUsers)
   return (
     <div>
       {(viewUserAccess || viewDepartmentAccess) && (
