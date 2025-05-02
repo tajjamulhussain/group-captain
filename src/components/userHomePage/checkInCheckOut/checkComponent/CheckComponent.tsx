@@ -19,7 +19,7 @@ export const CheckComponent = ({
   handleOnClick,
 }: checkComponentPropsType) => {
   return (
-    <div className='flex w-full flex-col space-y-4'>
+    <div className={`flex w-full flex-col space-y-4`}>
       <Button shadow='sm' size='sm' onClick={handleOnClick} icon='log-in' disabled={disabled}>
         {labelText}
       </Button>

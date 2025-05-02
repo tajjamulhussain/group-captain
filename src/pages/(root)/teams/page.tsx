@@ -16,7 +16,7 @@ const Teams = ({ permissions }: PageProps) => {
   return (
     <>
       <div className='space-y-5'>
-        <div className='flex justify-between'>
+        <div className='flex justify-between gap-2'>
           {createTeamAccess && (
             <Button className='text-sm' onClick={() => navigate('create')} shadow='sm' size='xs'>
               Create Team

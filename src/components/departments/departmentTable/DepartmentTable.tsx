@@ -20,7 +20,7 @@ export const DepartmentTable = () => {
     }
   })
   return (
-    <div className='space-y-5'>
+    <div className='space-y-5 px-2'>
       <div className='text-center font-primary font-bold'>Departments</div>
       <Table>
         <TableHead data={tableHeadData} />
