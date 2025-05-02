@@ -44,17 +44,17 @@ export const TeamTable = () => {
 
         return (
           <div key={id} className='mb-7 space-y-5'>
-            <div className='grid grid-cols-12'>
-              <div className='col-span-4 flex items-center gap-3'>
+            <div className='grid grid-cols-12 gap-2 sm:gap-0'>
+              <div className='col-span-12 flex items-center gap-3 sm:col-span-4'>
                 <h4 className='text-lg font-bold'>Team Name :</h4>
                 <p className='font-semibold capitalize'>{name}</p>
               </div>
 
-              <div className='col-span-4 flex items-center gap-3'>
+              <div className='col-span-12 flex items-center gap-3 sm:col-span-4'>
                 <h4 className='text-lg font-bold'>Team Lead :</h4>
                 <p className='font-semibold capitalize'>{team_lead}</p>
               </div>
-              <div className='col-span-4 flex items-center gap-3'>
+              <div className='col-span-12 flex items-center gap-3 sm:col-span-4'>
                 <h4 className='text-lg font-bold'>Manager :</h4>
                 <p className='font-semibold capitalize'> {departmentManger?.first_name} </p>
               </div>
