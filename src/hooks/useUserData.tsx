@@ -36,7 +36,8 @@ export const useUserData = () => {
         { id: 2, name: 'Department', value: userData?.department.name },
         { id: 3, name: 'Working Days', value: userData?.add_working_days },
         { id: 4, name: 'Joining Date', value: formatDate(userData?.joining_date) },
-        { id: 5, name: 'last Date', value: formatDate(userData?.last_date) },
+        { id: 5, name: 'Employment Status', value: userData?.employment_type },
+        { id: 6, name: 'last Date', value: formatDate(userData?.last_date) },
       ],
     },
 

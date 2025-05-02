@@ -27,3 +27,8 @@ export const searchData = [
   // { id: 6, name: 'departmentId' },
   { id: 7, name: 'employeeId' },
 ]
+export const employmentType = [
+  { id: 1, name: 'Full Time' },
+  { id: 2, name: 'Part Time' },
+  { id: 3, name: 'Contract' },
+]
