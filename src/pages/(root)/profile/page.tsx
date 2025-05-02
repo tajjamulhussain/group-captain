@@ -92,7 +92,7 @@ const Page = () => {
   return (
     <div className='rounded-lg default:bg-white'>
       {/* Profile Header */}
-      <div className='relative flex items-center gap-4 py-5'>
+      <div className='relative flex items-center gap-4 px-2 py-5 sm:px-0'>
         <div
           className='absolute -left-2 top-3 z-10 cursor-pointer rounded-full bg-blue-700 p-1 text-white transition-all hover:scale-105'
           onClick={handleIconClick}
@@ -119,7 +119,7 @@ const Page = () => {
             <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
               {info.heading}
             </h3>
-            <ul className='grid grid-cols-12 gap-5'>
+            <ul className='grid grid-cols-12 gap-5 px-3 sm:px-1'>
               {info.userDetails.map((details) => (
                 <li className={`col-span-6 ${details.name === 'dateOfBirth' || details.value ? '' : 'hidden'}`} key={details.id}>
                   <div>

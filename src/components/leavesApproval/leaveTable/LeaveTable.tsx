@@ -56,7 +56,7 @@ export const LeaveTable = () => {
 
   const filteredData = employeeUserFilteredData.filter((request) => request.status === 'pending')
   return (
-    <>
+    <div className='px-2 md:px-0'>
       <Table>
         <TableHead data={tableHeadData} />
         <TableRow handleLeavesData={handleLeavesData} data={filteredData} idColumn={false} searchQuery={''}></TableRow>
@@ -64,6 +64,6 @@ export const LeaveTable = () => {
       {filteredData.length === 0 ?
         <h6 className='text-center text-sm font-bold'> Empty </h6>
       : ''}
-    </>
+    </div>
   )
 }

@@ -140,16 +140,16 @@ const page = ({ permissions }: PageProps) => {
   const handleSubmit = async (e: any) => {
     e.preventDefault()
 
-    if (!formData.profilePic?.trim()) {
-      setFormData({ ...formData, profilePic: formData?.profilePic })
-    }
-
     const updatedFormData: Record<string, any> = { ...formData }
 
     if (formData.workFrom && formData.workTo) {
       updatedFormData.addWorkingDays = `${formData.workFrom} to ${formData.workTo}`
     } else {
       delete updatedFormData.addWorkingDays
+    }
+
+    if (!formData.profilePic?.trim()) {
+      delete updatedFormData.profilePic
     }
 
     if (id === null) {

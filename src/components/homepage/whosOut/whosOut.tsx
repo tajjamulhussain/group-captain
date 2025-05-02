@@ -12,7 +12,7 @@ export const WhosOut = () => {
   console.log('whosOut', whosOut)
   return (
     <div className='col-span-12 w-full rounded-lg border p-5 shadow-lg sm:col-span-6'>
-      <h4 className='font-primary text-lg font-bold'> Who,s Out </h4>
+      <h4 className='font-primary text-lg font-bold'> Who's Out </h4>
 
       <div className='mt-3 flex h-full flex-col justify-between'>
         <div className='space-y-3'>

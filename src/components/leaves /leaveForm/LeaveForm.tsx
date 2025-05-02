@@ -58,7 +58,7 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
   }
 
   return (
-    <div>
+    <div className='px-2 md:px-0'>
       <div className='grid grid-cols-12 gap-4'>
         <div className='col-span-12 sm:col-span-6'>
           <Select

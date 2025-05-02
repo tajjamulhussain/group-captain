@@ -41,7 +41,7 @@ export const WorkFromHomeStatus = () => {
   const sortedData = employeeUserFilteredData?.sort((a, b) => Number(b.id) - Number(a.id))
 
   return (
-    <div className='space-y-3'>
+    <div className='space-y-3 px-2 md:px-0'>
       <h1 className='text-center font-primary text-lg font-bold'> WFH Status </h1>
       <Table>
         <TableHead data={tableHeadData} />

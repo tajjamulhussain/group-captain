@@ -156,43 +156,53 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       {(viewUserAccess || viewDepartmentAccess) && (
         <div className='space-y-3'>
           <div
-            className={`flex flex-row gap-4 ${user?.roles[0].name === 'admin' || 'hr' ? 'justify-between' : 'justify-evenly'}`}
+            className={`flex flex-row flex-wrap items-center gap-4 ${user?.roles[0].name === 'admin' || 'hr' ? 'justify-center sm:justify-between' : 'justify-evenly'}`}
           >
-            <Button className='text-sm' shadow='sm' size='xs' onClick={toggleSortOrder}>
-              {sortOrder === 'asc' ?
-                <ArrowDown10 size={18} />
-              : <ArrowDown01 size={18} />}
-              Sorting
-            </Button>
-
-            {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') && (
-              <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
-            )}
-            <div className='flex gap-4'>
-              <Button
-                className='text-sm'
-                shadow='sm'
-                size='xs'
-                onClick={() => navigate(inActiveUserPath ? '/users' : '/inactiveusers')}
-              >
-                {inActiveUserPath ? 'Active Users' : '  Inactive Users'}
-              </Button>
-              {createUserAcess && (
-                <Button className='text-sm' shadow='sm' size='xs' onClick={() => navigate('create-user')}>
-                  <Plus size={18} /> Create User
-                </Button>
+            <div>
+              {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') && (
+                <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
               )}
             </div>
+            <div className='flex flex-wrap gap-3'>
+              <div>
+                <Button className='text-xs sm:text-sm' shadow='sm' size='xs' onClick={toggleSortOrder}>
+                  {sortOrder === 'asc' ?
+                    <ArrowDown10 size={11} />
+                  : <ArrowDown01 size={11} />}
+                  Sorting
+                </Button>
+              </div>
+
+              <div className=''>
+                <Button
+                  className='text-xs sm:text-sm'
+                  shadow='sm'
+                  size='xs'
+                  onClick={() => navigate(inActiveUserPath ? '/users' : '/inactiveusers')}
+                >
+                  {inActiveUserPath ? 'Active Users' : '  Inactive Users'}
+                </Button>
+              </div>
+              <div>
+                {createUserAcess && (
+                  <Button className='text-xs sm:text-sm' shadow='sm' size='xs' onClick={() => navigate('create-user')}>
+                    <Plus size={11} /> Create User
+                  </Button>
+                )}
+              </div>
+            </div>
           </div>
-          <Table>
-            <TableHead data={tableHeadData} />
-            <TableRow
-              data={sortedEmployees}
-              searchQuery={''}
-              handleCheckboxChange={handleCheckboxChange}
-              idColumn={false}
-            ></TableRow>
-          </Table>
+          <div className='px-2 md:px-0'>
+            <Table>
+              <TableHead data={tableHeadData} />
+              <TableRow
+                data={sortedEmployees}
+                searchQuery={''}
+                handleCheckboxChange={handleCheckboxChange}
+                idColumn={false}
+              ></TableRow>
+            </Table>
+          </div>
         </div>
       )}
     </div>
