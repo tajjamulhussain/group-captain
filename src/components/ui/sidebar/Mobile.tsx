@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { AnimatePresence, motion as M } from 'framer-motion'
 import { useSidebar } from '@src/hooks'
 import { Button } from '@src/components/ui/button'
@@ -6,11 +7,26 @@ import { cn } from '@src/utils/styles'
 
 export const Mobile = ({ className, children, ...props }: React.ComponentProps<'div'>) => {
   const { open, setOpen } = useSidebar()
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
   return (
     <div className='md:hidden' {...props}>
       {open && (
-        <div className='absolute bottom-0 right-0 top-0 z-50 w-[30%] bg-[#111928]/40 backdrop-blur-[1px] backdrop-saturate-[120%]' />
+        <div
+          className='absolute bottom-0 right-0 top-0 z-50 w-[30%] bg-[#111928]/40 backdrop-blur-[1px] backdrop-saturate-[120%]'
+          onClick={() => {
+            setOpen(false)
+          }}
+        />
       )}
       <AnimatePresence>
         {open && (
