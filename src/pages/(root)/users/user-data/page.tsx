@@ -113,7 +113,7 @@ const UserData = () => {
                       <li className={`col-span-6 ${details.value || details.value === 0 ? '' : 'hidden'}`} key={details.id}>
                         <div>
                           <strong className='text-lg'> {details.name}</strong>
-                          <p>
+                          <p className='break-words'>
                             {(() => {
                               if (details.type === 'boolean') {
                                 return details.value ? 'Allotted' : 'Not Allotted'
