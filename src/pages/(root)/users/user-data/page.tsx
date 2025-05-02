@@ -108,7 +108,7 @@ const UserData = () => {
               {userInformation.map((info) => (
                 <div className='py-3' key={info.heading}>
                   <Heading heading={info.heading} />
-                  <ul className='mt-4 grid w-full grid-cols-12 space-y-2 px-3'>
+                  <ul className='mt-4 grid w-full grid-cols-12 gap-3 px-3'>
                     {info.userDetails.map((details) => (
                       <li className={`col-span-6 ${details.value || details.value === 0 ? '' : 'hidden'}`} key={details.id}>
                         <div>
