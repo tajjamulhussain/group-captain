@@ -87,7 +87,7 @@ const UserData = () => {
             )}
 
             {/* Profile Header */}
-            <div className='flex items-center gap-4 py-5'>
+            <div className='flex items-center gap-4 px-3 py-5 md:px-0'>
               <img
                 src={userData?.profile_pic || dp}
                 // src={userData?.profile_pic ? `https://abend-bucket.abendltd.com/${userData.profile_pic}` : dp}
@@ -110,7 +110,7 @@ const UserData = () => {
                   <Heading heading={info.heading} />
                   <ul className='mt-4 grid w-full grid-cols-12 space-y-2 px-3'>
                     {info.userDetails.map((details) => (
-                      <li className={`col-span-6 ${details.value ? '' : 'hidden'}`} key={details.id}>
+                      <li className={`col-span-6 ${details.value || details.value === 0 ? '' : 'hidden'}`} key={details.id}>
                         <div>
                           <strong className='text-lg'> {details.name}</strong>
                           <p>

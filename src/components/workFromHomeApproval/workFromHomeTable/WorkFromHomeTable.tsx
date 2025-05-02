@@ -55,7 +55,7 @@ export const WorkFromHomeTable = () => {
 
   const filteredData = employeeUserFilteredData.filter((request) => request.status === 'pending')
   return (
-    <>
+    <div className='px-2 md:px-0'>
       <Table>
         <TableHead data={tableHeadData} />
         <TableRow handleLeavesData={handleWfhData} data={filteredData} idColumn={false} searchQuery={''}></TableRow>
@@ -63,6 +63,6 @@ export const WorkFromHomeTable = () => {
       {filteredData.length === 0 ?
         <h6 className='text-center text-sm font-bold'> Empty </h6>
       : ''}
-    </>
+    </div>
   )
 }

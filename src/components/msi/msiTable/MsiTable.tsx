@@ -64,10 +64,12 @@ export const MsiTable = () => {
         </Button>
         <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
       </div>
-      <Table>
-        <TableHead data={allUsersHeadData} />
-        <TableRow data={sortedEmployees} searchQuery={''} idColumn={false}></TableRow>
-      </Table>
+      <div className='px-2 md:px-0'>
+        <Table>
+          <TableHead data={allUsersHeadData} />
+          <TableRow data={sortedEmployees} searchQuery={''} idColumn={false}></TableRow>
+        </Table>
+      </div>
     </>
   )
 }

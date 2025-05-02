@@ -15,7 +15,7 @@ export const DesignationTable = () => {
     }
   })
   return (
-    <div className='space-y-5'>
+    <div className='space-y-5 px-2 md:px-0'>
       <div className='text-center font-primary font-bold'>Designations</div>
       <Table>
         <TableHead data={tableHeadData} />
