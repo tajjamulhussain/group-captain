@@ -56,6 +56,7 @@ const page = ({ permissions }: PageProps) => {
 
   useEffect(() => {
     if (userData && id !== null) {
+      const [workFrom, workTo] = (userData?.add_working_days || '').split(' to ')
       setFormData((prevFormData) => ({
         ...prevFormData,
         firstName: userData.first_name,
@@ -75,6 +76,8 @@ const page = ({ permissions }: PageProps) => {
         annualLeaveBalance: userData?.annual_leave_balance,
         casualLeaveBalance: userData?.casual_leave_balance,
         addWorkingDays: userData?.add_working_days,
+        workFrom,
+        workTo,
       }))
     } else if (id === null) {
       setFormData(initialFormData)
