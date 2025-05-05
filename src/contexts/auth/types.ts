@@ -65,6 +65,7 @@ export interface User {
   department?: string | null | any
   casualLeaveBalance?: number | null | any
   annualLeaveBalance?: number | null | any
+  employmentType?: string
   equipment: msiDataType[]
   dateOfBirth: string | null
   teams?: teamType | null
