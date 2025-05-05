@@ -12,7 +12,7 @@ interface DynamicSelectPropsType {
   selectText?: string
   disabled?: boolean
 }
-
+const formatName = (str: string) => str.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (char) => char.toUpperCase())
 export const Select = ({
   label,
   value,
@@ -39,19 +39,18 @@ export const Select = ({
       disabled={disabled}
       onChange={handleChange}
       className={cn(
-        'text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6',
+        'text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 !capitalize text-foreground outline-none sm:text-sm sm:leading-6',
         className,
       )}
     >
       {selectText && <option value=''>{selectText}</option>}
       {options?.map((option: any, index: any) => {
         return (
-          <option key={`${name}-${index}`} value={id ? option.employee_id : option.name}>
-            {id && option.employee_id} &nbsp; {option.name}
+          <option key={`${name}-${index}`} className='!capitalize' value={id ? option.employee_id : option.name}>
+            {id && option.employee_id} &nbsp; {formatName(option.name)}
           </option>
         )
       })}
     </select>
   </div>
 )
-//  {id ? option.employee_id : ''}

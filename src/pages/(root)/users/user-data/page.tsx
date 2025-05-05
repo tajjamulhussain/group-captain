@@ -92,7 +92,7 @@ const UserData = () => {
                 src={userData?.profile_pic || dp}
                 // src={userData?.profile_pic ? `https://abend-bucket.abendltd.com/${userData.profile_pic}` : dp}
                 alt='User Avatar'
-                className='h-32 w-32'
+                className='h-32 w-32 object-cover'
               />
               <div className=''>
                 <h2 className='text-3xl font-semibold capitalize'>

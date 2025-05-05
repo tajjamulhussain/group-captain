@@ -2,3 +2,18 @@
 .holiday-event {
   border: 10px solid white !important;
 } */
+.custom-select {
+  position: relative;
+}
+
+.custom-select::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: url('path-to-your-icon.svg') no-repeat center center;
+  width: 1rem;
+  height: 1rem;
+}
