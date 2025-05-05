@@ -112,7 +112,7 @@ const UserData = () => {
                   <ul className='mt-4 grid w-full grid-cols-12 gap-3 px-3'>
                     {info.userDetails.map((details) => (
                       <li
-                        className={`col-span-6 ${details.name === 'Team Name' ? 'capitalize' : ''} ${details.value || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Team Manger' ? '' : 'hidden'}`}
+                        className={`col-span-6 ${details.name === 'Team Name' ? 'capitalize' : ''} ${details.value || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manger' ? '' : 'hidden'}`}
                         key={details.id}
                       >
                         <div>

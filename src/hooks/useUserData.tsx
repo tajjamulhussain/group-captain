@@ -40,7 +40,7 @@ export const useUserData = () => {
         { id: 6, name: 'last Date', value: formatDate(userData?.last_date) },
         { id: 7, name: 'Team Name', value: userData?.teams?.name || 'Not Assigned' },
         { id: 8, name: 'Team Lead', value: userData?.teams?.team_lead || 'Not Assigned' },
-        { id: 9, name: 'Team Manger', value: userData?.teams?.manager || 'Not Assigned' },
+        { id: 9, name: 'Manger', value: userData?.teams?.manager || 'Not Assigned' },
       ],
     },
 
