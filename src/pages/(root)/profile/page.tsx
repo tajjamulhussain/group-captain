@@ -122,7 +122,7 @@ const Page = () => {
             <ul className='grid grid-cols-12 gap-5 px-3 sm:px-1'>
               {info.userDetails.map((details) => (
                 <li
-                  className={`col-span-6 ${details.value || details.value === 'dateOfBirth' || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manger' ? '' : 'hidden'}`}
+                  className={`col-span-6 ${details.value || details.value === 'dateOfBirth' || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manager' ? '' : 'hidden'}`}
                   key={details.id}
                 >
                   <div>

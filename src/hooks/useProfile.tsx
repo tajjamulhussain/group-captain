@@ -38,7 +38,7 @@ export const useProfile = () => {
         { id: 5, name: 'Employment Status', value: user?.employmentType },
         { id: 5, name: 'Team Name', value: user?.teams?.name || 'Not Assigned' },
         { id: 6, name: 'Team Lead', value: user?.teams?.team_lead || 'Not Assigned' },
-        { id: 7, name: 'Menager', value: user?.teams?.manager || 'Not Assigned' },
+        { id: 7, name: 'Manager', value: user?.teams?.manager || 'Not Assigned' },
       ],
     },
     {
