@@ -35,6 +35,9 @@ export const useProfile = () => {
         { id: 2, name: 'Department', value: user?.department?.name },
         { id: 3, name: 'Working Days', value: user?.addWorkingDays },
         { id: 4, name: 'Joining Date', value: formatDate(user?.joiningDate) },
+        { id: 5, name: 'Team Name', value: user?.teams?.name || 'Not Assigned' },
+        { id: 6, name: 'Team Lead', value: user?.teams?.team_lead || 'Not Assigned' },
+        { id: 7, name: 'Manger', value: user?.teams?.manager || 'Not Assigned' },
       ],
     },
     {
