@@ -79,10 +79,12 @@ export const Calender = () => {
 
     if (extendedProps?.type === 'leave') {
       return (
-        <div className='flex flex-col items-start rounded bg-yellow-200 pl-3 text-black'>
+        <div
+          className={`flex flex-col items-start rounded bg-yellow-200 pl-3 text-black ${adminRole ? 'cursor-pointer' : 'cursor-not-allowed'}`}
+        >
           <span
-            className='cursor-pointer text-sm uppercase'
-            onClick={() => navigate(`/users/user-data/?id=${eventInfo.event.extendedProps.useridd}`)}
+            className={`text-sm uppercase`}
+            onClick={() => adminRole && navigate(`/users/user-data/?id=${eventInfo.event.extendedProps.useridd}`)}
           >
             {eventInfo.event.title}
           </span>

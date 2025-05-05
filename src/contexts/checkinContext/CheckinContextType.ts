@@ -39,6 +39,12 @@ export interface departmentType {
   name: string
   description?: string
 }
+interface teamType {
+  id: number
+  name: string
+  manager: string
+  team_lead: string
+}
 export interface userDataType {
   id?: number | null
   employee_Id?: number
@@ -59,6 +65,7 @@ export interface userDataType {
   roles: roleType[]
   date_of_birth: string | null | any
   password?: any
+  teams?: teamType | null
   //
   employee_id?: number | null
   role_id: number[]
