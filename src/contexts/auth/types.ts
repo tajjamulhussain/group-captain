@@ -33,7 +33,12 @@ export interface Profile {
 export type AuthProviderProps = {
   children: ReactNode
 }
-
+interface teamType {
+  id: number
+  name: string
+  manager: string
+  team_lead: string
+}
 export interface User {
   id: number
   email: string
@@ -62,6 +67,7 @@ export interface User {
   annualLeaveBalance?: number | null | any
   equipment: msiDataType[]
   dateOfBirth: string | null
+  teams?: teamType | null
 }
 
 export interface AuthContextType {
