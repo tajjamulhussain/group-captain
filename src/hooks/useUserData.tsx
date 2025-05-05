@@ -38,6 +38,9 @@ export const useUserData = () => {
         { id: 4, name: 'Joining Date', value: formatDate(userData?.joining_date) },
         { id: 5, name: 'Employment Status', value: userData?.employment_type },
         { id: 6, name: 'last Date', value: formatDate(userData?.last_date) },
+        { id: 7, name: 'Team Name', value: userData?.teams?.name || 'Not Assigned' },
+        { id: 8, name: 'Team Lead', value: userData?.teams?.team_lead || 'Not Assigned' },
+        { id: 9, name: 'Manger', value: userData?.teams?.manager || 'Not Assigned' },
       ],
     },
 

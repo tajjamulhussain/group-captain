@@ -24,7 +24,7 @@ export const ProfileHead: React.FC<ProfileHeadProps> = ({ open, setOpen, image, 
       className='border-divider py-1 pe-3 ps-1 shadow-small hover:border-content2 hover:bg-content2 hover:text-foreground hover:before:bg-content2 active:border-content2 active:bg-content2 active:before:bg-content2'
     >
       {image ?
-        <img alt={name} className='h-auto w-7 rounded-full' src={image} />
+        <img alt={name} className='h-7 w-7 rounded-full object-cover' src={image} />
       : <span className='flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-content4 p-1'>
           <Icon name='user-round' size={18} />
         </span>

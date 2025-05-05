@@ -73,6 +73,7 @@ const UserData = () => {
 
   const totalPages = pagination?.last_page ?? 1
   console.log('userData', userData)
+  console.log('userInformation', userInformation)
   return (
     <div>
       {userDataAcess && (
@@ -92,7 +93,7 @@ const UserData = () => {
                 src={userData?.profile_pic || dp}
                 // src={userData?.profile_pic ? `https://abend-bucket.abendltd.com/${userData.profile_pic}` : dp}
                 alt='User Avatar'
-                className='h-32 w-32'
+                className='h-32 w-32 object-cover'
               />
               <div className=''>
                 <h2 className='text-3xl font-semibold capitalize'>
@@ -110,7 +111,10 @@ const UserData = () => {
                   <Heading heading={info.heading} />
                   <ul className='mt-4 grid w-full grid-cols-12 gap-3 px-3'>
                     {info.userDetails.map((details) => (
-                      <li className={`col-span-6 ${details.value || details.value === 0 ? '' : 'hidden'}`} key={details.id}>
+                      <li
+                        className={`col-span-6 ${details.name === 'Team Name' ? 'capitalize' : ''} ${details.value || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manger' ? '' : 'hidden'}`}
+                        key={details.id}
+                      >
                         <div>
                           <strong className='text-lg'> {details.name}</strong>
                           <p className='break-words'>
@@ -121,6 +125,7 @@ const UserData = () => {
                               if (details.type === 'Enable Check') {
                                 return details.value ? 'Enable' : 'Disabled'
                               }
+
                               return details.value
                             })()}
                           </p>

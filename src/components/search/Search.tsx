@@ -23,7 +23,7 @@ export const Search = ({ searchParams, setSearchParams, handleSearch }: searchTy
       [field]: value,
     }))
   }
-
+  console.log('searchParams', searchParams)
   return (
     <div className='w-full'>
       <div className='flex w-full items-center justify-center gap-2 px-2'>
@@ -33,6 +33,18 @@ export const Search = ({ searchParams, setSearchParams, handleSearch }: searchTy
             value={searchParams.text}
             type='text'
             name='searchText'
+            placeholder={
+              searchParams.category === 'firstName' ? 'First Name'
+              : searchParams.category === 'lastName' ?
+                'Last Name'
+              : searchParams.category === 'employeeId' ?
+                'Employee ID'
+              : searchParams.category === 'email' ?
+                'Email'
+              : searchParams.category === 'searchTerm' ?
+                'Name, ID & Email'
+              : ''
+            }
             onChange={(e) => handleInputChange('text', e.target.value)}
           />
         </div>

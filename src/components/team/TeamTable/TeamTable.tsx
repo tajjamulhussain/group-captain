@@ -45,18 +45,18 @@ export const TeamTable = () => {
         return (
           <div key={id} className='mb-10 space-y-5'>
             <div className='grid grid-cols-12 gap-2 sm:gap-0'>
-              <div className='col-span-12 flex items-center gap-3 sm:col-span-4'>
-                <h4 className='text-lg font-bold'>Team Name :</h4>
-                <p className='font-semibold capitalize'>{name}</p>
+              <div className='col-span-6 flex flex-nowrap items-center gap-2 sm:col-span-4'>
+                <h4 className='whitespace-nowrap text-medium font-bold sm:text-lg'>Team Name :</h4>
+                <p className='whitespace-nowrap font-semibold capitalize'>{name}</p>
               </div>
 
-              <div className='col-span-12 flex items-center gap-3 sm:col-span-4'>
-                <h4 className='text-lg font-bold'>Team Lead :</h4>
-                <p className='font-semibold capitalize'>{team_lead}</p>
+              <div className='col-span-6 flex items-center gap-3 sm:col-span-4'>
+                <h4 className='whitespace-nowrap text-medium font-bold sm:text-lg'>Team Lead :</h4>
+                <p className='whitespace-nowrap font-semibold capitalize'>{team_lead}</p>
               </div>
               <div className='col-span-12 flex items-center gap-3 sm:col-span-4'>
-                <h4 className='text-lg font-bold'>Manager :</h4>
-                <p className='font-semibold capitalize'> {departmentManger?.first_name} </p>
+                <h4 className='whitespace-nowrap text-medium font-bold sm:text-lg'>Manager :</h4>
+                <p className='whitespace-nowrap font-semibold capitalize'> {departmentManger?.first_name} </p>
               </div>
             </div>
 
