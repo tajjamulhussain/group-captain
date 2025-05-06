@@ -28,24 +28,27 @@ export const CheckInCheckOut = () => {
       timeDisplay: user?.checkInTime,
       value: 'check-in',
       type: 'check',
+      icon: 'arrowLeft',
     },
     {
       disabled: !user?.isCheckInEnabled || user?.brakeInTime,
-      labelText: 'Break in',
+      labelText: 'Break out',
       textBeforeTime: 'Start',
       time: formatTimeFromTimestamp(user?.brakeInTime),
       timeDisplay: user?.brakeInTime,
       value: 'break-in',
       type: 'break',
+      icon: 'arrowRight',
     },
     {
       disabled: !user?.isCheckInEnabled || user?.brakeOutTime,
-      labelText: 'Break end',
+      labelText: 'Break in',
       textBeforeTime: 'End',
       time: formatTimeFromTimestamp(user?.brakeOutTime),
       timeDisplay: user?.brakeOutTime,
       value: 'break-out',
       type: 'break',
+      icon: 'arrowLeft',
     },
     {
       disabled: !user?.isCheckInEnabled || user?.checkOutTime,
@@ -55,6 +58,7 @@ export const CheckInCheckOut = () => {
       timeDisplay: user?.checkOutTime,
       value: 'check-out',
       type: 'check',
+      icon: 'arrowRight',
     },
   ]
 
@@ -76,6 +80,7 @@ export const CheckInCheckOut = () => {
               textBeforeTime={check.textBeforeTime}
               time={check.time}
               timeDisplay={check.timeDisplay}
+              icon={check.icon}
             />
           </div>
         ))}

@@ -83,7 +83,7 @@ export const Input: React.FC<InputProps> = ({
               type={type === 'password' ? password : type}
               autoComplete={type === 'password' ? 'off' : 'new-password'}
               maxLength={maxLength}
-              className={`placeholder:text-foreground-varient block ${inputHeight} w-full rounded-md ${borderb ? 'border-b' : 'border'} bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6 ${
+              className={`placeholder:text-foreground-varient block border ${inputHeight} w-full rounded-md ${borderb ? 'border-b' : 'border'} bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6 ${
                 error.name === name && error.state ? 'border-danger' : 'border-divider'
               }`}
             />

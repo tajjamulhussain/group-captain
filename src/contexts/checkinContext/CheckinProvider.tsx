@@ -51,10 +51,10 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     try {
       await createRecordApi(endpoint).then((res: any) => {
         if (res.code === 200 && res.message === 'User checked in successfully') {
-          toast.success(res.message)
+          toast.success('Check in successful')
         }
         if (res.code === 200 && res.message === 'User checked out successfully') {
-          toast.success('User Checked Out')
+          toast.success('Check out successful')
         }
       })
     } catch (error: any) {

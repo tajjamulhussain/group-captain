@@ -3,7 +3,7 @@ import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
-import { tableHeadData } from '@src/components/userHomePage/userTable/data'
+import { formatDateee, tableHeadData } from '@src/components/userHomePage/userTable/data'
 
 export const UserTable = () => {
   const { history, fetchHistory, pagination } = useCheckin()
@@ -33,7 +33,8 @@ export const UserTable = () => {
           created_at ? new Date(created_at)
           : null
         : checkInDate
-      const date = dateTime ? dateTime.toISOString().split('T')[0] : ''
+
+      const date = formatDateee(dateTime)
       const day = dateTime ? dateTime.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
 
       const formatTime = (date: Date | null): string =>
@@ -62,31 +63,11 @@ export const UserTable = () => {
         breakTime = `${String(breakDiffHrs).padStart(2, '0')}:${String(breakDiffMins).padStart(2, '0')}`
       }
 
-      // const timeStringToMinutes = (time: string): number => {
-      //   const [hours, minutes] = time.split(':').map(Number)
-      //   return hours * 60 + minutes
-      // }
-
       let totalWorkedTime: string | null = DEFAULT_VALUE
 
       if (workedTime !== DEFAULT_VALUE) {
         totalWorkedTime = workedTime
       }
-
-      // if (workedTime !== DEFAULT_VALUE) {
-      //   const workedMinutes = timeStringToMinutes(workedTime)
-      //   let totalMinutes = workedMinutes
-
-      //   if (breakTime !== DEFAULT_VALUE) {
-      //     const breakMinutes = timeStringToMinutes(breakTime)
-      //     totalMinutes = workedMinutes - breakMinutes
-      //   }
-
-      //   const totalHrs = Math.floor(totalMinutes / 60)
-      //   const totalMins = totalMinutes % 60
-
-      //   totalWorkedTime = `${String(totalHrs).padStart(2, '0')}:${String(totalMins).padStart(2, '0')}`
-      // }
 
       return {
         id,

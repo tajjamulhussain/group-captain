@@ -1,14 +1,16 @@
 import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { createRecordApi } from '@src/api/endpoints'
 import { Check, X } from 'lucide-react'
-// import { Pen } from 'lucide-react'
 import { Env } from '@src/constants/environments'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useProfile } from '@src/hooks/useProfile'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Icon } from '@src/components/ui/icon'
+import { Loader } from '@src/components/ui/loader'
 import dp from '@src/assets/images/dpp.webp'
+
+// Assuming you have a Spinner component
 
 const { uploadUrl } = Env
 
@@ -19,7 +21,6 @@ const Page = () => {
   const { user, setUser } = useAuth()
   const { fetchSingleRecord, handleUpdateRecord } = useCheckin()
   const profileData = useProfile()
-  console.log(isUploading)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -77,10 +78,7 @@ const Page = () => {
       return
     }
 
-    // Format the date properly
-    const formattedDate = new Date(dateOfBirth).toString() // ISO format is widely accepted
-
-    // Send the properly formatted date
+    const formattedDate = new Date(dateOfBirth).toString()
     await handleUpdateRecord(`users/${user?.id}`, { dateOfBirth: formattedDate })
     setUser({
       ...user!,
@@ -100,11 +98,18 @@ const Page = () => {
           <Icon name='pencil' size={14} />
         </div>
         <input type='file' ref={fileInputRef} style={{ display: 'none' }} accept='image/*' onChange={handleChange} />
-        <img
-          src={user?.profilePic ? user?.profilePic : dp}
-          alt={`${user?.firstName} ${user?.lastName}'s Avatar`}
-          className='h-32 w-32 object-cover'
-        />
+        <div className='relative h-32 w-32'>
+          {isUploading ?
+            <div className='flex h-full w-full items-center justify-center'>
+              <Loader />
+            </div>
+          : <img
+              src={user?.profilePic ? user?.profilePic : dp}
+              alt={`${user?.firstName} ${user?.lastName}'s Avatar`}
+              className='h-32 w-32 object-cover'
+            />
+          }
+        </div>
         <div>
           <h2 className='text-3xl font-semibold capitalize'>
             {user?.firstName} {user?.lastName}
@@ -122,7 +127,7 @@ const Page = () => {
             <ul className='grid grid-cols-12 gap-5 px-3 sm:px-1'>
               {info.userDetails.map((details) => (
                 <li
-                  className={`col-span-6 ${details.value || details.value === 'dateOfBirth' || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manager' ? '' : 'hidden'}`}
+                  className={`col-span-6 ${details.value || details.value === 'dateOfBirth' || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manger' ? '' : 'hidden'}`}
                   key={details.id}
                 >
                   <div>
