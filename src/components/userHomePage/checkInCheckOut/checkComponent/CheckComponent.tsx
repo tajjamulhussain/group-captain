@@ -8,6 +8,7 @@ interface checkComponentPropsType {
   textBeforeTime: string
   handleOnClick: () => void
   timeDisplay: any
+  icon: any
 }
 
 export const CheckComponent = ({
@@ -16,11 +17,12 @@ export const CheckComponent = ({
   time,
   textBeforeTime,
   timeDisplay,
+  icon,
   handleOnClick,
 }: checkComponentPropsType) => {
   return (
     <div className={`flex w-full flex-col space-y-4`}>
-      <Button shadow='sm' size='sm' onClick={handleOnClick} icon='log-in' disabled={disabled}>
+      <Button shadow='sm' size='sm' onClick={handleOnClick} icon={icon} disabled={disabled}>
         {labelText}
       </Button>
 
