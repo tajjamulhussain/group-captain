@@ -200,6 +200,17 @@ const page = () => {
           <div className='col-span-12 sm:col-span-6'>
             <Select label='Web Cam ' name='webCam' value={msiForm?.webCam} options={booleanData} handleChange={handleChange} />
           </div>
+          {/* 
+          <div className='col-span-12 sm:col-span-6'>
+            <label className='ml-1 text-nowrap font-sans text-sm capitalize tracking-wide text-foreground'>Extra</label>
+            <textarea
+              name='extra'
+              className='placeholder:text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6'
+              id={msiForm.extra}
+              value={msiForm.extra || ''}
+              onChange={handleChange}
+            />
+          </div> */}
           <div className='col-span-12'>
             <Button className='' fullWidth shadow='sm' type='submit' size='xs'>
               {id === null ? 'Create' : 'Update'}
