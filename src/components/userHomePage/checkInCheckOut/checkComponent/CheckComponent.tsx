@@ -26,8 +26,8 @@ export const CheckComponent = ({
         {icon === 'arrowLeft' && (
           <svg
             xmlns='http://www.w3.org/2000/svg'
-            width='18'
-            height='18'
+            width='17'
+            height='17'
             viewBox='0 0 24 24'
             fill='none'
             stroke='currentColor'
@@ -42,8 +42,8 @@ export const CheckComponent = ({
         {icon === 'arrowRight' && (
           <svg
             xmlns='http://www.w3.org/2000/svg'
-            width='18'
-            height='18'
+            width='17'
+            height='17'
             viewBox='0 0 24 24'
             fill='none'
             stroke='currentColor'
