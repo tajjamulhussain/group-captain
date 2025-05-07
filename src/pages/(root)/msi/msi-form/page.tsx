@@ -217,7 +217,7 @@ const page = () => {
           </div>
 
           <div className='col-span-12 space-y-1.5 sm:col-span-6'>
-            <label className='ml-1 text-nowrap font-sans text-sm capitalize tracking-wide text-foreground'>Extra</label>
+            <label className='ml-1 text-nowrap font-sans text-sm capitalize tracking-wide text-foreground'>Extra Equipment</label>
             <textarea
               name='other'
               className='placeholder:text-foreground-vaextrarient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6'
