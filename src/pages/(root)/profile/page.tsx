@@ -132,7 +132,7 @@ const Page = () => {
                 >
                   <div>
                     <strong className='text-lg'> {details.name}</strong>
-                    <p className='flex items-center gap-2'>
+                    <div className='flex items-center gap-2'>
                       {(() => {
                         if (details.type === 'boolean') {
                           return details.value ? 'Allotted' : 'Not Allotted'
@@ -181,7 +181,7 @@ const Page = () => {
                           )}
                         </>
                       )}
-                    </p>
+                    </div>
                   </div>
                 </li>
               ))}

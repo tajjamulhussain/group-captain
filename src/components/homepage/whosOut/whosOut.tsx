@@ -9,7 +9,7 @@ export const WhosOut = () => {
   useEffect(() => {
     fetchAllWhosOut('leaves/today-tomorrow')
   }, [])
-  console.log('whosOut', whosOut)
+
   return (
     <div className='col-span-12 w-full rounded-lg border p-5 shadow-lg sm:col-span-6'>
       <h4 className='font-primary text-lg font-bold'> Who's Out </h4>

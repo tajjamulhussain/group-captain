@@ -26,7 +26,6 @@ export const HolidayProvider = ({ children }: holidayProviderProps) => {
   }
 
   const handleAddHoliday = async (endpoint: string, data?: any) => {
-    console.log(data)
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
         // toast.success(res.message)

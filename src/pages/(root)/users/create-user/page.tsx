@@ -52,7 +52,6 @@ const page = ({ permissions }: PageProps) => {
       setFormData(initialFormData)
     }
   }, [id])
-  console.log('userData', userData)
 
   useEffect(() => {
     if (userData && id !== null) {

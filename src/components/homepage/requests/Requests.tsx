@@ -15,7 +15,6 @@ export const Requests = () => {
     return false
   })
 
-  console.log(usersUpdatedToday.length)
   return (
     <div className='col-span-12 flex flex-col justify-between rounded-lg border p-5 shadow-lg lg:col-span-3'>
       <h3 className='font-primary text-lg font-bold'>Requests</h3>

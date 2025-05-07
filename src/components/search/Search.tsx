@@ -23,7 +23,7 @@ export const Search = ({ searchParams, setSearchParams, handleSearch }: searchTy
       [field]: value,
     }))
   }
-  console.log('searchParams', searchParams)
+
   return (
     <div className='w-full'>
       <div className='flex w-full items-center justify-center gap-2 px-2'>

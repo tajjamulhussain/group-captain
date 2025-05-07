@@ -14,11 +14,6 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 interface propsType {
   employeeStatus: string
 }
-// interface AttendanceItem {
-//   user_id: number
-//   check_in_time: string | null
-//   check_out_time: string | null
-// }
 
 const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const { fetchAllDepartments, departments } = useDepartments()
@@ -35,7 +30,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
 
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
   const [isChecked, setIsChecked] = useState(false)
-  // const [attendanceHistory, setAttendanceHistory] = useState<AttendanceItem[]>([])
+
   const [searchParams, setSearchParams] = useState({
     category: 'searchTerm',
     text: '',
@@ -71,7 +66,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       fetchAllDepartments(`/users${url}`)
     }
   }
-  console.log('history', history)
+
   useEffect(() => {
     if (searchParams.text === '' && adminHr) {
       fetchAllRecord(`/users`)
@@ -91,17 +86,6 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
 
   useEffect(() => {
     if (user?.roles[0]?.name == 'manager' || 'hr') {
-      // const fetchAttendanceHistory = async () => {
-      //   try {
-      //     await fetchHistory('/attendence/history')
-      //     console.log(history)
-      //     setAttendanceHistory(history?.attendanceHistory || [])
-      //   } catch (error) {
-      //     console.error('Error fetching attendance history:', error)
-      //   }
-      // }
-
-      // fetchAttendanceHistory()
       fetchHistory('/attendence/history')
     }
   }, [])
@@ -154,7 +138,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const toggleSortOrder = () => {
     setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
   }
-  console.log('allUsers', allUsers)
+
   return (
     <div>
       {(viewUserAccess || viewDepartmentAccess) && (

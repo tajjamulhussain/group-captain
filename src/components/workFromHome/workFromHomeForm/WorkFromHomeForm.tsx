@@ -41,7 +41,7 @@ export const WorkFromHomeForm = () => {
       })
     }
   }
-  console.log(wfhForm)
+
   const handleJoinDate = (e: any) => {
     setWfhForm({ ...wfhForm, startDate: formatDate(e) })
   }

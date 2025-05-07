@@ -34,7 +34,6 @@ export const CelebrationProvider = ({ children }: celebrationsProviderProps) => 
   }
 
   const createCelebrations = async (endpoint: string, data?: any) => {
-    console.log(data)
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
         if (res.code === 200) {

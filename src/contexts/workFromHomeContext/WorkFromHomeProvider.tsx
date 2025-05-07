@@ -47,7 +47,6 @@ export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) =>
   }
 
   const handleAddRecord = async (endpoint: string, data?: any) => {
-    console.log('data', data)
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
         if (res.code === 201) {

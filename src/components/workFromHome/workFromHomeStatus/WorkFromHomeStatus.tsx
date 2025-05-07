@@ -18,7 +18,7 @@ export const WorkFromHomeStatus = () => {
     Reason: '',
     Remarks: '',
   }
-  console.log('workFromHome', workFromHome)
+
   const employeeUserFilteredData =
     workFromHome &&
     workFromHome?.map(({ id, start_date, end_date, days_requested, approved_by, rejected_by, status, equipment, reason }) => {

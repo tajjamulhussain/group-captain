@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
-import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Logo } from '@src/components/logo/logo'
 import { Button } from '@src/components/ui/button'
@@ -9,7 +8,6 @@ import { Input } from '@src/components/ui/input/Input'
 import { ACCESS_TOKEN, storage } from '@src/utils/storage'
 
 export const PasswordReset = () => {
-  const { user } = useAuth()
   const [confirmPassword, setConfirmPassword] = useState('')
   const [password, setPassword] = useState('')
 
@@ -42,7 +40,7 @@ export const PasswordReset = () => {
     setPassword('')
     setConfirmPassword('')
   }
-  console.log('user.status', user)
+
   return (
     <div>
       <div className='flex h-screen items-center justify-center'>

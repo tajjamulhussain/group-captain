@@ -58,13 +58,29 @@ const page = () => {
         lcd: singleMsi.lcd ? true : false,
         serialNumber: singleMsi.serial_number,
         webCam: singleMsi.web_cam ? true : false,
+        other: singleMsi.other,
       }))
     } else if (!userMsiRec) {
       setMsiForm({ employeeId: id })
     }
   }, [singleMsi, id])
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  // const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  //   const { name, value, type } = e.target
+  //   let updatedValue: string | number | boolean = value
+
+  //   if (type === 'number') {
+  //     updatedValue = parseFloat(value)
+  //   } else if (value === 'true' || value === 'false') {
+  //     updatedValue = value === 'true'
+  //   }
+
+  //   setMsiForm((prevState: any) => ({
+  //     ...prevState,
+  //     [name]: updatedValue,
+  //   }))
+  // }
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target
     let updatedValue: string | number | boolean = value
 
@@ -88,9 +104,8 @@ const page = () => {
       await handleAddMsiRecord('/equipments', msiForm)
     }
   }
-  console.log('msiForm', msiForm)
+
   const empName = allUsers.find((user) => user.employee_id === Number(id))
-  console.log('msiForm', msiForm)
 
   return (
     <>
@@ -200,17 +215,17 @@ const page = () => {
           <div className='col-span-12 sm:col-span-6'>
             <Select label='Web Cam ' name='webCam' value={msiForm?.webCam} options={booleanData} handleChange={handleChange} />
           </div>
-          {/* 
-          <div className='col-span-12 sm:col-span-6'>
+
+          <div className='col-span-12 space-y-1.5 sm:col-span-6'>
             <label className='ml-1 text-nowrap font-sans text-sm capitalize tracking-wide text-foreground'>Extra</label>
             <textarea
-              name='extra'
-              className='placeholder:text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6'
-              id={msiForm.extra}
-              value={msiForm.extra || ''}
+              name='other'
+              className='placeholder:text-foreground-vaextrarient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6'
+              id={msiForm?.other}
+              value={msiForm?.other || ''}
               onChange={handleChange}
             />
-          </div> */}
+          </div>
           <div className='col-span-12'>
             <Button className='' fullWidth shadow='sm' type='submit' size='xs'>
               {id === null ? 'Create' : 'Update'}

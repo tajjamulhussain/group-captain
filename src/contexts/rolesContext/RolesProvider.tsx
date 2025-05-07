@@ -25,7 +25,6 @@ export const RolesProvider = ({ children }: roleProviderProps) => {
   }
 
   const createRoles = async (endpoint: string, data?: any) => {
-    console.log(data)
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
         if (res.code === 200) {

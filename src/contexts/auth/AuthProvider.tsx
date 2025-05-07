@@ -20,7 +20,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       try {
         await authenticationApi('/auth').then((res: any) => {
           if (res.code === 200) {
-            console.log('res', res)
             setUser(res.data.user as User)
           } else {
             storage.remove(ACCESS_TOKEN)
