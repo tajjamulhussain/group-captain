@@ -17,21 +17,22 @@ const Page = () => {
     Department: '',
     Designation: '',
   }
-
+  console.log('teamData', team)
   return (
     <div>
       {team.map(({ id, name, users, team_lead }) => {
         const teamData = users
           .filter((user) => user.employee_status === 'Active')
-          .map(({ id, first_name, last_name, email, department, designation }) => ({
+          .map(({ id, first_name, last_name, email, department, designation, roles }) => ({
             id,
             first_name,
             last_name,
             email,
             department: department?.[0]?.name || '-',
             designation: designation || '-',
+            roles: roles?.[0]?.name,
           }))
-
+        console.log('teamData', teamData)
         return (
           <div key={id} className='mb-7 space-y-5'>
             <div className='grid grid-cols-12 gap-2 px-3'>

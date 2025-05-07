@@ -65,7 +65,7 @@ export const WhosOut = () => {
           </div>
         </div>
         <p className='pb-8 text-base font-semibold text-gray-600'>
-          <Link to='/calender' className=''>
+          <Link to='/calender' className='underline underline-offset-2'>
             Full Calender
           </Link>
         </p>

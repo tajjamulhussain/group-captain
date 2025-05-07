@@ -28,6 +28,7 @@ export const TableRow: React.FC<TableRowProps> = ({
   const { fetchAllRoles, roles } = useRoles()
   const { user } = useAuth()
   const { handleUpdateRecord } = useCheckin()
+  console.log('user', user)
   const { pathname } = useLocation()
   const navigate = useNavigate()
   useEffect(() => {
@@ -69,7 +70,8 @@ export const TableRow: React.FC<TableRowProps> = ({
     const hours = parseFloat(workedHours)
     return hours >= 9
   }
-
+  // const authRole = user?.roles[0].name === 'team'
+  console.log('data', data)
   return (
     <tbody>
       {data.map((item, idx) => (
@@ -78,7 +80,7 @@ export const TableRow: React.FC<TableRowProps> = ({
           className={`group/tr bg-bg-variant text-forground hover:bg-background-accent-400 border-b border-divider capitalize`}
         >
           {Object.entries(item).map(([key, value], i) => {
-            if (key === 'id' || key === 'user_id') return null
+            if (key === 'id' || key === 'user_id' || key === 'roles') return null
 
             if (i === 0 && !idColumn) return null
 
@@ -113,7 +115,7 @@ export const TableRow: React.FC<TableRowProps> = ({
                         : key === 'employeeId' && pathname === '/msi' ? `msi-form/?id=${item.employeeId}`
                         : `/users/user-data/?id=${item.id}`
 
-                      return <Link to={linkl}>{highlightText(value) ?? '-'}</Link>
+                      return <Link to={item.roles !== 'manager' ? linkl : linkl}>{highlightText(value) ?? '-'}</Link>
                     case `employees`:
                       return (
                         <Link to='users' state={{ department: item.name }}>

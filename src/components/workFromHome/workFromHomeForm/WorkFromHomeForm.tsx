@@ -109,9 +109,11 @@ export const WorkFromHomeForm = () => {
             />
           </label>
         </div>
-        <Button shadow='sm' className='col-span-12' fullWidth onClick={handleSubmit} size='xs'>
-          Apply Work From Home
-        </Button>
+        <div className='col-span-12 mx-auto'>
+          <Button shadow='sm' className='px-5' onClick={handleSubmit} size='xs'>
+            Apply Work From Home
+          </Button>
+        </div>
       </div>
     </div>
   )

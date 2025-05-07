@@ -243,6 +243,7 @@ const page = ({ permissions }: PageProps) => {
                 />
               </div>
               <div className={` ${id === null ? 'hidden' : 'col-span-12'}`}></div>
+
               <Button
                 onClick={handleDeleteUser}
                 className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}
@@ -252,9 +253,9 @@ const page = ({ permissions }: PageProps) => {
               >
                 Delete
               </Button>
+
               <Button
-                className={`text-sm ${id === null ? 'col-span-12' : 'col-span-6'}`}
-                fullWidth
+                className={`text-sm ${id === null ? 'col-span-12 mx-auto max-w-max px-5' : 'col-span-6'}`}
                 shadow='sm'
                 type='submit'
                 size='xs'
