@@ -127,12 +127,12 @@ const Page = () => {
             <ul className='grid grid-cols-12 gap-5 px-3 sm:px-1'>
               {info.userDetails.map((details) => (
                 <li
-                  className={`col-span-6 ${details.value || details.value === 'dateOfBirth' || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manger' ? '' : 'hidden'}`}
+                  className={` ${details.name === 'Date Of Birth' ? 'col-span-12' : 'col-span-6'} ${details.value || details.value === 'dateOfBirth' || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manger' ? '' : 'hidden'}`}
                   key={details.id}
                 >
                   <div>
                     <strong className='text-lg'> {details.name}</strong>
-                    <div className={`flex items-center gap-2 ${details.value === 'dateOfBirth' ? '' : ''}`}>
+                    <div className={`flex items-center gap-2 ${details.name === 'Email' ? 'break-all' : ''}`}>
                       {(() => {
                         if (details.type === 'boolean') {
                           return details.value ? 'Allotted' : 'Not Allotted'

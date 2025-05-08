@@ -28,12 +28,13 @@ export const TableRow: React.FC<TableRowProps> = ({
   const { fetchAllRoles, roles } = useRoles()
   const { user } = useAuth()
   const { handleUpdateRecord } = useCheckin()
-  console.log('user', user)
   const { pathname } = useLocation()
   const navigate = useNavigate()
+
   useEffect(() => {
     fetchAllRoles('roles')
   }, [])
+
   const highlightText = (text: any) => {
     if (!searchQuery) return text
 
@@ -70,8 +71,13 @@ export const TableRow: React.FC<TableRowProps> = ({
     const hours = parseFloat(workedHours)
     return hours >= 9
   }
-  // const authRole = user?.roles[0].name === 'team'
-  console.log('data', data)
+  const teamRole = user?.roles[0].name === 'team'
+  const roleCheck = (role: string): boolean => {
+    const mangerInTeam = role === 'manager' && teamRole
+
+    return mangerInTeam
+  }
+
   return (
     <tbody>
       {data.map((item, idx) => (
@@ -115,7 +121,18 @@ export const TableRow: React.FC<TableRowProps> = ({
                         : key === 'employeeId' && pathname === '/msi' ? `msi-form/?id=${item.employeeId}`
                         : `/users/user-data/?id=${item.id}`
 
-                      return <Link to={item.roles !== 'manager' ? linkl : linkl}>{highlightText(value) ?? '-'}</Link>
+                      return (
+                        <Link
+                          onClick={(e) => {
+                            if (roleCheck(item.roles)) {
+                              e.preventDefault() // Prevent the link from navigating
+                            }
+                          }}
+                          to={linkl}
+                        >
+                          {highlightText(value) ?? '-'}
+                        </Link>
+                      )
                     case `employees`:
                       return (
                         <Link to='users' state={{ department: item.name }}>
