@@ -6,9 +6,10 @@ export const initialData = {
   subject: '',
   general_worklogs: false,
   spent_hours: false,
-  notes: false,
+  notes: 'a',
   project_title: false,
-  plan_for_tomorrow: false,
+  plan_for_tomorrow: 'a',
   greetings: '',
   signature: '',
+  // reports: '',
 }

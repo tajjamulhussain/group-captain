@@ -13,6 +13,7 @@ export const admin: any = [
   { page: 'Departments', icon: 'building' },
   { page: 'Designation', icon: 'briefcase' },
   { page: 'msi', icon: 'badge-check' },
+  { page: 'eod', icon: 'badge-check' },
 ]
 export const teamLead: any = [
   { page: 'Dashboard', icon: 'layout-dashboard' },

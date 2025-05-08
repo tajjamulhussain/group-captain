@@ -9,11 +9,12 @@ export interface eodType {
   subject: string
   general_worklogs: boolean
   spent_hours: boolean
-  notes: boolean
+  notes?: string
   project_title: boolean
-  plan_for_tomorrow: boolean
+  plan_for_tomorrow?: string
   greetings: string
   signature: string
+  report?: string
 }
 
 export interface eodContextType {
