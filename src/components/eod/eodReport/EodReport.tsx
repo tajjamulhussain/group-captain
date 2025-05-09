@@ -7,10 +7,10 @@ import { Button } from '@src/components/ui/button'
 
 export const EodReport = () => {
   const { eodForm, setEodForm, singleEod, createEod } = useEod()
-  let general_worklogs = '<h2> General worklogs : </h2> </br>'
-  let spent_hours = '<h2> Spent Hours : </h2> </br>'
+  let general_worklogs = '<h2><strong>General Worklogs :</strong></h2><p><br></p><h2><br></h2> '
+  let spent_hours = '<h2><strong>Spent Hours :</strong></h2><p><br></p><h2><br></h2> '
 
-  let project_title = '<h2> Project Title : </h2> </br>'
+  let project_title = '<h2><strong>Project Title :</strong></h2><p><br></p><h2><br></h2>'
 
   useEffect(() => {
     const sectionsContent = [
@@ -22,7 +22,7 @@ export const EodReport = () => {
       (prev) =>
         ({
           ...prev,
-          report: sectionsContent.join('<br />'),
+          report: sectionsContent.join('<br />') + '<br />',
         }) as eodType,
     )
   }, [singleEod])

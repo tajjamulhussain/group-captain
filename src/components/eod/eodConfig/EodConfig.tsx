@@ -46,9 +46,6 @@ export const EodConfig = () => {
     )
   }
 
-  console.log('eodForm', eodForm)
-  console.log('singleEod', singleEod)
-
   const handleEditorChange = (e: any, field: string) => {
     setEodForm(
       (prevState) =>
@@ -61,11 +58,18 @@ export const EodConfig = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    singleEod ? await handleUpdateEod('eod-config/update', eodForm) : createEod('eod-config', eodForm)
-
-    // setEodForm(initialData)
+    try {
+      if (singleEod !== initialData) {
+        await handleUpdateEod('eod-config/update', eodForm)
+      } else {
+        await createEod('eod-config', eodForm)
+      }
+      await fetchSingleEod('eod-config/my-config')
+    } catch (error) {
+      console.error('Error during form submission:', error)
+    }
   }
-  console.log('eodForm', eodForm)
+
   return (
     <>
       <form onSubmit={handleSubmit} className={`grid grid-cols-12 gap-5`}>
