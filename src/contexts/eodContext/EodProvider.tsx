@@ -33,7 +33,10 @@ export const EodProvider = ({ children }: eodProviderProps) => {
     console.log(data)
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
+        // console.log('first', first)
         if (res.code === 201) {
+          toast.success(res.message)
+        } else if (res.message) {
           toast.success(res.message)
         }
       })
