@@ -45,7 +45,7 @@ export const WorkFromHomeStatus = () => {
       <h1 className='text-center font-primary text-lg font-bold'> WFH Status </h1>
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow data={sortedData} searchQuery={''}></TableRow>
+        <TableRow maxwidth={true} data={sortedData} searchQuery={''}></TableRow>
       </Table>
     </div>
   )

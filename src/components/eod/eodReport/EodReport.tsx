@@ -6,7 +6,7 @@ import { useEod } from '@src/hooks/useEod'
 import { Button } from '@src/components/ui/button'
 
 export const EodReport = () => {
-  const { eodForm, setEodForm, singleEod, createEod, handleUpdateEod } = useEod()
+  const { eodForm, setEodForm, singleEod, createEod } = useEod()
   let general_worklogs = '<h2><strong>General Worklogs :</strong></h2><p><br></p><h2><br></h2> '
   let spent_hours = '<h2><strong>Spent Hours :</strong></h2><p><br></p><h2><br></h2> '
 
@@ -27,7 +27,6 @@ export const EodReport = () => {
     )
   }, [singleEod])
   const handleReport = async () => {
-    await handleUpdateEod(`eod-config/update`, eodForm)
     await createEod(`eod-config/send-email`, eodForm)
   }
   return (
