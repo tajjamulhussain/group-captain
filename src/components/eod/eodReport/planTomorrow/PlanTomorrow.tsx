@@ -33,12 +33,12 @@ export const PlanTomorrow = () => {
         </div>
         <div className='space-y-3'>
           <h3 className='text-lg font-semibold'>Notes</h3>
-          <div className='overflow-hidden'>
+          <div className='h-[400px]'>
             <Editor
               value={eodForm?.notes}
               name='eod-report'
               onTextChange={(e) => setEodForm({ ...eodForm, notes: e.htmlValue || '' })}
-              className='h-[400px] resize border-b'
+              className='h-[83%] resize'
               aria-label='End of Day Report Editor'
             />
           </div>

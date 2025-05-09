@@ -54,8 +54,10 @@ export const EodProvider = ({ children }: eodProviderProps) => {
     try {
       await updateRecordApi(endpoint, data).then((res: any) => {
         console.log('res update', res)
-
-        toast.success(res.message)
+        if (!data?.report || !data?.plan_for_tomorrow || !data?.notes) {
+          toast.success(res.message)
+        }
+        // toast.success(res.message)
       })
     } catch (error) {
       toast.warning('Failed to update the record. Please try again later.')

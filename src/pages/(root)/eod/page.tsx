@@ -40,10 +40,10 @@ const page = () => {
         </Button>
       </div>
       <div className='mt-4 grid grid-cols-12 gap-5'>
-        <div className='col-span-6'>
+        <div className='col-span-12 lg:col-span-6'>
           <PlanTomorrow />
         </div>
-        <div className='col-span-6'>
+        <div className='col-span-12 lg:col-span-6'>
           <EodReport />
         </div>
       </div>

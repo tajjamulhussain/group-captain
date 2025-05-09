@@ -6,7 +6,7 @@ import { useEod } from '@src/hooks/useEod'
 import { Button } from '@src/components/ui/button'
 
 export const EodReport = () => {
-  const { eodForm, setEodForm, singleEod, createEod } = useEod()
+  const { eodForm, setEodForm, singleEod, createEod, handleUpdateEod } = useEod()
   let general_worklogs = '<h2><strong>General Worklogs :</strong></h2><p><br></p><h2><br></h2> '
   let spent_hours = '<h2><strong>Spent Hours :</strong></h2><p><br></p><h2><br></h2> '
 
@@ -26,32 +26,33 @@ export const EodReport = () => {
         }) as eodType,
     )
   }, [singleEod])
-  const handleReport = () => {
-    createEod(`eod-config/send-email`, eodForm)
+  const handleReport = async () => {
+    await handleUpdateEod(`eod-config/update`, eodForm)
+    await createEod(`eod-config/send-email`, eodForm)
   }
   return (
     <>
-      <div className='w-full space-y-6 rounded-lg border px-7 py-4 font-primary shadow-lg backdrop:bg-stone-900/90'>
+      <div className='h-full w-full space-y-6 rounded-lg border px-7 py-4 font-primary shadow-lg'>
         <h1 className='font-primary text-medium font-semibold'>End of Day Report</h1>
         <div className='flex items-center space-x-2'>
           <label htmlFor='date-picker' className='font-semibold'>
             Select Date:
           </label>
         </div>
-        <div className='h-full overflow-hidden'>
+        <div className='h-[510px]'>
           <Editor
             value={eodForm?.report}
             name='report'
             onTextChange={(e) => setEodForm({ ...eodForm, report: e.htmlValue || '' } as eodType)}
-            className='h-[500px] resize border-b'
+            className='h-[87%] resize'
             aria-label='End of Day Report Editor'
           />
         </div>
-      </div>
-      <div className='mt-5 flex justify-end'>
-        <Button className='' onClick={handleReport}>
-          Send EOD
-        </Button>
+        <div className='flex justify-end'>
+          <Button className='' onClick={handleReport}>
+            Send EOD
+          </Button>
+        </div>
       </div>
     </>
   )

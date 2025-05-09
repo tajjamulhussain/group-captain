@@ -7,6 +7,7 @@ import { formatDateee, tableHeadData } from '@src/components/userHomePage/userTa
 
 export const UserTable = () => {
   const { history, fetchHistory, pagination } = useCheckin()
+
   const { user } = useAuth()
   const [page, setPage] = useState(1)
 

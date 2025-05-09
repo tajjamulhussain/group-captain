@@ -69,7 +69,7 @@ export const EodConfig = () => {
       console.error('Error during form submission:', error)
     }
   }
-
+  console.log('eodForm', eodForm)
   return (
     <>
       <form onSubmit={handleSubmit} className={`grid grid-cols-12 gap-5`}>
