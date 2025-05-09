@@ -59,7 +59,8 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     }
   }, [searchParams.text])
 
-  const handleSearch = () => {
+  const handleSearch = (event: any) => {
+    event.preventDefault()
     if (adminHr) {
       fetchAllRecord(`/users${url}`)
     } else if (user?.roles[0].name === 'manager') {

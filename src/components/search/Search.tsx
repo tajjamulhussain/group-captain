@@ -4,7 +4,7 @@ import { Input } from '@src/components/ui/input/Input'
 import { Select } from '@src/components/ui/select/Select'
 
 interface searchType {
-  handleSearch: () => void
+  handleSearch: (e: any) => void
   searchParams: {
     category: string
     text: string
@@ -25,7 +25,7 @@ export const Search = ({ searchParams, setSearchParams, handleSearch }: searchTy
   }
 
   return (
-    <div className='w-full'>
+    <form className='w-full' onSubmit={(e) => handleSearch(e)}>
       <div className='flex w-full items-center justify-center gap-2 px-2'>
         <div>
           <Input
@@ -56,10 +56,10 @@ export const Search = ({ searchParams, setSearchParams, handleSearch }: searchTy
             name='categorySearch'
           />
         </div>
-        <Button size='sm' className='mt-1.5' onClick={handleSearch}>
+        <Button size='sm' className='mt-1.5' type='submit'>
           Search
         </Button>
       </div>
-    </div>
+    </form>
   )
 }
