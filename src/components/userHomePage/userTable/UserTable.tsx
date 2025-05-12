@@ -19,9 +19,13 @@ export const UserTable = () => {
   const idd = id ? id : user?.id
 
   useEffect(() => {
-    fetchHistory(`attendence/history/${idd}?page=${page}`)
-  }, [id, page])
-
+    filter === 'less_than_9_hours' ? fetchHistory(`attendence/history/${idd}?less_than_9_hours=true/page=${page}`)
+    : filter === 'checked-out-missing' ? fetchHistory(`attendence/history/${idd}?status=checked-out-missing/page=${page}`)
+    : filter === 'holiday' ? fetchHistory(`attendence/history/${idd}?status=holiday/page=${page}`)
+    : filter === 'all' ? fetchHistory(`attendence/history/${idd}?/page=${page}`)
+    : ''
+  }, [id, page, filter])
+  // fetchHistory(`attendence/history/${idd}?${filter}=true/page=${page}`)
   const attendanceHistory = history?.attendanceHistory ?? []
 
   const DEFAULT_VALUE = '-'
@@ -112,7 +116,7 @@ export const UserTable = () => {
 
   const filteredData = applyFilter(employeeData)
   const totalPages = pagination?.last_page ?? 1
-
+  console.log('filter', filter)
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
@@ -123,10 +127,10 @@ export const UserTable = () => {
         {' '}
         <div className='my-2 flex gap-4'>
           <select value={filter} onChange={(e) => setFilter(e.target.value)} className='rounded border px-2 py-1'>
-            <option value='All'>All</option>
-            <option value='Checkin missing'>Check-in Missing</option>
-            <option value='Checkout missing'>Check-out Missing</option>
-            <option value='Hours not completed'>Hours Not Completed</option>
+            <option value='all'>All</option>
+            <option value='holiday'>Check-in Missing</option>
+            <option value='checked-out-missing'>Check-out Missing</option>
+            <option value='less_than_9_hours'>Hours Not Completed</option>
             <option value='Date filter'>Date Filter</option>
           </select>
           {filter === 'Date filter' && (
