@@ -95,7 +95,7 @@ export const TableRow: React.FC<TableRowProps> = ({
             return (
               <td
                 key={`table-data-${key}-${i}`}
-                className={`whitespace-nowrap ${maxwidth ? 'max-w-36 text-wrap' : ''} px-3 ${rowClickNavigatePath && roles[0]?.id === user?.id ? 'cursor-pointer' : ''} ${
+                className={`whitespace-nowrap ${maxwidth ? 'lg:max-w-36 lg:text-wrap' : ''} px-3 ${rowClickNavigatePath && roles[0]?.id === user?.id ? 'cursor-pointer' : ''} ${
                   item.status === 'checked-out-missing' || item.status === 'checked-out' ?
                     isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-success-400'
                     : 'bg-danger-100'

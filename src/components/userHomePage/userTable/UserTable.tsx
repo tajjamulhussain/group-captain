@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
+import { formatDater } from '@src/components/functions/functions'
 import { Button } from '@src/components/ui/button'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { formatDateee, tableHeadData } from '@src/components/userHomePage/userTable/data'
@@ -10,6 +11,8 @@ export const UserTable = () => {
 
   const { user } = useAuth()
   const [page, setPage] = useState(1)
+  const [filter, setFilter] = useState('All')
+  const [selectedDate, setSelectedDate] = useState<any>()
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
@@ -86,17 +89,52 @@ export const UserTable = () => {
       }
     }) || []
 
+  const applyFilter = (data: typeof employeeData) => {
+    if (filter === 'Checkin missing') {
+      return data.filter((item) => !item.CheckIn || item.CheckIn === DEFAULT_VALUE)
+    }
+    if (filter === 'Checkout missing') {
+      return data.filter((item) => !item.CheckOut || item.CheckOut === DEFAULT_VALUE)
+    }
+    if (filter === 'Hours not completed') {
+      return data.filter((item) => {
+        const workedHours = item.WorkedHrs === '-' ? 0 : parseInt(item.WorkedHrs?.split(':')[0] || '0', 10)
+        return workedHours < 9
+      })
+    }
+
+    if (filter === 'Date filter' && selectedDate) {
+      const selecDate = new Date(selectedDate)
+      return data.filter((item) => item?.Date === formatDater(selecDate))
+    }
+    return data
+  }
+
+  const filteredData = applyFilter(employeeData)
   const totalPages = pagination?.last_page ?? 1
 
   return (
     <div>
-      <h3 className='bg-black px-3 py-1 font-primary text-base font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
+      <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
         Check in Check out History
       </h3>
 
       <Table>
+        {' '}
+        <div className='my-2 flex gap-4'>
+          <select value={filter} onChange={(e) => setFilter(e.target.value)} className='rounded border px-2 py-1'>
+            <option value='All'>All</option>
+            <option value='Checkin missing'>Check-in Missing</option>
+            <option value='Checkout missing'>Check-out Missing</option>
+            <option value='Hours not completed'>Hours Not Completed</option>
+            <option value='Date filter'>Date Filter</option>
+          </select>
+          {filter === 'Date filter' && (
+            <input type='date' className='rounded border px-2 py-1' onChange={(e) => setSelectedDate(e.target.value)} />
+          )}
+        </div>
         <TableHead data={tableHeadData} />
-        <TableRow data={employeeData} rowClickNavigatePath='/attendance' searchQuery={''} tdPaddingSmall={true}></TableRow>
+        <TableRow data={filteredData} rowClickNavigatePath='/attendance' searchQuery={''} tdPaddingSmall={true}></TableRow>
       </Table>
       <div className='mt-4 flex justify-center gap-2 text-white'>
         <Button
