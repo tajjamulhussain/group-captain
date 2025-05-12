@@ -24,7 +24,7 @@ export const EodProvider = ({ children }: eodProviderProps) => {
   const fetchSingleEod = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('res', res)
+      console.log('res eod', res)
       if (res?.result) {
         setSingleEod(res.result)
       } else {
@@ -40,7 +40,7 @@ export const EodProvider = ({ children }: eodProviderProps) => {
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
         console.log('res create', res)
-        if (res.message === 'EOD Report Created Successfully') toast.success(res.message)
+        if (res.code === 200) toast.success(res.message)
         else toast.warning(res.message)
       })
     } catch (error: any) {

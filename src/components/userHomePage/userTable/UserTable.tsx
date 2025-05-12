@@ -19,11 +19,11 @@ export const UserTable = () => {
   const idd = id ? id : user?.id
 
   useEffect(() => {
-    filter === 'less_than_9_hours' ? fetchHistory(`attendence/history/${idd}?less_than_9_hours=true/page=${page}`)
-    : filter === 'checked-out-missing' ? fetchHistory(`attendence/history/${idd}?status=checked-out-missing/page=${page}`)
-    : filter === 'holiday' ? fetchHistory(`attendence/history/${idd}?status=holiday/page=${page}`)
-    : filter === 'all' ? fetchHistory(`attendence/history/${idd}?/page=${page}`)
-    : filter === 'date' ? fetchHistory(`attendence/history/${idd}?date=${selectedDate}/page=${page}`)
+    filter === 'less_than_9_hours' ? fetchHistory(`attendence/history/${idd}?less_than_9_hours=true&page=${page}`)
+    : filter === 'checked-out-missing' ? fetchHistory(`attendence/history/${idd}?status=checked-out-missing&page=${page}`)
+    : filter === 'holiday' ? fetchHistory(`attendence/history/${idd}?status=holiday&page=${page}`)
+    : filter === 'all' ? fetchHistory(`attendence/history/${idd}&page=${page}`)
+    : filter === 'date' ? fetchHistory(`attendence/history/${idd}?date=${selectedDate}&page=${page}`)
     : ''
   }, [id, page, filter, selectedDate])
   // fetchHistory(`attendence/history/${idd}?${filter}=true/page=${page}`)
