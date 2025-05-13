@@ -1,18 +1,30 @@
+import { useRef } from 'react'
 import { Editor } from 'primereact/editor'
-// import { eodType } from '@src/contexts/eodContext/eodContextType'
 import { useEod } from '@src/hooks/useEod'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 
 export const PlanTomorrow = () => {
   const { eodForm, setEodForm } = useEod()
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const formattedDate = new Date().toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
+
+  const handleFileClick = () => {
+    if (fileInputRef.current) {
+      fileInputRef.current.click()
+    }
+  }
   console.log('eodForm', eodForm)
 
   return (
     <>
       <div className='space-y-6 border px-3 py-5 shadow-lg'>
         <div className='flex flex-col gap-4'>
-          <h3 className='text-lg font-semibold'> Report of 04,March,2025</h3>
+          <h3 className='text-lg font-semibold'> Report of {formattedDate}</h3>
           <label htmlFor='project' className='font-semibold'>
             Plan for tomorrow
           </label>
@@ -28,8 +40,9 @@ export const PlanTomorrow = () => {
             />
           </div>
           <div className='flex'>
-            <Button> Add More</Button>
+            <Button onClick={handleFileClick}>Add More</Button>
           </div>
+          <input type='file' ref={fileInputRef} className='hidden' />
         </div>
         <div className='space-y-3'>
           <h3 className='text-lg font-semibold'>Notes</h3>

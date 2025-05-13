@@ -73,7 +73,7 @@ export const EodConfig = () => {
     }
   }
   const handleBackClick = () => {
-    navigate('/eod')
+    navigate(-1)
   }
 
   return (
