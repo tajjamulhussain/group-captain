@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Editor } from 'primereact/editor'
+import { useNavigate } from 'react-router-dom'
 import { eodType } from '@src/contexts/eodContext/eodContextType'
 import { initialData } from '@src/contexts/eodContext/initialData'
 import { useEod } from '@src/hooks/useEod'
@@ -13,6 +14,8 @@ export const EodConfig = () => {
   useEffect(() => {
     fetchSingleEod('eod-config/my-config')
   }, [])
+
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (singleEod) {
@@ -69,7 +72,10 @@ export const EodConfig = () => {
       console.error('Error during form submission:', error)
     }
   }
-  console.log('eodForm', eodForm)
+  const handleBackClick = () => {
+    navigate('/eod')
+  }
+
   return (
     <>
       <form onSubmit={handleSubmit} className={`grid grid-cols-12 gap-5`}>
@@ -158,8 +164,8 @@ export const EodConfig = () => {
             </div>
           </div>
           <div className='flex justify-center gap-2'>
-            <Button className='px-6 py-2 text-sm' shadow='sm' size='xs'>
-              Cancel
+            <Button className='px-6 py-2 text-sm' shadow='sm' onClick={handleBackClick} size='xs'>
+              Back
             </Button>
             <Button className='px-6 py-2 text-sm' shadow='sm' type='submit' size='xs'>
               Update
