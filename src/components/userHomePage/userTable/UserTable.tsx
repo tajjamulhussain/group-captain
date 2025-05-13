@@ -22,11 +22,11 @@ export const UserTable = () => {
     filter === 'less_than_9_hours' ? fetchHistory(`attendence/history/${idd}?less_than_9_hours=true&page=${page}`)
     : filter === 'checked-out-missing' ? fetchHistory(`attendence/history/${idd}?status=checked-out-missing&page=${page}`)
     : filter === 'holiday' ? fetchHistory(`attendence/history/${idd}?status=holiday&page=${page}`)
-    : filter === 'all' ? fetchHistory(`attendence/history/${idd}&page=${page}`)
+    : filter === 'all' ? fetchHistory(`attendence/history/${idd}?page=${page}`)
     : filter === 'date' ? fetchHistory(`attendence/history/${idd}?date=${selectedDate}&page=${page}`)
     : ''
   }, [id, page, filter, selectedDate])
-  // fetchHistory(`attendence/history/${idd}?${filter}=true/page=${page}`)
+
   const attendanceHistory = history?.attendanceHistory ?? []
 
   const DEFAULT_VALUE = '-'
@@ -94,51 +94,34 @@ export const UserTable = () => {
       }
     }) || []
 
-  // const applyFilter = (data: typeof employeeData) => {
-  //   if (filter === 'Checkin missing') {
-  //     return data.filter((item) => !item.CheckIn || item.CheckIn === DEFAULT_VALUE)
-  //   }
-  //   if (filter === 'Checkout missing') {
-  //     return data.filter((item) => !item.CheckOut || item.CheckOut === DEFAULT_VALUE)
-  //   }
-  //   if (filter === 'Hours not completed') {
-  //     return data.filter((item) => {
-  //       const workedHours = item.WorkedHrs === '-' ? 0 : parseInt(item.WorkedHrs?.split(':')[0] || '0', 10)
-  //       return workedHours < 9
-  //     })
-  //   }
-
-  //   if (filter === 'Date filter' && selectedDate) {
-  //     const selecDate = new Date(selectedDate)
-  //     return data.filter((item) => item?.Date === formatDater(selecDate))
-  //   }
-  //   return data
-  // }
-
-  // const filteredData = applyFilter(employeeData)
   const totalPages = pagination?.last_page ?? 1
-  console.log('filter', filter)
-  console.log('selectedDate', selectedDate)
+
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
         Check in Check out History
       </h3>
-
+      <div className='my-4 flex gap-4'>
+        <select
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+          className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
+        >
+          <option value='all'>All</option>
+          <option value='holiday'>Check-in Missing</option>
+          <option value='checked-out-missing'>Check-out Missing</option>
+          <option value='less_than_9_hours'>Hours Not Completed</option>
+          <option value='date'>Date Filter</option>
+        </select>
+        {filter === 'date' && (
+          <input
+            type='date'
+            className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
+            onChange={(e) => setSelectedDate(e.target.value)}
+          />
+        )}
+      </div>
       <Table>
-        {' '}
-        <div className='my-2 flex gap-4'>
-          <select value={filter} onChange={(e) => setFilter(e.target.value)} className='rounded border px-2 py-1'>
-            <option value='all'>All</option>
-            <option value='holiday'>Check-in Missing</option>
-            <option value='checked-out-missing'>Check-out Missing</option>
-            <option value='less_than_9_hours'>Hours Not Completed</option>
-            <option value='date'>Date Filter</option>
-          </select>
-          {filter === 'date' && (
-            <input type='date' className='rounded border px-2 py-1' onChange={(e) => setSelectedDate(e.target.value)} />
-          )}
-        </div>
         <TableHead data={tableHeadData} />
         <TableRow data={employeeData} rowClickNavigatePath='/attendance' searchQuery={''} tdPaddingSmall={true}></TableRow>
       </Table>
