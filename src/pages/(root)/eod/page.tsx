@@ -8,7 +8,7 @@ import { Button } from '@src/components/ui/button'
 const page = () => {
   const navigate = useNavigate()
 
-  const { singleEod, fetchSingleEod, eodForm, setEodForm } = useEod()
+  const { singleEod, fetchSingleEod, setEodForm } = useEod()
 
   useEffect(() => {
     fetchSingleEod(`eod-config/my-config`)
@@ -31,7 +31,7 @@ const page = () => {
       }))
     }
   }, [singleEod, setEodForm])
-  console.log('eodForm', eodForm)
+
   return (
     <>
       <div className='flex justify-end'>
