@@ -11,7 +11,7 @@ export interface eodType {
   spent_hours: boolean
   notes?: string
   project_title: boolean
-  plan_for_tomorrow?: string
+  plan_for_tomorrow?: string[]
   greetings: string
   signature: string
   report?: string

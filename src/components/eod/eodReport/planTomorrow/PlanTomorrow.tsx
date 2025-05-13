@@ -1,48 +1,68 @@
-import { useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { Editor } from 'primereact/editor'
+import { FaTrash } from 'react-icons/fa'
+import { v4 as uuidv4 } from 'uuid'
 import { useEod } from '@src/hooks/useEod'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 
 export const PlanTomorrow = () => {
   const { eodForm, setEodForm } = useEod()
-  const fileInputRef = useRef<HTMLInputElement | null>(null)
+
+  const [fields, setFields] = useState([{ id: uuidv4(), value: '' }])
+
+  useEffect(() => {
+    const updatedPlanForTomorrow = fields.map((field) => field.value)
+    setEodForm((prevForm) => ({
+      ...prevForm,
+      plan_for_tomorrow: updatedPlanForTomorrow,
+    }))
+  }, [fields, setEodForm])
+
+  const handleAddField = () => {
+    setFields([...fields, { id: uuidv4(), value: '' }])
+  }
+
+  const handleFieldChange = (id: string, value: string) => {
+    setFields((prevFields) => prevFields.map((field) => (field.id === id ? { ...field, value } : field)))
+  }
+
+  const handleRemoveField = (id: string) => {
+    setFields((prevFields) => prevFields.filter((field) => field.id !== id))
+  }
+
   const formattedDate = new Date().toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
   })
 
-  const handleFileClick = () => {
-    if (fileInputRef.current) {
-      fileInputRef.current.click()
-    }
-  }
-  console.log('eodForm', eodForm)
-
   return (
     <>
       <div className='space-y-6 border px-3 py-5 shadow-lg'>
         <div className='flex flex-col gap-4'>
-          <h3 className='text-lg font-semibold'> Report of {formattedDate}</h3>
+          <h3 className='text-lg font-semibold'>Report of {formattedDate}</h3>
           <label htmlFor='project' className='font-semibold'>
             Plan for tomorrow
           </label>
-          <div className='rounded-md border-2 px-3 py-5'>
-            <Input
-              id='project'
-              type='text'
-              name='plan_for_tomorrow'
-              value={eodForm.plan_for_tomorrow}
-              onChange={(e) => setEodForm({ ...eodForm, plan_for_tomorrow: e.target.value })}
-              placeholder='Select Project'
-              borderb
-            />
-          </div>
+
+          {fields.map((field) => (
+            <div key={field.id} className='flex items-center gap-2 rounded-md border-2 px-3 py-5'>
+              <Input
+                id={`project-${field.id}`}
+                type='text'
+                name={`plan_for_tomorrow_${field.id}`}
+                value={field.value}
+                onChange={(e) => handleFieldChange(field.id, e.target.value)}
+                placeholder={`Enter Plan`}
+              />
+              <FaTrash onClick={() => handleRemoveField(field.id)} className='cursor-pointer' size={20} />
+            </div>
+          ))}
+
           <div className='flex'>
-            <Button onClick={handleFileClick}>Add More</Button>
+            <Button onClick={handleAddField}>Add More</Button>
           </div>
-          <input type='file' ref={fileInputRef} className='hidden' />
         </div>
         <div className='space-y-3'>
           <h3 className='text-lg font-semibold'>Notes</h3>
