@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-// import { formatDater } from '@src/components/functions/functions'
 import { Button } from '@src/components/ui/button'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { formatDateee, tableHeadData } from '@src/components/userHomePage/userTable/data'
@@ -28,7 +27,6 @@ export const UserTable = () => {
     : filter === 'all' ? fetchHistory(`attendence/history/${idd}?page=${page}`)
     : adminHrManagerrole && filter === 'date' ? fetchHistory(`attendence/history/${idd}?date=${selectedDate}&page=${page}`)
     : ''
-    // adminHrManagerrole !== true && fetchHistory(`attendence/history/${idd}?page=${page}`)
   }, [id, page, filter, selectedDate])
 
   const attendanceHistory = history?.attendanceHistory ?? []
