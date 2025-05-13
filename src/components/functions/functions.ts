@@ -13,3 +13,24 @@ export const formatTimeFromTimestamp = (timestamp: any) => {
   const minutes = date.getUTCMinutes().toString().padStart(2, '0')
   return `${hours}:${minutes}`
 }
+export const formatDater = (date: Date): string => {
+  // First, ensure the input is actually a Date object
+  if (!(date instanceof Date) || isNaN(date.getTime())) {
+    throw new Error('Invalid date object provided')
+  }
+
+  const ordinalSuffix = (day: number): string => {
+    const j = day % 10,
+      k = day % 100
+    if (j === 1 && k !== 11) return 'st'
+    if (j === 2 && k !== 12) return 'nd'
+    if (j === 3 && k !== 13) return 'rd'
+    return 'th'
+  }
+
+  const day = date.getDate() // Correct method
+  const month = date.toLocaleString('en-US', { month: 'long' })
+  const year = date.getFullYear()
+
+  return `${day}${ordinalSuffix(day)} ${month}, ${year}`
+}

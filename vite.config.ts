@@ -5,7 +5,6 @@ import { defineConfig } from 'vite'
 
 export default defineConfig(() => {
   return {
-    // plugins: [react()],
     plugins: [react(), MillionLint.vite()],
     resolve: {
       alias: [
@@ -15,5 +14,12 @@ export default defineConfig(() => {
         },
       ],
     },
+    build: {
+      outDir: 'dist',
+      assetsDir: 'assets',
+      manifest: true,
+      emptyOutDir: true,
+    },
+    base: '/',
   }
 })

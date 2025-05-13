@@ -9,7 +9,7 @@ export const WhosOut = () => {
   useEffect(() => {
     fetchAllWhosOut('leaves/today-tomorrow')
   }, [])
-  console.log('whosOut', whosOut)
+
   return (
     <div className='col-span-12 w-full rounded-lg border p-5 shadow-lg sm:col-span-6'>
       <h4 className='font-primary text-lg font-bold'> Who's Out </h4>
@@ -65,7 +65,7 @@ export const WhosOut = () => {
           </div>
         </div>
         <p className='pb-8 text-base font-semibold text-gray-600'>
-          <Link to='/calender' className=''>
+          <Link to='/calender' className='underline underline-offset-2'>
             Full Calender
           </Link>
         </p>

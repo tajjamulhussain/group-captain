@@ -14,6 +14,7 @@ interface TableRowProps {
   employeeIdLink?: boolean
   tdPaddingSmall?: boolean
   rowClickNavigatePath?: string
+  maxwidth?: boolean
 }
 
 export const TableRow: React.FC<TableRowProps> = ({
@@ -24,15 +25,18 @@ export const TableRow: React.FC<TableRowProps> = ({
   tdPaddingSmall = false,
   idColumn = true,
   rowClickNavigatePath,
+  maxwidth,
 }) => {
   const { fetchAllRoles, roles } = useRoles()
   const { user } = useAuth()
   const { handleUpdateRecord } = useCheckin()
   const { pathname } = useLocation()
   const navigate = useNavigate()
+
   useEffect(() => {
     fetchAllRoles('roles')
   }, [])
+
   const highlightText = (text: any) => {
     if (!searchQuery) return text
 
@@ -69,6 +73,12 @@ export const TableRow: React.FC<TableRowProps> = ({
     const hours = parseFloat(workedHours)
     return hours >= 9
   }
+  const teamRole = user?.roles[0].name === 'team'
+  const roleCheck = (role: string): boolean => {
+    const mangerInTeam = role === 'manager' && teamRole
+
+    return mangerInTeam
+  }
 
   return (
     <tbody>
@@ -78,14 +88,14 @@ export const TableRow: React.FC<TableRowProps> = ({
           className={`group/tr bg-bg-variant text-forground hover:bg-background-accent-400 border-b border-divider capitalize`}
         >
           {Object.entries(item).map(([key, value], i) => {
-            if (key === 'id' || key === 'user_id') return null
+            if (key === 'id' || key === 'user_id' || key === 'roles') return null
 
             if (i === 0 && !idColumn) return null
 
             return (
               <td
                 key={`table-data-${key}-${i}`}
-                className={`whitespace-nowrap px-3 ${rowClickNavigatePath && roles[0]?.id === user?.id ? 'cursor-pointer' : ''} ${
+                className={`whitespace-nowrap ${maxwidth ? 'lg:max-w-36 lg:text-wrap' : ''} px-3 ${rowClickNavigatePath && roles[0]?.id === user?.id ? 'cursor-pointer' : ''} ${
                   item.status === 'checked-out-missing' || item.status === 'checked-out' ?
                     isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-success-400'
                     : 'bg-danger-100'
@@ -113,7 +123,18 @@ export const TableRow: React.FC<TableRowProps> = ({
                         : key === 'employeeId' && pathname === '/msi' ? `msi-form/?id=${item.employeeId}`
                         : `/users/user-data/?id=${item.id}`
 
-                      return <Link to={linkl}>{highlightText(value) ?? '-'}</Link>
+                      return (
+                        <Link
+                          onClick={(e) => {
+                            if (roleCheck(item.roles)) {
+                              e.preventDefault() // Prevent the link from navigating
+                            }
+                          }}
+                          to={linkl}
+                        >
+                          {highlightText(value) ?? '-'}
+                        </Link>
+                      )
                     case `employees`:
                       return (
                         <Link to='users' state={{ department: item.name }}>

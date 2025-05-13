@@ -110,10 +110,11 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
             No of Days for leave <span className='font-bold'> {daysCount} </span>
           </p>
         </div>
-
-        <Button shadow='sm' className='col-span-12' fullWidth onClick={handleSubmit} size='xs'>
-          Apply Leave
-        </Button>
+        <div className='col-span-12 mx-auto'>
+          <Button shadow='sm' className='px-5' onClick={handleSubmit} size='xs'>
+            Apply Leave
+          </Button>
+        </div>
       </div>
     </div>
   )

@@ -37,7 +37,7 @@ export interface msiDataType {
   employeeId: number
   employee_id: number
   employee?: employee
-  extra: string | null | any
+  other: string | null | any
 }
 interface allEmployessIds {
   id: number

@@ -22,20 +22,26 @@ export const EodProvider = ({ children }: eodProviderProps) => {
   }
 
   const fetchSingleEod = async (endpoint: string) => {
-    await getRecordsApi(endpoint).then((res: any) => {
-      if (res.result) {
+    try {
+      const res: any = await getRecordsApi(endpoint)
+      console.log('res eod', res)
+      if (res?.result) {
         setSingleEod(res.result)
+      } else {
+        setSingleEod(initialData)
       }
-    })
+    } catch (error) {
+      console.error('Error fetching EOD:', error)
+      setSingleEod(initialData)
+    }
   }
-
   const createEod = async (endpoint: string, data?: any) => {
     console.log(data)
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
-        if (res.code === 201) {
-          toast.success(res.message)
-        }
+        console.log('res create', res)
+        if (res.code === 200) toast.success(res.message)
+        else toast.warning(res.message)
       })
     } catch (error: any) {
       if (error) {
@@ -47,11 +53,11 @@ export const EodProvider = ({ children }: eodProviderProps) => {
   const handleUpdateEod = async (endpoint: string, data?: any) => {
     try {
       await updateRecordApi(endpoint, data).then((res: any) => {
-        if (res.code === 200) {
+        console.log('res update', res)
+        if (!data?.report || !data?.plan_for_tomorrow || !data?.notes) {
           toast.success(res.message)
-        } else {
-          toast.warning(res.message)
         }
+        // toast.success(res.message)
       })
     } catch (error) {
       toast.warning('Failed to update the record. Please try again later.')

@@ -1,22 +1,35 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
+// import { formatDater } from '@src/components/functions/functions'
 import { Button } from '@src/components/ui/button'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { formatDateee, tableHeadData } from '@src/components/userHomePage/userTable/data'
 
 export const UserTable = () => {
   const { history, fetchHistory, pagination } = useCheckin()
+
   const { user } = useAuth()
   const [page, setPage] = useState(1)
+  const [filter, setFilter] = useState('all')
+  const [selectedDate, setSelectedDate] = useState<any>()
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
   const idd = id ? id : user?.id
+  const adminHrManagerrole = user?.roles[0].name === 'admin' || user?.roles[0].name === 'manager' || user?.roles[0].name === 'hr'
 
   useEffect(() => {
-    fetchHistory(`attendence/history/${idd}?page=${page}`)
-  }, [id, page])
+    adminHrManagerrole && filter === 'less_than_9_hours' ?
+      fetchHistory(`attendence/history/${idd}?less_than_9_hours=true&page=${page}`)
+    : adminHrManagerrole && filter === 'checked-out-missing' ?
+      fetchHistory(`attendence/history/${idd}?status=checked-out-missing&page=${page}`)
+    : adminHrManagerrole && filter === 'holiday' ? fetchHistory(`attendence/history/${idd}?status=holiday&page=${page}`)
+    : filter === 'all' ? fetchHistory(`attendence/history/${idd}?page=${page}`)
+    : adminHrManagerrole && filter === 'date' ? fetchHistory(`attendence/history/${idd}?date=${selectedDate}&page=${page}`)
+    : ''
+    // adminHrManagerrole !== true && fetchHistory(`attendence/history/${idd}?page=${page}`)
+  }, [id, page, filter, selectedDate])
 
   const attendanceHistory = history?.attendanceHistory ?? []
 
@@ -89,9 +102,31 @@ export const UserTable = () => {
 
   return (
     <div>
-      <h3 className='bg-black px-3 py-1 font-primary text-base font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
+      <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
         Check in Check out History
       </h3>
+      {adminHrManagerrole && (
+        <div className='my-4 flex gap-4'>
+          <select
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
+          >
+            <option value='all'>All</option>
+            <option value='holiday'>Check-in Missing</option>
+            <option value='checked-out-missing'>Check-out Missing</option>
+            <option value='less_than_9_hours'>Hours Not Completed</option>
+            <option value='date'>Date Filter</option>
+          </select>
+          {filter === 'date' && (
+            <input
+              type='date'
+              className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
+              onChange={(e) => setSelectedDate(e.target.value)}
+            />
+          )}
+        </div>
+      )}
 
       <Table>
         <TableHead data={tableHeadData} />

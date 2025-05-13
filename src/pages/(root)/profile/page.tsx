@@ -127,12 +127,12 @@ const Page = () => {
             <ul className='grid grid-cols-12 gap-5 px-3 sm:px-1'>
               {info.userDetails.map((details) => (
                 <li
-                  className={`col-span-6 ${details.value || details.value === 'dateOfBirth' || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manger' ? '' : 'hidden'}`}
+                  className={` ${details.name === 'Date Of Birth' ? 'col-span-12' : 'col-span-6'} ${details.value || details.value === 'dateOfBirth' || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manger' ? '' : 'hidden'}`}
                   key={details.id}
                 >
                   <div>
                     <strong className='text-lg'> {details.name}</strong>
-                    <p className='flex items-center gap-2'>
+                    <div className={`flex items-center gap-2 ${details.name === 'Email' ? 'break-all' : ''}`}>
                       {(() => {
                         if (details.type === 'boolean') {
                           return details.value ? 'Allotted' : 'Not Allotted'
@@ -146,13 +146,16 @@ const Page = () => {
                       {details.name === 'Date Of Birth' && (
                         <>
                           {dob === false && (
-                            <span onClick={() => setDob(!dob)} className='rounded-full bg-blue-700 p-1 text-white'>
-                              <Icon name='pencil' size={12} />
+                            <span
+                              onClick={() => setDob(!dob)}
+                              className='-mt-1 cursor-pointer rounded-full bg-blue-700 p-1 text-white'
+                            >
+                              <Icon name='pencil' size={11} />
                             </span>
                           )}
 
                           {dob && (
-                            <div className='flex items-center gap-2'>
+                            <div className='-mt-2 flex items-center justify-center gap-1'>
                               <DatePick
                                 handleChange={(date: Date) => handleDobChange(date)}
                                 label=''
@@ -163,7 +166,7 @@ const Page = () => {
 
                               <span
                                 onClick={() => setDob(false)}
-                                className='cursor-pointer rounded-full bg-blue-700 p-1 text-white hover:bg-blue-800'
+                                className='-mb-1 cursor-pointer rounded-full bg-blue-700 p-1 text-white hover:bg-blue-800'
                                 aria-label='Cancel'
                                 title='Cancel'
                               >
@@ -171,7 +174,7 @@ const Page = () => {
                               </span>
                               <span
                                 onClick={handleSubmit}
-                                className='cursor-pointer rounded-full bg-blue-700 p-1 text-white hover:bg-blue-800'
+                                className='-mb-1 cursor-pointer rounded-full bg-blue-700 p-1 text-white hover:bg-blue-800'
                                 aria-label='Confirm'
                                 title='Confirm'
                               >
@@ -181,7 +184,7 @@ const Page = () => {
                           )}
                         </>
                       )}
-                    </p>
+                    </div>
                   </div>
                 </li>
               ))}

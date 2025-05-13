@@ -1,34 +1,58 @@
-// import { Editor } from 'primereact/editor'
-// import 'react-datepicker/dist/react-datepicker.css'
-// import { eodType } from '@src/contexts/eodContext/eodContextType'
-// import { useEod } from '@src/hooks/useEod'
-// import { Button } from '@src/components/ui/button'
+import { useEffect } from 'react'
+import { Editor } from 'primereact/editor'
+import 'react-datepicker/dist/react-datepicker.css'
+import { eodType } from '@src/contexts/eodContext/eodContextType'
+import { useEod } from '@src/hooks/useEod'
+import { Button } from '@src/components/ui/button'
 
-// export const EodReport = () => {
-//   const { eodForm, setEodForm } = useEod()
+export const EodReport = () => {
+  const { eodForm, setEodForm, singleEod, createEod } = useEod()
+  let general_worklogs = '<h2><strong>General Worklogs :</strong></h2><p><br></p><h2><br></h2> '
+  let spent_hours = '<h2><strong>Spent Hours :</strong></h2><p><br></p><h2><br></h2> '
 
-//   return (
-//     <>
-//       <div className='w-full space-y-6 rounded-lg border px-7 py-4 font-primary shadow-lg backdrop:bg-stone-900/90'>
-//         <h1 className='font-primary text-medium font-semibold'>End of Day Report</h1>
-//         <div className='flex items-center space-x-2'>
-//           <label htmlFor='date-picker' className='font-semibold'>
-//             Select Date:
-//           </label>
-//         </div>
-//         <div className='h-full overflow-hidden'>
-//           <Editor
-//             value={eodForm?.general_worklogs}
-//             name='eod-report'
-//             onTextChange={(e) => setEodForm({ ...eodForm, general_worklogs: e.htmlValue || '' } as eodType)}
-//             className='h-[500px] resize border-b'
-//             aria-label='End of Day Report Editor'
-//           />
-//         </div>
-//       </div>
-//       <div className='mt-5 flex justify-end'>
-//         <Button className=''>Send EOD</Button>
-//       </div>
-//     </>
-//   )
-// }
+  let project_title = '<h2><strong>Project Title :</strong></h2><p><br></p><h2><br></h2>'
+
+  useEffect(() => {
+    const sectionsContent = [
+      singleEod?.general_worklogs ? general_worklogs : '',
+      singleEod?.spent_hours ? spent_hours : '',
+      singleEod?.project_title ? project_title : '',
+    ]
+    setEodForm(
+      (prev) =>
+        ({
+          ...prev,
+          report: sectionsContent.join('<br />') + '<br />',
+        }) as eodType,
+    )
+  }, [singleEod])
+  const handleReport = async () => {
+    await createEod(`eod-config/send-email`, eodForm)
+  }
+  return (
+    <>
+      <div className='h-full w-full space-y-6 rounded-lg border px-7 py-4 font-primary shadow-lg'>
+        <h1 className='font-primary text-medium font-semibold'>End of Day Report</h1>
+        <div className='flex items-center space-x-2'>
+          <label htmlFor='date-picker' className='font-semibold'>
+            Select Date:
+          </label>
+        </div>
+        <div className='h-[510px]'>
+          <Editor
+            value={eodForm?.report}
+            name='report'
+            onTextChange={(e) => setEodForm({ ...eodForm, report: e.htmlValue || '' } as eodType)}
+            className='h-[87%] resize'
+            aria-label='End of Day Report Editor'
+          />
+        </div>
+        <div className='flex justify-end'>
+          <Button className='' onClick={handleReport}>
+            Send EOD
+          </Button>
+        </div>
+      </div>
+    </>
+  )
+}

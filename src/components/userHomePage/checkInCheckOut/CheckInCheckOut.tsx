@@ -21,6 +21,7 @@ export const CheckInCheckOut = () => {
   }
   const checkData = [
     {
+      id: 1,
       disabled: !user?.isCheckInEnabled || user?.checkInTime,
       labelText: 'Check in',
       textBeforeTime: 'Check in',
@@ -31,6 +32,7 @@ export const CheckInCheckOut = () => {
       icon: 'arrowLeft',
     },
     {
+      id: 2,
       disabled: !user?.isCheckInEnabled || user?.brakeInTime,
       labelText: 'Break out',
       textBeforeTime: 'Start',
@@ -41,6 +43,7 @@ export const CheckInCheckOut = () => {
       icon: 'arrowRight',
     },
     {
+      id: 3,
       disabled: !user?.isCheckInEnabled || user?.brakeOutTime,
       labelText: 'Break in',
       textBeforeTime: 'End',
@@ -51,6 +54,7 @@ export const CheckInCheckOut = () => {
       icon: 'arrowLeft',
     },
     {
+      id: 4,
       disabled: !user?.isCheckInEnabled || user?.checkOutTime,
       labelText: 'Check out',
       textBeforeTime: 'Check out',
@@ -67,6 +71,7 @@ export const CheckInCheckOut = () => {
       <div className='m-auto grid grid-cols-12 gap-5 lg:max-w-[70%]'>
         {checkData.map((check) => (
           <div
+            key={check.id}
             className={` ${
               check.type === 'check' ? 'col-span-12 lg:col-span-4'
               : check.type === 'break' ? 'col-span-8 max-lg:col-start-3 lg:col-span-2'

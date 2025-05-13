@@ -54,7 +54,7 @@ export const WorkFromHomeHistory = () => {
     <>
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow data={wfhData} searchQuery={''}></TableRow>
+        <TableRow data={wfhData} searchQuery={''} maxwidth></TableRow>
       </Table>
       {wfhData.length === 0 ?
         <h6 className='text-center text-sm font-bold'> Empty </h6>

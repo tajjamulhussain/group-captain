@@ -22,7 +22,7 @@ export const WorkFromHomeTable = () => {
   useEffect(() => {
     handleWfhData()
   }, [user])
-  console.log('wfhHistory', wfhHistory)
+
   const tableHeadData: any = {
     'Employee Id': 0,
     'First Name': '',

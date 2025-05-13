@@ -80,7 +80,7 @@ export const Calender = () => {
     if (extendedProps?.type === 'leave') {
       return (
         <div
-          className={`flex flex-col items-start rounded bg-yellow-200 pl-3 text-black ${adminRole ? 'cursor-pointer' : 'cursor-not-allowed'}`}
+          className={`flex flex-col items-start truncate rounded bg-yellow-200 pl-3 text-black ${adminRole ? 'cursor-pointer' : 'cursor-not-allowed'}`}
         >
           <span
             className={`text-sm uppercase`}
@@ -93,7 +93,7 @@ export const Calender = () => {
     }
 
     return (
-      <div className='ml-1 items-center rounded-md text-sm max-xl:text-xs xl:flex'>
+      <div className='ml-1 items-center whitespace-normal break-words rounded-md text-sm max-xl:text-xs xl:flex'>
         <span className='font-primary uppercase'>{eventInfo.event.title}</span>
         {adminRole && (
           <div className='flex w-full items-center'>
@@ -122,19 +122,40 @@ export const Calender = () => {
   }
 
   return (
-    <div className={`mx-auto w-full max-w-screen-2xl p-2 sm:p-4 md:p-6 lg:p-8 xl:p-10 ${!adminRole ? 'cursor-not-allowed' : ''}`}>
-      <div className='overflow-x-auto'>
+    <div className={`mx-auto w-full max-w-screen-2xl p-2 sm:p-3 md:p-4 lg:p-5 xl:p-6 ${!adminRole ? 'cursor-not-allowed' : ''}`}>
+      <div className='w-full overflow-hidden capitalize'>
         <FullCalendar
           plugins={[dayGridPlugin, interactionPlugin]}
           initialView='dayGridMonth'
           editable={false}
           selectable={adminRole}
-          events={events} // Pass the combined events array
+          events={events}
           dateClick={(info) => handleAction('add', info.dateStr)}
           eventContent={renderEventContent}
-          headerToolbar={{ start: 'prev,next', center: 'title', end: 'prevYear,nextYear' }}
+          headerToolbar={{
+            start: 'prev,next today',
+            center: 'title',
+            end: 'prevYear,nextYear',
+          }}
           aspectRatio={1.5}
+          buttonText={{
+            today: 'Today', // Capitalizes the "Today" button
+          }}
+          height='auto' // Makes the calendar adjust its height automatically
+          contentHeight='auto'
+          windowResizeDelay={100} // Delay for resize handling
+          views={{
+            dayGridMonth: {
+              titleFormat: { year: 'numeric', month: 'long' },
+              dayHeaderFormat: { weekday: 'short' },
+              dayMaxEvents: true, // Allows more events to show with "+X more"
+            },
+          }}
+          initialDate={new Date()}
+          nowIndicator={true}
+          dayMaxEventRows={3} // Limits how many events show per day
           handleWindowResize={true}
+          stickyHeaderDates={true}
         />
       </div>
     </div>

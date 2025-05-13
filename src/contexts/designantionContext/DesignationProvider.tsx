@@ -28,7 +28,6 @@ export const DesignationProvider = ({ children }: designationProviderProps) => {
   }
 
   const createDesignation = async (endpoint: string, data?: any) => {
-    console.log(data)
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
         if (res.code === 201) {

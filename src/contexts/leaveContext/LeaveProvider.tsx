@@ -50,7 +50,6 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
     })
   }
   const handleAddRecord = async (endpoint: string, data?: any) => {
-    console.log(data)
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
         // toast.success(res.message)

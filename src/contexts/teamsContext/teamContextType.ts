@@ -15,6 +15,7 @@ export interface teamType {
     designation: string
     employee_status: string
     department: { id: number; name: string }[]
+    roles: any
   }[]
 }
 interface userType {
