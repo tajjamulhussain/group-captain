@@ -75,7 +75,7 @@ export const EodConfig = () => {
   const handleBackClick = () => {
     navigate(-1)
   }
-
+  console.log('eodForm', eodForm)
   return (
     <>
       <form onSubmit={handleSubmit} className={`grid grid-cols-12 gap-5`}>

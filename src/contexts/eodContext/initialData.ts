@@ -1,15 +1,17 @@
 export const initialData = {
-  from: '',
+  from: 'jahanzaib@abendsoft.com',
   to: '',
   cc: '',
   bcc: '',
-  subject: '',
-  general_worklogs: false,
+  subject: `EOD REPORT & ${new Date().toLocaleDateString()}`,
+  general_worklogs: true,
   spent_hours: false,
   notes: '',
   project_title: false,
   plan_for_tomorrow: '',
-  greetings: '',
-  signature: '',
+  greetings: `Hi,<br/> I hope this message finds you well
+  `,
+  signature: `..<br/> <strong>Jahanzaib Muneer</strong>, CEO & Founder <br/> Abendsoft Pvt Ltd | Abendsoft.com
+  `,
   // reports: '',
 }

@@ -12,6 +12,7 @@ export const UserTable = () => {
   const [page, setPage] = useState(1)
   const [filter, setFilter] = useState('all')
   const [selectedDate, setSelectedDate] = useState<any>()
+  const [endDate, setEndDate] = useState<any>()
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
@@ -30,7 +31,7 @@ export const UserTable = () => {
   }, [id, page, filter, selectedDate])
 
   const attendanceHistory = history?.attendanceHistory ?? []
-
+  console.log('history', history)
   const DEFAULT_VALUE = '-'
   const employeeData =
     attendanceHistory?.map(({ check_in_time, check_out_time, break_in_time, break_out_time, status, created_at, id }) => {
@@ -116,13 +117,23 @@ export const UserTable = () => {
             <option value='less_than_9_hours'>Hours Not Completed</option>
             <option value='date'>Date Filter</option>
           </select>
-          {filter === 'date' && (
-            <input
-              type='date'
-              className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
-              onChange={(e) => setSelectedDate(e.target.value)}
-            />
-          )}
+          <div className='flex items-center justify-between'>
+            {filter === 'date' && (
+              <>
+                <input
+                  type='date'
+                  className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
+                  onChange={(e) => setSelectedDate(e.target.value)}
+                />
+                <input
+                  type='date'
+                  className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
+                  onChange={(e) => setEndDate(e.target.value)}
+                />
+              </>
+            )}
+            <h4>Totoal {history?.attendanceHistory.length} </h4>
+          </div>
         </div>
       )}
 

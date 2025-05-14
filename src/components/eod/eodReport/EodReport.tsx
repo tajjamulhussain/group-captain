@@ -33,18 +33,18 @@ export const EodReport = () => {
     <>
       <div className='w-full space-y-6 rounded-lg border px-7 py-4 font-primary shadow-lg'>
         <h1 className='font-primary text-medium font-semibold'>End of Day Report</h1>
-        <div className='flex items-center space-x-2'>
+        {/* <div className='flex items-center space-x-2'>
           <label htmlFor='date-picker' className='font-semibold'>
             Select Date:
           </label>
-        </div>
-        <div className='h-[510px]'>
+        </div> */}
+        <div className='h-[540px]'>
           '',
           <Editor
             value={eodForm?.report}
             name='report'
             onTextChange={(e) => setEodForm({ ...eodForm, report: e.htmlValue || '' } as eodType)}
-            className='h-[87%] resize'
+            className='h-[90%] resize'
             aria-label='End of Day Report Editor'
           />
         </div>
