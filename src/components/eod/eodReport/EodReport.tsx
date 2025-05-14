@@ -7,22 +7,22 @@ import { Button } from '@src/components/ui/button'
 
 export const EodReport = () => {
   const { eodForm, setEodForm, singleEod, createEod } = useEod()
-  let general_worklogs = '<h2><strong>General Worklogs :</strong></h2><p><br></p><h2><br></h2> '
-  let spent_hours = '<h2><strong>Spent Hours :</strong></h2><p><br></p><h2><br></h2> '
+  let general_worklogs = '<h2><strong>General Worklogs :</strong></h2><p><br></p> '
+  let spent_hours = '<h2><strong>Spent Hours :</strong></h2> '
 
-  let project_title = '<h2><strong>Project Title :</strong></h2><p><br></p><h2><br></h2>'
+  let project_title = '<h2><strong>Project Title :</strong></h2><p><br></p>'
 
   useEffect(() => {
     const sectionsContent = [
+      singleEod?.project_title ? project_title : '',
       singleEod?.general_worklogs ? general_worklogs : '',
       singleEod?.spent_hours ? spent_hours : '',
-      singleEod?.project_title ? project_title : '',
     ]
     setEodForm(
       (prev) =>
         ({
           ...prev,
-          report: sectionsContent.join('<br />') + '<br />',
+          report: sectionsContent.join('') + '<br />',
         }) as eodType,
     )
   }, [singleEod])
@@ -31,7 +31,7 @@ export const EodReport = () => {
   }
   return (
     <>
-      <div className='h-full w-full space-y-6 rounded-lg border px-7 py-4 font-primary shadow-lg'>
+      <div className='w-full space-y-6 rounded-lg border px-7 py-4 font-primary shadow-lg'>
         <h1 className='font-primary text-medium font-semibold'>End of Day Report</h1>
         <div className='flex items-center space-x-2'>
           <label htmlFor='date-picker' className='font-semibold'>
@@ -39,6 +39,7 @@ export const EodReport = () => {
           </label>
         </div>
         <div className='h-[510px]'>
+          '',
           <Editor
             value={eodForm?.report}
             name='report'
