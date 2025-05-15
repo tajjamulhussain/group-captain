@@ -10,7 +10,9 @@ export const EodProvider = ({ children }: eodProviderProps) => {
   const { user } = useAuth()
   const [allEod, setAllEod] = useState([])
   const [singleEod, setSingleEod] = useState<eodType | null>(null)
-  const [eodForm, setEodForm] = useState<eodType>(generateInitialData(user?.firstName, user?.lastName, user?.designation))
+  const [eodForm, setEodForm] = useState<eodType>(
+    generateInitialData(user?.firstName, user?.lastName, user?.designation, user?.email),
+  )
 
   const fetchAllEod = async (endpoint: string) => {
     try {
@@ -30,11 +32,11 @@ export const EodProvider = ({ children }: eodProviderProps) => {
       if (res?.result) {
         setSingleEod(res.result)
       } else {
-        setSingleEod(generateInitialData(user?.firstName, user?.lastName, user?.designation))
+        setSingleEod(generateInitialData(user?.firstName, user?.lastName, user?.designation, user?.email))
       }
     } catch (error) {
       console.error('Error fetching EOD:', error)
-      setSingleEod(generateInitialData(user?.firstName, user?.lastName, user?.designation))
+      setSingleEod(generateInitialData(user?.firstName, user?.lastName, user?.designation, user?.email))
     }
   }
   const createEod = async (endpoint: string, data?: any) => {

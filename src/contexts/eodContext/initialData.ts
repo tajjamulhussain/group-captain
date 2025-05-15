@@ -2,6 +2,7 @@ export const generateInitialData = (
   firstname: string | undefined,
   lastname: string | undefined,
   designation: string | undefined,
+  email: string | undefined,
 ) => {
   const date = new Date()
   const day = new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(date)
@@ -9,7 +10,7 @@ export const generateInitialData = (
   const formattedDate = `${date.getDate()}-${month}-${date.getFullYear()}`
 
   return {
-    from: 'jahanzaib@abendsoft.com',
+    from: `${email}`,
     to: '',
     cc: '',
     bcc: '',

@@ -38,7 +38,7 @@ export const EodConfig = ({ onClose }: EodConfigProps) => {
         signature: singleEod.signature,
       })
     } else {
-      setEodForm(generateInitialData(user?.firstName, user?.lastName, user?.designation))
+      setEodForm(generateInitialData(user?.firstName, user?.lastName, user?.designation, user?.email))
     }
   }, [singleEod, setEodForm])
 
