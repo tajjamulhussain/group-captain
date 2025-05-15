@@ -82,8 +82,6 @@ export const EodConfig = ({ onClose }: EodConfigProps) => {
     onClose?.()
   }
 
-  console.log('eodForm', eodForm)
-  console.log('singleEod', singleEod)
   return (
     <>
       <form onSubmit={handleSubmit} className={`grid grid-cols-12 gap-5`}>
@@ -178,7 +176,7 @@ export const EodConfig = ({ onClose }: EodConfigProps) => {
               Back
             </Button>
             <Button className='px-6 py-2 text-sm' shadow='sm' type='submit' size='xs'>
-              Update
+              {singleEod?.id && singleEod?.id ? 'Update' : 'Create'}
             </Button>
           </div>
         </div>
