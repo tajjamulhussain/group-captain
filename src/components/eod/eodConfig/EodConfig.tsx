@@ -89,6 +89,7 @@ export const EodConfig = () => {
             placeholder='From'
             required={true}
             onChange={handleChange}
+            disable={true}
           />
           <Input
             id='to'

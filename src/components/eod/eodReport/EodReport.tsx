@@ -10,7 +10,7 @@ export const EodReport = () => {
   let general_worklogs = '<h2><strong>General Worklogs :</strong></h2><p><br></p> '
   let spent_hours = '<h2><strong>Spent Hours :</strong></h2> '
 
-  let project_title = '<h2><strong>Project Title :</strong></h2><p><br></p>'
+  let project_title = '<h2><strong>Today Activities :</strong></h2><p><br></p>'
 
   useEffect(() => {
     const sectionsContent = [

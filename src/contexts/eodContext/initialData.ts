@@ -3,7 +3,7 @@ export const initialData = {
   to: '',
   cc: '',
   bcc: '',
-  subject: `EOD REPORT & ${new Date().toLocaleDateString()}`,
+  subject: `EOD REPORT  ${new Date().toLocaleDateString()}`,
   general_worklogs: true,
   spent_hours: false,
   notes: '',
@@ -11,7 +11,8 @@ export const initialData = {
   plan_for_tomorrow: '',
   greetings: `Hi,<br/> I hope this message finds you well
   `,
-  signature: `..<br/> <strong>Jahanzaib Muneer</strong>, CEO & Founder <br/> Abendsoft Pvt Ltd | Abendsoft.com
+  signature: `..<br/> <strong>Jahanzaib Muneer</strong>, CEO & Founder <br/> Abendsoft Pvt Ltd | <a href="https://abendsoft.com" target="_blank">Abendsoft.com</a>
+
   `,
   // reports: '',
 }

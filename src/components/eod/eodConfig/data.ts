@@ -1,5 +1,5 @@
 export const eodSections = [
-  { id: 1, name: 'project_title', label: 'Project Title', value: 'project_title' },
+  { id: 1, name: 'project_title', label: 'Today Activities', value: 'project_title' },
   { id: 2, name: 'general_worklogs', label: 'General Worklogs' },
   // { id: 3, name: 'plan_for_tomorrow', label: 'Plan for Tomorrow' },
   // { id: 4, name: 'notes', label: 'Notes' },
