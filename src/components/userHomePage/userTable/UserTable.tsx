@@ -3,6 +3,7 @@ import { Search, X } from 'lucide-react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
+import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { formatDateee, tableHeadData } from '@src/components/userHomePage/userTable/data'
 
@@ -12,7 +13,7 @@ export const UserTable = () => {
   const { user } = useAuth()
   const [page, setPage] = useState(1)
   const [filter, setFilter] = useState('all')
-  const [selectedDate, setSelectedDate] = useState<any>()
+  const [fromDate, setFromDate] = useState<any>()
   const [toDate, setToDate] = useState<any>()
 
   const queryParams = new URLSearchParams(window.location.search)
@@ -31,14 +32,14 @@ export const UserTable = () => {
   }
 
   const handleRemoveSearch = () => {
-    setSelectedDate(null)
+    setFromDate(null)
     setToDate(null)
     const url = getFetchUrl()
     if (url) fetchHistory(url)
   }
 
   const handleChangeSelect = (e: any) => {
-    setSelectedDate(null)
+    setFromDate(null)
     setToDate(null)
     setPage(1)
     setFilter(e.target.value)
@@ -51,9 +52,9 @@ export const UserTable = () => {
 
   const handleDateSearch = () => {
     filter === 'less_than_9_hours' ?
-      fetchHistory(`attendence/history/${idd}?fromDate=${selectedDate}&toDate=${toDate}&less_than_9_hours=true&page=${page} `)
-    : filter === 'all' ? fetchHistory(`attendence/history/${idd}?fromDate=${selectedDate}&toDate=${toDate}&page=${page} `)
-    : fetchHistory(`attendence/history/${idd}?fromDate=${selectedDate}&toDate=${toDate}&status=${filter}&page=${page} `)
+      fetchHistory(`attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&less_than_9_hours=true&page=${page} `)
+    : filter === 'all' ? fetchHistory(`attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&page=${page} `)
+    : fetchHistory(`attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&status=${filter}&page=${page} `)
   }
 
   const attendanceHistory = history?.attendanceHistory ?? []
@@ -122,9 +123,16 @@ export const UserTable = () => {
         Remarks: DEFAULT_VALUE,
       }
     }) || []
-
+  function formatedDate(dateInput: Date) {
+    const date = new Date(dateInput)
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0') // Months are zero-based
+    const day = String(date.getDate()).padStart(2, '0') // Pad single digits with 0
+    return `${year}-${month}-${day}`
+  }
   const totalPages = pagination?.last_page ?? 1
-
+  console.log('selectedDate', fromDate)
+  console.log('toDate', toDate)
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
@@ -132,7 +140,7 @@ export const UserTable = () => {
       </h3>
       {adminHrManagerrole && (
         <div className='mr-3 flex items-center justify-between'>
-          <div className='my-4 flex gap-4'>
+          <div className='my-4 flex items-end gap-4'>
             <select
               value={filter}
               onChange={handleChangeSelect}
@@ -145,18 +153,36 @@ export const UserTable = () => {
               {/* <option value='date'>Date Filter</option> */}
             </select>
             <div className='flex items-center space-x-1 sm:space-x-2'>
-              <input
+              {/* <input
                 type='date'
                 value={selectedDate || ''}
                 className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
                 onChange={(e) => setSelectedDate(e.target.value)}
-              />
-              <input
+              /> */}
+              <div>
+                <DatePick
+                  handleChange={(e: any) => setFromDate(formatedDate(e))}
+                  label=''
+                  placeholder='From Date'
+                  selectedDate={fromDate || ''}
+                  name='fromDate'
+                />
+              </div>
+              {/* <input
                 type='date'
                 value={toDate || ''}
                 className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
                 onChange={(e) => setToDate(e.target.value)}
-              />
+              /> */}
+              <div>
+                <DatePick
+                  handleChange={(e: any) => setToDate(formatedDate(e))}
+                  label=''
+                  placeholder='To Date'
+                  selectedDate={toDate || ''}
+                  name='toDate'
+                />
+              </div>
               <div className='space-x-1'>
                 <Button size='xs' onClick={handleRemoveSearch}>
                   <X size={11} />

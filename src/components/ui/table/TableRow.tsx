@@ -99,8 +99,9 @@ export const TableRow: React.FC<TableRowProps> = ({
                   item.status === 'checked-out-missing' || item.status === 'checked-out' ?
                     isWorkedHoursGreaterThan9(item?.WorkedHrs) ? 'bg-success-400'
                     : 'bg-danger-100'
-                  : item?.status === 'Holiday' ? 'bg-red-500'
+                  : item?.status === 'Holiday' || item.status === 'holiday' ? 'bg-red-500'
                   : item?.status === 'on-leave' ? 'bg-yellow-200'
+                  : item?.status === 'check-in-missing' ? 'bg-red-400'
                   : ''
                   // bg-[#ff000057]
                 } ${tdPaddingSmall ? 'py-1' : 'py-3'} ${key === 'email' ? 'lowercase' : ''} ${
