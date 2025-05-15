@@ -39,12 +39,11 @@ export const EodReport = () => {
           </label>
         </div> */}
         <div className='h-[540px]'>
-          '',
           <Editor
             value={eodForm?.report}
             name='report'
             onTextChange={(e) => setEodForm({ ...eodForm, report: e.htmlValue || '' } as eodType)}
-            className='h-[90%] resize'
+            className='h-[89%] resize'
             aria-label='End of Day Report Editor'
           />
         </div>
