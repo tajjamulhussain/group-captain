@@ -3,12 +3,14 @@ import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from
 import { toast } from 'react-toastify'
 import { EodContext } from '@src/contexts/eodContext/EodContext'
 import { eodProviderProps, eodType } from '@src/contexts/eodContext/eodContextType'
-import { initialData } from '@src/contexts/eodContext/initialData'
+import { useAuth } from '@src/hooks'
+import { generateInitialData } from './initialData'
 
 export const EodProvider = ({ children }: eodProviderProps) => {
+  const { user } = useAuth()
   const [allEod, setAllEod] = useState([])
   const [singleEod, setSingleEod] = useState<eodType | null>(null)
-  const [eodForm, setEodForm] = useState<eodType>(initialData)
+  const [eodForm, setEodForm] = useState<eodType>(generateInitialData(user?.firstName, user?.lastName, user?.designation))
 
   const fetchAllEod = async (endpoint: string) => {
     try {
@@ -28,11 +30,11 @@ export const EodProvider = ({ children }: eodProviderProps) => {
       if (res?.result) {
         setSingleEod(res.result)
       } else {
-        setSingleEod(initialData)
+        setSingleEod(generateInitialData(user?.firstName, user?.lastName, user?.designation))
       }
     } catch (error) {
       console.error('Error fetching EOD:', error)
-      setSingleEod(initialData)
+      setSingleEod(generateInitialData(user?.firstName, user?.lastName, user?.designation))
     }
   }
   const createEod = async (endpoint: string, data?: any) => {

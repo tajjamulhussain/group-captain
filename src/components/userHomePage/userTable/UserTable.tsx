@@ -40,6 +40,7 @@ export const UserTable = () => {
   const handleChangeSelect = (e: any) => {
     setSelectedDate(null)
     setToDate(null)
+    setPage(1)
     setFilter(e.target.value)
   }
 
@@ -123,8 +124,7 @@ export const UserTable = () => {
     }) || []
 
   const totalPages = pagination?.last_page ?? 1
-  console.log('history', history)
-  console.log('filter', filter)
+
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
@@ -170,7 +170,7 @@ export const UserTable = () => {
           </div>
 
           <h4 className='space-x-1 font-sans text-lg'>
-            <span className='font-medium'>Total </span> <span className='font-bold'>{history?.attendanceHistory.length} </span>
+            <span className='font-medium'>Total </span> <span className='font-bold'>{pagination?.total} </span>
           </h4>
         </div>
       )}

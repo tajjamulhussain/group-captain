@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
 import { Editor } from 'primereact/editor'
 import { eodType } from '@src/contexts/eodContext/eodContextType'
-import { initialData } from '@src/contexts/eodContext/initialData'
+import { generateInitialData } from '@src/contexts/eodContext/initialData'
+import { useAuth } from '@src/hooks'
+// import { initialData } from '@src/contexts/eodContext/initialData'
 import { useEod } from '@src/hooks/useEod'
 import { eodSections } from '@src/components/eod/eodConfig/data'
 import { Button } from '@src/components/ui/button'
@@ -12,6 +14,7 @@ interface EodConfigProps {
 }
 
 export const EodConfig = ({ onClose }: EodConfigProps) => {
+  const { user } = useAuth()
   const { eodForm, setEodForm, singleEod, fetchSingleEod, handleUpdateEod, createEod } = useEod()
 
   useEffect(() => {
@@ -35,7 +38,7 @@ export const EodConfig = ({ onClose }: EodConfigProps) => {
         signature: singleEod.signature,
       })
     } else {
-      setEodForm(initialData)
+      setEodForm(generateInitialData(user?.firstName, user?.lastName, user?.designation))
     }
   }, [singleEod, setEodForm])
 
@@ -63,7 +66,7 @@ export const EodConfig = ({ onClose }: EodConfigProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
-      if (singleEod !== initialData) {
+      if (singleEod !== generateInitialData(user?.firstName, user?.lastName, user?.designation)) {
         await handleUpdateEod('eod-config/update', eodForm)
       } else {
         await createEod('eod-config', eodForm)

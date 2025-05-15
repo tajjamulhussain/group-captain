@@ -1,11 +1,10 @@
 import { createContext } from 'react'
 import { eodContextType } from '@src/contexts/eodContext/eodContextType'
-import { initialData } from './initialData'
 
 export const EodContext = createContext<eodContextType>({
   allEod: [],
   singleEod: null,
-  eodForm: initialData,
+  eodForm: null,
   setEodForm: () => {},
   fetchSingleEod: async () => {},
   fetchAllEod: async () => {},
