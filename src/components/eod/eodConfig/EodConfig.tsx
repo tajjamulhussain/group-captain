@@ -66,7 +66,7 @@ export const EodConfig = ({ onClose }: EodConfigProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
-      if (singleEod !== generateInitialData(user?.firstName, user?.lastName, user?.designation)) {
+      if (singleEod?.id) {
         await handleUpdateEod('eod-config/update', eodForm)
       } else {
         await createEod('eod-config', eodForm)
@@ -77,10 +77,13 @@ export const EodConfig = ({ onClose }: EodConfigProps) => {
       console.error('Error during form submission:', error)
     }
   }
+
   const handleBackClick = () => {
     onClose?.()
   }
+
   console.log('eodForm', eodForm)
+  console.log('singleEod', singleEod)
   return (
     <>
       <form onSubmit={handleSubmit} className={`grid grid-cols-12 gap-5`}>
