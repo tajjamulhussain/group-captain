@@ -24,7 +24,7 @@ export const UserTable = () => {
     if (adminHrManagerrole) {
       if (filter === 'less_than_9_hours') return `attendence/history/${idd}?less_than_9_hours=true&page=${page}`
       if (filter === 'checked-out-missing') return `attendence/history/${idd}?status=checked-out-missing&page=${page}`
-      if (filter === 'holiday') return `attendence/history/${idd}?status=holiday&page=${page}`
+      if (filter === 'check-in-missing') return `attendence/history/${idd}?status=check-in-missing&page=${page}`
     }
     if (filter === 'all') return `attendence/history/${idd}?page=${page}`
     return ''
@@ -66,7 +66,7 @@ export const UserTable = () => {
       const breakOutDate = break_out_time ? new Date(break_out_time) : null
 
       const dateTime =
-        status === 'holiday' || status === 'Holiday' || status === 'on-leave' ?
+        status === 'holiday' || status === 'Holiday' || status === 'on-leave' || status === 'check-in-missing' ?
           created_at ? new Date(created_at)
           : null
         : checkInDate
@@ -139,7 +139,7 @@ export const UserTable = () => {
               className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
             >
               <option value='all'>All</option>
-              <option value='holiday'>Check-in Missing</option>
+              <option value='check-in-missing'>Check-in Missing</option>
               <option value='checked-out-missing'>Check-out Missing</option>
               <option value='less_than_9_hours'>Hours Not Completed</option>
               {/* <option value='date'>Date Filter</option> */}

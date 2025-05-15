@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { Editor } from 'primereact/editor'
-import { useNavigate } from 'react-router-dom'
 import { eodType } from '@src/contexts/eodContext/eodContextType'
 import { initialData } from '@src/contexts/eodContext/initialData'
 import { useEod } from '@src/hooks/useEod'
@@ -8,14 +7,16 @@ import { eodSections } from '@src/components/eod/eodConfig/data'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 
-export const EodConfig = () => {
+interface EodConfigProps {
+  onClose?: () => void
+}
+
+export const EodConfig = ({ onClose }: EodConfigProps) => {
   const { eodForm, setEodForm, singleEod, fetchSingleEod, handleUpdateEod, createEod } = useEod()
 
   useEffect(() => {
     fetchSingleEod('eod-config/my-config')
   }, [])
-
-  const navigate = useNavigate()
 
   useEffect(() => {
     if (singleEod) {
@@ -68,12 +69,13 @@ export const EodConfig = () => {
         await createEod('eod-config', eodForm)
       }
       await fetchSingleEod('eod-config/my-config')
+      onClose?.() // Close modal after successful submission
     } catch (error) {
       console.error('Error during form submission:', error)
     }
   }
   const handleBackClick = () => {
-    navigate(-1)
+    onClose?.()
   }
   console.log('eodForm', eodForm)
   return (
@@ -125,8 +127,9 @@ export const EodConfig = () => {
             <div className='col-span-12 flex items-center'>
               <h3 className='font-primary text-lg font-semibold'>Select Section to add to EOD</h3>
             </div>
+
             {eodSections.map((check) => (
-              <div key={check.id} className='col-span-4 flex items-center'>
+              <div key={check.id} className='col-span-12 flex items-center sm:col-span-4'>
                 <input
                   type='checkbox'
                   onChange={handleChange}
