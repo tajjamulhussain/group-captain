@@ -11,7 +11,7 @@ export interface eodType {
   spent_hours: boolean
   notes?: string
   project_title: boolean
-  plan_for_tomorrow?: any
+  plan_for_tomorrow?: string | string[]
   greetings: string
   signature: string
   report?: string
@@ -20,7 +20,7 @@ export interface eodType {
 export interface eodContextType {
   allEod: eodType[]
   singleEod: eodType | null
-  eodForm: eodType
+  eodForm: eodType | null | any
   setEodForm: React.Dispatch<React.SetStateAction<eodType>>
   createEod: (endpoint: string, data?: any) => void
   fetchSingleEod: (endpoint: string) => void

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { Search, X } from 'lucide-react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Button } from '@src/components/ui/button'
+import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { formatDateee, tableHeadData } from '@src/components/userHomePage/userTable/data'
 
@@ -11,23 +13,49 @@ export const UserTable = () => {
   const { user } = useAuth()
   const [page, setPage] = useState(1)
   const [filter, setFilter] = useState('all')
-  const [selectedDate, setSelectedDate] = useState<any>()
+  const [fromDate, setFromDate] = useState<any>()
+  const [toDate, setToDate] = useState<any>()
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
   const idd = id ? id : user?.id
   const adminHrManagerrole = user?.roles[0].name === 'admin' || user?.roles[0].name === 'manager' || user?.roles[0].name === 'hr'
 
+  const getFetchUrl = () => {
+    if (adminHrManagerrole) {
+      if (filter === 'less_than_9_hours') return `attendence/history/${idd}?less_than_9_hours=true&page=${page}`
+      if (filter === 'checked-out-missing') return `attendence/history/${idd}?status=checked-out-missing&page=${page}`
+      if (filter === 'check-in-missing') return `attendence/history/${idd}?status=check-in-missing&page=${page}`
+    }
+    if (filter === 'all') return `attendence/history/${idd}?page=${page}`
+    return ''
+  }
+
+  const handleRemoveSearch = () => {
+    setFromDate(null)
+    setToDate(null)
+    const url = getFetchUrl()
+    if (url) fetchHistory(url)
+  }
+
+  const handleChangeSelect = (e: any) => {
+    setFromDate(null)
+    setToDate(null)
+    setPage(1)
+    setFilter(e.target.value)
+  }
+
   useEffect(() => {
-    adminHrManagerrole && filter === 'less_than_9_hours' ?
-      fetchHistory(`attendence/history/${idd}?less_than_9_hours=true&page=${page}`)
-    : adminHrManagerrole && filter === 'checked-out-missing' ?
-      fetchHistory(`attendence/history/${idd}?status=checked-out-missing&page=${page}`)
-    : adminHrManagerrole && filter === 'holiday' ? fetchHistory(`attendence/history/${idd}?status=holiday&page=${page}`)
-    : filter === 'all' ? fetchHistory(`attendence/history/${idd}?page=${page}`)
-    : adminHrManagerrole && filter === 'date' ? fetchHistory(`attendence/history/${idd}?date=${selectedDate}&page=${page}`)
-    : ''
-  }, [id, page, filter, selectedDate])
+    const url = getFetchUrl()
+    if (url) fetchHistory(url)
+  }, [id, page, filter])
+
+  const handleDateSearch = () => {
+    filter === 'less_than_9_hours' ?
+      fetchHistory(`attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&less_than_9_hours=true&page=${page} `)
+    : filter === 'all' ? fetchHistory(`attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&page=${page} `)
+    : fetchHistory(`attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&status=${filter}&page=${page} `)
+  }
 
   const attendanceHistory = history?.attendanceHistory ?? []
 
@@ -40,7 +68,7 @@ export const UserTable = () => {
       const breakOutDate = break_out_time ? new Date(break_out_time) : null
 
       const dateTime =
-        status === 'holiday' || status === 'Holiday' || status === 'on-leave' ?
+        status === 'holiday' || status === 'Holiday' || status === 'on-leave' || status === 'check-in-missing' ?
           created_at ? new Date(created_at)
           : null
         : checkInDate
@@ -95,34 +123,81 @@ export const UserTable = () => {
         Remarks: DEFAULT_VALUE,
       }
     }) || []
-
+  function formatedDate(dateInput: Date) {
+    const date = new Date(dateInput)
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0') // Months are zero-based
+    const day = String(date.getDate()).padStart(2, '0') // Pad single digits with 0
+    return `${year}-${month}-${day}`
+  }
   const totalPages = pagination?.last_page ?? 1
-
+  console.log('selectedDate', fromDate)
+  console.log('toDate', toDate)
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
         Check in Check out History
       </h3>
       {adminHrManagerrole && (
-        <div className='my-4 flex gap-4'>
-          <select
-            value={filter}
-            onChange={(e) => setFilter(e.target.value)}
-            className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
-          >
-            <option value='all'>All</option>
-            <option value='holiday'>Check-in Missing</option>
-            <option value='checked-out-missing'>Check-out Missing</option>
-            <option value='less_than_9_hours'>Hours Not Completed</option>
-            <option value='date'>Date Filter</option>
-          </select>
-          {filter === 'date' && (
-            <input
-              type='date'
+        <div className='mr-3 flex items-center justify-between'>
+          <div className='my-4 flex items-end gap-4'>
+            <select
+              value={filter}
+              onChange={handleChangeSelect}
               className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
-              onChange={(e) => setSelectedDate(e.target.value)}
-            />
-          )}
+            >
+              <option value='all'>All</option>
+              <option value='check-in-missing'>Check-in Missing</option>
+              <option value='checked-out-missing'>Check-out Missing</option>
+              <option value='less_than_9_hours'>Hours Not Completed</option>
+              {/* <option value='date'>Date Filter</option> */}
+            </select>
+            <div className='flex items-center space-x-1 sm:space-x-2'>
+              {/* <input
+                type='date'
+                value={selectedDate || ''}
+                className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
+                onChange={(e) => setSelectedDate(e.target.value)}
+              /> */}
+              <div>
+                <DatePick
+                  handleChange={(e: any) => setFromDate(formatedDate(e))}
+                  label=''
+                  placeholder='From Date'
+                  selectedDate={fromDate || ''}
+                  name='fromDate'
+                />
+              </div>
+              {/* <input
+                type='date'
+                value={toDate || ''}
+                className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
+                onChange={(e) => setToDate(e.target.value)}
+              /> */}
+              <div>
+                <DatePick
+                  handleChange={(e: any) => setToDate(formatedDate(e))}
+                  label=''
+                  placeholder='To Date'
+                  selectedDate={toDate || ''}
+                  name='toDate'
+                />
+              </div>
+              <div className='space-x-1'>
+                <Button size='xs' onClick={handleRemoveSearch}>
+                  <X size={11} />
+                </Button>
+
+                <Button size='xs' onClick={handleDateSearch}>
+                  <Search size={11} />
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <h4 className='space-x-1 font-sans text-lg'>
+            <span className='font-medium'>Total </span> <span className='font-bold'>{pagination?.total} </span>
+          </h4>
         </div>
       )}
 

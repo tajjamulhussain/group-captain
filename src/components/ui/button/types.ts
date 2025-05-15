@@ -29,6 +29,7 @@ export interface ButtonStyles {
 export interface ButtonProps<T extends ElementType> {
   as?: T
   icon?: Icon
+  iconSize?: any
   size?: Size
   type?: Type
   color?: Color

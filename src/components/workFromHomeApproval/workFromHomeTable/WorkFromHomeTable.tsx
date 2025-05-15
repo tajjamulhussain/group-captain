@@ -58,7 +58,7 @@ export const WorkFromHomeTable = () => {
     <div className='px-2 md:px-0'>
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow handleLeavesData={handleWfhData} data={filteredData} idColumn={false} searchQuery={''}></TableRow>
+        <TableRow handleLeavesData={handleWfhData} data={filteredData} idColumn={false} maxwidth searchQuery={''}></TableRow>
       </Table>
       {filteredData.length === 0 ?
         <h6 className='text-center text-sm font-bold'> Empty </h6>
