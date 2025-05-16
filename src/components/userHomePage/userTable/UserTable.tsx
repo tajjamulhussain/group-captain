@@ -116,8 +116,8 @@ export const UserTable = () => {
         CheckOut: checkOutTime,
         'Break In': breakInTime,
         'Break Out': breakOutTime,
-        WorkedHrs: totalWorkedTime,
         'Break Time': breakTime,
+        WorkedHrs: totalWorkedTime,
         'Office Hrs': status === 'Holiday' ? '-' : 9,
         status: status,
         Remarks: DEFAULT_VALUE,
@@ -131,8 +131,7 @@ export const UserTable = () => {
     return `${year}-${month}-${day}`
   }
   const totalPages = pagination?.last_page ?? 1
-  console.log('selectedDate', fromDate)
-  console.log('toDate', toDate)
+
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
