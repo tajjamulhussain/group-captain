@@ -88,7 +88,7 @@ export const WorkFromHomeForm = () => {
             onChange={handleChange}
             maxLength={256}
           />
-          <p className='mt-1 text-right font-sans text-sm italic text-gray-500'>max {wfhForm.reason.length}/256 characters</p>
+          <p className='mt-1 text-right font-sans text-sm italic text-gray-500'>max {wfhForm?.reason?.length}/256 characters</p>
         </div>
 
         <div className='col-span-12 space-y-1.5 sm:col-span-6'>
