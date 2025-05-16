@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useAuth } from '@src/hooks'
 import { useLeave } from '@src/hooks/useLeave'
+import { formatDate } from '@src/components/functions/functions'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const LeaveTable = () => {
@@ -33,11 +34,12 @@ export const LeaveTable = () => {
     'Days Requested': 0,
     Status: '',
     Reason: '',
+    'Created At': '',
     'Status Button': '',
   }
 
   const employeeUserFilteredData = leaveHistory?.map(
-    ({ user_id, id, user, leave_type, start_date, end_date, days_requested, status, reason, status_button }) => {
+    ({ user_id, id, user, leave_type, start_date, end_date, days_requested, status, reason, created_at, status_button }) => {
       return {
         id,
         user_id,
@@ -49,6 +51,7 @@ export const LeaveTable = () => {
         days_requested,
         status,
         reason,
+        created_at: formatDate(created_at),
         status_button,
       }
     },
@@ -61,6 +64,7 @@ export const LeaveTable = () => {
         <TableHead data={tableHeadData} />
         <TableRow handleLeavesData={handleLeavesData} data={filteredData} idColumn={false} searchQuery={''}></TableRow>
       </Table>
+
       {filteredData.length === 0 ?
         <h6 className='text-center text-sm font-bold'> Empty </h6>
       : ''}

@@ -19,11 +19,12 @@ export const WorkFromHomeHistory = () => {
     'Days Requested': 0,
     Reason: '',
     Status: '',
+    'Created At': '',
     Remarks: '',
   }
 
   const wfhData = userHistory?.map(
-    ({ user_id, id, start_date, end_date, days_requested, status, reason, approved_by, rejected_by }) => {
+    ({ user_id, id, start_date, end_date, days_requested, status, reason, approved_by, rejected_by, created_at }) => {
       let remarks = ''
       if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
       if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
@@ -43,6 +44,7 @@ export const WorkFromHomeHistory = () => {
         days_requested,
         reason,
         status,
+        created_at: formatDate(created_at),
         remarks: remarks.trim(),
       }
     },
