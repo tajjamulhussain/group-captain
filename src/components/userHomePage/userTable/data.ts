@@ -5,8 +5,9 @@ export const tableHeadData = {
   'Check Out': '',
   'Break Out': '',
   'Break In': '',
-  'Worked Hrs': 0,
   'Break Time': '',
+  'Worked Hrs': 0,
+
   'Office Hrs': '',
   Status: '',
   Remarks: '',
