@@ -12,7 +12,8 @@ const options = [
   { name: 'Select status' },
   { name: 'Checked In', value: 'checked-in' },
   { name: 'Checked Out', value: 'checked-out' },
-  { name: 'Checked Missing', value: 'checked-out-missing' },
+  { name: 'Checked Out Missing', value: 'checked-out-missing' },
+  { name: 'Checked In Missing', value: 'check-in-missing' },
 ]
 
 const AttendanceUpdatePage = ({ permissions }: PageProps) => {

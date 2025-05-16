@@ -22,7 +22,7 @@ export interface WorkFromHomeDataType {
     last_name: string
     employee_id: number
   } | null
-
+  created_at: any
   user: {
     employee_id: number
     first_name: string

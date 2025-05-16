@@ -18,6 +18,7 @@ const tableHeadData: any = {
   'No of Days': 0,
   Reason: '',
   Status: '',
+  'Created At': '',
   Remarks: '',
 }
 const UserData = () => {
@@ -37,7 +38,19 @@ const UserData = () => {
   const leavesData =
     userHistory &&
     userHistory?.map(
-      ({ id, user_id, leave_type, start_date, end_date, approved_by, rejected_by, days_requested, status, reason }) => {
+      ({
+        id,
+        user_id,
+        leave_type,
+        start_date,
+        end_date,
+        approved_by,
+        rejected_by,
+        days_requested,
+        status,
+        reason,
+        created_at,
+      }) => {
         let remarks = ''
         if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
         if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
@@ -58,6 +71,8 @@ const UserData = () => {
           days_requested,
           reason,
           status,
+
+          created_at: formatDate(created_at),
           remarks: remarks.trim(),
         }
       },

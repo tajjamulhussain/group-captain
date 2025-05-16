@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useAuth } from '@src/hooks'
 import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
+import { formatDate } from '@src/components/functions/functions'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const WorkFromHomeTable = () => {
@@ -32,11 +33,12 @@ export const WorkFromHomeTable = () => {
     Status: '',
     Reason: '',
     Equipment: '',
+    'Created At': '',
     'Status Button': '',
   }
 
   const employeeUserFilteredData = wfhHistory?.map(
-    ({ user_id, id, user, start_date, equipment, end_date, days_requested, status, reason, status_button }) => {
+    ({ user_id, id, user, start_date, equipment, end_date, days_requested, status, reason, created_at, status_button }) => {
       return {
         id,
         user_id,
@@ -48,11 +50,12 @@ export const WorkFromHomeTable = () => {
         status,
         reason,
         equipment: equipment ? 'True' : 'False',
+        created_at: formatDate(created_at),
         status_button,
       }
     },
   )
-
+  console.log('employeeUserFilteredData', employeeUserFilteredData)
   const filteredData = employeeUserFilteredData.filter((request) => request.status === 'pending')
   return (
     <div className='px-2 md:px-0'>
