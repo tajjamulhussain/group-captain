@@ -10,14 +10,14 @@ interface ProfileProps {}
 export const Profile: React.FC<ProfileProps> = () => {
   const [open, setOpen] = useState<boolean>(false)
   const { user, handleLogout } = useAuth()
-
   const navigate = useNavigate()
-
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
+      console.log('Clicked element:', event.target) // Debug
       if (ref.current && !ref.current.contains(event.target as Node)) {
+        console.log('Outside click detected') // Debug
         setOpen(false)
       }
     }
@@ -30,7 +30,15 @@ export const Profile: React.FC<ProfileProps> = () => {
 
   return (
     <div ref={ref} className='relative inline-flex'>
-      <ProfileHead name={`${user?.firstName}`} open={open} setOpen={setOpen} image={user?.profilePic} />
+      <ProfileHead
+        name={`${user?.firstName}`}
+        open={open}
+        setOpen={(value) => {
+          setOpen(value)
+          console.log('Dropdown toggled:', value) // Debug
+        }}
+        image={user?.profilePic}
+      />
       <ProfileBody email={`${user?.email}`} open={open}>
         <ProfileButton icon='calendar-1' className='hover:text-foreground' onClick={() => navigate('calender')}>
           Calender
