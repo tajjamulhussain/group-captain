@@ -37,6 +37,7 @@ export const useUserData = () => {
         { id: 3, name: 'Working Days', value: userData?.add_working_days },
         { id: 4, name: 'Joining Date', value: formatDate(userData?.joining_date) },
         { id: 5, name: 'Employment Type', value: userData?.employment_type },
+        { id: 10, name: ' Employment Status ', value: userData?.employee_status },
         { id: 6, name: 'last Date', value: formatDate(userData?.last_date) },
         { id: 7, name: 'Team Name', value: userData?.teams?.name || 'Not Assigned' },
         { id: 8, name: 'Team Lead', value: userData?.teams?.team_lead || 'Not Assigned' },
@@ -47,7 +48,7 @@ export const useUserData = () => {
     {
       heading: 'Employee Status',
       userDetails: [
-        { id: 1, name: ' Employment Status ', value: userData?.employee_status },
+        // { id: 1, name: ' Employment Status ', value: userData?.employee_status },
         { id: 2, name: 'Enable Check ', value: userData?.is_check_in_enabled, type: 'Enable Check' },
       ],
     },
