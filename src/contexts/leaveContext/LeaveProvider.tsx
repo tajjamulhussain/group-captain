@@ -15,7 +15,7 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
   const fetchAllLeaveRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('res>>> leavee', res)
+
       if (res.leaveHistory) {
         setleaveHistory(res.leaveHistory)
       } else if (res.allLeaveHistory) {

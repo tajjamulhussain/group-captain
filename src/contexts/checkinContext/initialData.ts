@@ -13,7 +13,7 @@ export const initialFormData = {
   profilePic: '',
   department: '',
   dateOfBirth: null,
-  employeeStatus: 'Active',
+  employeeStatus: 'Probation',
   employmentType: 'Full Time',
   joiningDate: null,
   lastDate: null,

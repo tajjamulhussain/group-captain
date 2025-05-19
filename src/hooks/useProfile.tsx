@@ -17,6 +17,7 @@ type UserInformationSection = {
 type UserInformationType = UserInformationSection[]
 export const useProfile = () => {
   const { user } = useAuth()
+
   const personalInformation: UserInformationType = [
     {
       heading: 'Personal Information',
@@ -35,7 +36,8 @@ export const useProfile = () => {
         { id: 2, name: 'Department', value: user?.department?.name },
         { id: 3, name: 'Working Days', value: user?.addWorkingDays },
         { id: 4, name: 'Joining Date', value: formatDate(user?.joiningDate) },
-        { id: 5, name: 'Employment Status', value: user?.employmentType },
+        { id: 9, name: 'Employment Type', value: user?.employmentType },
+        { id: 5, name: 'Employment Status', value: user?.employeeStatus },
         { id: 6, name: 'Team Name', value: user?.teams?.name || 'Not Assigned' },
         { id: 7, name: 'Team Lead', value: user?.teams?.team_lead || 'Not Assigned' },
         { id: 8, name: 'Manager', value: user?.teams?.manager || 'Not Assigned' },

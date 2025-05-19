@@ -151,7 +151,7 @@ export const useUserInput = (id: any) => {
     {
       id: 'employeeStatus',
       name: 'employeeStatus',
-      label: 'Status',
+      label: 'Employee Status',
       value: formData?.employeeStatus || '',
       required: false,
       inputType: 'select',

@@ -16,8 +16,12 @@ export const tableHeadData: any = {
   'Enable Check In': false,
 }
 export const statusData = [
-  { id: 1, name: 'Active' },
-  { id: 3, name: 'Inactive' },
+  { id: 1, name: 'Probation' },
+  { id: 3, name: 'Permanent' },
+  { id: 3, name: 'Resigned' },
+  { id: 3, name: 'Terminated' },
+  // { id: 3, name: 'Inactive' },
+  // { id: 1, name: 'Active' },
 ]
 export const searchData = [
   { id: 2, name: 'searchTerm' },
@@ -30,5 +34,7 @@ export const searchData = [
 export const employmentType = [
   { id: 1, name: 'Full Time' },
   { id: 2, name: 'Part Time' },
-  { id: 3, name: 'Contract' },
+  { id: 3, name: 'Contract to Contractual' },
+  { id: 4, name: 'Intern' },
+  { id: 5, name: 'Freelancer' },
 ]
