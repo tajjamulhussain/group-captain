@@ -1,7 +1,8 @@
 import ActiveInActiveUsers from '@src/components/activeInActiveUsers/ActiveInActiveUsers'
 
 const page = () => {
-  return <ActiveInActiveUsers employeeStatus='Active' />
+  const employeeStatuses = ['Probation', 'Permanent'] // Example array of statuses
+  return <ActiveInActiveUsers employeeStatuses={employeeStatuses} />
 }
 
 export default page

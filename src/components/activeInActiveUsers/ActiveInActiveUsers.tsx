@@ -12,10 +12,10 @@ import { Sorting } from '@src/components/ui/sorting/Sorting'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 interface propsType {
-  employeeStatus: string
+  employeeStatuses: string[]
 }
 
-const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
+const ActiveInActiveUsers = ({ employeeStatuses }: propsType) => {
   const { fetchAllDepartments, departments } = useDepartments()
   const { handleAuthentication, user } = useAuth()
 
@@ -133,7 +133,11 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       isCheckInEnabled: employee.is_check_in_enabled,
     }
   })
-  const activeEmployees = employeeUserFilteredData.filter((activeUsers) => activeUsers.employeeStatus === employeeStatus)
+  console.log('employeeUserFilteredData', employeeUserFilteredData)
+  const activeEmployees = employeeUserFilteredData.filter((activeUsers) =>
+    employeeStatuses?.includes(activeUsers?.employeeStatus),
+  )
+  console.log('activeEmployees', activeEmployees)
   const sortedEmployees = Sorting({ sortOrder, data: activeEmployees })
 
   const toggleSortOrder = () => {
