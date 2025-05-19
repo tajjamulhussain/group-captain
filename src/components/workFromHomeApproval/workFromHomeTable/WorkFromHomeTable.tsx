@@ -43,7 +43,7 @@ export const WorkFromHomeTable = () => {
         id,
         user_id,
         employeeId: user?.employee_id,
-        firstName: user?.first_name,
+        firstName: user?.first_name + ' ' + user?.last_name,
         start_date,
         end_date,
         days_requested,
