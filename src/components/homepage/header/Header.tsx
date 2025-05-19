@@ -16,12 +16,14 @@ export const Header = () => {
   const approvedRecount = Array.isArray(allUsers) ? leaveHistory.filter((user) => user?.status === 'approved').length : 0
 
   const activeEmployees = allUsers.filter(
-    (user) => Array.isArray(user.roles) && user.roles.every((role) => role.name !== 'admin') && user.employee_status === 'Active',
+    (user) =>
+      (Array.isArray(user.roles) && user.roles.every((role) => role.name !== 'admin') && user.employee_status === 'Probation') ||
+      user.employee_status === 'Permanent',
   ).length
-
   const InActiveEmployees = allUsers.filter(
     (user) =>
-      Array.isArray(user.roles) && user.roles.every((role) => role.name !== 'admin') && user.employee_status === 'Inactive',
+      (Array.isArray(user.roles) && user.roles.every((role) => role.name !== 'admin') && user.employee_status === 'Terminated') ||
+      user.employee_status === 'Resigned',
   ).length
 
   const totalEmployees = InActiveEmployees + activeEmployees

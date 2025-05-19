@@ -11,6 +11,7 @@ export const TeamProvider = ({ children }: teamProviderProps) => {
   const fetchAllTeam = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
+      console.log('res', res)
 
       if (res.data) {
         setTeamLeads(res.data)
