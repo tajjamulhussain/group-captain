@@ -26,8 +26,10 @@ export const LeaveTable = () => {
 
   const tableHeadData: any = {
     // id: '',
+    // a
+    // asd
     'Employee Id': 0,
-    'First Name': '',
+    Name: '',
     'Leave Type': '',
     'Start Date': '',
     'End Date': '',
@@ -44,7 +46,7 @@ export const LeaveTable = () => {
         id,
         user_id,
         employeeId: user?.employee_id,
-        firstName: user?.first_name,
+        firstName: user?.first_name + ' ' + user?.last_name,
         leave_type,
         start_date,
         end_date,
