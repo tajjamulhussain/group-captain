@@ -55,7 +55,7 @@ export const WorkFromHomeTable = () => {
       }
     },
   )
-  console.log('employeeUserFilteredData', employeeUserFilteredData)
+
   const filteredData = employeeUserFilteredData.filter((request) => request.status === 'pending')
   return (
     <div className='px-2 md:px-0'>

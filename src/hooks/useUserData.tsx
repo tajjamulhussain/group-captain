@@ -42,16 +42,17 @@ export const useUserData = () => {
         { id: 7, name: 'Team Name', value: userData?.teams?.name || 'Not Assigned' },
         { id: 8, name: 'Team Lead', value: userData?.teams?.team_lead || 'Not Assigned' },
         { id: 9, name: 'Manager', value: userData?.teams?.manager || 'Not Assigned' },
+        { id: 11, name: 'Enable Check ', value: userData?.is_check_in_enabled, type: 'Enable Check' },
       ],
     },
 
-    {
-      heading: 'Employee Status',
-      userDetails: [
-        // { id: 1, name: ' Employment Status ', value: userData?.employee_status },
-        { id: 2, name: 'Enable Check ', value: userData?.is_check_in_enabled, type: 'Enable Check' },
-      ],
-    },
+    // {
+    //   heading: 'Employee Status',
+    //   userDetails: [
+    //     { id: 1, name: ' Employment Status ', value: userData?.employee_status },
+    //     { id: 2, name: 'Enable Check ', value: userData?.is_check_in_enabled, type: 'Enable Check' },
+    //   ],
+    // },
     {
       heading: 'Leaves Balance',
       userDetails: [

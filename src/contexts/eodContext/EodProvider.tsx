@@ -28,7 +28,7 @@ export const EodProvider = ({ children }: eodProviderProps) => {
   const fetchSingleEod = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('res eod', res)
+
       if (res?.result) {
         setSingleEod(res.result)
       } else {

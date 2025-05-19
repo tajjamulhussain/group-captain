@@ -15,9 +15,9 @@ export const Profile: React.FC<ProfileProps> = () => {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      console.log('Clicked element:', event.target) // Debug
+      // console.log('Clicked element:', event.target) // Debug
       if (ref.current && !ref.current.contains(event.target as Node)) {
-        console.log('Outside click detected') // Debug
+        // console.log('Outside click detected') // Debug
         setOpen(false)
       }
     }
@@ -35,7 +35,7 @@ export const Profile: React.FC<ProfileProps> = () => {
         open={open}
         setOpen={(value) => {
           setOpen(value)
-          console.log('Dropdown toggled:', value) // Debug
+          // console.log('Dropdown toggled:', value) // Debug
         }}
         image={user?.profilePic}
       />
