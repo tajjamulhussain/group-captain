@@ -7,7 +7,7 @@ import MultiSelect from '@src/components/ui/multiSelect/MultiSelect'
 
 export const CreateTeam = () => {
   const { allUsers } = useCheckin()
-  const options = allUsers?.filter((user) => user.employee_status == 'Active') || []
+  const options = allUsers?.filter((user) => user.employee_status === 'Probation' || user.employee_status === 'Permanent') || []
 
   const { createTeamApi } = useTeam()
   const [teamState, setTeamState] = useState({

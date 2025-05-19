@@ -8,7 +8,7 @@ import MultiSelect from '@src/components/ui/multiSelect/MultiSelect'
 const Page = () => {
   const { handleUpdateTeam, team, fetchAllTeam, fetchTeam, teamMembers } = useTeam()
   const { fetchAllRecord, allUsers } = useCheckin()
-  const options = allUsers?.filter((user) => user.employee_status == 'Active') || []
+  const options = allUsers?.filter((user) => user.employee_status === 'Probation' || user.employee_status === 'Permanent') || []
   const [teamId, setTeamId] = useState<number | string>('')
   const [teamState, setTeamState] = useState({
     name: '',
