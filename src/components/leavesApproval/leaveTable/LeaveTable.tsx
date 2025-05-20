@@ -26,8 +26,6 @@ export const LeaveTable = () => {
 
   const tableHeadData: any = {
     // id: '',
-    // a
-    // asd
     'Employee Id': 0,
     Name: '',
     'Leave Type': '',

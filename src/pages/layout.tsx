@@ -10,6 +10,7 @@ import { MsiProvider } from '@src/contexts/msiContext/MsiProvider'
 import { PermissionProvider } from '@src/contexts/permissionContext/permissionProvider'
 import { RolesProvider } from '@src/contexts/rolesContext/RolesProvider'
 import { TeamProvider } from '@src/contexts/teamsContext/TeamProvider'
+import { TicketsProvider } from '@src/contexts/ticketsContext/TicketsProvider'
 import { WorkFromHomeProvider } from '@src/contexts/workFromHomeContext/WorkFromHomeProvider'
 import { BaseLayout } from '@src/layouts/BaseLayout'
 import { ScrollToTop } from '@src/components/scrollToTop'
@@ -29,8 +30,10 @@ export default function layout() {
                         <EodProvider>
                           <HolidayProvider>
                             <CelebrationProvider>
-                              <ScrollToTop />
-                              <BaseLayout />
+                              <TicketsProvider>
+                                <ScrollToTop />
+                                <BaseLayout />
+                              </TicketsProvider>
                             </CelebrationProvider>
                           </HolidayProvider>
                         </EodProvider>
