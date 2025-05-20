@@ -10,7 +10,7 @@ export const tableHeadData = {
 
   'Office Hrs': '',
   Status: '',
-  Remarks: '',
+  // Remarks: '',
 }
 export const formatDateee = (date: Date | null): string => {
   if (!date) return '-'

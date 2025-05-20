@@ -120,7 +120,7 @@ export const UserTable = () => {
         WorkedHrs: totalWorkedTime,
         'Office Hrs': status === 'Holiday' ? '-' : 9,
         status: status,
-        Remarks: DEFAULT_VALUE,
+        // Remarks: DEFAULT_VALUE,
       }
     }) || []
   function formatedDate(dateInput: Date) {
