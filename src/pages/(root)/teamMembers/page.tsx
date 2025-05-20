@@ -22,7 +22,7 @@ const Page = () => {
     <div>
       {team.map(({ id, name, users, team_lead }) => {
         const teamData = users
-          .filter((user) => user.employee_status === 'Active')
+          ?.filter((user) => user.employee_status === 'Probation' || user.employee_status === 'Permanent')
           .map(({ id, first_name, last_name, email, department, designation, roles }) => ({
             id,
             first_name,
