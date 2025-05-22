@@ -4,6 +4,7 @@ export const employee: any = [
   { page: 'leaves', icon: 'calendar-days' },
   { page: 'wfhRequest', icon: 'house' },
   { page: 'eod', icon: 'badge-check' },
+  { page: 'Tickets', icon: 'badge-check' },
 ]
 export const admin: any = [
   { page: 'Dashboard', icon: 'layout-dashboard' },
@@ -16,6 +17,7 @@ export const admin: any = [
   { page: 'msi', icon: 'badge-check' },
   { page: 'eod', icon: 'badge-check' },
   { page: 'Tickets', icon: 'badge-check' },
+  { page: 'ticketsApproval', icon: 'badge-check' },
 ]
 export const teamLead: any = [
   { page: 'Dashboard', icon: 'layout-dashboard' },
@@ -26,6 +28,7 @@ export const teamLead: any = [
   { page: 'wfhRequest', icon: 'house' },
   { page: 'wfhApproval', icon: 'square-check' },
   { page: 'eod', icon: 'badge-check' },
+  { page: 'Tickets', icon: 'badge-check' },
 ]
 export const hr: any = [
   { page: 'Dashboard', icon: 'layout-dashboard' },
@@ -37,6 +40,8 @@ export const hr: any = [
   { page: 'wfhApproval', icon: 'square-check' },
   { page: 'msi', icon: 'badge-check' },
   { page: 'eod', icon: 'badge-check' },
+  { page: 'Tickets', icon: 'badge-check' },
+  { page: 'ticketsApproval', icon: 'badge-check' },
 ]
 
 export const manger: any = [
@@ -49,6 +54,7 @@ export const manger: any = [
   { page: 'wfhRequest', icon: 'house' },
   { page: 'wfhApproval', icon: 'square-check' },
   { page: 'eod', icon: 'badge-check' },
+  { page: 'Tickets', icon: 'badge-check' },
 ]
 export const msiManger: any = [
   { page: 'Dashboard', icon: 'layout-dashboard' },
@@ -61,4 +67,5 @@ export const msiManger: any = [
   { page: 'wfhApproval', icon: 'square-check' },
   { page: 'msi', icon: 'badge-check' },
   { page: 'eod', icon: 'badge-check' },
+  { page: 'Tickets', icon: 'badge-check' },
 ]

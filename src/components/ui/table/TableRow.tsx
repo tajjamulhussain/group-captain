@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useRoles } from '@src/hooks/useRoles'
+import { useTickets } from '@src/hooks/useTickets'
 import { Button } from '@src/components/ui/button'
 
 interface TableRowProps {
@@ -30,6 +31,7 @@ export const TableRow: React.FC<TableRowProps> = ({
   const { fetchAllRoles, roles } = useRoles()
   const { user } = useAuth()
   const { handleUpdateRecord } = useCheckin()
+  const { handleUpdateTicketRecord, fetchAllTicketsRecord } = useTickets()
   const { pathname } = useLocation()
   const navigate = useNavigate()
 
@@ -59,9 +61,13 @@ export const TableRow: React.FC<TableRowProps> = ({
       if (pathname === '/leavesapproval') {
         const endpoint = status === 'approve' ? `leaves/approve/${id}` : `leaves/reject/${id}`
         await handleUpdateRecord(endpoint)
-      } else {
+      } else if (pathname === '/wfhapproval') {
         const endpoint = status === 'approve' ? `work-from-home/approve/${id}` : `work-from-home/reject/${id}`
         await handleUpdateRecord(endpoint)
+      } else if (pathname === '/ticketsapproval') {
+        const endpoint = status === 'approve' ? `approved` : `rejected`
+        await handleUpdateTicketRecord(`tickets/${id}/resolve`, { status: endpoint })
+        await fetchAllTicketsRecord('tickets')
       }
       handleLeavesData?.()
     } catch (error) {

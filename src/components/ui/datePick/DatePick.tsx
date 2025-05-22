@@ -8,9 +8,18 @@ interface datePickPropsType {
   name: string
   placeholder: string
   showTime?: boolean
+  required?: boolean
 }
 
-export const DatePick = ({ selectedDate, handleChange, label, name, placeholder, showTime = false }: datePickPropsType) => {
+export const DatePick = ({
+  selectedDate,
+  handleChange,
+  label,
+  name,
+  placeholder,
+  showTime = false,
+  required = false,
+}: datePickPropsType) => {
   return (
     <div className='space-y-1.5'>
       <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
@@ -28,6 +37,7 @@ export const DatePick = ({ selectedDate, handleChange, label, name, placeholder,
         autoComplete='off'
         dateFormat={showTime ? 'dd/MMM/yyyy h:mm' : 'dd/MMM/yyyy'}
         placeholderText={placeholder}
+        required={required}
       />
     </div>
   )

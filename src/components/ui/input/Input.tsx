@@ -20,6 +20,7 @@ interface InputProps {
   checked?: boolean
   borderb?: boolean
   disable?: boolean
+  readonly?: boolean
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -28,6 +29,7 @@ export const Input: React.FC<InputProps> = ({
   label,
   state,
   onChange,
+  readonly = false,
   maxLength,
   value,
   placeholder,
@@ -74,6 +76,7 @@ export const Input: React.FC<InputProps> = ({
             <input
               id={id}
               name={name}
+              readOnly={readonly}
               onChange={onChange}
               required={required}
               placeholder={placeholder}

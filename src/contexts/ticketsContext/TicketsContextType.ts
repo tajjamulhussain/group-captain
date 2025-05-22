@@ -1,12 +1,29 @@
 import { ReactNode } from 'react'
 
-interface ticketsHistoryDataType {}
-interface userTicketsHistoryDataType {}
+interface ticketsHistoryDataType {
+  id: number
+  title: string
+  description: string
+  status: string
+  department: string
+  status_button: string
+  checkin_time: string
+  checkout_time: string
+  user: {
+    id: number
+    first_name: string
+    last_name: string
+    email: string
+  }
+}
+interface userTicketsHistoryDataType {
+  time?: string
+}
 
 export interface TicketsContextType {
   ticketsHistory: ticketsHistoryDataType[]
-
-  userTicketsHistory: userTicketsHistoryDataType[]
+  setuserTicketsHistory: React.Dispatch<React.SetStateAction<userTicketsHistoryDataType>>
+  userTicketsHistory: userTicketsHistoryDataType
   //   fetchSingleUsersTickets: (endpoint: string, data?: any) => void
   handleAddTicketRecord: (endpoint: string, data?: any) => void
   fetchSingleTicketRecord: (endpoint: string, data?: any) => void

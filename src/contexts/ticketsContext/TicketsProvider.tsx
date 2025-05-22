@@ -6,13 +6,13 @@ import { TicketsProviderProps } from '@src/contexts/ticketsContext/TicketsContex
 
 export const TicketsProvider = ({ children }: TicketsProviderProps) => {
   const [ticketsHistory, setTicketsHistory] = useState<any>([])
-  const [userTicketsHistory, setuserTicketsHistory] = useState<any>([])
+  const [userTicketsHistory, setuserTicketsHistory] = useState<any>({})
 
   const fetchAllTicketsRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-
-      if (res.WorkFromHomeHistory) {
+      console.log('res', res)
+      if (res.data) {
         setTicketsHistory(res.data)
       }
     } catch (error) {
@@ -22,11 +22,12 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
   const fetchSingleTicketRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-
-      if (res.WorkFromHomeHistory) {
+      console.log('res', res)
+      if (res.data) {
         setuserTicketsHistory(res.data)
       }
     } catch (error) {
+      setuserTicketsHistory({ time: '' })
       toast.success((error as Error)?.message)
     }
   }
@@ -34,7 +35,7 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
   const handleAddTicketRecord = async (endpoint: string, data?: any) => {
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
-        if (res.code === 201) {
+        if (res.code === 200) {
           toast.success(res.message)
         }
       })
@@ -64,6 +65,7 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
       value={{
         ticketsHistory,
         userTicketsHistory,
+        setuserTicketsHistory,
         fetchSingleTicketRecord,
         fetchAllTicketsRecord,
         handleAddTicketRecord,

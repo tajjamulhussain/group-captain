@@ -3,7 +3,8 @@ import { TicketsContextType } from '@src/contexts/ticketsContext/TicketsContextT
 
 export const TicketsContext = createContext<TicketsContextType>({
   ticketsHistory: [],
-  userTicketsHistory: [],
+  userTicketsHistory: {},
+  setuserTicketsHistory: () => {},
   //   fetchSingleUsersTickets: async () => {},
   handleAddTicketRecord: async () => {},
   fetchAllTicketsRecord: async () => {},
