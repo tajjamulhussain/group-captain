@@ -8,6 +8,9 @@ interface ticketsHistoryDataType {
   department: string
   status_button: string
   checkin_time: string
+  checkoutTime?: string
+  date: string
+  checkinTime?: string
   checkout_time: string
   user: {
     id: number

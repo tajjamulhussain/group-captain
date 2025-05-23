@@ -68,7 +68,7 @@ export const PlanTomorrow = () => {
           <h3 className='text-lg font-semibold'>Notes</h3>
           <div className='h-[400px]'>
             <Editor
-              value={eodForm?.notes}
+              value={eodForm?.notes || ''}
               name='eod-report'
               onTextChange={(e) => setEodForm({ ...eodForm, notes: e.htmlValue || '' })}
               className='h-[83%] resize'

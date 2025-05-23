@@ -54,9 +54,9 @@ const Page = () => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    const formattedDateTime = formData.checkInTime && time ? toISODateTimeWithoutMs(formData.checkInTime, time) : undefined
-
-    // Prepare payload explicitly with snake_case keys
+    const formattedCheckinDateTime = formData.checkInTime && time ? toISODateTimeWithoutMs(formData.checkInTime, time) : undefined
+    const formattedCheckoutDateTime =
+      formData.checkOutTime && time ? toISODateTimeWithoutMs(formData.checkOutTime, time) : undefined
     const a = departments[selectedDepartment]?.find((f) => f.value === selectedField)
     const payload = {
       title:
@@ -67,14 +67,14 @@ const Page = () => {
       description: formData.description,
       department: selectedDepartment,
       user_id: user?.id,
-      date: formData.checkInTime || '',
-      checkinTime: formattedDateTime,
+      date: formData.checkInTime || formData.checkOutTime || '',
+      checkinTime: formattedCheckinDateTime,
+      checkoutTime: formattedCheckoutDateTime,
     }
 
     handleAddTicketRecord('/tickets', payload)
   }
-  console.log('selectedDate', selectedField)
-  console.log('formData', formData)
+
   const renderField = () => {
     const field = departments[selectedDepartment]?.find((f) => f.value === selectedField)
     if (!field) return null
@@ -86,8 +86,8 @@ const Page = () => {
           <div className='col-span-12 sm:col-span-6'>
             <Component
               handleChange={(e: any) => handleInputChange(e, field.name!)}
-              label={field.label}
-              placeholder={field.label}
+              label={field.label1}
+              placeholder={field.label1}
               selectedDate={formData[field.name || ''] || ''}
               name={field.name || ''}
               required
@@ -104,7 +104,7 @@ const Page = () => {
           </div>
           <div className='col-span-6 space-y-2 sm:col-span-2'>
             <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-              Corrected Time
+              Correct Checkout Time
             </label>
             <input
               type='time'

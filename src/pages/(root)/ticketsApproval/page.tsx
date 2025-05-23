@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
-// import { useAuth } from '@src/hooks'
+import { useAuth } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
 import { formatTimeFromTimestamp } from '@src/components/functions/functions'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 const page = () => {
-  // const { user } = useAuth()
+  const { user } = useAuth()
   const { ticketsHistory, fetchAllTicketsRecord } = useTickets()
 
   useEffect(() => {
@@ -32,34 +32,62 @@ const page = () => {
     Name: '',
     Title: '',
     Description: '',
-    'Check In Time': '',
-    'Check Out Time': '',
+    Date: '',
+    'Previos Check In Time': '',
+    'Applied Check In Time': '',
+    'Previos Check Out Time': '',
+    'Applied Check Out Time': '',
     Department: '',
     Status: '',
     'Status Button': '',
   }
   const ticketsHistoryData = ticketsHistory
     ?.filter((ticket) => ticket.status === 'pending')
-    .map(({ user, id, department, description, status, title, status_button, checkin_time, checkout_time }) => {
-      return {
+    .map(
+      ({
+        user,
         id,
-        name: user.first_name,
-        title,
-        description,
-        checkInTime: formatTimeFromTimestamp(checkin_time),
-        checkOutTime: formatTimeFromTimestamp(checkout_time),
         department,
+        description,
         status,
+        title,
         status_button,
-      }
-    })
+        date,
+        checkin_time,
+        checkout_time,
+        checkinTime,
+        checkoutTime,
+      }) => {
+        formatTimeFromTimestamp
+        return {
+          id,
+          name: user.first_name,
+          title,
+          description,
+          date: date,
+          checkinTime: (checkin_time ? formatTimeFromTimestamp(checkinTime) : '') || '-',
+          checkin_time: formatTimeFromTimestamp(checkin_time) || '-',
+
+          checkoutTime: (checkout_time ? formatTimeFromTimestamp(checkoutTime) : '') || '-',
+          checkout_time: formatTimeFromTimestamp(checkout_time) || '-',
+          // checkoutTime: formatTimeFromTimestamp(checkoutTime),
+          // checkout_time: formatTimeFromTimestamp(checkout_time),
+
+          department,
+          status,
+          status_button,
+        }
+      },
+    )
   console.log('ticketsHistoryData', ticketsHistoryData)
   return (
     <>
-      <Table>
-        <TableHead data={ticketsHistoryHeadData} />
-        <TableRow data={ticketsHistoryData} idColumn={false} searchQuery={''}></TableRow>
-      </Table>
+      {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') && (
+        <Table>
+          <TableHead data={ticketsHistoryHeadData} />
+          <TableRow data={ticketsHistoryData} idColumn={false} searchQuery={''}></TableRow>
+        </Table>
+      )}
     </>
   )
 }
