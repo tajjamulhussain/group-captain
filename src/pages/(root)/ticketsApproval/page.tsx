@@ -61,7 +61,7 @@ const page = () => {
         formatTimeFromTimestamp
         return {
           id,
-          name: user.first_name,
+          name: user.first_name + ' ' + user.last_name,
           title,
           description,
           date: date,
