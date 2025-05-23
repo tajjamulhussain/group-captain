@@ -61,8 +61,8 @@ const Page = () => {
     const payload = {
       title:
         formData.title ||
-        (formData.checkInTime ? 'Checkin Time'
-        : formData.checkOutTime ? 'Checkout Time'
+        (formData.checkInTime ? 'Request for Checkin Time'
+        : formData.checkOutTime ? 'Request Checkout Time'
         : a?.label),
       description: formData.description,
       department: selectedDepartment,
@@ -144,6 +144,7 @@ const Page = () => {
   console.log('formData', formData)
 
   return (
+    // mx-auto w-full max-w-[80%]
     <div className='p-6'>
       <h1 className='mb-4 text-center text-2xl font-bold'>Ticket System</h1>
       {!selectedDepartment ?
