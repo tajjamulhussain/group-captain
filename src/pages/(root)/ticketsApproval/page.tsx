@@ -11,22 +11,6 @@ const page = () => {
   useEffect(() => {
     fetchAllTicketsRecord('tickets')
   }, [])
-  // useEffect(() => {
-
-  //   fetchSingleTicketRecord(`/tickets/getHistoryByDate/${'checkin'}/${'2025-05-22'}`)
-  // }, [])
-  // console.log('userTicketsHistory', userTicketsHistory)
-  // let ticketHistoryByRole: any[]
-
-  // if (user?.roles[0]?.name === 'admin') {
-  //   ticketHistoryByRole = ticketsHistory.filter((ticket) => ticket.department === 'Admin')
-  // } else if (user?.roles[0]?.name === 'hr') {
-  //   ticketHistoryByRole = ticketsHistory.filter((ticket) => ticket.department === 'HR')
-  // } else if (user?.roles[0]?.name === 'msi') {
-  //   ticketHistoryByRole = ticketsHistory.filter((ticket) => ticket.department === 'MSI')
-  // } else {
-  //   ticketHistoryByRole = []
-  // }
 
   const ticketsHistoryHeadData = {
     Name: '',

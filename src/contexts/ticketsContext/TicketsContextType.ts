@@ -25,9 +25,10 @@ interface userTicketsHistoryDataType {
 
 export interface TicketsContextType {
   ticketsHistory: ticketsHistoryDataType[]
+  singleUserTicketHistory: ticketsHistoryDataType[]
   setuserTicketsHistory: React.Dispatch<React.SetStateAction<userTicketsHistoryDataType>>
   userTicketsHistory: userTicketsHistoryDataType
-  //   fetchSingleUsersTickets: (endpoint: string, data?: any) => void
+  fetchSingleUserTicketsRecord: (endpoint: string, data?: any) => void
   handleAddTicketRecord: (endpoint: string, data?: any) => void
   fetchSingleTicketRecord: (endpoint: string, data?: any) => void
   handleUpdateTicketRecord: (endpoint: string, data?: any) => void
