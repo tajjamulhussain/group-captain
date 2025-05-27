@@ -2,6 +2,8 @@ import { createContext } from 'react'
 import { TicketsContextType } from '@src/contexts/ticketsContext/TicketsContextType'
 
 export const TicketsContext = createContext<TicketsContextType>({
+  commentHistory: null,
+  fetchAllCommentsRecord: () => {},
   ticketsHistory: [],
   userTicketsHistory: {},
   setuserTicketsHistory: () => {},

@@ -124,7 +124,7 @@ export const TableRow: React.FC<TableRowProps> = ({
                 {(() => {
                   switch (key) {
                     case 'name':
-                      const link2 = key === 'name' ? 'ticketdetails' : ''
+                      const link2 = key === 'name' ? `ticketdetails/${item.id}` : ''
 
                       return <Link to={link2}>{highlightText(value) ?? '-'}</Link>
 

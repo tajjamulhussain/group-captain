@@ -9,9 +9,10 @@ interface ticketsHistoryDataType {
   status_button: string
   checkin_time: string
   checkoutTime?: string
-  date: string
   checkinTime?: string
   checkout_time: string
+  created_at: any
+  date: string
   user: {
     id: number
     first_name: string
@@ -22,8 +23,29 @@ interface ticketsHistoryDataType {
 interface userTicketsHistoryDataType {
   time?: string
 }
+interface commentHistoryType {
+  id: number
+  ticket_id: number
+  user_id: number
+  comment: string
+  createdAt: any
 
+  user: {
+    id: number
+    first_name: string
+    last_name: string
+    email: string
+  }
+}
+interface commentTicketHistoryType {
+  ticket: ticketsHistoryDataType
+  comments: commentHistoryType[]
+  checkinTime: any
+  checkoutTime: any
+}
 export interface TicketsContextType {
+  commentHistory: commentTicketHistoryType | null
+  fetchAllCommentsRecord: (endpoint: string, data?: any) => void
   ticketsHistory: ticketsHistoryDataType[]
   singleUserTicketHistory: ticketsHistoryDataType[]
   setuserTicketsHistory: React.Dispatch<React.SetStateAction<userTicketsHistoryDataType>>

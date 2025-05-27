@@ -41,7 +41,7 @@ export const SidebarLink = ({
 
   const leavesCount = leaveHistory?.filter((leave) => leave.status === 'pending')
   const WfhCount = wfhHistory?.filter((wfh) => wfh.status === 'pending')
-  const ticketsCount = ticketsHistory?.filter((ticket) => ticket.status === 'pending')
+  const ticketsCount = ticketsHistory?.filter((ticket) => ticket.status === 'New')
 
   function addSpaceBeforeCapital(str: string) {
     return str.replace(/([A-Z])/g, ' $1')
