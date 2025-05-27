@@ -13,7 +13,7 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
   const fetchAllTicketsRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('res', res)
+
       if (res.data) {
         setTicketsHistory(res.data)
       }
@@ -24,7 +24,7 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
   const fetchAllCommentsRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('res', res)
+
       if (res.data) {
         setComentHistory(res.data)
       }
@@ -35,7 +35,7 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
   const fetchSingleUserTicketsRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('res', res)
+
       if (res.data) {
         setSingleUserTicketHistory(res.data)
       }

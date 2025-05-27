@@ -16,11 +16,14 @@ export const TicketInfo = () => {
   const { id } = useParams()
 
   const correctStatusOption =
-    user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' ? adminStatusOptions
+    user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' ?
+      //  ||
+      // (user?.roles[0].name === 'manager' && user.department === 'MSI') ||
+      // (user?.roles[0].name === 'manager' && user.department === 'Admin')
+      adminStatusOptions
     : user?.roles[0].name === 'employee' ? userStatusOption
     : []
-  console.log('commentHistory ?????>>><<<<<<', commentHistory)
-  console.log('selectedStatus', selectedStatus)
+
   const handleStatusChange = async () => {
     if (!commentHistory?.ticket.id) return
 
@@ -82,7 +85,7 @@ export const TicketInfo = () => {
                     setIsEditingStatus(false)
                   }}
                   disabled={isUpdating}
-                  className='flex-1 rounded bg-gray-300 px-3 py-1 hover:bg-gray-400 disabled:bg-gray-200'
+                  className={`flex-1 rounded px-3 py-1 ${theme === 'light-theme' ? 'bg-gray-300 hover:bg-gray-400 disabled:bg-gray-200' : 'bg-white text-black'} `}
                 >
                   Cancel
                 </button>
