@@ -5,7 +5,6 @@ import { useTickets } from '@src/hooks/useTickets'
 import { departments } from '@src/pages/(root)/tickets/data'
 import { formatTimeFromTimestamp } from '@src/components/functions/functions'
 import { formatDate } from '@src/components/leaves /leaveForm/data'
-// import TicketsTable from '@src/components/ticketsTable/TicketsTable'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 
@@ -50,7 +49,6 @@ const Page = () => {
   }
 
   const toISODateTimeWithoutMs = (date: string, time: string): string => {
-    // Combine date and time to a single ISO string without ms or timezone
     return `${date}T${time}`
   }
 
@@ -107,14 +105,12 @@ const Page = () => {
           </div>
           <div className='col-span-6 space-y-2 sm:col-span-2'>
             <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-              {/* Correct Checkout Time */}
-              {field.name === 'checkInTime' ? 'Correct Checkin Time' : 'Correct Checkout Time'}
+              {field.name === 'checkInTime' ? 'Correct Check-in Time' : 'Correct Check-out Time'}
             </label>
             <input
               type='time'
               value={time || ''}
               onChange={(e) => handleInputChange(e, 'time')}
-              // step='1'
               step='60'
               required
               className='placeholder:text-foreground-varient block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6'
@@ -146,16 +142,18 @@ const Page = () => {
     }
   }
 
-  console.log('formData', formData)
-
   return (
-    // mx-auto w-full max-w-[80%]
     <div className='space-y-7 p-6'>
       <div>
         <h1 className='mb-4 text-center text-xl font-bold'>Ticket System</h1>
-        {!selectedDepartment ?
-          <div className='mb-4'>
-            <label className='mb-2 block text-lg font-medium'>Select Department:</label>
+
+        {/* Department Selection - Always Visible */}
+        <div className='mb-4'>
+          <label className='mb-2 block text-lg font-medium'>
+            {selectedDepartment ? 'Selected Department:' : 'Select Department:'}
+          </label>
+
+          {!selectedDepartment ?
             <select
               value={selectedDepartment}
               onChange={(e) => setSelectedDepartment(e.target.value)}
@@ -165,14 +163,33 @@ const Page = () => {
               {Object.keys(departments).map((dept) => (
                 <option key={dept} value={dept}>
                   {dept}
-                  {/* Department */}
                 </option>
               ))}
             </select>
-          </div>
-        : <form onSubmit={handleSubmit}>
+          : <div className='flex items-center justify-between rounded border bg-gray-100 px-3 py-2'>
+              <span className='font-medium'>{selectedDepartment}</span>
+              <button
+                type='button'
+                onClick={() => {
+                  setSelectedDepartment('')
+                  setSelectedField('')
+                  setFormData({})
+                  setTime('')
+                  setuserTicketsHistory({ time: '' })
+                }}
+                className='text-blue-600 hover:text-blue-800 hover:underline'
+              >
+                Change Department
+              </button>
+            </div>
+          }
+        </div>
+
+        {/* Request Form - Only shown when department is selected */}
+        {selectedDepartment && (
+          <form onSubmit={handleSubmit} className='space-y-4'>
             <div className='mb-4'>
-              <label className='mb-2 block text-lg font-medium'> Request Name:</label>
+              <label className='mb-2 block text-lg font-medium'>Request Type:</label>
               <select
                 value={selectedField}
                 onChange={(e) => {
@@ -182,8 +199,9 @@ const Page = () => {
                   setuserTicketsHistory({ time: '' })
                 }}
                 className='w-full rounded border px-3 py-2'
+                required
               >
-                <option value=''>Select Request</option>
+                <option value=''>Select Request Type</option>
                 {departments[selectedDepartment].map((field) => (
                   <option key={field.value} value={field.value}>
                     {field.label}
@@ -192,33 +210,16 @@ const Page = () => {
               </select>
             </div>
 
-            {renderField()}
+            {selectedField && renderField()}
 
-            <div className='flex justify-center'>
-              <Button
-                type='button'
-                onClick={() => {
-                  setSelectedDepartment('')
-                  setFormData({})
-                  setTime('')
-                  setuserTicketsHistory({ time: '' })
-                  setSelectedField('')
-                }}
-                className='mt-4'
-              >
-                Back
-              </Button>
-              <Button type='submit' className='ml-4 mt-4'>
-                Submit
+            <div className='flex justify-end'>
+              <Button type='submit' disabled={!selectedField} className='mt-4'>
+                Submit Request
               </Button>
             </div>
           </form>
-        }
+        )}
       </div>
-      {/* <div>
-        <h3 className='mb-4 font-primary text-lg font-semibold'> Tickets History </h3>
-        <TicketsTable />
-      </div> */}
     </div>
   )
 }
