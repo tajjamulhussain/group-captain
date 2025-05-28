@@ -41,9 +41,32 @@ export const TicketInfo = () => {
       <h2 className='mb-4 font-primary text-xl font-semibold'>Ticket Information</h2>
 
       <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-        <div>
+        <div className=''>
           <h3 className='text-sm font-medium'>Title</h3>
-          <p className='mt-1 text-lg font-medium'>{commentHistory?.ticket?.title || 'No title available'}</p>
+          <p className='mt-1 max-w-full break-words text-lg font-medium'>
+            {commentHistory?.ticket?.title || 'No title available'}
+          </p>
+        </div>
+
+        <div>
+          <h3 className='text-sm font-medium'>Department</h3>
+          <p className='mt-1 text-lg font-medium'>{commentHistory?.ticket?.department || 'No department specified'}</p>
+        </div>
+
+        <div>
+          <h3 className='text-sm font-medium'>Applied By</h3>
+          <p className='mt-1 text-lg font-medium capitalize'>
+            {commentHistory?.ticket?.user?.first_name + ' ' + commentHistory?.ticket?.user?.last_name || 'Unknown user'}
+          </p>
+        </div>
+
+        <div>
+          <h3 className='text-sm font-medium'>Date Created</h3>
+          <p className='mt-1 text-lg font-medium'>
+            {commentHistory?.ticket.created_at ?
+              new Date(commentHistory?.ticket?.created_at).toLocaleDateString()
+            : 'No date available'}
+          </p>
         </div>
 
         <div>
@@ -55,7 +78,7 @@ export const TicketInfo = () => {
                 onChange={(e) => {
                   setSelectedStatus(e.target.value), commentHistory?.ticket.status
                 }}
-                className='text-foreground-varient block rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 !capitalize text-foreground outline-none sm:text-sm sm:leading-6'
+                className='text-foreground-varient rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 !capitalize text-foreground outline-none sm:text-sm sm:leading-6'
                 disabled={isUpdating}
               >
                 {correctStatusOption.map((option) => (
@@ -108,27 +131,6 @@ export const TicketInfo = () => {
               </button>
             </div>
           }
-        </div>
-
-        <div>
-          <h3 className='text-sm font-medium'>Department</h3>
-          <p className='mt-1 text-lg font-medium'>{commentHistory?.ticket?.department || 'No department specified'}</p>
-        </div>
-
-        <div>
-          <h3 className='text-sm font-medium'>Applied By</h3>
-          <p className='mt-1 text-lg font-medium capitalize'>
-            {commentHistory?.ticket?.user?.first_name + ' ' + commentHistory?.ticket?.user?.last_name || 'Unknown user'}
-          </p>
-        </div>
-
-        <div>
-          <h3 className='text-sm font-medium'>Date Created</h3>
-          <p className='mt-1 text-lg font-medium'>
-            {commentHistory?.ticket.created_at ?
-              new Date(commentHistory?.ticket?.created_at).toLocaleDateString()
-            : 'No date available'}
-          </p>
         </div>
 
         {/* Check-in/Check-out Times */}
