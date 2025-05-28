@@ -56,11 +56,14 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
     }
   }
 
-  const handleAddTicketRecord = async (endpoint: string, data?: any) => {
+  const handleAddTicketRecord = async (endpoint: string, data?: any, navigate?: any) => {
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
         if (res.code === 200) {
-          toast.success(res.message)
+          if (res.message === 'Comment created successfully') {
+          } else if (res.data.id) {
+            navigate(`/tickets/ticketdetails/${res?.data.id}`)
+          }
         }
       })
     } catch (error: any) {

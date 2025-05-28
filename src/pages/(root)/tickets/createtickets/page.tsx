@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
 import { departments } from '@src/pages/(root)/tickets/data'
@@ -19,6 +20,7 @@ const Page = () => {
   const [formData, setFormData] = useState<FormData>({})
   const { handleAddTicketRecord, fetchSingleTicketRecord, userTicketsHistory, setuserTicketsHistory } = useTickets()
   const { user } = useAuth()
+  const navigate = useNavigate()
 
   useEffect(() => {
     const date =
@@ -73,7 +75,7 @@ const Page = () => {
       checkoutTime: formattedCheckoutDateTime,
     }
 
-    handleAddTicketRecord('/tickets', payload)
+    handleAddTicketRecord('/tickets', payload, navigate)
   }
 
   const renderField = () => {
@@ -105,13 +107,15 @@ const Page = () => {
           </div>
           <div className='col-span-6 space-y-2 sm:col-span-2'>
             <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-              Correct Checkout Time
+              {/* Correct Checkout Time */}
+              {field.name === 'checkInTime' ? 'Correct Checkin Time' : 'Correct Checkout Time'}
             </label>
             <input
               type='time'
               value={time || ''}
               onChange={(e) => handleInputChange(e, 'time')}
-              step='1'
+              // step='1'
+              step='60'
               required
               className='placeholder:text-foreground-varient block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6'
             />

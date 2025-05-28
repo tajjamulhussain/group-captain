@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Check, X } from 'lucide-react'
 import { useParams } from 'react-router-dom'
 import { useAuth, useTheme } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
@@ -16,13 +17,7 @@ export const TicketInfo = () => {
   const { id } = useParams()
 
   const correctStatusOption =
-    user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' ?
-      //  ||
-      // (user?.roles[0].name === 'manager' && user.department === 'MSI') ||
-      // (user?.roles[0].name === 'manager' && user.department === 'Admin')
-      adminStatusOptions
-    : user?.roles[0].name === 'employee' ? userStatusOption
-    : []
+    user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' ? adminStatusOptions : userStatusOption
 
   const handleStatusChange = async () => {
     if (!commentHistory?.ticket.id) return
@@ -41,8 +36,6 @@ export const TicketInfo = () => {
     }
   }
 
-  const currentStatus = correctStatusOption.find((option) => option.value === commentHistory?.ticket?.status)
-
   return (
     <div className='mb-8 rounded-lg border p-6 shadow-md'>
       <h2 className='mb-4 font-primary text-xl font-semibold'>Ticket Information</h2>
@@ -54,15 +47,15 @@ export const TicketInfo = () => {
         </div>
 
         <div>
-          <h3 className='text-sm font-medium'>Status</h3>
+          <h3 className='font-sm text-sm'>Status</h3>
           {isEditingStatus ?
-            <div className='mt-1'>
+            <div className='mt-1 flex items-center gap-2'>
               <select
                 value={selectedStatus || commentHistory?.ticket.status}
                 onChange={(e) => {
                   setSelectedStatus(e.target.value), commentHistory?.ticket.status
                 }}
-                className='w-full rounded-md border p-2 text-lg focus:ring-2 focus:ring-blue-500'
+                className='text-foreground-varient block rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 !capitalize text-foreground outline-none sm:text-sm sm:leading-6'
                 disabled={isUpdating}
               >
                 {correctStatusOption.map((option) => (
@@ -71,28 +64,40 @@ export const TicketInfo = () => {
                   </option>
                 ))}
               </select>
-              <div className='mt-2 flex gap-2'>
-                <button
+              <div className='flex gap-2'>
+                <span
                   onClick={handleStatusChange}
-                  disabled={isUpdating}
-                  className='flex-1 rounded bg-blue-500 px-3 py-1 text-white hover:bg-blue-600 disabled:bg-blue-300'
+                  // disabled={isUpdating}
+                  className='rounded py-1 text-yellow-600'
                 >
-                  {isUpdating ? 'Saving...' : 'Save'}
-                </button>
-                <button
+                  <Check />
+                </span>
+                <span
                   onClick={() => {
                     setSelectedStatus(commentHistory?.ticket.status)
                     setIsEditingStatus(false)
                   }}
-                  disabled={isUpdating}
-                  className={`flex-1 rounded px-3 py-1 ${theme === 'light-theme' ? 'bg-gray-300 hover:bg-gray-400 disabled:bg-gray-200' : 'bg-white text-black'} `}
+                  // disabled={isUpdating}
+                  className={`rounded py-1`}
                 >
-                  Cancel
-                </button>
+                  <X />
+                </span>
               </div>
             </div>
           : <div className='mt-1 flex items-center gap-2'>
-              <span className={`rounded-full px-3 py-1 text-sm font-medium ${currentStatus?.color}`}>
+              <span
+                className={`rounded-full px-3 py-1 text-sm font-medium ${
+                  commentHistory?.ticket.status === 'Resolved' ? 'bg-green-100 text-green-800'
+                  : commentHistory?.ticket.status === 'Pending' ? 'bg-yellow-100 text-yellow-800'
+                  : commentHistory?.ticket.status === 'New' ? 'bg-blue-100 text-blue-800'
+                  : commentHistory?.ticket.status === 'In progress' ? 'bg-orange-100 text-orange-800'
+                  : commentHistory?.ticket.status === 'Closed' ? 'bg-gray-100 text-gray-800'
+                  : commentHistory?.ticket.status === 'Awaiting Employee Response' ? 'bg-purple-100 text-purple-800'
+                  : commentHistory?.ticket.status === 'On Hold' ? 'bg-amber-100 text-amber-800'
+                  : commentHistory?.ticket.status === 'Cancelled' ? 'bg-red-100 text-red-800'
+                  : 'bg-gray-100 text-gray-800'
+                }`}
+              >
                 {commentHistory?.ticket.status}
               </span>
               <button

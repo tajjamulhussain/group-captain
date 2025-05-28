@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { toast } from 'react-toastify'
+import { v4 as uuidv4 } from 'uuid'
 import { useEod } from '@src/hooks/useEod'
 import { EodConfig } from '@src/components/eod/eodConfig/EodConfig'
 import { EodReport } from '@src/components/eod/eodReport/EodReport'
@@ -10,7 +12,8 @@ import { Modal } from '@src/components/ui/modal/Modal'
 
 const Page = () => {
   const [isConfigModalOpen, setIsConfigModalOpen] = useState(false)
-  const { singleEod, fetchSingleEod, setEodForm } = useEod()
+  const { singleEod, fetchSingleEod, setEodForm, eodForm } = useEod()
+  const [fields, setFields] = useState([{ id: uuidv4(), value: '' }])
 
   useEffect(() => {
     fetchSingleEod(`eod-config/my-config`)
@@ -34,6 +37,26 @@ const Page = () => {
     }
   }, [singleEod, setEodForm])
 
+  useEffect(() => {
+    const savedData = localStorage.getItem('planTomorrowData')
+    if (savedData) {
+      const parsed = JSON.parse(savedData)
+      if (parsed.fields) setFields(parsed.fields)
+      if (parsed.notes) setEodForm((prev) => ({ ...prev, notes: parsed.notes }))
+      if (parsed.report) setEodForm((prev) => ({ ...prev, report: parsed.report }))
+    }
+  }, [setEodForm])
+
+  const handleReportSave = () => {
+    const dataToSave = {
+      fields,
+      notes: eodForm?.notes || '',
+      report: eodForm?.report || '',
+    }
+    localStorage.setItem('planTomorrowData', JSON.stringify(dataToSave))
+    toast.success('Plan and notes saved successfully!')
+  }
+  console.log('eodForm', eodForm)
   return (
     <>
       <div className='flex justify-end'>
@@ -44,15 +67,15 @@ const Page = () => {
 
       <div className='mt-4 grid grid-cols-12 gap-5'>
         <div className='col-span-12 lg:col-span-6'>
-          <PlanTomorrow />
+          <PlanTomorrow fields={fields} setFields={setFields} />
         </div>
         <div className='col-span-12 lg:col-span-6'>
-          <EodReport />
+          <EodReport handleReportSave={handleReportSave} />
         </div>
       </div>
 
       <Modal isOpen={isConfigModalOpen} onClose={() => setIsConfigModalOpen(false)} title='EOD Configuration'>
-        <EodConfig onClose={() => setIsConfigModalOpen(false)} />
+        <EodConfig fields={fields} setFields={setFields} onClose={() => setIsConfigModalOpen(false)} />
       </Modal>
     </>
   )

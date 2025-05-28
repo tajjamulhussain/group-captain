@@ -18,16 +18,18 @@ const TicketsTable = () => {
     Department: '',
     Status: '',
   }
-  const ticketsHistoryData = singleUserTicketHistory.map(({ user, id, department, status, title }) => {
-    formatTimeFromTimestamp
-    return {
-      id,
-      name: user.first_name + ' ' + user.last_name,
-      title,
-      department,
-      status,
-    }
-  })
+  const ticketsHistoryData = singleUserTicketHistory
+    .map(({ user, id, department, status, title }) => {
+      formatTimeFromTimestamp
+      return {
+        id,
+        name: user.first_name + ' ' + user.last_name,
+        title,
+        department,
+        status,
+      }
+    })
+    .sort((a, b) => b.id - a.id)
   console.log('ticketsHistoryData', ticketsHistoryData)
   return (
     <>

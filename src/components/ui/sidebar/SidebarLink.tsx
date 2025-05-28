@@ -83,7 +83,7 @@ export const SidebarLink = ({
           {link.label === 'WfhApproval' && role && WfhCount?.length > 0 && (
             <h1 className='rounded-full px-2 font-mono text-sm'>{WfhCount?.length}</h1>
           )}
-          {link.label === 'TicketsApproval' && role && ticketsCount?.length > 0 && (
+          {link.label === 'TicketsManagement' && role && ticketsCount?.length > 0 && (
             <h1 className='rounded-full px-2 font-mono text-sm'>{ticketsCount?.length}</h1>
           )}
         </div>
