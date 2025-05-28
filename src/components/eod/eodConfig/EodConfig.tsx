@@ -15,12 +15,12 @@ interface Field {
 }
 
 interface EodConfigProps {
-  fields: Field[]
-  setFields: Dispatch<SetStateAction<Field[]>>
+  fields?: Field[]
+  setFields?: Dispatch<SetStateAction<Field[]>>
   onClose?: () => void
 }
 
-export const EodConfig = ({ onClose, setFields }: EodConfigProps) => {
+export const EodConfig = ({ onClose }: EodConfigProps) => {
   const { user } = useAuth()
   const { eodForm, setEodForm, singleEod, fetchSingleEod, handleUpdateEod, createEod } = useEod()
 
