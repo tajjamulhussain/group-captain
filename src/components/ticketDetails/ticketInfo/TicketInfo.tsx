@@ -37,48 +37,46 @@ export const TicketInfo = () => {
   }
 
   return (
-    <div className='mb-8 rounded-lg border p-6 shadow-md'>
-      <h2 className='mb-4 font-primary text-xl font-semibold'>Ticket Information</h2>
+    <div className='mb-8 rounded-lg border p-4 shadow-md sm:p-6'>
+      <h2 className='mb-4 text-lg font-semibold sm:text-xl'>Ticket Information</h2>
 
       <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
-        <div className=''>
-          <h3 className='text-sm font-medium'>Title</h3>
-          <p className='mt-1 max-w-full break-words text-lg font-medium'>
-            {commentHistory?.ticket?.title || 'No title available'}
-          </p>
+        <div className='space-y-2'>
+          <h3 className='text-xs font-medium sm:text-sm'>Title</h3>
+          <p className='text-base font-medium sm:text-lg'>{commentHistory?.ticket?.title || 'No title available'}</p>
         </div>
 
-        <div>
-          <h3 className='text-sm font-medium'>Department</h3>
-          <p className='mt-1 text-lg font-medium'>{commentHistory?.ticket?.department || 'No department specified'}</p>
+        <div className='space-y-2'>
+          <h3 className='text-xs font-medium sm:text-sm'>Department</h3>
+          <p className='text-base font-medium sm:text-lg'>{commentHistory?.ticket?.department || 'No department specified'}</p>
         </div>
 
-        <div>
-          <h3 className='text-sm font-medium'>Applied By</h3>
-          <p className='mt-1 text-lg font-medium capitalize'>
+        <div className='space-y-2'>
+          <h3 className='text-xs font-medium sm:text-sm'>Applied By</h3>
+          <p className='text-base font-medium capitalize sm:text-lg'>
             {commentHistory?.ticket?.user?.first_name + ' ' + commentHistory?.ticket?.user?.last_name || 'Unknown user'}
           </p>
         </div>
 
-        <div>
-          <h3 className='text-sm font-medium'>Date Created</h3>
-          <p className='mt-1 text-lg font-medium'>
+        <div className='space-y-2'>
+          <h3 className='text-xs font-medium sm:text-sm'>Date Created</h3>
+          <p className='text-base font-medium sm:text-lg'>
             {commentHistory?.ticket.created_at ?
               new Date(commentHistory?.ticket?.created_at).toLocaleDateString()
             : 'No date available'}
           </p>
         </div>
 
-        <div>
-          <h3 className='font-sm text-sm'>Status</h3>
+        <div className='space-y-2'>
+          <h3 className='text-xs font-medium sm:text-sm'>Status</h3>
           {isEditingStatus ?
-            <div className='mt-1 flex items-center gap-2'>
+            <div className='flex items-center gap-2'>
               <select
                 value={selectedStatus || commentHistory?.ticket.status}
                 onChange={(e) => {
                   setSelectedStatus(e.target.value), commentHistory?.ticket.status
                 }}
-                className='text-foreground-varient rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 !capitalize text-foreground outline-none sm:text-sm sm:leading-6'
+                className='w-full rounded-md border border-divider bg-content1 px-3 py-1.5 text-sm capitalize text-foreground outline-none sm:text-base'
                 disabled={isUpdating}
               >
                 {correctStatusOption.map((option) => (
@@ -87,29 +85,29 @@ export const TicketInfo = () => {
                   </option>
                 ))}
               </select>
-              <div className='flex gap-2'>
-                <span
+              <div className='flex gap-1 sm:gap-2'>
+                <button
                   onClick={handleStatusChange}
-                  // disabled={isUpdating}
-                  className='rounded py-1 text-yellow-600'
+                  disabled={isUpdating}
+                  className='rounded p-1 text-yellow-600 hover:bg-yellow-50'
                 >
-                  <Check />
-                </span>
-                <span
+                  <Check size={18} />
+                </button>
+                <button
                   onClick={() => {
                     setSelectedStatus(commentHistory?.ticket.status)
                     setIsEditingStatus(false)
                   }}
-                  // disabled={isUpdating}
-                  className={`rounded py-1`}
+                  disabled={isUpdating}
+                  className='rounded p-1 hover:bg-gray-50'
                 >
-                  <X />
-                </span>
+                  <X size={18} />
+                </button>
               </div>
             </div>
-          : <div className='mt-1 flex items-center gap-2'>
+          : <div className='flex items-center gap-2'>
               <span
-                className={`rounded-full px-3 py-1 text-sm font-medium ${
+                className={`rounded-full px-2 py-0.5 text-xs font-medium sm:px-3 sm:py-1 sm:text-sm ${
                   commentHistory?.ticket.status === 'Resolved' ? 'bg-green-100 text-green-800'
                   : commentHistory?.ticket.status === 'Pending' ? 'bg-yellow-100 text-yellow-800'
                   : commentHistory?.ticket.status === 'New' ? 'bg-blue-100 text-blue-800'
@@ -125,7 +123,7 @@ export const TicketInfo = () => {
               </span>
               <button
                 onClick={() => setIsEditingStatus(true)}
-                className='text-sm text-blue-500 hover:text-blue-700 hover:underline'
+                className='text-xs text-blue-500 hover:text-blue-700 hover:underline sm:text-sm'
               >
                 Change
               </button>
@@ -136,16 +134,16 @@ export const TicketInfo = () => {
         {/* Check-in/Check-out Times */}
         {commentHistory?.ticket?.checkin_time && (
           <>
-            <div>
-              <h3 className='text-sm font-medium'>Previous Check-in Time</h3>
-              <p className='mt-1 text-lg font-medium'>
+            <div className='space-y-2'>
+              <h3 className='text-xs font-medium sm:text-sm'>Previous Check-in Time</h3>
+              <p className='text-base font-medium sm:text-lg'>
                 {commentHistory?.checkinTime ? formatTimeFromTimestamp(commentHistory?.checkinTime) : 'No previous check-in'}
               </p>
             </div>
 
-            <div>
-              <h3 className='text-sm font-medium'>Applied Check-in Time</h3>
-              <p className='mt-1 text-lg font-medium'>
+            <div className='space-y-2'>
+              <h3 className='text-xs font-medium sm:text-sm'>Applied Check-in Time</h3>
+              <p className='text-base font-medium sm:text-lg'>
                 {formatTimeFromTimestamp(commentHistory?.ticket?.checkin_time) || 'Not checked in'}
               </p>
             </div>
@@ -154,15 +152,15 @@ export const TicketInfo = () => {
 
         {commentHistory?.ticket.checkout_time && (
           <>
-            <div>
-              <h3 className='text-sm font-medium'>Previous Check-out Time</h3>
-              <p className='mt-1 text-lg font-medium'>
+            <div className='space-y-2'>
+              <h3 className='text-xs font-medium sm:text-sm'>Previous Check-out Time</h3>
+              <p className='text-base font-medium sm:text-lg'>
                 {commentHistory?.checkoutTime ? formatTimeFromTimestamp(commentHistory?.checkoutTime) : 'No previous check-out'}
               </p>
             </div>
-            <div>
-              <h3 className='text-sm font-medium'>Applied Check-out Time</h3>
-              <p className='mt-1 text-lg font-medium'>
+            <div className='space-y-2'>
+              <h3 className='text-xs font-medium sm:text-sm'>Applied Check-out Time</h3>
+              <p className='text-base font-medium sm:text-lg'>
                 {formatTimeFromTimestamp(commentHistory?.ticket?.checkout_time) || 'Not checked out'}
               </p>
             </div>
@@ -170,9 +168,9 @@ export const TicketInfo = () => {
         )}
       </div>
 
-      <div className='mt-6'>
-        <h3 className='text-sm font-medium'>Description</h3>
-        <p className={`mt-2 min-h-24 rounded-md p-4 ${theme === 'light-theme' ? 'bg-gray-50' : ''} `}>
+      <div className='mt-6 space-y-2'>
+        <h3 className='text-xs font-medium sm:text-sm'>Description</h3>
+        <p className={`min-h-24 rounded-md p-3 text-sm sm:p-4 sm:text-base ${theme === 'light-theme' ? 'bg-gray-50' : ''}`}>
           {commentHistory?.ticket?.description || 'No description provided'}
         </p>
       </div>
