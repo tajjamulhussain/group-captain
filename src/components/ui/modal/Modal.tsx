@@ -1,6 +1,7 @@
 // components/ui/modal/Modal.tsx
 import { useEffect, useState } from 'react'
-import { X } from 'lucide-react'
+
+// import { X } from 'lucide-react'
 
 interface ModalProps {
   isOpen: boolean
@@ -37,7 +38,7 @@ export const Modal = ({ isOpen, onClose, children, title }: ModalProps) => {
         <div className='flex items-center justify-between pb-4'>
           <h2 className='text-xl font-bold'>{title}</h2>
           <button onClick={onClose} className='text-gray-500 transition-colors duration-200 hover:text-gray-700'>
-            <X size={24} />
+            {/* <X size={24} /> */}
           </button>
         </div>
         <div className='max-h-[80vh] overflow-y-auto'>{children}</div>

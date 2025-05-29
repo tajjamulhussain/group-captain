@@ -57,6 +57,9 @@ const Page = () => {
     localStorage.setItem('planTomorrowData', JSON.stringify(dataToSave))
     toast.success('Saved successfully!')
   }
+  const handleClose = () => {
+    setIsConfigModalOpen(false)
+  }
   console.log('eodForm', eodForm)
   return (
     <>
@@ -76,7 +79,7 @@ const Page = () => {
       </div>
 
       <Modal isOpen={isConfigModalOpen} onClose={() => setIsConfigModalOpen(false)} title='EOD Configuration'>
-        <EodConfig fields={fields} setFields={setFields} onClose={() => setIsConfigModalOpen(false)} />
+        <EodConfig fields={fields} setFields={setFields} onClose={handleClose} />
       </Modal>
     </>
   )
