@@ -113,7 +113,7 @@ export const TicketInfo = () => {
               onChange={(e) => {
                 setSelectedStatus(e.target.value), commentHistory?.ticket.status
               }}
-              className='rounded-md border border-divider bg-content1 px-3 py-1.5 text-sm capitalize text-foreground outline-none sm:text-base'
+              className='max-w-[80%] rounded-md border border-divider bg-content1 px-3 py-1.5 text-sm capitalize text-foreground outline-none sm:text-base'
               disabled={isUpdating}
             >
               {correctStatusOption.map((option) => (

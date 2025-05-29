@@ -41,7 +41,7 @@ const Page = () => {
 
   return (
     <>
-      <div className='w-1/3'>
+      <div className='w-1/5'>
         <TicketsSearch onStatusSelect={setSelectedStatus} />
       </div>
 
