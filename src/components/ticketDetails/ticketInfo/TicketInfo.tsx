@@ -113,7 +113,7 @@ export const TicketInfo = () => {
               onChange={(e) => {
                 setSelectedStatus(e.target.value), commentHistory?.ticket.status
               }}
-              className='max-w-[80%] rounded-md border border-divider bg-content1 px-3 py-1.5 text-sm capitalize text-foreground outline-none sm:text-base'
+              className='w-fit max-w-[80%] rounded-md border border-divider bg-content1 px-3 py-1.5 text-sm capitalize text-foreground outline-none sm:text-base'
               disabled={isUpdating}
             >
               {correctStatusOption.map((option) => (
@@ -158,7 +158,11 @@ export const TicketInfo = () => {
             >
               {commentHistory?.ticket.status}
             </span>
-            <button onClick={() => setIsEditingStatus(true)} className='text-xs text-blue-500 sm:text-sm'>
+            <button
+              disabled={commentHistory?.ticket.status === 'Resolved' ? true : false}
+              onClick={() => setIsEditingStatus(true)}
+              className={`text-xs sm:text-sm ${commentHistory?.ticket?.status === 'Resolved' ? 'text-blue-400' : 'text-blue-500'}`}
+            >
               Change
             </button>
             {/* <Pen size={14} /> */}
