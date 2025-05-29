@@ -12,6 +12,7 @@ interface ticketsHistoryDataType {
   checkinTime?: string
   checkout_time: string
   created_at: any
+  approved_by?: string
   date: string
   user: {
     id: number

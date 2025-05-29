@@ -11,6 +11,7 @@ interface DynamicSelectPropsType {
   id?: boolean
   selectText?: string
   disabled?: boolean
+  leaveduration?: any
 }
 const formatName = (str: string) => str.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (char) => char.toUpperCase())
 export const Select = ({
@@ -22,6 +23,7 @@ export const Select = ({
   required,
   className,
   selectText,
+  leaveduration,
   id,
   disabled = false,
 }: DynamicSelectPropsType) => (
@@ -46,8 +48,18 @@ export const Select = ({
       {selectText && <option value=''>{selectText}</option>}
       {options?.map((option: any, index: any) => {
         return (
-          <option key={`${name}-${index}`} className='!capitalize' value={id ? option.employee_id : option.name}>
-            {id && option.employee_id} &nbsp; {formatName(option.name)}
+          <option
+            key={`${name}-${index}`}
+            className='!capitalize'
+            value={
+              id ? option.employee_id
+              : leaveduration ?
+                option.value
+              : option.name
+            }
+          >
+            {id && option.employee_id} &nbsp;
+            {formatName(option.name)}
           </option>
         )
       })}

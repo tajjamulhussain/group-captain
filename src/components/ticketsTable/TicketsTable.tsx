@@ -17,9 +17,10 @@ const TicketsTable = () => {
     Title: '',
     Department: '',
     Status: '',
+    Remarks: '',
   }
   const ticketsHistoryData = singleUserTicketHistory
-    .map(({ user, id, department, status, title }) => {
+    .map(({ user, id, department, status, title, approved_by }) => {
       formatTimeFromTimestamp
       return {
         id,
@@ -27,6 +28,7 @@ const TicketsTable = () => {
         title,
         department,
         status,
+        approved_by,
       }
     })
     .sort((a, b) => b.id - a.id)

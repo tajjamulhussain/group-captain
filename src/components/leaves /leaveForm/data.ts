@@ -4,6 +4,10 @@ export const LeaveTypeData = [
   { id: 3, name: 'casual' },
   { id: 4, name: 'umrah' },
 ]
+export const leaveDurationData = [
+  { id: 1, name: 'full day', value: 1.0 },
+  { id: 2, name: 'half day', value: 0.5 },
+]
 export const ReasonTypeData = [
   // { id: 1, name: 'Select reason' },
   { id: 2, name: 'Sick Leave' },
@@ -23,6 +27,7 @@ export const formatDate = (date: any) => {
 }
 export const leaveInitialData = {
   leaveType: '',
+  // leaveDuration: 1.0,
   reason: '',
   startDate: '',
   endDate: '',

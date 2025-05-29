@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Pen, X } from 'lucide-react'
+import { Check, X } from 'lucide-react'
 import { useParams } from 'react-router-dom'
 import { useAuth, useTheme } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
@@ -158,10 +158,10 @@ export const TicketInfo = () => {
             >
               {commentHistory?.ticket.status}
             </span>
-            <button onClick={() => setIsEditingStatus(true)} className='mb-1 text-xs sm:text-sm'>
-              {/* Change */}
-              <Pen size={14} />
+            <button onClick={() => setIsEditingStatus(true)} className='text-xs text-blue-500 sm:text-sm'>
+              Change
             </button>
+            {/* <Pen size={14} /> */}
           </div>
         }
       </div>
