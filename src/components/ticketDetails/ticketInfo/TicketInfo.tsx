@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, X } from 'lucide-react'
+import { Check, Pen, X } from 'lucide-react'
 import { useParams } from 'react-router-dom'
 import { useAuth, useTheme } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
@@ -37,7 +37,7 @@ export const TicketInfo = () => {
   }
 
   return (
-    <div className='mb-8 rounded-lg border p-4 shadow-md sm:p-6'>
+    <div className='mb-8 rounded-lg border p-4 font-primary shadow-md sm:p-6'>
       <h2 className='mb-4 text-lg font-semibold sm:text-xl'>Ticket Information</h2>
 
       <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
@@ -65,70 +65,6 @@ export const TicketInfo = () => {
               new Date(commentHistory?.ticket?.created_at).toLocaleDateString()
             : 'No date available'}
           </p>
-        </div>
-
-        <div className='space-y-2'>
-          <h3 className='text-xs font-medium sm:text-sm'>Status</h3>
-          {isEditingStatus ?
-            <div className='flex items-center gap-2'>
-              <select
-                value={selectedStatus || commentHistory?.ticket.status}
-                onChange={(e) => {
-                  setSelectedStatus(e.target.value), commentHistory?.ticket.status
-                }}
-                className='w-full rounded-md border border-divider bg-content1 px-3 py-1.5 text-sm capitalize text-foreground outline-none sm:text-base'
-                disabled={isUpdating}
-              >
-                {correctStatusOption.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option?.label}
-                  </option>
-                ))}
-              </select>
-              <div className='flex gap-1 sm:gap-2'>
-                <button
-                  onClick={handleStatusChange}
-                  disabled={isUpdating}
-                  className='rounded p-1 text-yellow-600 hover:bg-yellow-50'
-                >
-                  <Check size={18} />
-                </button>
-                <button
-                  onClick={() => {
-                    setSelectedStatus(commentHistory?.ticket.status)
-                    setIsEditingStatus(false)
-                  }}
-                  disabled={isUpdating}
-                  className='rounded p-1 hover:bg-gray-50'
-                >
-                  <X size={18} />
-                </button>
-              </div>
-            </div>
-          : <div className='flex items-center gap-2'>
-              <span
-                className={`rounded-full px-2 py-0.5 text-xs font-medium sm:px-3 sm:py-1 sm:text-sm ${
-                  commentHistory?.ticket.status === 'Resolved' ? 'bg-green-100 text-green-800'
-                  : commentHistory?.ticket.status === 'Pending' ? 'bg-yellow-100 text-yellow-800'
-                  : commentHistory?.ticket.status === 'New' ? 'bg-blue-100 text-blue-800'
-                  : commentHistory?.ticket.status === 'In progress' ? 'bg-orange-100 text-orange-800'
-                  : commentHistory?.ticket.status === 'Closed' ? 'bg-gray-100 text-gray-800'
-                  : commentHistory?.ticket.status === 'Awaiting Employee Response' ? 'bg-purple-100 text-purple-800'
-                  : commentHistory?.ticket.status === 'On Hold' ? 'bg-amber-100 text-amber-800'
-                  : commentHistory?.ticket.status === 'Cancelled' ? 'bg-red-100 text-red-800'
-                  : 'bg-gray-100 text-gray-800'
-                }`}
-              >
-                {commentHistory?.ticket.status}
-              </span>
-              <button
-                onClick={() => setIsEditingStatus(true)}
-                className='text-xs text-blue-500 hover:text-blue-700 hover:underline sm:text-sm'
-              >
-                Change
-              </button>
-            </div>
-          }
         </div>
 
         {/* Check-in/Check-out Times */}
@@ -166,6 +102,68 @@ export const TicketInfo = () => {
             </div>
           </>
         )}
+      </div>
+
+      <div className='col-span-2 mt-3 space-y-2'>
+        <h3 className='text-xs font-medium sm:text-sm'>Status</h3>
+        {isEditingStatus ?
+          <div className='flex items-center gap-2'>
+            <select
+              value={selectedStatus || commentHistory?.ticket.status}
+              onChange={(e) => {
+                setSelectedStatus(e.target.value), commentHistory?.ticket.status
+              }}
+              className='rounded-md border border-divider bg-content1 px-3 py-1.5 text-sm capitalize text-foreground outline-none sm:text-base'
+              disabled={isUpdating}
+            >
+              {correctStatusOption.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option?.label}
+                </option>
+              ))}
+            </select>
+            <div className='flex gap-1 sm:gap-2'>
+              <button
+                onClick={handleStatusChange}
+                disabled={isUpdating}
+                className='rounded p-1 text-yellow-600 hover:bg-yellow-50'
+              >
+                <Check size={18} />
+              </button>
+              <button
+                onClick={() => {
+                  setSelectedStatus(commentHistory?.ticket.status)
+                  setIsEditingStatus(false)
+                }}
+                disabled={isUpdating}
+                className='rounded p-1 hover:bg-gray-50'
+              >
+                <X size={18} />
+              </button>
+            </div>
+          </div>
+        : <div className='flex items-center gap-2'>
+            <span
+              className={`rounded-full px-2 py-0.5 text-xs font-medium sm:px-3 sm:py-1 sm:text-sm ${
+                commentHistory?.ticket.status === 'Resolved' ? 'bg-green-100 text-green-800'
+                : commentHistory?.ticket.status === 'Pending' ? 'bg-yellow-100 text-yellow-800'
+                : commentHistory?.ticket.status === 'New' ? 'bg-blue-100 text-blue-800'
+                : commentHistory?.ticket.status === 'In progress' ? 'bg-orange-100 text-orange-800'
+                : commentHistory?.ticket.status === 'Closed' ? 'bg-gray-100 text-gray-800'
+                : commentHistory?.ticket.status === 'Awaiting Employee Response' ? 'bg-purple-100 text-purple-800'
+                : commentHistory?.ticket.status === 'On Hold' ? 'bg-amber-100 text-amber-800'
+                : commentHistory?.ticket.status === 'Cancelled' ? 'bg-red-100 text-red-800'
+                : 'bg-gray-100 text-gray-800'
+              }`}
+            >
+              {commentHistory?.ticket.status}
+            </span>
+            <button onClick={() => setIsEditingStatus(true)} className='mb-1 text-xs sm:text-sm'>
+              {/* Change */}
+              <Pen size={14} />
+            </button>
+          </div>
+        }
       </div>
 
       <div className='mt-6 space-y-2'>

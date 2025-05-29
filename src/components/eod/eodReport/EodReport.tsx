@@ -5,11 +5,16 @@ import { eodType } from '@src/contexts/eodContext/eodContextType'
 import { useEod } from '@src/hooks/useEod'
 import { Button } from '@src/components/ui/button'
 
+interface Field {
+  id: string
+  value: string
+}
 interface handleReportType {
+  fields: Field[]
   handleReportSave: () => void
 }
 
-export const EodReport: React.FC<handleReportType> = ({ handleReportSave }) => {
+export const EodReport: React.FC<handleReportType> = ({ handleReportSave, fields }) => {
   const { eodForm, setEodForm, singleEod, createEod } = useEod()
   let general_worklogs = '<h2><strong>General Worklogs :</strong></h2><p><br></p> '
   let spent_hours = '<h2><strong>Spent Hours :</strong></h2> '
@@ -35,7 +40,14 @@ export const EodReport: React.FC<handleReportType> = ({ handleReportSave }) => {
   }, [singleEod])
 
   const handleReport = async () => {
-    await createEod(`eod-config/send-email`, eodForm)
+    if (eodForm.plan_for_tomorrow) {
+      await createEod(`eod-config/send-email`, eodForm)
+    } else {
+      await createEod(`eod-config/send-email`, {
+        ...eodForm,
+        plan_for_tomorrow: fields.map((field) => field.value),
+      })
+    }
   }
 
   return (
@@ -52,7 +64,7 @@ export const EodReport: React.FC<handleReportType> = ({ handleReportSave }) => {
             aria-label='End of Day Report Editor'
           />
         </div>
-        <div className='flex justify-end'>
+        <div className='flex justify-end gap-3'>
           <Button className='' onClick={handleReportSave}>
             Save EOD
           </Button>

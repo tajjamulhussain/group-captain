@@ -35,6 +35,7 @@ const Page = () => {
         signature: singleEod.signature,
       }))
     }
+    console.log('calling')
   }, [singleEod, setEodForm])
 
   useEffect(() => {
@@ -45,7 +46,7 @@ const Page = () => {
       if (parsed.notes) setEodForm((prev) => ({ ...prev, notes: parsed.notes }))
       if (parsed.report) setEodForm((prev) => ({ ...prev, report: parsed.report }))
     }
-  }, [setEodForm])
+  }, [setEodForm, singleEod])
 
   const handleReportSave = () => {
     const dataToSave = {
@@ -54,7 +55,7 @@ const Page = () => {
       report: eodForm?.report || '',
     }
     localStorage.setItem('planTomorrowData', JSON.stringify(dataToSave))
-    toast.success('Plan and notes saved successfully!')
+    toast.success('Saved successfully!')
   }
   console.log('eodForm', eodForm)
   return (
@@ -70,7 +71,7 @@ const Page = () => {
           <PlanTomorrow fields={fields} setFields={setFields} />
         </div>
         <div className='col-span-12 lg:col-span-6'>
-          <EodReport handleReportSave={handleReportSave} />
+          <EodReport fields={fields} handleReportSave={handleReportSave} />
         </div>
       </div>
 

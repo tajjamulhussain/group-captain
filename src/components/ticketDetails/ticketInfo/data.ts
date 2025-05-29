@@ -9,6 +9,6 @@ export const adminStatusOptions = [
   { value: 'New', label: 'New', color: 'bg-indigo-100 text-indigo-800' },
 ]
 export const userStatusOption = [
-  { value: '', label: 'Select Option', color: 'bg-indigo-100 text-indigo-800' },
+  { value: '', label: 'Select option', color: 'bg-indigo-100 text-indigo-800' },
   { value: 'Cancelled', label: 'Cancel', color: 'bg-indigo-100 text-indigo-800' },
 ]

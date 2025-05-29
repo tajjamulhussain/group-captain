@@ -20,7 +20,7 @@ interface EodConfigProps {
   onClose?: () => void
 }
 
-export const EodConfig = ({ onClose }: EodConfigProps) => {
+export const EodConfig = ({ onClose, setFields }: EodConfigProps) => {
   const { user } = useAuth()
   const { eodForm, setEodForm, singleEod, fetchSingleEod, handleUpdateEod, createEod } = useEod()
 
@@ -73,8 +73,9 @@ export const EodConfig = ({ onClose }: EodConfigProps) => {
     const savedData = localStorage.getItem('planTomorrowData')
     if (savedData) {
       const parsed = JSON.parse(savedData)
-      if (parsed.plan_for_tomorrow) setEodForm((prev) => ({ ...prev, plan_for_tomorrow: parsed.plan_for_tomorrow }))
+      if (parsed.fields) setFields && setFields(parsed.fields)
       if (parsed.report) setEodForm((prev) => ({ ...prev, report: parsed.report }))
+      if (parsed.notes) setEodForm((prev) => ({ ...prev, notes: parsed.notes }))
     }
   }
   const handleSubmit = async (e: React.FormEvent) => {
