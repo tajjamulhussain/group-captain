@@ -62,7 +62,7 @@ export const LeaveTable = () => {
         start_date,
         end_date,
         days_requested: leave_duration === 0.5 ? '0.5' : days_requested,
-        leave_duration,
+        // leave_duration,
         status,
         reason,
         created_at: formatDate(created_at),
