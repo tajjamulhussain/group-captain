@@ -41,16 +41,18 @@ const Page = () => {
 
   return (
     <>
-      <div className='w-1/5'>
-        <TicketsSearch onStatusSelect={setSelectedStatus} />
-      </div>
+      <div className='space-y-3'>
+        <div className='w-1/5'>
+          <TicketsSearch onStatusSelect={setSelectedStatus} />
+        </div>
 
-      {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') && (
-        <Table>
-          <TableHead data={ticketsHistoryHeadData} />
-          <TableRow data={filteredTickets} idColumn={false} maxwidth searchQuery={''}></TableRow>
-        </Table>
-      )}
+        {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') && (
+          <Table>
+            <TableHead data={ticketsHistoryHeadData} />
+            <TableRow data={filteredTickets} idColumn={false} maxwidth searchQuery={''}></TableRow>
+          </Table>
+        )}
+      </div>
     </>
   )
 }
