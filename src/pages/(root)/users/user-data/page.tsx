@@ -94,9 +94,18 @@ const UserData = () => {
         <div className='px-4 py-8'>
           <div className='rounded-lg default:bg-white'>
             {createUserAcess && (
-              <div className='flex justify-end'>
-                <Link to={`/users/create-user/?id=${userData?.id}`}>
-                  <Button icon='pen' />
+              <div className='flex justify-end gap-2'>
+                <Link className='' to={`/users/create-user/?id=${userData?.id}`}>
+                  <Button iconPlacement='end' icon='pen'>
+                    {' '}
+                    Update User{' '}
+                  </Button>
+                </Link>
+                <Link to={`/users/add-employement-feature/${userData?.id}`}>
+                  <Button iconPlacement='end' icon='plus'>
+                    {' '}
+                    Employement History{' '}
+                  </Button>
                 </Link>
               </div>
             )}
