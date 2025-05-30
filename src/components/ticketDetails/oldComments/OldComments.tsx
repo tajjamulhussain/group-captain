@@ -42,7 +42,16 @@ export const OldComments = ({ id }: { id: string | undefined }) => {
                       <h4 className='text-lg font-semibold capitalize text-gray-800'>
                         {comment?.user?.first_name} {comment?.user?.last_name}
                       </h4>
-                      <p className='text-xs'>{new Date(comment.createdAt).toLocaleString()}</p>
+                      {/* <p className='text-xs'>{new Date(comment.createdAt).toLocaleString()}</p> */}
+                      <p className='text-xs'>
+                        {new Date(comment.createdAt).toLocaleString(undefined, {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </p>
                     </div>
                   </div>
                 </div>

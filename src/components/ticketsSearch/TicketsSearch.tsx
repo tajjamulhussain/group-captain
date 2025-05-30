@@ -96,7 +96,7 @@ const TicketsSearch: React.FC<StatusSearchProps> = ({ onStatusSelect, className 
             </>
           : <span className='font-primary text-sm italic text-gray-500'>Select Status to search</span>}
         </div>
-        <span className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>▼</span>
+        <span className={`text-gray-500 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>▼</span>
       </div>
 
       {isOpen && (

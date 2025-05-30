@@ -159,9 +159,13 @@ export const TicketInfo = () => {
               {commentHistory?.ticket.status}
             </span>
             <button
-              disabled={commentHistory?.ticket.status === 'Resolved' ? true : false}
+              disabled={
+                commentHistory?.ticket.status === 'Resolved' && user?.roles[0].name !== 'admin' && user?.roles[0].name !== 'hr' ?
+                  true
+                : false
+              }
               onClick={() => setIsEditingStatus(true)}
-              className={`text-xs sm:text-sm ${commentHistory?.ticket?.status === 'Resolved' ? 'text-gray-400' : 'text-blue-500'}`}
+              className={`text-xs sm:text-sm ${commentHistory?.ticket?.status === 'Resolved' && user?.roles[0].name !== 'admin' && user?.roles[0].name !== 'hr' ? 'pointer-events-none hidden text-gray-400' : 'text-blue-500'} `}
             >
               Change
             </button>
