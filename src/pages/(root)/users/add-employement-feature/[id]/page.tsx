@@ -15,7 +15,7 @@ const Page = () => {
 
   useEffect(() => {
     fetchAllDesignation('designations')
-    fetchEmpFeature(`employment_history/${id}`)
+    fetchEmpFeature(`employment-history/${id}`)
   }, [])
   console.log('singlEmpFeature', singlEmpFeature)
   const [formData, setFormData] = useState({
@@ -24,7 +24,16 @@ const Page = () => {
     designation: '',
     employmentType: '',
   })
-
+  // useEffect(() => {
+  //   if (singlEmpFeature) {
+  //     setFormData({
+  //       startDate: singlEmpFeature.startDate || null,
+  //       endDate: singlEmpFeature.endDate || null,
+  //       designation: singlEmpFeature.designation || '',
+  //       employmentType: singlEmpFeature.employmentType || '',
+  //     })
+  //   }
+  // }, [singlEmpFeature])
   const handleChange = (name: string, value: any) => {
     // If `value` is an event, extract the value from the target
     const actualValue = value?.target ? value.target.value : value.toISOString().split('T')[0]
@@ -40,7 +49,7 @@ const Page = () => {
       userId: Number(numericId),
     }
 
-    await createEmpFeature(`employment_history`, payload)
+    await createEmpFeature(`employment-history`, payload)
   }
   console.log('formData', formData)
   return (

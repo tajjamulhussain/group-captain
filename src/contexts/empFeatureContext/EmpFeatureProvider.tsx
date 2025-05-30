@@ -22,7 +22,7 @@ export const EmpFeatureProvider = ({ children }: empFeatureProviderProps) => {
   const fetchEmpFeature = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       if (res.data) {
-        setSingleEmpFeature(res.data)
+        setSingleEmpFeature(res.data[0])
       }
     })
   }
