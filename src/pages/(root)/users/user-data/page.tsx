@@ -98,16 +98,14 @@ const UserData = () => {
               <div className='flex justify-end gap-2'>
                 <Link className='' to={`/users/create-user/?id=${userData?.id}`}>
                   <Button iconPlacement='end' icon='pen'>
-                    {/* {' '}
-                    Update User{' '} */}
+                    Update User
                   </Button>
                 </Link>
-                {/* <Link to={`/users/add-employement-feature/${userData?.id}`}>
+                <Link to={`/users/add-employement-feature/${userData?.id}`}>
                   <Button iconPlacement='end' icon='plus'>
-                    {' '}
-                    Employement History{' '}
+                    Employement History
                   </Button>
-                </Link> */}
+                </Link>
               </div>
             )}
 

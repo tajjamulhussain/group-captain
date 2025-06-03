@@ -30,7 +30,7 @@ export const EmpFeatureProvider = ({ children }: empFeatureProviderProps) => {
   const createEmpFeature = async (endpoint: string, data?: any) => {
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
-        if (res.code === 201) {
+        if (res.code === 200) {
           toast.success(res.message)
         }
       })
