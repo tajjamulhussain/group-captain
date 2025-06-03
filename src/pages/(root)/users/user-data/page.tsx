@@ -47,6 +47,7 @@ const UserData = () => {
         approved_by,
         rejected_by,
         days_requested,
+        leave_duration,
         status,
         reason,
         created_at,
@@ -68,7 +69,7 @@ const UserData = () => {
           leave_type,
           start_date: formatDate(start_date),
           end_date: formatDate(end_date),
-          days_requested,
+          days_requested: leave_duration === 0.5 ? '0.5' : days_requested,
           reason,
           status,
 

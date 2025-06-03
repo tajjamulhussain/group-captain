@@ -16,7 +16,7 @@ export const admin: any = [
   { page: 'Designation', icon: 'briefcase' },
   { page: 'msi', icon: 'badge-check' },
   { page: 'eod', icon: 'badge-check' },
-  { page: 'Tickets', icon: 'badge-check' },
+  // { page: 'Tickets', icon: 'badge-check' },
   { page: 'TicketsManagement', icon: 'badge-check' },
 ]
 export const teamLead: any = [
