@@ -88,7 +88,7 @@ const Page = () => {
           />
         </div>
         <Button className={`col-span-12 mx-auto max-w-max px-5 text-sm`} shadow='sm' type='submit' size='xs'>
-          Add
+          Submit
         </Button>
       </form>
     </>
