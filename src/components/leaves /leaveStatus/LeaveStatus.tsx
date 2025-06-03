@@ -12,6 +12,7 @@ export const LeaveStatus = () => {
   const tableHeadData: any = {
     // id: '',
     'Leave Type': '',
+    // 'Leave Duration': '',
     'Start Date': '',
     'End Date': '',
     'No of Days': 0,
@@ -22,21 +23,24 @@ export const LeaveStatus = () => {
 
   const employeeUserFilteredData =
     myLeaves &&
-    myLeaves.map(({ id, leave_type, start_date, end_date, approved_by, rejected_by, days_requested, status, reason }) => {
-      let remarks = ''
-      if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
-      if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
-      return {
-        id,
-        leave_type,
-        start_date,
-        end_date,
-        days_requested,
-        status,
-        reason,
-        remarks: remarks.trim(),
-      }
-    })
+    myLeaves.map(
+      ({ id, leave_type, start_date, end_date, approved_by, rejected_by, days_requested, status, reason, leave_duration }) => {
+        let remarks = ''
+        if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
+        if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
+        return {
+          id,
+          leave_type,
+          // leave_duration: leave_duration === 0.5 ? 'Half Day' : '',
+          start_date,
+          end_date,
+          days_requested: leave_duration === 0.5 ? '0.5' : days_requested,
+          status,
+          reason,
+          remarks: remarks.trim(),
+        }
+      },
+    )
 
   const sortedData = employeeUserFilteredData?.sort((a, b) => Number(b.id) - Number(a.id))
 

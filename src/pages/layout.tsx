@@ -3,6 +3,7 @@ import { CelebrationProvider } from '@src/contexts/celebrationContext/Celebratio
 import { CheckinProvider } from '@src/contexts/checkinContext/CheckinProvider'
 import { DepartmentProvider } from '@src/contexts/departmentContext/DepartmentProvider'
 import { DesignationProvider } from '@src/contexts/designantionContext/DesignationProvider'
+import { EmpFeatureProvider } from '@src/contexts/empFeatureContext/EmpFeatureProvider'
 import { EodProvider } from '@src/contexts/eodContext/EodProvider'
 import { HolidayProvider } from '@src/contexts/holidayContext/HolidayProvider'
 import { LeaveProvider } from '@src/contexts/leaveContext/LeaveProvider'
@@ -28,14 +29,16 @@ export default function layout() {
                     <TeamProvider>
                       <MsiProvider>
                         <EodProvider>
-                          <HolidayProvider>
-                            <CelebrationProvider>
-                              <TicketsProvider>
-                                <ScrollToTop />
-                                <BaseLayout />
-                              </TicketsProvider>
-                            </CelebrationProvider>
-                          </HolidayProvider>
+                          <EmpFeatureProvider>
+                            <HolidayProvider>
+                              <CelebrationProvider>
+                                <TicketsProvider>
+                                  <ScrollToTop />
+                                  <BaseLayout />
+                                </TicketsProvider>
+                              </CelebrationProvider>
+                            </HolidayProvider>
+                          </EmpFeatureProvider>
                         </EodProvider>
                       </MsiProvider>
                     </TeamProvider>

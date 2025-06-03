@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLeave } from '@src/hooks/useLeave'
-import { formatDate, leaveInitialData } from '@src/components/leaves /leaveForm/data'
+import { formatDate, leaveDurationData, leaveInitialData } from '@src/components/leaves /leaveForm/data'
 import { LeaveTypeData, ReasonTypeData } from '@src/components/leaves /leaveForm/data'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
@@ -9,8 +9,16 @@ import { Select } from '@src/components/ui/select/Select'
 interface leaveFormPropsType {
   handleLeavesData?: () => void
 }
+
+interface leaveDataType {
+  leaveType: string
+  leaveDuration?: number
+  reason: string
+  startDate: string
+  endDate: string
+}
 export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
-  const [leaveForm, setLeaveForm] = useState(leaveInitialData)
+  const [leaveForm, setLeaveForm] = useState<leaveDataType>(leaveInitialData)
   const [daysCount, setDaysCount] = useState(0)
 
   const { handleAddRecord } = useLeave()
@@ -39,7 +47,11 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
   const handleChange = (e: any) => {
     if (e?.target) {
       const { name, value } = e.target
-      setLeaveForm({ ...leaveForm, [name]: value })
+      if (name === 'leaveDuration') {
+        setLeaveForm({ ...leaveForm, [name]: Number(value) })
+      } else {
+        setLeaveForm({ ...leaveForm, [name]: value })
+      }
     }
   }
   console.log(leaveForm)
@@ -56,11 +68,11 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
     handleLeavesData?.()
     setLeaveForm(leaveInitialData)
   }
-
+  console.log('leaveForm', leaveForm)
   return (
     <div className='px-2 md:px-0'>
       <div className='grid grid-cols-12 gap-4'>
-        <div className='col-span-12 sm:col-span-6'>
+        <div className='col-span-12 sm:col-span-3'>
           <Select
             label='Leave Type'
             name='leaveType'
@@ -69,6 +81,18 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
             handleChange={handleChange}
             required={true}
             selectText='Select leave type'
+          />
+        </div>
+        <div className='col-span-12 sm:col-span-3'>
+          <Select
+            label='Leave Duration'
+            name='leaveDuration'
+            value={leaveForm.leaveDuration || ''}
+            options={leaveDurationData}
+            handleChange={handleChange}
+            required={true}
+            selectText='Select leave duration'
+            leaveduration
           />
         </div>
         <div className='col-span-12 sm:col-span-6'>

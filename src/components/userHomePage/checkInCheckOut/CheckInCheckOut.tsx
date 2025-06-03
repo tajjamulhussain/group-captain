@@ -4,7 +4,7 @@ import { CheckComponent } from '@src/components/userHomePage/checkInCheckOut/che
 
 export const CheckInCheckOut = () => {
   const { user, handleAuthentication } = useAuth()
-  const { handleAddRecord, fetchHistory } = useCheckin()
+  const { handleAddRecord, fetchHistory, history } = useCheckin()
 
   const formatTimeFromTimestamp = (timestamp: any) => {
     if (!timestamp) return ''
@@ -19,6 +19,7 @@ export const CheckInCheckOut = () => {
     fetchHistory(`attendence/history/${user?.id}`)
     handleAuthentication()
   }
+  console.log('history', history)
   const checkData = [
     {
       id: 1,

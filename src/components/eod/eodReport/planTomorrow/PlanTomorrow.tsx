@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Dispatch, SetStateAction, useEffect } from 'react'
 import { Editor } from 'primereact/editor'
 import { FaTrash } from 'react-icons/fa'
 import { v4 as uuidv4 } from 'uuid'
@@ -6,10 +6,19 @@ import { useEod } from '@src/hooks/useEod'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 
-export const PlanTomorrow = () => {
-  const { eodForm, setEodForm } = useEod()
+// import { useNavigate } from 'react-router-dom'
 
-  const [fields, setFields] = useState([{ id: uuidv4(), value: '' }])
+interface Field {
+  id: string
+  value: string
+}
+interface handleReportType {
+  fields: Field[] // An array of objects with `id` and `value`
+  setFields: Dispatch<SetStateAction<Field[]>> // Function to update the state
+}
+
+export const PlanTomorrow: React.FC<handleReportType> = ({ fields, setFields }) => {
+  const { eodForm, setEodForm } = useEod()
 
   useEffect(() => {
     const updatedPlanForTomorrow = fields.map((field) => field.value)
@@ -68,7 +77,7 @@ export const PlanTomorrow = () => {
           <h3 className='text-lg font-semibold'>Notes</h3>
           <div className='h-[400px]'>
             <Editor
-              value={eodForm?.notes}
+              value={eodForm?.notes || ''}
               name='eod-report'
               onTextChange={(e) => setEodForm({ ...eodForm, notes: e.htmlValue || '' })}
               className='h-[83%] resize'

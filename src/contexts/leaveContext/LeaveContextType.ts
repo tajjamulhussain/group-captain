@@ -17,6 +17,7 @@ export interface leaveDataType {
   check_in_time?: string
   check_out_time?: string
   created_at?: any
+  leave_duration?: number
   approved_by?: {
     id: number
     first_name: string

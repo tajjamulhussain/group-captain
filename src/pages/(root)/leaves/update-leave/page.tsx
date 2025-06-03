@@ -15,9 +15,18 @@ const options = [
   { name: 'rejected', value: 'rejected' },
 ]
 
+interface leaveStateType {
+  leaveType: string
+  startDate: string
+  endDate: string
+  reason: string
+  status: string
+  leaveDuration?: number
+}
+
 const LeaveUpdate = ({ permissions }: PageProps) => {
   const { fetchSingleRecord, handleUpdateRecord, singleLeave } = useLeave()
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<leaveStateType>({
     leaveType: '',
     startDate: '',
     endDate: '',
@@ -43,6 +52,7 @@ const LeaveUpdate = ({ permissions }: PageProps) => {
         endDate: singleLeave.end_date ?? '',
         reason: singleLeave.reason ?? '',
         status: singleLeave.status ?? '',
+        leaveDuration: singleLeave.leave_duration,
       })
     }
   }, [singleLeave])
@@ -62,6 +72,7 @@ const LeaveUpdate = ({ permissions }: PageProps) => {
       end_date: formData.endDate,
       reason: formData.reason,
       status: formData.status,
+      leave_duration: formData.leaveDuration,
     }
 
     if (Object.keys(payload).length > 0) {
@@ -75,7 +86,7 @@ const LeaveUpdate = ({ permissions }: PageProps) => {
       {updateAttendance && (
         <div className='space-y-7'>
           <div className='flex items-center justify-center gap-2'>
-            <h3 className='text-center font-primary text-xl font-bold'>Update Attendance</h3>
+            <h3 className='text-center font-primary text-xl font-bold'>Update Leave</h3>
           </div>
           <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-x-1 gap-y-5'>
             <div className='col-span-12 sm:col-span-6'>
@@ -85,6 +96,17 @@ const LeaveUpdate = ({ permissions }: PageProps) => {
                 placeholder='Leave Type'
                 name='leaveType'
                 value={formData.leaveType || ''}
+                onChange={handleChange}
+                disable={true}
+              />
+            </div>
+            <div className='col-span-12 sm:col-span-6'>
+              <Input
+                id={'leaveDuration'}
+                label='Leave Duration'
+                placeholder='Leave Duration'
+                name='startDate'
+                value={formData.leaveDuration || ''}
                 onChange={handleChange}
                 disable={true}
               />

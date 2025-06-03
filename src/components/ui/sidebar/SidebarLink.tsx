@@ -1,9 +1,11 @@
+import { useEffect } from 'react'
 import { motion as M } from 'framer-motion'
 import dynamicIconImports from 'lucide-react/dynamicIconImports'
 import { Link, LinkProps } from 'react-router-dom'
 import { Links } from '@src/contexts/sidebarContext'
 import { useAuth, useSidebar } from '@src/hooks'
 import { useLeave } from '@src/hooks/useLeave'
+import { useTickets } from '@src/hooks/useTickets'
 import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
 import { Button } from '@src/components/ui/button'
 import { cn } from '@src/utils/styles'
@@ -25,6 +27,11 @@ export const SidebarLink = ({
   const { open } = useSidebar()
   const { leaveHistory } = useLeave()
   const { wfhHistory } = useWorkFromHome()
+  const { ticketsHistory, fetchAllTicketsRecord } = useTickets()
+
+  useEffect(() => {
+    fetchAllTicketsRecord('tickets')
+  }, [])
 
   const role =
     user?.roles[0].name === 'admin' ||
@@ -34,6 +41,7 @@ export const SidebarLink = ({
 
   const leavesCount = leaveHistory?.filter((leave) => leave.status === 'pending')
   const WfhCount = wfhHistory?.filter((wfh) => wfh.status === 'pending')
+  const ticketsCount = ticketsHistory?.filter((ticket) => ticket.status === 'New')
 
   function addSpaceBeforeCapital(str: string) {
     return str.replace(/([A-Z])/g, ' $1')
@@ -74,6 +82,9 @@ export const SidebarLink = ({
           )}
           {link.label === 'WfhApproval' && role && WfhCount?.length > 0 && (
             <h1 className='rounded-full px-2 font-mono text-sm'>{WfhCount?.length}</h1>
+          )}
+          {link.label === 'TicketsManagement' && role && ticketsCount?.length > 0 && (
+            <h1 className='rounded-full px-2 font-mono text-sm'>{ticketsCount?.length}</h1>
           )}
         </div>
       )}

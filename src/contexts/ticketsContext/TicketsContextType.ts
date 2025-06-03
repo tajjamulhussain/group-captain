@@ -1,14 +1,58 @@
 import { ReactNode } from 'react'
 
-interface ticketsHistoryDataType {}
-interface userTicketsHistoryDataType {}
+interface ticketsHistoryDataType {
+  id: number
+  title: string
+  description: string
+  status: string
+  department: string
+  status_button: string
+  checkin_time: string
+  checkoutTime?: string
+  checkinTime?: string
+  checkout_time: string
+  created_at: any
+  approved_by?: string
+  date: string
+  user: {
+    id: number
+    first_name: string
+    last_name: string
+    email: string
+  }
+}
+interface userTicketsHistoryDataType {
+  time?: string
+}
+interface commentHistoryType {
+  id: number
+  ticket_id: number
+  user_id: number
+  comment: string
+  createdAt: any
 
+  user: {
+    id: number
+    first_name: string
+    last_name: string
+    email: string
+  }
+}
+interface commentTicketHistoryType {
+  ticket: ticketsHistoryDataType
+  comments: commentHistoryType[]
+  checkinTime: any
+  checkoutTime: any
+}
 export interface TicketsContextType {
+  commentHistory: commentTicketHistoryType | null
+  fetchAllCommentsRecord: (endpoint: string, data?: any) => void
   ticketsHistory: ticketsHistoryDataType[]
-
-  userTicketsHistory: userTicketsHistoryDataType[]
-  //   fetchSingleUsersTickets: (endpoint: string, data?: any) => void
-  handleAddTicketRecord: (endpoint: string, data?: any) => void
+  singleUserTicketHistory: ticketsHistoryDataType[]
+  setuserTicketsHistory: React.Dispatch<React.SetStateAction<userTicketsHistoryDataType>>
+  userTicketsHistory: userTicketsHistoryDataType
+  fetchSingleUserTicketsRecord: (endpoint: string, data?: any) => void
+  handleAddTicketRecord: (endpoint: string, data?: any, navigate?: any) => void
   fetchSingleTicketRecord: (endpoint: string, data?: any) => void
   handleUpdateTicketRecord: (endpoint: string, data?: any) => void
   fetchAllTicketsRecord: (endpoint: string) => void

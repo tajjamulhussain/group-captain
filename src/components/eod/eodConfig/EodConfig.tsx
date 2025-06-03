@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Dispatch, SetStateAction, useEffect } from 'react'
 import { Editor } from 'primereact/editor'
 import { eodType } from '@src/contexts/eodContext/eodContextType'
 import { generateInitialData } from '@src/contexts/eodContext/initialData'
@@ -9,11 +9,18 @@ import { eodSections } from '@src/components/eod/eodConfig/data'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 
+interface Field {
+  id: string
+  value: string
+}
+
 interface EodConfigProps {
+  fields?: Field[]
+  setFields?: Dispatch<SetStateAction<Field[]>>
   onClose?: () => void
 }
 
-export const EodConfig = ({ onClose }: EodConfigProps) => {
+export const EodConfig = ({ onClose, setFields }: EodConfigProps) => {
   const { user } = useAuth()
   const { eodForm, setEodForm, singleEod, fetchSingleEod, handleUpdateEod, createEod } = useEod()
 
@@ -62,9 +69,18 @@ export const EodConfig = ({ onClose }: EodConfigProps) => {
         }) as eodType,
     )
   }
-
+  const mytask = () => {
+    const savedData = localStorage.getItem('planTomorrowData')
+    if (savedData) {
+      const parsed = JSON.parse(savedData)
+      if (parsed.fields) setFields && setFields(parsed.fields)
+      if (parsed.report) setEodForm((prev) => ({ ...prev, report: parsed.report }))
+      if (parsed.notes) setEodForm((prev) => ({ ...prev, notes: parsed.notes }))
+    }
+  }
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+
     try {
       if (singleEod?.id) {
         await handleUpdateEod('eod-config/update', eodForm)
@@ -72,13 +88,17 @@ export const EodConfig = ({ onClose }: EodConfigProps) => {
         await createEod('eod-config', eodForm)
       }
       await fetchSingleEod('eod-config/my-config')
-      onClose?.() // Close modal after successful submission
+      console.log('first')
+      await mytask()
+
+      onClose?.()
     } catch (error) {
       console.error('Error during form submission:', error)
     }
   }
 
-  const handleBackClick = () => {
+  const handleBackClick = async () => {
+    mytask()
     onClose?.()
   }
 

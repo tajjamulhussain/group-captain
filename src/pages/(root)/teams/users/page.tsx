@@ -21,7 +21,7 @@ const Page = () => {
   if (!team) {
     return <div>Loading...</div>
   }
-
+  console.log('team', team)
   return (
     <div>
       {team.map(({ id, name, users, team_lead }) => {

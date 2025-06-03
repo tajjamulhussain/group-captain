@@ -6,14 +6,38 @@ import { TicketsProviderProps } from '@src/contexts/ticketsContext/TicketsContex
 
 export const TicketsProvider = ({ children }: TicketsProviderProps) => {
   const [ticketsHistory, setTicketsHistory] = useState<any>([])
-  const [userTicketsHistory, setuserTicketsHistory] = useState<any>([])
+  const [userTicketsHistory, setuserTicketsHistory] = useState<any>({})
+  const [singleUserTicketHistory, setSingleUserTicketHistory] = useState([])
+  const [commentHistory, setComentHistory] = useState(null)
 
   const fetchAllTicketsRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
 
-      if (res.WorkFromHomeHistory) {
+      if (res.data) {
         setTicketsHistory(res.data)
+      }
+    } catch (error) {
+      toast.success((error as Error)?.message)
+    }
+  }
+  const fetchAllCommentsRecord = async (endpoint: string) => {
+    try {
+      const res: any = await getRecordsApi(endpoint)
+
+      if (res.data) {
+        setComentHistory(res.data)
+      }
+    } catch (error) {
+      toast.success((error as Error)?.message)
+    }
+  }
+  const fetchSingleUserTicketsRecord = async (endpoint: string) => {
+    try {
+      const res: any = await getRecordsApi(endpoint)
+
+      if (res.data) {
+        setSingleUserTicketHistory(res.data)
       }
     } catch (error) {
       toast.success((error as Error)?.message)
@@ -22,20 +46,24 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
   const fetchSingleTicketRecord = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-
-      if (res.WorkFromHomeHistory) {
+      console.log('res', res)
+      if (res.data) {
         setuserTicketsHistory(res.data)
       }
     } catch (error) {
+      setuserTicketsHistory({ time: '' })
       toast.success((error as Error)?.message)
     }
   }
 
-  const handleAddTicketRecord = async (endpoint: string, data?: any) => {
+  const handleAddTicketRecord = async (endpoint: string, data?: any, navigate?: any) => {
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
-        if (res.code === 201) {
-          toast.success(res.message)
+        if (res.code === 200) {
+          if (res.message === 'Comment created successfully') {
+          } else if (res.data.id) {
+            navigate(`/tickets/ticketdetails/${res?.data.id}`)
+          }
         }
       })
     } catch (error: any) {
@@ -62,8 +90,13 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
   return (
     <TicketsContext.Provider
       value={{
+        commentHistory,
+        fetchAllCommentsRecord,
         ticketsHistory,
         userTicketsHistory,
+        setuserTicketsHistory,
+        fetchSingleUserTicketsRecord,
+        singleUserTicketHistory,
         fetchSingleTicketRecord,
         fetchAllTicketsRecord,
         handleAddTicketRecord,
