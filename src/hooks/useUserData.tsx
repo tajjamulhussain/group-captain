@@ -1,5 +1,8 @@
+// import { useEffect } from 'react'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { formatDate } from '@src/components/functions/functions'
+
+// import { useEmpFeature } from './useEmpFeature'
 
 type UserDetail = {
   id: number
@@ -15,6 +18,7 @@ type UserInformationSection = {
 }
 
 type UserInformationType = UserInformationSection[]
+
 export const useUserData = () => {
   const { userData } = useCheckin()
 
@@ -29,6 +33,7 @@ export const useUserData = () => {
         { id: 5, name: 'Date Of Birth', value: formatDate(userData?.date_of_birth) },
       ],
     },
+
     {
       heading: 'Work Information',
       userDetails: [
@@ -46,19 +51,16 @@ export const useUserData = () => {
       ],
     },
 
-    // {
-    //   heading: 'Employee Status',
-    //   userDetails: [
-    //     { id: 1, name: ' Employment Status ', value: userData?.employee_status },
-    //     { id: 2, name: 'Enable Check ', value: userData?.is_check_in_enabled, type: 'Enable Check' },
-    //   ],
-    // },
     {
       heading: 'Leaves Balance',
       userDetails: [
         { id: 1, name: 'Annual Leave Balance', value: userData?.annual_leave_balance },
         { id: 2, name: 'Casual Leave Balance', value: userData?.casual_leave_balance },
       ],
+    },
+    {
+      heading: 'Employment History',
+      userDetails: [],
     },
     {
       heading: 'Equipment Information',

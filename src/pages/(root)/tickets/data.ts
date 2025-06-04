@@ -27,6 +27,23 @@ export const departments: Record<string, Field[]> = {
       type: 'date',
       name: 'checkOutTime',
     },
+    {
+      label: 'Request for Break In Time',
+      label1: 'Break In Time',
+      value: 'breakInTime',
+      component: DatePick,
+      type: 'date',
+      name: 'breakInTime',
+    },
+    {
+      label: 'Request for Break Out Time',
+      label1: 'Break Out Time',
+      value: 'breakOutTime',
+      component: DatePick,
+      type: 'date',
+      name: 'breakOutTime',
+    },
+
     { label: 'Request for Mouse', type: 'text', name: 'mouse', value: 'mouse' },
     { label: 'Request for LCD', type: 'text', name: 'lcd', value: 'lcd' },
   ],

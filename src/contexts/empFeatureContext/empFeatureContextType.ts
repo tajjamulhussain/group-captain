@@ -8,10 +8,16 @@ export interface empFeatureType {
   startDate: string
   endDate: string
 }
+export interface singleEmpFeatureType {
+  designation: string
+  start_date: string
+  end_date: string
+  employment_type: string
+}
 
 export interface EmpFeatureContextType {
   empFeature: empFeatureType[]
-  singlEmpFeature: empFeatureType | null
+  singlEmpFeature: singleEmpFeatureType[] | null
   createEmpFeature: (endpoint: string, data: any) => void
   fetchEmpFeature: (endpoint: string) => void
   handleUpdateEmpFeature: (endpoint: string, data?: any) => void
