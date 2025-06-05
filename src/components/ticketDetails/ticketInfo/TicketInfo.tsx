@@ -116,7 +116,7 @@ export const TicketInfo = () => {
             <div className='space-y-2'>
               <h3 className='text-xs font-medium sm:text-sm'>Applied Break-in Time</h3>
               <p className='text-base font-medium sm:text-lg'>
-                {formatTimeFromTimestamp(commentHistory?.ticket?.break_in_time) || 'Not checked in'}
+                {formatTimeFromTimestamp(commentHistory?.ticket?.break_in_time) || 'Not break in'}
               </p>
             </div>
           </>
@@ -127,13 +127,13 @@ export const TicketInfo = () => {
             <div className='space-y-2'>
               <h3 className='text-xs font-medium sm:text-sm'>Previous Break-out Time</h3>
               <p className='text-base font-medium sm:text-lg'>
-                {commentHistory?.breakoutTime ? formatTimeFromTimestamp(commentHistory?.breakoutTime) : 'No previous check-out'}
+                {commentHistory?.breakoutTime ? formatTimeFromTimestamp(commentHistory?.breakoutTime) : 'No previous break-out'}
               </p>
             </div>
             <div className='space-y-2'>
               <h3 className='text-xs font-medium sm:text-sm'>Applied Break-out Time</h3>
               <p className='text-base font-medium sm:text-lg'>
-                {formatTimeFromTimestamp(commentHistory?.ticket?.break_out_time) || 'Not checked out'}
+                {formatTimeFromTimestamp(commentHistory?.ticket?.break_out_time) || 'Not break out'}
               </p>
             </div>
           </>

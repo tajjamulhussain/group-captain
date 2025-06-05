@@ -135,7 +135,10 @@ const Page = () => {
           </div>
           <div className='col-span-6 space-y-2 sm:col-span-2'>
             <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-              {field.name === 'checkInTime' ? 'Correct Check-in Time' : 'Correct Check-out Time'}
+              {field.name === 'checkInTime' ? 'Correct Check-in Time' : ''}
+              {field.name === 'checkOutTime' ? 'Correct Check-out Time' : ''}
+              {field.name === 'breakInTime' ? 'Correct Break-in Time' : ''}
+              {field.name === 'breakOutTime' ? 'Correct Break-out Time' : ''}
             </label>
             <input
               type='time'

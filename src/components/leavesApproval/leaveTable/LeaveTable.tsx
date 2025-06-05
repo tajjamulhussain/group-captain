@@ -70,7 +70,6 @@ export const LeaveTable = () => {
       }
     },
   )
-  console.log('first', employeeUserFilteredData)
   const filteredData = employeeUserFilteredData.filter((request) => request.status === 'pending')
   return (
     <div className='px-2 md:px-0'>
