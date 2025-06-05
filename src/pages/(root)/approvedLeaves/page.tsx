@@ -1,0 +1,98 @@
+import { useEffect, useState } from 'react'
+import { useLeave } from '@src/hooks/useLeave'
+import { Button } from '@src/components/ui/button'
+import { Table, TableHead, TableRow } from '@src/components/ui/table'
+
+const tableHeadData: any = {
+  'Employee Name': '',
+  'Leave Type': '',
+  'Start Date': '',
+  'End Date': '',
+  'No of Days': '',
+  Status: '',
+  Remarks: '',
+}
+
+const page = () => {
+  const { fetchAllLeaveRecord, approvedLeaves, pagination } = useLeave()
+  const [page, setPage] = useState(1)
+
+  useEffect(() => {
+    fetchAllLeaveRecord(`leaves/all-approved-leave-history?page=${page}`)
+  }, [page])
+
+  const leavesData =
+    approvedLeaves?.map(
+      ({ id, leaveType, status, startDate, endDate, leaveDuration, daysRequested, user, approvedBy, rejectedBy }) => {
+        const formatDate = (dateStr: string) => {
+          const date = new Date(dateStr)
+          const weekday = date.toLocaleDateString('en-US', { weekday: 'long' })
+          const day = date.getDate()
+          const month = date.toLocaleDateString('en-US', { month: 'long' })
+          const year = date.getFullYear()
+          return `${weekday} ${day}, ${month} ${year}`
+        }
+        const remarks =
+          approvedBy !== null ? approvedBy
+          : rejectedBy !== null ? rejectedBy
+          : '—'
+        return {
+          id,
+          'Employee Name': `${user?.firstName ?? ''} ${user?.lastName ?? ''}`,
+          'Leave Type': leaveType,
+          'Start Date': formatDate(startDate),
+          'End Date': formatDate(endDate),
+          'No of Days': leaveDuration ?? daysRequested,
+          Status: status,
+          Remarks: remarks,
+        }
+      },
+    ) ?? []
+
+  const totalPages = pagination?.last_page ?? 1
+  const currentPage = pagination?.current_page ?? 1
+
+  return (
+    <div>
+      <h1 className='mb-2 text-center text-lg font-bold'>Approved Leave History</h1>
+      <Table>
+        <TableHead data={tableHeadData} />
+        <TableRow data={leavesData} searchQuery={''} rowClickNavigatePath={''} />
+      </Table>
+
+      <div className='mt-4 flex justify-center gap-2 text-white'>
+        <Button
+          icon={'chevron-left'}
+          size='xs'
+          shadow='md'
+          variant='flat'
+          rounded='md'
+          onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+          disabled={currentPage === 1}
+        />
+
+        <Button
+          className='cursor-default rounded border-none bg-foreground px-3 py-1 text-background transition'
+          size='xs'
+          shadow='md'
+          variant='flat'
+          rounded='full'
+        >
+          {currentPage}
+        </Button>
+
+        <Button
+          icon={'chevron-right'}
+          size='xs'
+          shadow='md'
+          variant='flat'
+          rounded='md'
+          onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
+          disabled={currentPage === totalPages}
+        />
+      </div>
+    </div>
+  )
+}
+
+export default page

@@ -6,6 +6,7 @@ import { LeaveProviderProps, leaveDataType, leaveHistoryPagination } from '@src/
 
 export const LeaveProvider = ({ children }: LeaveProviderProps) => {
   const [leaveHistory, setleaveHistory] = useState<leaveDataType[]>([])
+  const [approvedLeaves, setApprovedLeaves] = useState<any[]>([])
   const [allLeaveHistory, setAllLeaveHistory] = useState<leaveDataType[]>([])
   const [userHistory, setUserHistory] = useState<leaveDataType[]>([])
   const [myLeaves, setMyLeaves] = useState<leaveDataType[]>([])
@@ -22,6 +23,9 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
         setAllLeaveHistory(res.allLeaveHistory)
       } else if (res.myLeaves || res.result || res.myleaves) {
         setMyLeaves(res.myLeaves || res.result || res.myleaves)
+      } else if (res.data) {
+        setApprovedLeaves(res.data)
+        setPagination(res.meta)
       }
     } catch (error) {
       toast.success((error as Error)?.message)
@@ -98,6 +102,7 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
         userHistory,
         singleLeave,
         allLeaveHistory,
+        approvedLeaves,
         fetchUsersLeaveRecords,
         fetchSingleRecord,
         fetchAllLeaveRecord,

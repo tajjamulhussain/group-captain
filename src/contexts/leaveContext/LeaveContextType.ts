@@ -48,6 +48,7 @@ export interface leaveHistoryPagination {
 export interface LeaveContextType {
   leaveHistory: leaveDataType[]
   allLeaveHistory: leaveDataType[]
+  approvedLeaves: any[]
   myLeaves: leaveDataType[]
   userHistory: leaveDataType[]
   singleLeave: leaveDataType | null
