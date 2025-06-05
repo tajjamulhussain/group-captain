@@ -32,8 +32,8 @@ const Page = () => {
     const type =
       selectedField === 'checkInTime' ? 'checkin'
       : selectedField === 'checkOutTime' ? 'checkout'
-      : selectedField === 'breakInTime' ? 'breakin'
-      : selectedField === 'breakOutTime' ? 'breakout'
+      : selectedField === 'breakInTime' ? 'breakout'
+      : selectedField === 'breakOutTime' ? 'breakin'
       : null
 
     if (type && date) fetchSingleTicketRecord(`/tickets/getHistoryByDate/${type}/${date}`)
