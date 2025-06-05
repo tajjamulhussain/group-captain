@@ -25,7 +25,7 @@ export const OldComments = ({ id }: { id: string | undefined }) => {
 
         {commentHistory?.comments && commentHistory?.comments.length > 0 ?
           <div className='space-y-4'>
-            {commentHistory?.comments?.map((comment, index) => (
+            {commentHistory?.comments?.map((comment: any, index: any) => (
               <div
                 key={index}
                 className={`rounded-lg p-4 ${index % 2 === 0 ? ` ${theme === 'light-theme' && 'bg-gray-50'} ` : ''} border`}
@@ -56,7 +56,7 @@ export const OldComments = ({ id }: { id: string | undefined }) => {
                   </div>
                 </div>
                 <p className='overflow-hidden whitespace-pre-line break-words pl-11'>
-                  {comment.comment.split('\n').map((paragraph, i) => (
+                  {comment.comment.split('\n').map((paragraph: any, i: any) => (
                     <span key={i}>
                       {paragraph}
                       <br />
