@@ -68,6 +68,7 @@ const Page = () => {
     const formattedBreakOutDateTime =
       formData.breakOutTime && time ? toISODateTimeWithoutMs(formData.breakOutTime, time) : undefined
     const a = departments[selectedDepartment]?.find((f) => f.value === selectedField)
+    const dateField = formData.checkInTime || formData.checkOutTime || formData.breakInTime || formData.breakOutTime || ''
     const payload = {
       title:
         formData.title ||
@@ -77,7 +78,7 @@ const Page = () => {
       description: formData.description,
       department: selectedDepartment,
       user_id: user?.id,
-      date: formData.checkInTime || formData.checkOutTime || '',
+      date: dateField,
       checkinTime: formattedCheckinDateTime,
       checkoutTime: formattedCheckoutDateTime,
       breakInTime: formattedBreakinDateTime,
