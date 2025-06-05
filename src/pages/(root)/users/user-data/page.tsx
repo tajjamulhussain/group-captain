@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
+import { useEmpFeature } from '@src/hooks/useEmpFeature'
 import { useLeave } from '@src/hooks/useLeave'
 import { useUserData } from '@src/hooks/useUserData'
 import { Button } from '@src/components/ui/button'
@@ -30,6 +31,12 @@ const UserData = () => {
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
+
+  const { fetchEmpFeature, singlEmpFeature } = useEmpFeature()
+
+  useEffect(() => {
+    if (id) fetchEmpFeature(`employment-history/${id}`)
+  }, [id])
 
   useEffect(() => {
     fetchUsersLeaveRecords(`leaves/history/${id}?page=${page}`)
@@ -72,7 +79,6 @@ const UserData = () => {
           days_requested: leave_duration === 0.5 ? '0.5' : days_requested,
           reason,
           status,
-
           created_at: formatDate(created_at),
           remarks: remarks.trim(),
         }
@@ -88,7 +94,7 @@ const UserData = () => {
   }, [])
 
   const totalPages = pagination?.last_page ?? 1
-
+  console.log('empFeature', singlEmpFeature)
   return (
     <div>
       {userDataAcess && (
@@ -98,16 +104,14 @@ const UserData = () => {
               <div className='flex justify-end gap-2'>
                 <Link className='' to={`/users/create-user/?id=${userData?.id}`}>
                   <Button iconPlacement='end' icon='pen'>
-                    {/* {' '}
-                    Update User{' '} */}
+                    Update User
                   </Button>
                 </Link>
-                {/* <Link to={`/users/add-employement-feature/${userData?.id}`}>
+                <Link to={`/users/add-employement-feature/${userData?.id}`}>
                   <Button iconPlacement='end' icon='plus'>
-                    {' '}
-                    Employement History{' '}
+                    Employement Form
                   </Button>
-                </Link> */}
+                </Link>
               </div>
             )}
 
@@ -133,29 +137,67 @@ const UserData = () => {
               {userInformation.map((info) => (
                 <div className='py-3' key={info.heading}>
                   <Heading heading={info.heading} />
+                  {/* {(
+                    (info.heading === 'Employment History' && Array.isArray(singlEmpFeature) && singlEmpFeature.length > 0) ||
+                    info.heading !== 'Employment History'
+                  ) ?
+                    <Heading heading={info.heading} />
+                  : ''} */}
+                  {/*  */}
                   <ul className='mt-4 grid w-full grid-cols-12 gap-3 px-3'>
-                    {info.userDetails.map((details) => (
-                      <li
-                        className={`col-span-6 ${details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manager' ? 'capitalize' : ''} ${details.value || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manager' ? '' : 'hidden'}`}
-                        key={details.id}
-                      >
-                        <div>
-                          <strong className='text-lg'> {details.name}</strong>
-                          <p className='break-words'>
-                            {(() => {
-                              if (details.type === 'boolean') {
-                                return details.value ? 'Allotted' : 'Not Allotted'
-                              }
-                              if (details.type === 'Enable Check') {
-                                return details.value ? 'Enable' : 'Disabled'
-                              }
+                    {info.heading !== 'Employment History' ?
+                      info.userDetails.map((details) => (
+                        <li
+                          className={`col-span-6 ${details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manager' ? 'capitalize' : ''} ${details.value || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manager' ? '' : 'hidden'}`}
+                          key={details.id}
+                        >
+                          <div>
+                            <strong className='text-lg'> {details.name}</strong>
+                            <p className='break-words'>
+                              {(() => {
+                                if (details.type === 'boolean') {
+                                  return details.value ? 'Allotted' : 'Not Allotted'
+                                }
+                                if (details.type === 'Enable Check') {
+                                  return details.value ? 'Enable' : 'Disabled'
+                                }
 
-                              return details.value
-                            })()}
-                          </p>
+                                return details.value
+                              })()}
+                            </p>
+                          </div>
+                        </li>
+                      ))
+                    : singlEmpFeature &&
+                      singlEmpFeature?.map((itemlist, index) => (
+                        <div
+                          className={`col-span-12 grid grid-cols-12 gap-4 py-2 ${singlEmpFeature.length > 1 && index - 1 ? 'border-b' : ''}`}
+                          key={index}
+                        >
+                          {/* <div className='col-span-12 gap-4'>
+                            <p>{index + 1}</p>
+                          </div> */}
+                          <div className='col-span-12 grid grid-cols-12 gap-3'>
+                            <div className='col-span-6'>
+                              <strong className='text-lg'>Designation</strong>
+                              <p>{itemlist?.designation}</p>
+                            </div>
+                            <div className='col-span-6'>
+                              <strong className='text-lg'>Employment Type</strong>
+                              <p>{itemlist?.employment_type}</p>
+                            </div>
+                            <div className='col-span-6'>
+                              <strong className='text-lg'>Start Date</strong>
+                              <p>{itemlist?.start_date}</p>
+                            </div>
+                            <div className='col-span-6'>
+                              <strong className='text-lg'>End Date</strong>
+                              <p>{itemlist?.end_date}</p>
+                            </div>
+                          </div>
                         </div>
-                      </li>
-                    ))}
+                      ))
+                    }
                   </ul>
                 </div>
               ))}

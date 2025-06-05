@@ -3,7 +3,7 @@ import { EmpFeatureContextType } from './empFeatureContextType'
 
 export const EmpFeatureContext = createContext<EmpFeatureContextType>({
   empFeature: [],
-  singlEmpFeature: null,
+  singlEmpFeature: [],
   fetchEmpFeature: async () => {},
   fetchAllEmpFeature: async () => {},
   createEmpFeature: async () => {},

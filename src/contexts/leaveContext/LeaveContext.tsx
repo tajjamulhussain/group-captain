@@ -4,6 +4,7 @@ import { LeaveContextType } from '@src/contexts/leaveContext/LeaveContextType'
 export const LeaveContext = createContext<LeaveContextType>({
   leaveHistory: [],
   allLeaveHistory: [],
+  approvedLeaves: [],
   myLeaves: [],
   userHistory: [],
   pagination: null,

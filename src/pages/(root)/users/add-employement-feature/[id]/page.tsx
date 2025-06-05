@@ -44,11 +44,11 @@ const Page = () => {
 
     await createEmpFeature(`employment-history`, payload)
   }
-  console.log('formData', formData)
+
   return (
     <>
       <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-3'>
-        <h3 className='col-span-12 text-center font-primary text-xl font-bold'> Add Employement History </h3>
+        <h3 className='col-span-12 text-center font-primary text-xl font-bold'>Add Employement</h3>
         <div className='col-span-12 sm:col-span-6'>
           <Select
             label='Designation'
@@ -88,7 +88,7 @@ const Page = () => {
           />
         </div>
         <Button className={`col-span-12 mx-auto max-w-max px-5 text-sm`} shadow='sm' type='submit' size='xs'>
-          Update
+          Submit
         </Button>
       </form>
     </>

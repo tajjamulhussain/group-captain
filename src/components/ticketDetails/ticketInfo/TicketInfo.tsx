@@ -102,6 +102,42 @@ export const TicketInfo = () => {
             </div>
           </>
         )}
+
+        {/* break-in/break-out Times */}
+        {commentHistory?.ticket?.breakin_time && (
+          <>
+            <div className='space-y-2'>
+              <h3 className='text-xs font-medium sm:text-sm'>Previous Break-in Time</h3>
+              <p className='text-base font-medium sm:text-lg'>
+                {commentHistory?.breakinTime ? formatTimeFromTimestamp(commentHistory?.breakinTime) : 'No previous check-in'}
+              </p>
+            </div>
+
+            <div className='space-y-2'>
+              <h3 className='text-xs font-medium sm:text-sm'>Applied Break-in Time</h3>
+              <p className='text-base font-medium sm:text-lg'>
+                {formatTimeFromTimestamp(commentHistory?.ticket?.breakin_time) || 'Not checked in'}
+              </p>
+            </div>
+          </>
+        )}
+
+        {commentHistory?.ticket.breakout_time && (
+          <>
+            <div className='space-y-2'>
+              <h3 className='text-xs font-medium sm:text-sm'>Previous Break-out Time</h3>
+              <p className='text-base font-medium sm:text-lg'>
+                {commentHistory?.breakoutTime ? formatTimeFromTimestamp(commentHistory?.breakoutTime) : 'No previous check-out'}
+              </p>
+            </div>
+            <div className='space-y-2'>
+              <h3 className='text-xs font-medium sm:text-sm'>Applied Break-out Time</h3>
+              <p className='text-base font-medium sm:text-lg'>
+                {formatTimeFromTimestamp(commentHistory?.ticket?.breakout_time) || 'Not checked out'}
+              </p>
+            </div>
+          </>
+        )}
       </div>
 
       <div className='col-span-2 mt-3 space-y-2'>

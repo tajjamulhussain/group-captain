@@ -2,11 +2,11 @@ import { useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { EmpFeatureContext } from './EmpFeatureContext'
-import { empFeatureProviderProps, empFeatureType } from './empFeatureContextType'
+import { empFeatureProviderProps, singleEmpFeatureType } from './empFeatureContextType'
 
 export const EmpFeatureProvider = ({ children }: empFeatureProviderProps) => {
   const [empFeature, setEmpFeature] = useState([])
-  const [singlEmpFeature, setSingleEmpFeature] = useState<empFeatureType | null>(null)
+  const [singlEmpFeature, setSingleEmpFeature] = useState<singleEmpFeatureType[] | null>(null)
 
   const fetchAllEmpFeature = async (endpoint: string) => {
     try {
@@ -21,8 +21,11 @@ export const EmpFeatureProvider = ({ children }: empFeatureProviderProps) => {
 
   const fetchEmpFeature = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      if (res.data) {
-        setSingleEmpFeature(res.data[0])
+      console.log('res', res)
+      if (res) {
+        setSingleEmpFeature(res.data)
+      } else {
+        console.log('sasassa')
       }
     })
   }
@@ -30,7 +33,7 @@ export const EmpFeatureProvider = ({ children }: empFeatureProviderProps) => {
   const createEmpFeature = async (endpoint: string, data?: any) => {
     try {
       await createRecordApi(endpoint, data).then((res: any) => {
-        if (res.code === 201) {
+        if (res.code === 200) {
           toast.success(res.message)
         }
       })

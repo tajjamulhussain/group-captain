@@ -25,13 +25,19 @@ const Page = () => {
     const date =
       selectedField === 'checkInTime' ? formData?.checkInTime
       : selectedField === 'checkOutTime' ? formData.checkOutTime
+      : selectedField === 'breakInTime' ? formData?.breakInTime
+      : selectedField === 'breakOutTime' ? formData?.breakOutTime
       : null
+
     const type =
       selectedField === 'checkInTime' ? 'checkin'
       : selectedField === 'checkOutTime' ? 'checkout'
+      : selectedField === 'breakInTime' ? 'breakout'
+      : selectedField === 'breakOutTime' ? 'breakin'
       : null
+
     if (type && date) fetchSingleTicketRecord(`/tickets/getHistoryByDate/${type}/${date}`)
-  }, [formData.checkInTime, formData.checkOutTime])
+  }, [formData.checkInTime, formData.checkOutTime, formData.breakOutTime, formData.breakInTime])
 
   const handleInputChange = (e: any, name?: string) => {
     const updatedValue = e.target ? e.target.value : formatDate(e)
@@ -58,6 +64,9 @@ const Page = () => {
     const formattedCheckinDateTime = formData.checkInTime && time ? toISODateTimeWithoutMs(formData.checkInTime, time) : undefined
     const formattedCheckoutDateTime =
       formData.checkOutTime && time ? toISODateTimeWithoutMs(formData.checkOutTime, time) : undefined
+    const formattedBreakinDateTime = formData.breakInTime && time ? toISODateTimeWithoutMs(formData.breakInTime, time) : undefined
+    const formattedBreakOutDateTime =
+      formData.breakOutTime && time ? toISODateTimeWithoutMs(formData.breakOutTime, time) : undefined
     const a = departments[selectedDepartment]?.find((f) => f.value === selectedField)
     const payload = {
       title:
@@ -71,6 +80,8 @@ const Page = () => {
       date: formData.checkInTime || formData.checkOutTime || '',
       checkinTime: formattedCheckinDateTime,
       checkoutTime: formattedCheckoutDateTime,
+      breakInTime: formattedBreakinDateTime,
+      breakOutTime: formattedBreakOutDateTime,
     }
 
     handleAddTicketRecord('/tickets', payload, navigate)
@@ -96,8 +107,26 @@ const Page = () => {
           </div>
           <div className='col-span-12 sm:col-span-6'>
             <Input
-              label={field.name === 'checkInTime' ? 'Check-in Time' : 'Check-out Time'}
-              name={field.name === 'checkInTime' ? 'checkInTime' : 'CheckOutTime'}
+              label={
+                field.name === 'checkInTime' ? 'Check-in Time'
+                : field.name === 'checkOutTime' ?
+                  'Check-out Time'
+                : field.name === 'breakOutTime' ?
+                  'Break-out Time'
+                : field.name === 'breakInTime' ?
+                  'Break-in Time'
+                : ''
+              }
+              name={
+                field.name === 'checkInTime' ? 'checkInTime'
+                : field.name === 'checkOutTime' ?
+                  'CheckOutTime'
+                : field.name === 'breakOutTime' ?
+                  'BreakOutTime'
+                : field.name === 'breakInTime' ?
+                  'BreakInTime'
+                : ''
+              }
               value={formatTimeFromTimestamp(userTicketsHistory.time) || ''}
               id=''
               readonly
