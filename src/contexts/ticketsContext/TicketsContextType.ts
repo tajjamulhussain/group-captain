@@ -11,7 +11,7 @@ interface ticketsHistoryDataType {
   checkoutTime?: string
   checkinTime?: string
   checkout_time: string
-  break_in_time: string
+  breakin_time: string
   break_out_time: string
   created_at: any
   updated_at: any
@@ -27,28 +27,28 @@ interface ticketsHistoryDataType {
 interface userTicketsHistoryDataType {
   time?: string
 }
-interface commentHistoryType {
-  id: number
-  ticket_id: number
-  user_id: number
-  comment: string
-  createdAt: any
+// interface commentHistoryType {
+//   id: number
+//   ticket_id: number
+//   user_id: number
+//   comment: string
+//   createdAt: any
 
-  user: {
-    id: number
-    first_name: string
-    last_name: string
-    email: string
-  }
-}
-interface commentTicketHistoryType {
-  ticket: ticketsHistoryDataType
-  comments: commentHistoryType[]
-  checkinTime: any
-  checkoutTime: any
-}
+//   user: {
+//     id: number
+//     first_name: string
+//     last_name: string
+//     email: string
+//   }
+// }
+// interface commentTicketHistoryType {
+//   ticket: ticketsHistoryDataType
+//   comments: commentHistoryType[]
+//   checkinTime: any
+//   checkoutTime: any
+// }
 export interface TicketsContextType {
-  commentHistory: commentTicketHistoryType | null
+  commentHistory: any | null
   fetchAllCommentsRecord: (endpoint: string, data?: any) => void
   ticketsHistory: ticketsHistoryDataType[]
   singleUserTicketHistory: ticketsHistoryDataType[]
