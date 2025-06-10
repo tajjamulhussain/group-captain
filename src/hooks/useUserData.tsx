@@ -41,7 +41,7 @@ export const useUserData = () => {
         { id: 2, name: 'Department', value: userData?.department.name },
         { id: 3, name: 'Working Days', value: userData?.add_working_days },
         { id: 4, name: 'Joining Date', value: formatDate(userData?.joining_date) },
-        { id: 5, name: 'Employment Type', value: userData?.employment_type },
+
         { id: 10, name: ' Employment Status ', value: userData?.employee_status },
         { id: 6, name: 'last Date', value: formatDate(userData?.last_date) },
         { id: 7, name: 'Team Name', value: userData?.teams?.name || 'Not Assigned' },
@@ -60,7 +60,13 @@ export const useUserData = () => {
     },
     {
       heading: 'Employment History',
-      userDetails: [],
+      userDetails: [
+        { id: 1, name: 'Designation', value: userData?.designation },
+
+        { id: 5, name: 'Employment Type', value: userData?.employment_type },
+        { id: 4, name: 'Joining Date', value: formatDate(userData?.joining_date) },
+        { id: 18, name: 'Last Date', value: formatDate(userData?.joining_date) },
+      ],
     },
     {
       heading: 'Equipment Information',

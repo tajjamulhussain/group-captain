@@ -42,6 +42,8 @@ const UserData = () => {
     fetchUsersLeaveRecords(`leaves/history/${id}?page=${page}`)
   }, [page])
 
+  console.log('userInformation', userInformation)
+
   const leavesData =
     userHistory &&
     userHistory?.map(
@@ -92,7 +94,7 @@ const UserData = () => {
   useEffect(() => {
     fetchSingleRecord(`users/${id}`)
   }, [])
-
+  // const employementHistory = {}
   const totalPages = pagination?.last_page ?? 1
   console.log('empFeature', singlEmpFeature)
   console.log('userInformation', userInformation)
@@ -118,12 +120,7 @@ const UserData = () => {
 
             {/* Profile Header */}
             <div className='flex items-center gap-4 px-3 py-5 md:px-0'>
-              <img
-                src={userData?.profile_pic || dp}
-                // src={userData?.profile_pic ? `https://abend-bucket.abendltd.com/${userData.profile_pic}` : dp}
-                alt='User Avatar'
-                className='h-32 w-32 object-cover'
-              />
+              <img src={userData?.profile_pic || dp} alt='User Avatar' className='h-32 w-32 object-cover' />
               <div className=''>
                 <h2 className='text-3xl font-semibold capitalize'>
                   {userData?.first_name} {userData?.last_name}
@@ -138,13 +135,7 @@ const UserData = () => {
               {userInformation.map((info) => (
                 <div className='py-3' key={info.heading}>
                   <Heading heading={info.heading} />
-                  {/* {(
-                    (info.heading === 'Employment History' && Array.isArray(singlEmpFeature) && singlEmpFeature.length > 0) ||
-                    info.heading !== 'Employment History'
-                  ) ?
-                    <Heading heading={info.heading} />
-                  : ''} */}
-                  {/*  */}
+
                   <ul className='mt-4 grid w-full grid-cols-12 gap-3 px-3'>
                     {info.heading !== 'Employment History' ?
                       info.userDetails.map((details) => (
@@ -169,35 +160,50 @@ const UserData = () => {
                           </div>
                         </li>
                       ))
-                    : singlEmpFeature &&
-                      singlEmpFeature?.map((itemlist, index) => (
-                        <div
-                          className={`col-span-12 grid grid-cols-12 gap-4 py-2 ${singlEmpFeature.length > 1 && index - 1 ? 'border-b' : ''}`}
-                          key={index}
-                        >
-                          {/* <div className='col-span-12 gap-4'>
+                    : <>
+                        {info.heading === 'Employment History' &&
+                          info.userDetails.map((details) => (
+                            <li className={`col-span-6`} key={details.id}>
+                              <div>
+                                <strong className='text-lg'> {details.name}</strong>
+                                <p className='break-words'>
+                                  {(() => {
+                                    return details.value
+                                  })()}
+                                </p>
+                              </div>
+                            </li>
+                          ))}
+                        {singlEmpFeature &&
+                          singlEmpFeature?.map((itemlist, index) => (
+                            <div
+                              className={`col-span-12 grid grid-cols-12 gap-4 py-2 ${singlEmpFeature.length > 1 && index - 1 ? 'border-b' : ''}`}
+                              key={index}
+                            >
+                              {/* <div className='col-span-12 gap-4'>
                             <p>{index + 1}</p>
                           </div> */}
-                          <div className='col-span-12 grid grid-cols-12 gap-3'>
-                            <div className='col-span-6'>
-                              <strong className='text-lg'>Designation</strong>
-                              <p>{itemlist?.designation}</p>
+                              <div className='col-span-12 grid grid-cols-12 gap-3'>
+                                <div className='col-span-6'>
+                                  <strong className='text-lg'>Designation</strong>
+                                  <p>{itemlist?.designation}</p>
+                                </div>
+                                <div className='col-span-6'>
+                                  <strong className='text-lg'>Employment Type</strong>
+                                  <p>{itemlist?.employment_type}</p>
+                                </div>
+                                <div className='col-span-6'>
+                                  <strong className='text-lg'>Start Date</strong>
+                                  <p>{itemlist?.start_date}</p>
+                                </div>
+                                <div className='col-span-6'>
+                                  <strong className='text-lg'>End Date</strong>
+                                  <p>{itemlist?.end_date}</p>
+                                </div>
+                              </div>
                             </div>
-                            <div className='col-span-6'>
-                              <strong className='text-lg'>Employment Type</strong>
-                              <p>{itemlist?.employment_type}</p>
-                            </div>
-                            <div className='col-span-6'>
-                              <strong className='text-lg'>Start Date</strong>
-                              <p>{itemlist?.start_date}</p>
-                            </div>
-                            <div className='col-span-6'>
-                              <strong className='text-lg'>End Date</strong>
-                              <p>{itemlist?.end_date}</p>
-                            </div>
-                          </div>
-                        </div>
-                      ))
+                          ))}
+                      </>
                     }
                   </ul>
                 </div>
