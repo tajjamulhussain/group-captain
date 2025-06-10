@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, X } from 'lucide-react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { useAuth, useTheme } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
 import { formatTimeFromTimestamp } from '@src/components/functions/functions'
@@ -13,9 +13,9 @@ export const TicketInfo = () => {
   const [isEditingStatus, setIsEditingStatus] = useState(false)
   const [selectedStatus, setSelectedStatus] = useState(commentHistory?.ticket.status)
   const [isUpdating, setIsUpdating] = useState(false)
-
+  // console.log('ticketsHistory', ticketsHistory)
   const { id } = useParams()
-
+  console.log('id', id)
   const correctStatusOption =
     user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' ? adminStatusOptions : userStatusOption
 
@@ -53,8 +53,16 @@ export const TicketInfo = () => {
 
         <div className='space-y-2'>
           <h3 className='text-xs font-medium sm:text-sm'>Applied By</h3>
+
           <p className='text-base font-medium capitalize sm:text-lg'>
-            {commentHistory?.ticket?.user?.first_name + ' ' + commentHistory?.ticket?.user?.last_name || 'Unknown user'}
+            {user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' ?
+              <Link to={`/users/user-data/?id=${commentHistory?.ticket.user?.id}`}>
+                {commentHistory?.ticket?.user?.first_name + ' ' + commentHistory?.ticket?.user?.last_name || 'Unknown user'}
+              </Link>
+            : <div>
+                {commentHistory?.ticket?.user?.first_name + ' ' + commentHistory?.ticket?.user?.last_name || 'Unknown user'}
+              </div>
+            }
           </p>
         </div>
 

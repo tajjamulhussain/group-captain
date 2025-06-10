@@ -11,10 +11,10 @@ export const DepartmentTable = () => {
     'No Of Users': '',
   }
 
-  const departmentData = departments?.map(({ id, name, description, employees }) => {
+  const departmentData = departments?.map(({ id, name: mame, description, employees }) => {
     return {
       id,
-      name,
+      mame,
       description,
       employees: employees.filter((emp) => emp?.employee_status === 'Probation' || emp?.employee_status === 'Permanent').length,
     }
@@ -24,7 +24,7 @@ export const DepartmentTable = () => {
       <div className='text-center font-primary font-bold'>Departments</div>
       <Table>
         <TableHead data={tableHeadData} />
-        <TableRow data={departmentData} searchQuery={''} idColumn={true}></TableRow>
+        <TableRow data={departmentData} searchQuery={''} idColumn={false}></TableRow>
       </Table>
     </div>
   )

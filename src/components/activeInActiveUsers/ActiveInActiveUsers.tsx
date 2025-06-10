@@ -26,6 +26,9 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const location = useLocation()
   const department = location.state?.department
 
+  const params = new URLSearchParams(window.location.search)
+  const deptValue = params.get('dept') // Returns "MERN"
+
   let permision = user?.roles[0].permissions
 
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
@@ -58,7 +61,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       fetchAllDepartments('/departments')
     }
   }, [searchParams.text])
-
+  console.log('departments', departments)
   const handleSearch = (event: any) => {
     event.preventDefault()
     if (adminHr) {
@@ -135,8 +138,9 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   })
 
   const activeEmployees = employeeUserFilteredData.filter((activeUsers) => employeeStatus?.includes(activeUsers?.employeeStatus))
-
-  const sortedEmployees = Sorting({ sortOrder, data: activeEmployees })
+  const activeEmployessDepartment = activeEmployees.filter((employe) => employe.department === deptValue)
+  console.log('deptValue', deptValue)
+  const sortedEmployees = Sorting({ sortOrder, data: deptValue ? activeEmployessDepartment : activeEmployees })
 
   const toggleSortOrder = () => {
     setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
