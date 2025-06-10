@@ -95,6 +95,7 @@ const UserData = () => {
 
   const totalPages = pagination?.last_page ?? 1
   console.log('empFeature', singlEmpFeature)
+  console.log('userInformation', userInformation)
   return (
     <div>
       {userDataAcess && (
