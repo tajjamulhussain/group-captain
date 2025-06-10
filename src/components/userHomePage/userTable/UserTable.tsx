@@ -95,7 +95,7 @@ export const UserTable = () => {
       }
 
       if (breakInDate && breakOutDate) {
-        const breakDiffMs = breakOutDate.getTime() - breakInDate.getTime()
+        const breakDiffMs = breakInDate.getTime() - breakOutDate.getTime()
 
         const breakDiffHrs = Math.floor(breakDiffMs / (1000 * 60 * 60))
         const breakDiffMins = Math.floor((breakDiffMs % (1000 * 60 * 60)) / (1000 * 60))
