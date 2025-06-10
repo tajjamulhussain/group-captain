@@ -114,8 +114,9 @@ export const UserTable = () => {
         Day: day,
         CheckIn: checkInTime,
         CheckOut: checkOutTime,
-        'Break In': breakInTime,
+
         'Break Out': breakOutTime,
+        'Break In': breakInTime,
         'Break Time': breakTime,
         WorkedHrs: totalWorkedTime,
         'Office Hrs': status === 'Holiday' ? '-' : 9,

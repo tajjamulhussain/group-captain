@@ -103,7 +103,7 @@ const UserData = () => {
             {createUserAcess && (
               <div className='flex justify-end gap-2'>
                 <Link className='' to={`/users/create-user/?id=${userData?.id}`}>
-                  <Button iconPlacement='end' icon='pen'>
+                  <Button iconPlacement='end' icon='pen' iconSize={10}>
                     Update User
                   </Button>
                 </Link>
