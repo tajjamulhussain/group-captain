@@ -35,7 +35,7 @@ export const TicketInfo = () => {
       setIsEditingStatus(false)
     }
   }
-
+  console.log('selectedStatus', selectedStatus)
   return (
     <div className='mb-8 rounded-lg border p-4 font-primary shadow-md sm:p-6'>
       <h2 className='mb-4 text-lg font-semibold sm:text-xl'>Ticket Information</h2>
