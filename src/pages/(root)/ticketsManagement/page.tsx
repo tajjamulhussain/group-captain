@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
 import { formatDate } from '@src/components/functions/functions'
-// import { formatTimeFromTimestamp } from '@src/components/functions/functions'
 import TicketsSearch from '@src/components/ticketsSearch/TicketsSearch'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
@@ -33,7 +32,6 @@ const Page = () => {
         id,
         ticketid: id,
         created_at: formatDate(created_at),
-        // + ' ' + formatTimeFromTimestamp(created_at),
         name: user.first_name + ' ' + user.last_name,
         title,
         department,
