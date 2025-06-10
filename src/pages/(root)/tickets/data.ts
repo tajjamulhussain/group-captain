@@ -29,7 +29,7 @@ export const departments: Record<string, Field[]> = {
     },
     {
       label: 'Request for Break In Time',
-      label1: 'Break In Time',
+      label1: 'Break In Date',
       value: 'breakInTime',
       component: DatePick,
       type: 'date',
@@ -37,7 +37,7 @@ export const departments: Record<string, Field[]> = {
     },
     {
       label: 'Request for Break Out Time',
-      label1: 'Break Out Time',
+      label1: 'Break Out Date',
       value: 'breakOutTime',
       component: DatePick,
       type: 'date',
