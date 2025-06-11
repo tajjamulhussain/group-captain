@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, X } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { useAuth, useTheme } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
 import { formatTimeFromTimestamp } from '@src/components/functions/functions'
@@ -56,9 +56,9 @@ export const TicketInfo = () => {
 
           <p className='text-base font-medium capitalize sm:text-lg'>
             {user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' ?
-              <Link to={`/users/user-data/?id=${commentHistory?.ticket.user?.id}`}>
+              <a target='_blank' href={`/users/user-data/?id=${commentHistory?.ticket.user?.id}`}>
                 {commentHistory?.ticket?.user?.first_name + ' ' + commentHistory?.ticket?.user?.last_name || 'Unknown user'}
-              </Link>
+              </a>
             : <div>
                 {commentHistory?.ticket?.user?.first_name + ' ' + commentHistory?.ticket?.user?.last_name || 'Unknown user'}
               </div>
