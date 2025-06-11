@@ -2,7 +2,7 @@ import { CircularProgressbar, buildStyles } from 'react-circular-progressbar'
 import 'react-circular-progressbar/dist/styles.css'
 
 const OverallPerformance = ({ score }: { score: number }) => (
-  <div className='col-span-12'>
+  <div className='col-span-12 py-3'>
     <h2 className='text-center font-primary text-lg font-bold'>Overall Performance</h2>
     <div className='flex h-full items-center justify-center'>
       <div style={{ width: 180, height: 180 }}>

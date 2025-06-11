@@ -68,6 +68,10 @@ export const useUserData = () => {
       ],
     },
     {
+      heading: 'Employment Performance',
+      userDetails: [],
+    },
+    {
       heading: 'Equipment Information',
       type: 'equipment',
       userDetails: [

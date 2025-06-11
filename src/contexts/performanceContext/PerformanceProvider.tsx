@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
-import { PerformanceContext } from './PerformanceContext'
-import { PerformanceDataType, PerformanceProviderProps } from './perfoemanceContextType'
+import { PerformanceContext } from '@src/contexts/performanceContext/PerformanceContext'
+import { PerformanceDataType, PerformanceProviderProps } from '@src/contexts/performanceContext/perfoemanceContextType'
 
 export const PerformanceProvider = ({ children }: PerformanceProviderProps) => {
   const [PerformanceRecord, setPerformanceRecord] = useState<PerformanceDataType | undefined>(undefined)

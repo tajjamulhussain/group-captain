@@ -13,9 +13,9 @@ export const TicketInfo = () => {
   const [isEditingStatus, setIsEditingStatus] = useState(false)
   const [selectedStatus, setSelectedStatus] = useState(commentHistory?.ticket.status)
   const [isUpdating, setIsUpdating] = useState(false)
-  // console.log('ticketsHistory', ticketsHistory)
+
   const { id } = useParams()
-  console.log('id', id)
+
   const correctStatusOption =
     user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' ? adminStatusOptions : userStatusOption
 
@@ -35,7 +35,7 @@ export const TicketInfo = () => {
       setIsEditingStatus(false)
     }
   }
-  console.log('selectedStatus', selectedStatus)
+
   return (
     <div className='mb-8 rounded-lg border p-4 font-primary shadow-md sm:p-6'>
       <h2 className='mb-4 text-lg font-semibold sm:text-xl'>Ticket Information</h2>
@@ -65,6 +65,13 @@ export const TicketInfo = () => {
             }
           </p>
         </div>
+
+        {commentHistory?.ticket.title === 'Request for Extra Work Day' && (
+          <div className='space-y-2'>
+            <h3 className='text-xs font-medium sm:text-sm'>Applied For Date</h3>
+            <p className='text-base font-medium sm:text-lg'>{commentHistory.ticket.date || '-'}</p>
+          </div>
+        )}
 
         <div className='space-y-2'>
           <h3 className='text-xs font-medium sm:text-sm'>Date Created</h3>

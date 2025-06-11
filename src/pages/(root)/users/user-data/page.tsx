@@ -4,7 +4,9 @@ import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useEmpFeature } from '@src/hooks/useEmpFeature'
 import { useLeave } from '@src/hooks/useLeave'
+import { usePerformance } from '@src/hooks/usePerformance'
 import { useUserData } from '@src/hooks/useUserData'
+import OverallPerformance from '@src/components/progressReport/overallPerformance/OverallPerformance'
 import { Button } from '@src/components/ui/button'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { Heading } from '@src/components/userData/heading/Heading'
@@ -37,6 +39,11 @@ const UserData = () => {
   useEffect(() => {
     if (id) fetchEmpFeature(`employment-history/${id}`)
   }, [id])
+
+  const { PerformanceRecord, fetchAllPerformanceRecord } = usePerformance()
+  useEffect(() => {
+    fetchAllPerformanceRecord(`progress/${id}`)
+  }, [])
 
   useEffect(() => {
     fetchUsersLeaveRecords(`leaves/history/${id}?page=${page}`)
@@ -137,7 +144,7 @@ const UserData = () => {
                   <Heading heading={info.heading} />
 
                   <ul className='mt-4 grid w-full grid-cols-12 gap-3 px-3'>
-                    {info.heading !== 'Employment History' ?
+                    {info.heading !== 'Employment History' && info.heading !== 'Employment Performance' ?
                       info.userDetails.map((details) => (
                         <li
                           className={`col-span-6 ${details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manager' ? 'capitalize' : ''} ${details.value || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manager' ? '' : 'hidden'}`}
@@ -160,7 +167,8 @@ const UserData = () => {
                           </div>
                         </li>
                       ))
-                    : <div className='col-span-12'>
+                    : info.heading === 'Employment History' ?
+                      <div className='col-span-12'>
                         <div className={`grid grid-cols-12 gap-4 ${singlEmpFeature?.length && 'border-b'} py-2`}>
                           {info.heading === 'Employment History' &&
                             info.userDetails.map((details) => (
@@ -206,12 +214,15 @@ const UserData = () => {
                             </div>
                           ))}
                       </div>
-                    }
+                    : info.heading === 'Employment Performance' ?
+                      <OverallPerformance score={(PerformanceRecord?.finalScore as number) || 0} />
+                    : ''}
                   </ul>
                 </div>
               ))}
             </div>
           </div>
+
           <UserTable />
           <div className='space-y-3 pt-3'>
             <h1 className='text-center font-primary text-lg font-bold'> Leaves History </h1>
