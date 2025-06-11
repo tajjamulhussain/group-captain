@@ -160,20 +160,22 @@ const UserData = () => {
                           </div>
                         </li>
                       ))
-                    : <>
-                        {info.heading === 'Employment History' &&
-                          info.userDetails.map((details) => (
-                            <li className={`col-span-6`} key={details.id}>
-                              <div>
-                                <strong className='text-lg'> {details.name}</strong>
-                                <p className='break-words'>
-                                  {(() => {
-                                    return details.value
-                                  })()}
-                                </p>
-                              </div>
-                            </li>
-                          ))}
+                    : <div className='col-span-12'>
+                        <div className={`grid grid-cols-12 gap-4 ${singlEmpFeature?.length && 'border-b'} py-2`}>
+                          {info.heading === 'Employment History' &&
+                            info.userDetails.map((details) => (
+                              <li className={`col-span-6`} key={details.id}>
+                                <div>
+                                  <strong className='text-lg'> {details.name}</strong>
+                                  <p className='break-words'>
+                                    {(() => {
+                                      return details.value
+                                    })()}
+                                  </p>
+                                </div>
+                              </li>
+                            ))}
+                        </div>
                         {singlEmpFeature &&
                           singlEmpFeature?.map((itemlist, index) => (
                             <div
@@ -186,24 +188,24 @@ const UserData = () => {
                               <div className='col-span-12 grid grid-cols-12 gap-3'>
                                 <div className='col-span-6'>
                                   <strong className='text-lg'>Designation</strong>
-                                  <p>{itemlist?.designation}</p>
+                                  <p>{itemlist?.designation || '-'}</p>
                                 </div>
                                 <div className='col-span-6'>
                                   <strong className='text-lg'>Employment Type</strong>
-                                  <p>{itemlist?.employment_type}</p>
+                                  <p>{itemlist?.employment_type || '-'}</p>
                                 </div>
                                 <div className='col-span-6'>
                                   <strong className='text-lg'>Start Date</strong>
-                                  <p>{itemlist?.start_date}</p>
+                                  <p>{itemlist?.start_date || '-'}</p>
                                 </div>
                                 <div className='col-span-6'>
                                   <strong className='text-lg'>End Date</strong>
-                                  <p>{itemlist?.end_date}</p>
+                                  <p>{itemlist?.end_date || '-'}</p>
                                 </div>
                               </div>
                             </div>
                           ))}
-                      </>
+                      </div>
                     }
                   </ul>
                 </div>
