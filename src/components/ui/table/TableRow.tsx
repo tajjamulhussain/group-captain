@@ -127,7 +127,9 @@ export const TableRow: React.FC<TableRowProps> = ({
                       const link2 = key === 'name' ? `ticketdetails/${item.id}` : ''
 
                       return <Link to={link2}>{highlightText(value) ?? '-'}</Link>
-
+                    case 'Employee Id':
+                      const link3 = key === 'Employee Id' ? `/users/user-data/?id=${item.id}` : ''
+                      return <Link to={link3}>{highlightText(value) ?? '-'}</Link>
                     case 'mame':
                       const link = key === 'mame' ? `users/?dept=${highlightText(value)}` : ''
 
@@ -136,9 +138,9 @@ export const TableRow: React.FC<TableRowProps> = ({
                     case 'employeeId':
                     case 'first_name':
                       const linkl =
-                        key === 'employeeId' && pathname !== '/msi' ? `/users/user-data/?id=${item.user_id ?? item.id}`
+                        key === 'employeeId' && pathname !== '/msi' ? `/users/user-data/?id=${item?.user_id ?? item?.id}`
                         : key === 'employeeId' && pathname === '/msi' ? `msi-form/?id=${item.employeeId}`
-                        : `/users/user-data/?id=${item.id}`
+                        : `/users/user-data/?id=${item?.id}`
 
                       return (
                         <Link

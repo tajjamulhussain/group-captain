@@ -4,6 +4,7 @@ import { Button } from '@src/components/ui/button'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 const tableHeadData: any = {
+  'Employee Id': 0,
   'Employee Name': '',
   'Leave Type': '',
   'Start Date': '',
@@ -23,7 +24,7 @@ const page = () => {
 
   const leavesData =
     approvedLeaves?.map(
-      ({ id, leaveType, status, startDate, endDate, leaveDuration, daysRequested, user, approvedBy, rejectedBy }) => {
+      ({ leaveType, status, startDate, endDate, leaveDuration, daysRequested, user, approvedBy, rejectedBy }) => {
         const formatDate = (dateStr: string) => {
           const date = new Date(dateStr)
           const weekday = date.toLocaleDateString('en-US', { weekday: 'long' })
@@ -37,7 +38,8 @@ const page = () => {
           : rejectedBy !== null ? rejectedBy
           : '—'
         return {
-          id,
+          id: user.id,
+          'Employee Id': user.employeeId,
           'Employee Name': `${user?.firstName ?? ''} ${user?.lastName ?? ''}`,
           'Leave Type': leaveType,
           'Start Date': formatDate(startDate),
