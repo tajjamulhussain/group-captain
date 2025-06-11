@@ -26,9 +26,7 @@ export const UserHomePage = () => {
           <WhosOut />
         </div>
         <div className='grid grid-cols-12 gap-8 sm:gap-3'>
-          <div className='col-span-12 w-full space-y-4 rounded-lg border p-5 shadow-lg sm:col-span-6 sm:col-start-4'>
-            <OverallPerformance score={(PerformanceRecord?.finalScore as number) || 0} />
-          </div>
+          <OverallPerformance score={(PerformanceRecord?.finalScore as number) || 0} />
         </div>
       </div>
       <UserTable />

@@ -50,6 +50,14 @@ export const departments: Record<string, Field[]> = {
   HR: [
     { label: 'Request for Offer Letter', type: 'text', name: 'offerLetter', value: 'offerLetter' },
     { label: 'Request for Employment Proof Letter', type: 'text', name: 'employmentProof', value: 'employmentProof' },
+    {
+      label: 'Request for Extra Work Day',
+      label1: 'Extra Work Date',
+      value: 'extraWorkDay',
+      component: DatePick,
+      type: 'date',
+      name: 'extraWorkDay',
+    },
   ],
   Admin: [
     { label: 'Request for Chair', type: 'text', name: 'chair', value: 'chair' },
