@@ -52,8 +52,7 @@ export const WhosOut = () => {
                       className='m-auto h-10 w-10 rounded-lg object-cover'
                     />
                     <h3 className='text-center font-primary text-xs font-semibold capitalize'>
-                      {tomorrowdata.user.first_name}
-                      {tomorrowdata.user.last_name}
+                      {tomorrowdata.user.first_name} {tomorrowdata.user.last_name}
                     </h3>
                   </div>
                 </>
