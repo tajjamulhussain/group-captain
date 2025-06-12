@@ -64,7 +64,13 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
   }
 
   const handleSubmit = async () => {
-    await handleAddRecord('leaves/apply', leaveForm)
+    if (leaveForm.leaveDuration === 0.5) {
+      const { endDate, ...updatedLeaveForm } = leaveForm // Omit endDate
+      await handleAddRecord('leaves/apply', updatedLeaveForm)
+    } else {
+      await handleAddRecord('leaves/apply', leaveForm)
+    }
+    // await handleAddRecord('leaves/apply', leaveForm)
     handleLeavesData?.()
     setLeaveForm(leaveInitialData)
   }
@@ -109,22 +115,24 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
         <div className='col-span-12 sm:col-span-6'>
           <DatePick
             handleChange={handleJoinDate}
-            label='Start Date *'
+            label={`${leaveForm.leaveDuration !== 0.5 ? 'Start Date *' : 'Date'}`}
             placeholder='Start Date'
             selectedDate={leaveForm?.startDate}
             name='startDate'
           />
         </div>
 
-        <div className='col-span-12 sm:col-span-6'>
-          <DatePick
-            handleChange={handleLastDate}
-            label='End Date *'
-            placeholder='End Date'
-            selectedDate={leaveForm?.endDate}
-            name='endDate'
-          />
-        </div>
+        {leaveForm.leaveDuration !== 0.5 && (
+          <div className='col-span-12 sm:col-span-6'>
+            <DatePick
+              handleChange={handleLastDate}
+              label='End Date *'
+              placeholder='End Date'
+              selectedDate={leaveForm?.endDate}
+              name='endDate'
+            />
+          </div>
+        )}
 
         <div className='col-span-12 space-y-1.5 sm:col-span-6'>
           <h5 className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
