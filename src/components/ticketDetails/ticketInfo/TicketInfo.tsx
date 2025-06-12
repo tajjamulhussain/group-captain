@@ -66,7 +66,11 @@ export const TicketInfo = () => {
           </p>
         </div>
 
-        {commentHistory?.ticket.title === 'Request for Extra Work Day' && (
+        {(commentHistory?.ticket.title === 'Request for Extra Work Day' ||
+          commentHistory?.ticket.title === 'Request for Checkin Time' ||
+          commentHistory?.ticket.title === 'Request for Break Out Time' ||
+          commentHistory?.ticket.title === 'Request for Break In Time' ||
+          commentHistory?.ticket.title === 'Request Checkout Time') && (
           <div className='space-y-2'>
             <h3 className='text-xs font-medium sm:text-sm'>Applied For Date</h3>
             <p className='text-base font-medium sm:text-lg'>{commentHistory.ticket.date || '-'}</p>
