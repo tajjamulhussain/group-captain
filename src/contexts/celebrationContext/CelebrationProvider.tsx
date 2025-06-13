@@ -14,7 +14,7 @@ export const CelebrationProvider = ({ children }: celebrationsProviderProps) => 
   const fetchAllCelebrations = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('res', res)
+
       if (res.data) {
         setCelebrations(res.data)
       }
@@ -26,7 +26,7 @@ export const CelebrationProvider = ({ children }: celebrationsProviderProps) => 
   const fetchAllWhosOut = async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-      console.log('res', res)
+
       if (res.data) {
         setWhosOut(res.data)
       }

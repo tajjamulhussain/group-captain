@@ -20,18 +20,16 @@ export const WhosOut = () => {
             <h3 className='font-primary text-base font-semibold'> Today ( {whosOut.todayLeaves.length} ) </h3>
             <div className='flex flex-row gap-4'>
               {whosOut.todayLeaves.slice(0, 4).map((todaydata) => (
-                <>
-                  <div className='space-y-2'>
-                    <img
-                      src={todaydata.user.profile_pic ? todaydata.user.profile_pic : dp}
-                      alt=''
-                      className='m-auto h-10 w-10 rounded-lg object-cover'
-                    />
-                    <h3 className='text-center font-primary text-xs font-semibold capitalize'>
-                      {todaydata.user.first_name} {todaydata.user.last_name}
-                    </h3>
-                  </div>
-                </>
+                <div className='space-y-2' key={todaydata.id}>
+                  <img
+                    src={todaydata.user.profile_pic ? todaydata.user.profile_pic : dp}
+                    alt=''
+                    className='m-auto h-10 w-10 rounded-lg object-cover'
+                  />
+                  <h3 className='text-center font-primary text-xs font-semibold capitalize'>
+                    {todaydata.user.first_name} {todaydata.user.last_name}
+                  </h3>
+                </div>
               ))}
               {whosOut.todayLeaves.length > 4 && (
                 <div className='mb-2 flex items-center justify-center gap-2 text-sm font-semibold text-gray-500'>
@@ -44,18 +42,16 @@ export const WhosOut = () => {
             <h3 className='font-primary text-base font-semibold'> Tomorrow ( {whosOut.tomorrowLeaves.length} )</h3>
             <div className='flex flex-row gap-4'>
               {whosOut.tomorrowLeaves.slice(0, 4).map((tomorrowdata) => (
-                <>
-                  <div className='space-y-2'>
-                    <img
-                      src={tomorrowdata.user?.profile_pic ? tomorrowdata.user?.profile_pic : dp}
-                      alt=''
-                      className='m-auto h-10 w-10 rounded-lg object-cover'
-                    />
-                    <h3 className='text-center font-primary text-xs font-semibold capitalize'>
-                      {tomorrowdata.user.first_name} {tomorrowdata.user.last_name}
-                    </h3>
-                  </div>
-                </>
+                <div className='space-y-2' key={tomorrowdata.id}>
+                  <img
+                    src={tomorrowdata.user?.profile_pic ? tomorrowdata.user?.profile_pic : dp}
+                    alt=''
+                    className='m-auto h-10 w-10 rounded-lg object-cover'
+                  />
+                  <h3 className='text-center font-primary text-xs font-semibold capitalize'>
+                    {tomorrowdata.user.first_name} {tomorrowdata.user.last_name}
+                  </h3>
+                </div>
               ))}
               {whosOut.tomorrowLeaves.length > 4 && (
                 <div className='mb-2 flex items-center justify-center gap-2 text-sm font-semibold text-gray-500'>

@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react'
+import DatePicker from 'react-datepicker'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
@@ -17,6 +18,8 @@ const Page = () => {
   const [selectedField, setSelectedField] = useState<string>('')
   const [time, setTime] = useState<string>('')
   const [formData, setFormData] = useState<FormData>({})
+  const [dates, setDates] = useState<Date[]>([])
+  console.log('dates', dates)
   const { handleAddTicketRecord, fetchSingleTicketRecord, userTicketsHistory, setuserTicketsHistory } = useTickets()
   const { user } = useAuth()
   const navigate = useNavigate()
@@ -40,9 +43,21 @@ const Page = () => {
     if (type && date) fetchSingleTicketRecord(`/tickets/getHistoryByDate/${type}/${date}`)
   }, [formData.checkInTime, formData.checkOutTime, formData.breakOutTime, formData.breakInTime, formData.extraWorkDay])
 
+  const handleChange = (selectedDates: Date | Date[] | null) => {
+    // Always convert to array
+    const datesArray =
+      Array.isArray(selectedDates) ? selectedDates
+      : selectedDates ? [selectedDates]
+      : []
+
+    // Use the spread operator correctly to update the state
+    setDates((prev) => [...prev, ...datesArray])
+    console.log('Selected dates:', datesArray)
+  }
+
   const handleInputChange = (e: any, name?: string) => {
     const updatedValue = e.target ? e.target.value : formatDate(e)
-
+    console.log('formatDate', formatDate(e))
     setFormData((prev) => {
       return {
         ...prev,
@@ -89,12 +104,13 @@ const Page = () => {
       description: formData.description,
       department: selectedDepartment,
       user_id: user?.id,
-      date: dateField,
+      // date: dateField,
       checkinTime: formattedCheckinDateTime,
       checkoutTime: formattedCheckoutDateTime,
       breakInTime: formattedBreakinDateTime,
       breakOutTime: formattedBreakOutDateTime,
       extraWorkDay: formattedExtraWorkDay,
+      dates: dates,
     }
 
     handleAddTicketRecord('/tickets', payload, navigate)
@@ -103,20 +119,49 @@ const Page = () => {
   const renderField = () => {
     const field = departments[selectedDepartment]?.find((f) => f.value === selectedField)
     if (!field) return null
-
+    console.log('field', field)
     if (field.component) {
       const Component = field.component
       return (
         <div className='grid grid-cols-12 gap-4'>
           <div className='col-span-12 sm:col-span-6'>
-            <Component
-              handleChange={(e: any) => handleInputChange(e, field.name!)}
-              label={field.label1}
-              placeholder={field.label1}
-              selectedDate={formData[field.name || ''] || ''}
-              name={field.name || ''}
-              required
-            />
+            {field.label !== 'Request for Extra Work Day' ?
+              <Component
+                handleChange={(e: any) => handleInputChange(e, field.name!)}
+                label={field.label1}
+                placeholder={field.label1}
+                selectedDate={formData[field.name || ''] || ''}
+                name={field.name || ''}
+                required
+              />
+            : <div className='space-y-1.5'>
+                <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
+                  <span>{field.label1}</span>
+                </label>
+                <DatePicker
+                  multiple
+                  label={field.label1}
+                  className='placeholder:text-foreground-varient block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6'
+                  value={dates}
+                  onChange={handleChange}
+                />
+                <p className='space-y-1'>
+                  {dates.length > 0 ?
+                    dates.map((date, index) => {
+                      const parsedDate = new Date(date) // Ensure the value is a Date object
+                      return (
+                        <span key={index} className='block'>
+                          {isNaN(parsedDate.getTime()) ?
+                            'Invalid Date' // Handle invalid dates gracefully
+                          : parsedDate.toLocaleDateString()}
+                          {/* Format the date */}
+                        </span>
+                      )
+                    })
+                  : <span>No dates selected.</span>}
+                </p>
+              </div>
+            }
           </div>
           {field.name !== 'extraWorkDay' && (
             <>
