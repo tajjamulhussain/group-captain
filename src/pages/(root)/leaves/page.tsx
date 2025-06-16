@@ -1,5 +1,5 @@
 import { useAuth } from '@src/hooks'
-import { Leave } from '@src/components/leaves/Leave'
+import { Leave } from '@src/components/leaves123/Leave'
 
 export const meta = {}
 
