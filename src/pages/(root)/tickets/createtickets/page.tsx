@@ -5,7 +5,7 @@ import { useAuth } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
 import { departments } from '@src/pages/(root)/tickets/data'
 import { formatTimeFromTimestamp } from '@src/components/functions/functions'
-import { formatDate } from '@src/components/leaves123/leaveForm/data'
+import { formatDate } from '@src/components/leaves/leaveForm/data'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 
