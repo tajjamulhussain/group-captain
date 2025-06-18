@@ -17,6 +17,7 @@ interface ticketsHistoryDataType {
   updated_at: any
   approved_by?: string
   date: string
+  dates?: string[]
   user: {
     id: number
     first_name: string

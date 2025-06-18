@@ -6,6 +6,7 @@ import { useEmpFeature } from '@src/hooks/useEmpFeature'
 import { useLeave } from '@src/hooks/useLeave'
 import { usePerformance } from '@src/hooks/usePerformance'
 import { useUserData } from '@src/hooks/useUserData'
+import { dateFormat } from '@src/components/functions/functions'
 import OverallPerformance from '@src/components/progressReport/overallPerformance/OverallPerformance'
 import { Button } from '@src/components/ui/button'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
@@ -71,24 +72,17 @@ const UserData = () => {
         let remarks = ''
         if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
         if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
-        const formatDate = (dateStr: string) => {
-          const date = new Date(dateStr)
-          const weekday = date.toLocaleDateString('en-US', { weekday: 'long' })
-          const day = date.getDate()
-          const month = date.toLocaleDateString('en-US', { month: 'long' })
-          const year = date.getFullYear()
-          return `${weekday} ${day}, ${month} ${year}`
-        }
+
         return {
           id,
           user_id,
           leave_type,
-          start_date: formatDate(start_date),
-          end_date: formatDate(end_date),
+          start_date: dateFormat(start_date),
+          end_date: dateFormat(end_date),
           days_requested: leave_duration === 0.5 ? '0.5' : days_requested,
           reason,
           status,
-          created_at: formatDate(created_at),
+          created_at: dateFormat(created_at),
           remarks: remarks.trim(),
         }
       },
@@ -103,8 +97,7 @@ const UserData = () => {
   }, [])
   // const employementHistory = {}
   const totalPages = pagination?.last_page ?? 1
-  console.log('empFeature', singlEmpFeature)
-  console.log('userInformation', userInformation)
+
   return (
     <div>
       {userDataAcess && (

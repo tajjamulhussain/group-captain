@@ -3,7 +3,7 @@ import { Check, X } from 'lucide-react'
 import { useParams } from 'react-router-dom'
 import { useAuth, useTheme } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
-import { formatTimeFromTimestamp } from '@src/components/functions/functions'
+import { dateFormat, formatTimeFromTimestamp } from '@src/components/functions/functions'
 import { adminStatusOptions, userStatusOption } from '@src/components/ticketDetails/ticketInfo/data'
 
 export const TicketInfo = () => {
@@ -42,19 +42,26 @@ export const TicketInfo = () => {
 
       <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
         <div className='space-y-2'>
-          <h3 className='text-xs font-medium sm:text-sm'>Title</h3>
-          <p className='text-base font-medium sm:text-lg'>{commentHistory?.ticket?.title || 'No title available'}</p>
+          <h3 className='text-base font-medium sm:text-lg'>Title</h3>
+          <p className='text-xs font-medium sm:text-sm'>{commentHistory?.ticket?.title || 'No title available'}</p>
         </div>
 
         <div className='space-y-2'>
-          <h3 className='text-xs font-medium sm:text-sm'>Department</h3>
-          <p className='text-base font-medium sm:text-lg'>{commentHistory?.ticket?.department || 'No department specified'}</p>
+          <h3 className='text-base font-medium sm:text-lg'>Department</h3>
+          <p className='text-xs font-medium sm:text-sm'>{commentHistory?.ticket?.department || 'No department specified'}</p>
         </div>
 
         <div className='space-y-2'>
-          <h3 className='text-xs font-medium sm:text-sm'>Applied By</h3>
+          <h3 className='text-base font-medium sm:text-lg'>Date Created</h3>
+          <p className='text-xs font-medium sm:text-sm'>
+            {commentHistory?.ticket.created_at ? dateFormat(commentHistory?.ticket.created_at) : 'No date available'}
+          </p>
+        </div>
 
-          <p className='text-base font-medium capitalize sm:text-lg'>
+        <div className='space-y-2'>
+          <h3 className='text-base font-medium capitalize sm:text-lg'>Applied By</h3>
+
+          <p className='text-xs font-medium sm:text-sm'>
             {user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' ?
               <a target='_blank' href={`/users/user-data/?id=${commentHistory?.ticket.user?.id}`}>
                 {commentHistory?.ticket?.user?.first_name + ' ' + commentHistory?.ticket?.user?.last_name || 'Unknown user'}
@@ -65,40 +72,42 @@ export const TicketInfo = () => {
             }
           </p>
         </div>
-
-        {(commentHistory?.ticket.title === 'Request for Extra Work Day' ||
-          commentHistory?.ticket.title === 'Request for Checkin Time' ||
-          commentHistory?.ticket.title === 'Request for Break Out Time' ||
-          commentHistory?.ticket.title === 'Request for Break In Time' ||
-          commentHistory?.ticket.title === 'Request Checkout Time') && (
-          <div className='space-y-2'>
-            <h3 className='text-xs font-medium sm:text-sm'>Applied For Date</h3>
-            <p className='text-base font-medium sm:text-lg'>{commentHistory.ticket.date || '-'}</p>
+        {[
+          'Request for Extra Work Day',
+          'Request for Checkin Time',
+          'Request for Break Out Time',
+          'Request for Break In Time',
+          'Request Checkout Time',
+        ].includes(commentHistory?.ticket.title as string) && (
+          <div className='col-span-2'>
+            <h3 className='text-base font-medium sm:text-lg'>Applied For</h3>
+            {commentHistory?.ticket.title === 'Request for Extra Work Day' && commentHistory.ticket.date ?
+              <p className='mt-2 text-xs font-medium sm:text-sm'>{dateFormat(commentHistory.ticket.date)}</p>
+            : <div className='mt-2 flex flex-wrap gap-4 text-xs font-medium sm:text-sm'>
+                {commentHistory?.ticket.dates?.map((date, index) => (
+                  <p key={index} className='text-sm font-medium'>
+                    {dateFormat(date)}
+                    {index !== (commentHistory?.ticket?.dates?.length ?? 0) - 1 && ' ,'}
+                  </p>
+                ))}
+              </div>
+            }
           </div>
         )}
-
-        <div className='space-y-2'>
-          <h3 className='text-xs font-medium sm:text-sm'>Date Created</h3>
-          <p className='text-base font-medium sm:text-lg'>
-            {commentHistory?.ticket.created_at ?
-              new Date(commentHistory?.ticket?.created_at).toLocaleDateString()
-            : 'No date available'}
-          </p>
-        </div>
 
         {/* Check-in/Check-out Times */}
         {commentHistory?.ticket?.checkin_time && (
           <>
             <div className='space-y-2'>
-              <h3 className='text-xs font-medium sm:text-sm'>Previous Check-in Time</h3>
-              <p className='text-base font-medium sm:text-lg'>
+              <h3 className='text-base font-medium sm:text-lg'>Previous Check-in Time</h3>
+              <p className='text-xs font-medium sm:text-sm'>
                 {commentHistory?.checkinTime ? formatTimeFromTimestamp(commentHistory?.checkinTime) : 'No previous check-in'}
               </p>
             </div>
 
             <div className='space-y-2'>
-              <h3 className='text-xs font-medium sm:text-sm'>Applied Check-in Time</h3>
-              <p className='text-base font-medium sm:text-lg'>
+              <h3 className='text-base font-medium sm:text-lg'>Applied Check-in Time</h3>
+              <p className='text-xs font-medium sm:text-sm'>
                 {formatTimeFromTimestamp(commentHistory?.ticket?.checkin_time) || 'Not checked in'}
               </p>
             </div>
@@ -108,14 +117,14 @@ export const TicketInfo = () => {
         {commentHistory?.ticket.checkout_time && (
           <>
             <div className='space-y-2'>
-              <h3 className='text-xs font-medium sm:text-sm'>Previous Check-out Time</h3>
-              <p className='text-base font-medium sm:text-lg'>
+              <h3 className='text-base font-medium sm:text-lg'>Previous Check-out Time</h3>
+              <p className='text-xs font-medium sm:text-sm'>
                 {commentHistory?.checkoutTime ? formatTimeFromTimestamp(commentHistory?.checkoutTime) : 'No previous check-out'}
               </p>
             </div>
             <div className='space-y-2'>
-              <h3 className='text-xs font-medium sm:text-sm'>Applied Check-out Time</h3>
-              <p className='text-base font-medium sm:text-lg'>
+              <h3 className='text-base font-medium sm:text-lg'>Applied Check-out Time</h3>
+              <p className='text-xs font-medium sm:text-sm'>
                 {formatTimeFromTimestamp(commentHistory?.ticket?.checkout_time) || 'Not checked out'}
               </p>
             </div>
@@ -126,15 +135,15 @@ export const TicketInfo = () => {
         {commentHistory?.ticket?.break_in_time && (
           <>
             <div className='space-y-2'>
-              <h3 className='text-xs font-medium sm:text-sm'>Previous Break-in Time</h3>
-              <p className='text-base font-medium sm:text-lg'>
+              <h3 className='text-base font-medium sm:text-lg'>Previous Break-in Time</h3>
+              <p className='text-xs font-medium sm:text-sm'>
                 {commentHistory?.breakinTime ? formatTimeFromTimestamp(commentHistory?.breakinTime) : 'No previous break-in'}
               </p>
             </div>
 
             <div className='space-y-2'>
-              <h3 className='text-xs font-medium sm:text-sm'>Applied Break-in Time</h3>
-              <p className='text-base font-medium sm:text-lg'>
+              <h3 className='text-base font-medium sm:text-lg'>Applied Break-in Time</h3>
+              <p className='text-xs font-medium sm:text-sm'>
                 {formatTimeFromTimestamp(commentHistory?.ticket?.break_in_time) || 'Not break in'}
               </p>
             </div>
@@ -144,14 +153,14 @@ export const TicketInfo = () => {
         {commentHistory?.ticket.break_out_time && (
           <>
             <div className='space-y-2'>
-              <h3 className='text-xs font-medium sm:text-sm'>Previous Break-out Time</h3>
-              <p className='text-base font-medium sm:text-lg'>
+              <h3 className='text-base font-medium sm:text-lg'>Previous Break-out Time</h3>
+              <p className='text-xs font-medium sm:text-sm'>
                 {commentHistory?.breakoutTime ? formatTimeFromTimestamp(commentHistory?.breakoutTime) : 'No previous break-out'}
               </p>
             </div>
             <div className='space-y-2'>
-              <h3 className='text-xs font-medium sm:text-sm'>Applied Break-out Time</h3>
-              <p className='text-base font-medium sm:text-lg'>
+              <h3 className='text-base font-medium sm:text-lg'>Applied Break-out Time</h3>
+              <p className='text-xs font-medium sm:text-sm'>
                 {formatTimeFromTimestamp(commentHistory?.ticket?.break_out_time) || 'Not break out'}
               </p>
             </div>
@@ -160,7 +169,7 @@ export const TicketInfo = () => {
       </div>
 
       <div className='col-span-2 mt-3 space-y-2'>
-        <h3 className='text-xs font-medium sm:text-sm'>Status</h3>
+        <h3 className='text-base font-medium sm:text-lg'>Status</h3>
         {isEditingStatus ?
           <div className='flex items-center gap-2'>
             <select

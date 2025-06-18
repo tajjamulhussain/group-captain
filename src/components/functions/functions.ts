@@ -34,3 +34,16 @@ export const formatDater = (date: Date): string => {
 
   return `${day}${ordinalSuffix(day)} ${month}, ${year}`
 }
+export const dateFormat = (date: any): string | null => {
+  if (!date) return null
+  const parsedDate = new Date(date)
+  if (isNaN(parsedDate.getTime())) {
+    return '-' // Fallback for invalid dates
+  }
+  return parsedDate.toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  })
+}

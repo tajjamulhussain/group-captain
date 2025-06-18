@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLeave } from '@src/hooks/useLeave'
+import { dateFormat } from '@src/components/functions/functions'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const LeaveStatus = () => {
@@ -32,8 +33,8 @@ export const LeaveStatus = () => {
           id,
           leave_type,
           // leave_duration: leave_duration === 0.5 ? 'Half Day' : '',
-          start_date,
-          end_date,
+          start_date: dateFormat(start_date),
+          end_date: dateFormat(end_date),
           days_requested: leave_duration === 0.5 ? '0.5' : days_requested,
           status,
           reason,

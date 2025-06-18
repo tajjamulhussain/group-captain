@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useAuth } from '@src/hooks'
 import { useLeave } from '@src/hooks/useLeave'
-import { formatDate } from '@src/components/functions/functions'
+import { dateFormat } from '@src/components/functions/functions'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const LeaveTable = () => {
@@ -59,13 +59,13 @@ export const LeaveTable = () => {
         employeeId: user?.employee_id,
         firstName: user?.first_name + ' ' + user?.last_name,
         leave_type,
-        start_date,
-        end_date,
+        start_date: dateFormat(start_date),
+        end_date: dateFormat(end_date),
         days_requested: leave_duration === 0.5 ? '0.5' : days_requested,
         // leave_duration,
         status,
         reason,
-        created_at: formatDate(created_at),
+        created_at: dateFormat(created_at),
         status_button,
       }
     },

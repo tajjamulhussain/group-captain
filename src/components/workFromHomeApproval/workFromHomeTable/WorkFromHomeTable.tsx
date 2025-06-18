@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useAuth } from '@src/hooks'
 import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
-import { formatDate } from '@src/components/functions/functions'
+import { dateFormat } from '@src/components/functions/functions'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const WorkFromHomeTable = () => {
@@ -44,13 +44,13 @@ export const WorkFromHomeTable = () => {
         user_id,
         employeeId: user?.employee_id,
         firstName: user?.first_name + ' ' + user?.last_name,
-        start_date,
-        end_date,
+        start_date: dateFormat(start_date),
+        end_date: dateFormat(end_date),
         days_requested,
         status,
         reason,
         equipment: equipment ? 'True' : 'False',
-        created_at: formatDate(created_at),
+        created_at: dateFormat(created_at),
         status_button,
       }
     },

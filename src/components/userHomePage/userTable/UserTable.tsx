@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
+import { dateFormat } from '@src/components/functions/functions'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
+import { Input } from '@src/components/ui/input/Input'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
-import { formatDateee, tableHeadData } from '@src/components/userHomePage/userTable/data'
+import { tableHeadData } from '@src/components/userHomePage/userTable/data'
 
 export const UserTable = () => {
   const { history, fetchHistory, pagination } = useCheckin()
@@ -15,19 +17,26 @@ export const UserTable = () => {
   const [filter, setFilter] = useState('all')
   const [fromDate, setFromDate] = useState<any>()
   const [toDate, setToDate] = useState<any>()
+  const [recordLength, setRecordLength] = useState<any>(null)
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
   const idd = id ? id : user?.id
   const adminHrManagerrole = user?.roles[0].name === 'admin' || user?.roles[0].name === 'manager' || user?.roles[0].name === 'hr'
 
+  let limitLength = recordLength ? recordLength : 7
+
   const getFetchUrl = () => {
     if (adminHrManagerrole) {
-      if (filter === 'less_than_9_hours') return `attendence/history/${idd}?less_than_9_hours=true&page=${page}`
-      if (filter === 'checked-out-missing') return `attendence/history/${idd}?status=checked-out-missing&page=${page}`
-      if (filter === 'check-in-missing') return `attendence/history/${idd}?status=check-in-missing&page=${page}`
+      if (filter === 'less_than_9_hours')
+        return `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&less_than_9_hours=true&limit=${limitLength}&page=${page}`
+      if (filter === 'checked-out-missing')
+        return `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&status=checked-out-missing&limit=${limitLength}&page=${page}`
+      if (filter === 'check-in-missing')
+        return `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&status=check-in-missing&limit=${limitLength}&page=${page}`
     }
-    if (filter === 'all') return `attendence/history/${idd}?page=${page}`
+    if (filter === 'all')
+      return `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&limit=${limitLength}&page=${page}`
     return ''
   }
 
@@ -52,9 +61,14 @@ export const UserTable = () => {
 
   const handleDateSearch = () => {
     filter === 'less_than_9_hours' ?
-      fetchHistory(`attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&less_than_9_hours=true&page=${page} `)
-    : filter === 'all' ? fetchHistory(`attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&page=${page} `)
-    : fetchHistory(`attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&status=${filter}&page=${page} `)
+      fetchHistory(
+        `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&less_than_9_hours=true&limit=${limitLength}&page=${page} `,
+      )
+    : filter === 'all' ?
+      fetchHistory(`attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&limit=${limitLength}&page=${page} `)
+    : fetchHistory(
+        `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&status=${filter}&limit=${limitLength}&page=${page} `,
+      )
   }
 
   const attendanceHistory = history?.attendanceHistory ?? []
@@ -73,8 +87,8 @@ export const UserTable = () => {
           : null
         : checkInDate
 
-      const date = formatDateee(dateTime)
-      const day = dateTime ? dateTime.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
+      const date = dateFormat(dateTime)
+      // const day = dateTime ? dateTime.toLocaleString('en-US', { weekday: 'long', timeZone: 'UTC' }) : ''
 
       const formatTime = (date: Date | null): string =>
         date ? `${String(date.getUTCHours()).padStart(2, '0')}:${String(date.getUTCMinutes()).padStart(2, '0')}` : ''
@@ -111,7 +125,7 @@ export const UserTable = () => {
       return {
         id,
         Date: date,
-        Day: day,
+        // Day: day,
         CheckIn: checkInTime,
         CheckOut: checkOutTime,
 
@@ -133,6 +147,40 @@ export const UserTable = () => {
   }
   const totalPages = pagination?.last_page ?? 1
 
+  const handlePageIncDec = (incDec: string) => {
+    if (incDec === 'dec') {
+      setPage((prev) => Math.max(prev - 1, 1))
+    } else if (incDec === 'inc') {
+      setPage((prev) => Math.min(prev + 1, totalPages))
+    }
+  }
+  const handleshowRecord = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = event.target.value
+
+    setRecordLength(Number(newValue))
+    fetchFilteredHistory(Number(newValue))
+    console.log('newValue', newValue)
+  }
+
+  const fetchFilteredHistory = (limit: number) => {
+    const baseURL = `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&limit=${limit}&page=${page}`
+
+    let url
+    switch (filter) {
+      case 'less_than_9_hours':
+        url = `${baseURL}&less_than_9_hours=true`
+        break
+      case 'all':
+        url = baseURL
+        break
+      default:
+        url = `${baseURL}&status=${filter}`
+        break
+    }
+
+    fetchHistory(url)
+  }
+  console.log('recordLength', recordLength)
   return (
     <div>
       <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
@@ -150,15 +198,8 @@ export const UserTable = () => {
               <option value='check-in-missing'>Check-in Missing</option>
               <option value='checked-out-missing'>Check-out Missing</option>
               <option value='less_than_9_hours'>Hours Not Completed</option>
-              {/* <option value='date'>Date Filter</option> */}
             </select>
             <div className='flex items-center space-x-1 sm:space-x-2'>
-              {/* <input
-                type='date'
-                value={selectedDate || ''}
-                className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
-                onChange={(e) => setSelectedDate(e.target.value)}
-              /> */}
               <div>
                 <DatePick
                   handleChange={(e: any) => setFromDate(formatedDate(e))}
@@ -168,12 +209,7 @@ export const UserTable = () => {
                   name='fromDate'
                 />
               </div>
-              {/* <input
-                type='date'
-                value={toDate || ''}
-                className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
-                onChange={(e) => setToDate(e.target.value)}
-              /> */}
+
               <div>
                 <DatePick
                   handleChange={(e: any) => setToDate(formatedDate(e))}
@@ -194,7 +230,9 @@ export const UserTable = () => {
               </div>
             </div>
           </div>
-
+          <div className='flex max-w-24 items-center gap-3'>
+            <Input type='text' name='recordLength' onChange={handleshowRecord} value={recordLength} id='name' />
+          </div>
           <h4 className='space-x-1 font-sans text-lg'>
             <span className='font-medium'>Total </span> <span className='font-bold'>{pagination?.total} </span>
           </h4>
@@ -212,7 +250,8 @@ export const UserTable = () => {
           shadow='md'
           variant='flat'
           rounded='md'
-          onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+          onClick={() => handlePageIncDec('dec')}
+          // onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
           disabled={page === 1}
         />
         <Button
@@ -231,7 +270,8 @@ export const UserTable = () => {
           shadow='md'
           variant='flat'
           rounded='md'
-          onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
+          onClick={() => handlePageIncDec('inc')}
+          // onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
           disabled={page === totalPages}
         />
       </div>

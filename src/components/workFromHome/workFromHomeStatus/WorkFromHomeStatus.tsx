@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
+import { dateFormat } from '@src/components/functions/functions'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
 export const WorkFromHomeStatus = () => {
@@ -27,8 +28,8 @@ export const WorkFromHomeStatus = () => {
       if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
       return {
         id,
-        start_date,
-        end_date,
+        start_date: dateFormat(start_date),
+        end_date: dateFormat(end_date),
         days_requested,
         status,
         equipment: equipment ? 'True' : 'False',

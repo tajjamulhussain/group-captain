@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
 import { departments } from '@src/pages/(root)/tickets/data'
-import { formatTimeFromTimestamp } from '@src/components/functions/functions'
+import { dateFormat, formatTimeFromTimestamp } from '@src/components/functions/functions'
 import { formatDate } from '@src/components/leaves/leaveForm/data'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
@@ -42,7 +42,7 @@ const Page = () => {
     console.log('date', date, 'type', type)
     if (type && date) fetchSingleTicketRecord(`/tickets/getHistoryByDate/${type}/${date}`)
   }, [formData.checkInTime, formData.checkOutTime, formData.breakOutTime, formData.breakInTime, formData.extraWorkDay])
-
+  console.log('formData', formData)
   const handleChange = (selectedDates: Date | Date[] | null) => {
     // Always convert to array
     const datesArray =
@@ -93,7 +93,7 @@ const Page = () => {
       formData.breakOutTime ||
       formData.extraWorkDay ||
       ''
-
+    console.log('dateField', dateField)
     const payload = {
       title:
         formData.title ||
@@ -135,31 +135,28 @@ const Page = () => {
                 required
               />
             : <div className='space-y-1.5'>
-                <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
+                {/* <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
                   <span>{field.label1}</span>
-                </label>
+                </label> */}
                 <DatePicker
-                  multiple
-                  label={field.label1}
+                  selected={null}
+                  selectsMultiple
+                  inline
                   className='placeholder:text-foreground-varient block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6'
-                  value={dates}
                   onChange={handleChange}
                 />
-                <p className='space-y-1'>
-                  {dates.length > 0 ?
-                    dates.map((date, index) => {
-                      const parsedDate = new Date(date) // Ensure the value is a Date object
-                      return (
+                <div>
+                  <h3 className='mb-2 mt-3 text-lg font-medium'>Selected Dates:</h3>
+                  <p className='space-y-1'>
+                    {dates.length > 0 ?
+                      dates.map((date, index) => (
                         <span key={index} className='block'>
-                          {isNaN(parsedDate.getTime()) ?
-                            'Invalid Date' // Handle invalid dates gracefully
-                          : parsedDate.toLocaleDateString()}
-                          {/* Format the date */}
+                          {dateFormat(date)}
                         </span>
-                      )
-                    })
-                  : <span>No dates selected.</span>}
-                </p>
+                      ))
+                    : <span>No dates selected.</span>}
+                  </p>
+                </div>
               </div>
             }
           </div>
