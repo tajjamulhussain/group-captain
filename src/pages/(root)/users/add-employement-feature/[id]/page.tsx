@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useDesignation } from '@src/hooks/useDesignation'
 import { useEmpFeature } from '@src/hooks/useEmpFeature'
+import { employmentType } from '@src/pages/(root)/users/data'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Select } from '@src/components/ui/select/Select'
-import { employmentType } from '../../data'
 
 const Page = () => {
   const { id } = useParams()

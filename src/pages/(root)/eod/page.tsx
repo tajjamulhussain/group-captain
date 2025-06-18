@@ -35,7 +35,6 @@ const Page = () => {
         signature: singleEod.signature,
       }))
     }
-    console.log('calling')
   }, [singleEod, setEodForm])
 
   useEffect(() => {
@@ -60,7 +59,7 @@ const Page = () => {
   const handleClose = () => {
     setIsConfigModalOpen(false)
   }
-  console.log('eodForm', eodForm)
+
   return (
     <>
       <div className='flex justify-end'>

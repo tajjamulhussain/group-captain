@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
+import { dateFormat } from '@src/components/functions/functions'
 import { Button } from '@src/components/ui/button'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 
@@ -28,23 +29,16 @@ export const WorkFromHomeHistory = () => {
       let remarks = ''
       if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
       if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
-      const formatDate = (dateStr: string) => {
-        const date = new Date(dateStr)
-        const weekday = date.toLocaleDateString('en-US', { weekday: 'long' })
-        const day = date.getDate()
-        const month = date.toLocaleDateString('en-US', { month: 'long' })
-        const year = date.getFullYear()
-        return `${weekday} ${day}, ${month} ${year}`
-      }
+
       return {
         id,
         user_id,
-        start_date: formatDate(start_date),
-        end_date: formatDate(end_date),
+        start_date: dateFormat(start_date),
+        end_date: dateFormat(end_date),
         days_requested,
         reason,
         status,
-        created_at: formatDate(created_at),
+        created_at: dateFormat(created_at),
         remarks: remarks.trim(),
       }
     },

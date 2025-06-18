@@ -1,6 +1,6 @@
 // import { useEffect } from 'react'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { formatDate } from '@src/components/functions/functions'
+import { dateFormat } from '@src/components/functions/functions'
 
 // import { useEmpFeature } from './useEmpFeature'
 
@@ -30,7 +30,7 @@ export const useUserData = () => {
         { id: 2, name: 'Phone', value: userData?.phone },
         { id: 3, name: 'Email', value: userData?.email },
         { id: 4, name: 'Cnic', value: userData?.cnic_number },
-        { id: 5, name: 'Date Of Birth', value: formatDate(userData?.date_of_birth) },
+        { id: 5, name: 'Date Of Birth', value: dateFormat(userData?.date_of_birth) },
       ],
     },
 
@@ -43,7 +43,7 @@ export const useUserData = () => {
         // { id: 4, name: 'Joining Date', value: formatDate(userData?.joining_date) },
         { id: 5, name: 'Employment Type', value: userData?.employment_type },
         { id: 10, name: ' Employment Status ', value: userData?.employee_status },
-        { id: 6, name: 'last Date', value: formatDate(userData?.last_date) },
+        { id: 6, name: 'last Date', value: dateFormat(userData?.last_date) },
         { id: 7, name: 'Team Name', value: userData?.teams?.name || 'Not Assigned' },
         { id: 8, name: 'Team Lead', value: userData?.teams?.team_lead || 'Not Assigned' },
         { id: 9, name: 'Manager', value: userData?.teams?.manager || 'Not Assigned' },
@@ -63,9 +63,13 @@ export const useUserData = () => {
       userDetails: [
         { id: 1, name: 'Designation', value: userData?.designation },
         // { id: 5, name: 'Employment Type', value: userData?.employment_type },
-        { id: 4, name: 'Joining Date', value: formatDate(userData?.joining_date) || '-' },
+        { id: 4, name: 'Joining Date', value: dateFormat(userData?.joining_date) || '-' },
         // { id: 18, name: 'Last Date', value: formatDate(userData?.joining_date) },
       ],
+    },
+    {
+      heading: 'Employment Performance',
+      userDetails: [],
     },
     {
       heading: 'Equipment Information',

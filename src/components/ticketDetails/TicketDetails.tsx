@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom'
 import { useTickets } from '@src/hooks/useTickets'
 import { Comments } from '@src/components/ticketDetails/comments/Comments'
 import { OldComments } from '@src/components/ticketDetails/oldComments/OldComments'
-import { TicketInfo } from './ticketInfo/TicketInfo'
+import { TicketInfo } from '@src/components/ticketDetails/ticketInfo/TicketInfo'
 
 export const TicketDetails = () => {
   const { fetchAllCommentsRecord } = useTickets()

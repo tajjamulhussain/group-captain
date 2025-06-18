@@ -1,10 +1,11 @@
 import { FormEvent, useEffect, useState } from 'react'
+import DatePicker from 'react-datepicker'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
 import { departments } from '@src/pages/(root)/tickets/data'
-import { formatTimeFromTimestamp } from '@src/components/functions/functions'
-import { formatDate } from '@src/components/leaves /leaveForm/data'
+import { dateFormat, formatTimeFromTimestamp } from '@src/components/functions/functions'
+import { formatDate } from '@src/components/leaves/leaveForm/data'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 
@@ -17,6 +18,8 @@ const Page = () => {
   const [selectedField, setSelectedField] = useState<string>('')
   const [time, setTime] = useState<string>('')
   const [formData, setFormData] = useState<FormData>({})
+  const [dates, setDates] = useState<Date[]>([])
+  console.log('dates', dates)
   const { handleAddTicketRecord, fetchSingleTicketRecord, userTicketsHistory, setuserTicketsHistory } = useTickets()
   const { user } = useAuth()
   const navigate = useNavigate()
@@ -27,6 +30,7 @@ const Page = () => {
       : selectedField === 'checkOutTime' ? formData.checkOutTime
       : selectedField === 'breakInTime' ? formData?.breakInTime
       : selectedField === 'breakOutTime' ? formData?.breakOutTime
+      : selectedField === 'extraWorkDay' ? formData?.extraWorkDay
       : null
 
     const type =
@@ -37,11 +41,23 @@ const Page = () => {
       : null
     console.log('date', date, 'type', type)
     if (type && date) fetchSingleTicketRecord(`/tickets/getHistoryByDate/${type}/${date}`)
-  }, [formData.checkInTime, formData.checkOutTime, formData.breakOutTime, formData.breakInTime])
+  }, [formData.checkInTime, formData.checkOutTime, formData.breakOutTime, formData.breakInTime, formData.extraWorkDay])
+  console.log('formData', formData)
+  const handleChange = (selectedDates: Date | Date[] | null) => {
+    // Always convert to array
+    const datesArray =
+      Array.isArray(selectedDates) ? selectedDates
+      : selectedDates ? [selectedDates]
+      : []
+
+    // Use the spread operator correctly to update the state
+    setDates((prev) => [...prev, ...datesArray])
+    console.log('Selected dates:', datesArray)
+  }
 
   const handleInputChange = (e: any, name?: string) => {
     const updatedValue = e.target ? e.target.value : formatDate(e)
-
+    console.log('formatDate', formatDate(e))
     setFormData((prev) => {
       return {
         ...prev,
@@ -67,22 +83,34 @@ const Page = () => {
     const formattedBreakinDateTime = formData.breakInTime && time ? toISODateTimeWithoutMs(formData.breakInTime, time) : undefined
     const formattedBreakOutDateTime =
       formData.breakOutTime && time ? toISODateTimeWithoutMs(formData.breakOutTime, time) : undefined
+    const formattedExtraWorkDay = formData.extraWorkDay ? formData.extraWorkDay : undefined
+
     const a = departments[selectedDepartment]?.find((f) => f.value === selectedField)
-    const dateField = formData.checkInTime || formData.checkOutTime || formData.breakInTime || formData.breakOutTime || ''
+    const dateField =
+      formData.checkInTime ||
+      formData.checkOutTime ||
+      formData.breakInTime ||
+      formData.breakOutTime ||
+      formData.extraWorkDay ||
+      ''
+    console.log('dateField', dateField)
     const payload = {
       title:
         formData.title ||
         (formData.checkInTime ? 'Request for Checkin Time'
         : formData.checkOutTime ? 'Request Checkout Time'
+        : formData.extraWorkDay ? 'Request for Extra Work Day'
         : a?.label),
       description: formData.description,
       department: selectedDepartment,
       user_id: user?.id,
-      date: dateField,
+      // date: dateField,
       checkinTime: formattedCheckinDateTime,
       checkoutTime: formattedCheckoutDateTime,
       breakInTime: formattedBreakinDateTime,
       breakOutTime: formattedBreakOutDateTime,
+      extraWorkDay: formattedExtraWorkDay,
+      dates: dates,
     }
 
     handleAddTicketRecord('/tickets', payload, navigate)
@@ -91,64 +119,94 @@ const Page = () => {
   const renderField = () => {
     const field = departments[selectedDepartment]?.find((f) => f.value === selectedField)
     if (!field) return null
-
+    console.log('field', field)
     if (field.component) {
       const Component = field.component
       return (
         <div className='grid grid-cols-12 gap-4'>
           <div className='col-span-12 sm:col-span-6'>
-            <Component
-              handleChange={(e: any) => handleInputChange(e, field.name!)}
-              label={field.label1}
-              placeholder={field.label1}
-              selectedDate={formData[field.name || ''] || ''}
-              name={field.name || ''}
-              required
-            />
+            {field.label !== 'Request for Extra Work Day' ?
+              <Component
+                handleChange={(e: any) => handleInputChange(e, field.name!)}
+                label={field.label1}
+                placeholder={field.label1}
+                selectedDate={formData[field.name || ''] || ''}
+                name={field.name || ''}
+                required
+              />
+            : <div className='space-y-1.5'>
+                {/* <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
+                  <span>{field.label1}</span>
+                </label> */}
+                <DatePicker
+                  selected={null}
+                  selectsMultiple
+                  inline
+                  className='placeholder:text-foreground-varient block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6'
+                  onChange={handleChange}
+                />
+                <div>
+                  <h3 className='mb-2 mt-3 text-lg font-medium'>Selected Dates:</h3>
+                  <p className='space-y-1'>
+                    {dates.length > 0 ?
+                      dates.map((date, index) => (
+                        <span key={index} className='block'>
+                          {dateFormat(date)}
+                        </span>
+                      ))
+                    : <span>No dates selected.</span>}
+                  </p>
+                </div>
+              </div>
+            }
           </div>
-          <div className='col-span-12 sm:col-span-6'>
-            <Input
-              label={
-                field.name === 'checkInTime' ? 'Check-in Time'
-                : field.name === 'checkOutTime' ?
-                  'Check-out Time'
-                : field.name === 'breakOutTime' ?
-                  'Break-out Time'
-                : field.name === 'breakInTime' ?
-                  'Break-in Time'
-                : ''
-              }
-              name={
-                field.name === 'checkInTime' ? 'checkInTime'
-                : field.name === 'checkOutTime' ?
-                  'CheckOutTime'
-                : field.name === 'breakOutTime' ?
-                  'BreakOutTime'
-                : field.name === 'breakInTime' ?
-                  'BreakInTime'
-                : ''
-              }
-              value={formatTimeFromTimestamp(userTicketsHistory.time) || ''}
-              id=''
-              readonly
-            />
-          </div>
-          <div className='col-span-6 space-y-2 sm:col-span-2'>
-            <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-              {field.name === 'checkInTime' ? 'Correct Check-in Time' : ''}
-              {field.name === 'checkOutTime' ? 'Correct Check-out Time' : ''}
-              {field.name === 'breakInTime' ? 'Correct Break-in Time' : ''}
-              {field.name === 'breakOutTime' ? 'Correct Break-out Time' : ''}
-            </label>
-            <input
-              type='time'
-              value={time || ''}
-              onChange={(e) => handleInputChange(e, 'time')}
-              step='60'
-              required
-              className='placeholder:text-foreground-varient block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6'
-            />
-          </div>
+          {field.name !== 'extraWorkDay' && (
+            <>
+              <div className='col-span-12 sm:col-span-6'>
+                <Input
+                  label={
+                    field.name === 'checkInTime' ? 'Check-in Time'
+                    : field.name === 'checkOutTime' ?
+                      'Check-out Time'
+                    : field.name === 'breakOutTime' ?
+                      'Break-out Time'
+                    : field.name === 'breakInTime' ?
+                      'Break-in Time'
+                    : ''
+                  }
+                  name={
+                    field.name === 'checkInTime' ? 'checkInTime'
+                    : field.name === 'checkOutTime' ?
+                      'CheckOutTime'
+                    : field.name === 'breakOutTime' ?
+                      'BreakOutTime'
+                    : field.name === 'breakInTime' ?
+                      'BreakInTime'
+                    : ''
+                  }
+                  value={formatTimeFromTimestamp(userTicketsHistory.time) || ''}
+                  id=''
+                  readonly
+                />
+              </div>
+              <div className='col-span-6 space-y-2 sm:col-span-2'>
+                <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
+                  {field.name === 'checkInTime' ? 'Correct Check-in Time' : ''}
+                  {field.name === 'checkOutTime' ? 'Correct Check-out Time' : ''}
+                  {field.name === 'breakInTime' ? 'Correct Break-in Time' : ''}
+                  {field.name === 'breakOutTime' ? 'Correct Break-out Time' : ''}
+                </label>
+                <input
+                  type='time'
+                  value={time || ''}
+                  onChange={(e) => handleInputChange(e, 'time')}
+                  step='60'
+                  required
+                  className='placeholder:text-foreground-varient block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 text-foreground outline-none sm:text-sm sm:leading-6'
+                />
+              </div>
+            </>
+          )}
         </div>
       )
     } else {

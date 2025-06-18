@@ -8,6 +8,7 @@ import { EodProvider } from '@src/contexts/eodContext/EodProvider'
 import { HolidayProvider } from '@src/contexts/holidayContext/HolidayProvider'
 import { LeaveProvider } from '@src/contexts/leaveContext/LeaveProvider'
 import { MsiProvider } from '@src/contexts/msiContext/MsiProvider'
+import { PerformanceProvider } from '@src/contexts/performanceContext/PerformanceProvider'
 import { PermissionProvider } from '@src/contexts/permissionContext/permissionProvider'
 import { RolesProvider } from '@src/contexts/rolesContext/RolesProvider'
 import { TeamProvider } from '@src/contexts/teamsContext/TeamProvider'
@@ -33,8 +34,10 @@ export default function layout() {
                             <HolidayProvider>
                               <CelebrationProvider>
                                 <TicketsProvider>
-                                  <ScrollToTop />
-                                  <BaseLayout />
+                                  <PerformanceProvider>
+                                    <ScrollToTop />
+                                    <BaseLayout />
+                                  </PerformanceProvider>
                                 </TicketsProvider>
                               </CelebrationProvider>
                             </HolidayProvider>

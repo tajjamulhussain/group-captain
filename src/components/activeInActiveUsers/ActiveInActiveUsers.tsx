@@ -5,7 +5,7 @@ import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useDepartments } from '@src/hooks/useDepartments'
 import { tableHeadData } from '@src/pages/(root)/users/data'
-import { formatDate, formatTimeFromTimestamp } from '@src/components/functions/functions'
+import { dateFormat, formatTimeFromTimestamp } from '@src/components/functions/functions'
 import { Search } from '@src/components/search/Search'
 import { Button } from '@src/components/ui/button/Button'
 import { Sorting } from '@src/components/ui/sorting/Sorting'
@@ -61,7 +61,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       fetchAllDepartments('/departments')
     }
   }, [searchParams.text])
-  console.log('departments', departments)
+
   const handleSearch = (event: any) => {
     event.preventDefault()
     if (adminHr) {
@@ -130,8 +130,8 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       email: employee.email,
       designation: employee.designation,
       department: employee.department?.name || employee.department?.[0]?.name || user?.department?.name,
-      joiningDate: employee.joining_date ? formatDate(employee.joining_date) : null,
-      lastDate: employee.last_date ? formatDate(employee.last_date) : null,
+      joiningDate: employee.joining_date ? dateFormat(employee.joining_date) : null,
+      lastDate: employee.last_date ? dateFormat(employee.last_date) : null,
       employeeStatus: employee.employee_status,
       isCheckInEnabled: employee.is_check_in_enabled,
     }
@@ -139,13 +139,16 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
 
   const activeEmployees = employeeUserFilteredData.filter((activeUsers) => employeeStatus?.includes(activeUsers?.employeeStatus))
   const activeEmployessDepartment = activeEmployees.filter((employe) => employe.department === deptValue)
-  console.log('deptValue', deptValue)
+
   const sortedEmployees = Sorting({ sortOrder, data: deptValue ? activeEmployessDepartment : activeEmployees })
 
   const toggleSortOrder = () => {
     setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
   }
-
+  const handleCreateUser = () => {
+    deptValue ? navigate('/users/create-user') : navigate('create-user')
+  }
+  console.log('deptValue', deptValue)
   return (
     <div>
       {(viewUserAccess || viewDepartmentAccess) && (
@@ -180,7 +183,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
               </div>
               <div>
                 {createUserAcess && (
-                  <Button className='text-xs sm:text-sm' shadow='sm' size='xs' onClick={() => navigate('create-user')}>
+                  <Button className='text-xs sm:text-sm' shadow='sm' size='xs' onClick={handleCreateUser}>
                     <Plus size={11} /> Create User
                   </Button>
                 )}

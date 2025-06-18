@@ -1,6 +1,6 @@
 export const tableHeadData = {
   Date: '',
-  Day: '',
+  // Day: '',
   'Check In': '',
   'Check Out': '',
   'Break Out': '',
