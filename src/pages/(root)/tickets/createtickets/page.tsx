@@ -91,9 +91,9 @@ const Page = () => {
       formData.checkOutTime ||
       formData.breakInTime ||
       formData.breakOutTime ||
-      formData.extraWorkDay ||
+      // formData.extraWorkDay ||
       ''
-    console.log('dateField', dateField)
+
     const payload = {
       title:
         formData.title ||
