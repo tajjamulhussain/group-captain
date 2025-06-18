@@ -104,7 +104,7 @@ const Page = () => {
       description: formData.description,
       department: selectedDepartment,
       user_id: user?.id,
-      // date: dateField,
+      date: dateField,
       checkinTime: formattedCheckinDateTime,
       checkoutTime: formattedCheckoutDateTime,
       breakInTime: formattedBreakinDateTime,
