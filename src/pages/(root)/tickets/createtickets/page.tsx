@@ -110,7 +110,7 @@ const Page = () => {
       breakInTime: formattedBreakinDateTime,
       breakOutTime: formattedBreakOutDateTime,
       extraWorkDay: formattedExtraWorkDay,
-      dates: formData.extraWorkDay === 'Request for Extra Work Day' && dates,
+      dates: dates,
     }
 
     handleAddTicketRecord('/tickets', payload, navigate)
