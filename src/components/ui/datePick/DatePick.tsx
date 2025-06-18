@@ -9,6 +9,7 @@ interface datePickPropsType {
   placeholder: string
   showTime?: boolean
   required?: boolean
+  datef?: any
 }
 
 export const DatePick = ({

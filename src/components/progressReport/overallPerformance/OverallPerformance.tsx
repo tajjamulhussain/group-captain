@@ -8,12 +8,14 @@ const OverallPerformance = ({ score }: { score: number }) => {
   const searchParams = new URLSearchParams(location.search)
   const id = searchParams.get('id')
   console.log('id', id)
+
+  const size = id === null ? 100 : 150
   return (
     <div className='col-span-12 px-5 py-3'>
       {id === null && <h2 className='text-md font-primary font-bold'> Performance</h2>}
 
       <div className='flex items-center justify-center'>
-        <div style={{ width: 100, height: 100 }}>
+        <div style={{ width: size, height: size }}>
           <CircularProgressbar
             value={score}
             text={`${score}%`}

@@ -231,7 +231,14 @@ export const UserTable = () => {
             </div>
           </div>
           <div className='flex max-w-24 items-center gap-3'>
-            <Input type='text' name='recordLength' onChange={handleshowRecord} value={recordLength} id='name' />
+            <Input
+              type='text'
+              name='recordLength'
+              placeholder='Limit'
+              onChange={handleshowRecord}
+              value={recordLength}
+              id='name'
+            />
           </div>
           <h4 className='space-x-1 font-sans text-lg'>
             <span className='font-medium'>Total </span> <span className='font-bold'>{pagination?.total} </span>
