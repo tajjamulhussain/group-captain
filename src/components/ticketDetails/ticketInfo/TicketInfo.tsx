@@ -81,9 +81,8 @@ export const TicketInfo = () => {
         ].includes(commentHistory?.ticket.title as string) && (
           <div className='col-span-2'>
             <h3 className='text-base font-medium sm:text-lg'>Applied For</h3>
-            {commentHistory?.ticket.title === 'Request for Extra Work Day' && commentHistory.ticket.date ?
-              <p className='mt-2 text-xs font-medium sm:text-sm'>{dateFormat(commentHistory.ticket.date)}</p>
-            : <div className='mt-2 flex flex-wrap gap-4 text-xs font-medium sm:text-sm'>
+            {commentHistory?.ticket.title === 'Request for Extra Work Day' && commentHistory.ticket.dates ?
+              <div className='mt-2 flex flex-wrap gap-4 text-xs font-medium sm:text-sm'>
                 {commentHistory?.ticket.dates?.map((date, index) => (
                   <p key={index} className='text-sm font-medium'>
                     {dateFormat(date)}
@@ -91,7 +90,7 @@ export const TicketInfo = () => {
                   </p>
                 ))}
               </div>
-            }
+            : <p className='mt-2 text-xs font-medium sm:text-sm'>{dateFormat(commentHistory?.ticket.date)}</p>}
           </div>
         )}
 
