@@ -20,7 +20,6 @@ const OverallPerformance = ({ score }: { score: number }) => {
             value={score}
             text={`${score}%`}
             styles={buildStyles({
-              textColor: '#333',
               pathColor: '#4caf50',
               trailColor: '#e0e0e0',
             })}

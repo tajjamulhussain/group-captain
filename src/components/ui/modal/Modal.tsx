@@ -31,7 +31,7 @@ export const Modal = ({ isOpen, onClose, children, title }: ModalProps) => {
       className={`fixed inset-0 z-50 flex items-center justify-center transition-opacity duration-300 ${showContent ? 'bg-black/65 opacity-100' : 'bg-black/0 opacity-0'} `}
     >
       <div
-        className={`relative w-3/4 rounded-lg bg-white p-6 shadow-lg transition-all duration-300 ${showContent ? 'translate-y-0 opacity-100' : '-translate-y-10 opacity-0'} `}
+        className={`relative w-3/4 rounded-lg bg-background p-6 shadow-lg transition-all duration-300 ${showContent ? 'translate-y-0 opacity-100' : '-translate-y-10 opacity-0'} `}
         onClick={(e) => e.stopPropagation()}
       >
         <div className='flex items-center justify-between pb-4'>

@@ -33,7 +33,7 @@ export const Celebration = () => {
                     {celebration.first_name} {celebration.last_name}
                   </Link>
                 </h3>
-                <p className='text-medium text-sm text-gray-700'>
+                <p className='text-medium text-sm text-foreground'>
                   {celebration.celebrationDate} -&nbsp;
                   {celebration.title}
                 </p>
