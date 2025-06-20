@@ -11,7 +11,7 @@ export const LeaveCards = () => {
   useEffect(() => {
     fetchAllPerformanceRecord(`progress/${user?.id}`)
   }, [])
-  console.log('user', user)
+
   return (
     <div>
       <div className='grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>

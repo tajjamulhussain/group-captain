@@ -1,17 +1,16 @@
-import { useEffect } from 'react'
+// import { useEffect } from 'react'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useLeave } from '@src/hooks/useLeave'
 import { Card } from '@src/components/card/Card'
 
 export const Header = () => {
   const { allUsers } = useCheckin()
-  const { fetchAllLeaveRecord, leaveHistory } = useLeave()
-  const { fetchAllRecord } = useCheckin()
+  const { leaveHistory } = useLeave()
+  // const { fetchAllRecord } = useCheckin()
 
-  useEffect(() => {
-    fetchAllLeaveRecord(`leaves/history`)
-    fetchAllRecord('users')
-  }, [])
+  // useEffect(() => {
+  //   fetchAllRecord('users')
+  // }, [])
 
   const approvedRecount = Array.isArray(allUsers) ? leaveHistory.filter((user) => user?.status === 'approved').length : 0
 

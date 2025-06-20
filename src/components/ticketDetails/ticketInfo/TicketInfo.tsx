@@ -42,6 +42,11 @@ export const TicketInfo = () => {
 
       <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
         <div className='space-y-2'>
+          <h3 className='text-base font-medium sm:text-lg'>Ticked ID</h3>
+          <p className='text-xs font-medium sm:text-sm'>{commentHistory?.ticket?.id || 'No title available'}</p>
+        </div>
+
+        <div className='space-y-2'>
           <h3 className='text-base font-medium sm:text-lg'>Title</h3>
           <p className='text-xs font-medium sm:text-sm'>{commentHistory?.ticket?.title || 'No title available'}</p>
         </div>

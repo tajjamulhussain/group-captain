@@ -83,17 +83,13 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     }
   }
   const handleUpdateRecord = async (endpoint: string, data?: any) => {
-    try {
-      await updateRecordApi(endpoint, data).then((res: any) => {
-        if (res.code === 200) {
-          toast.success(res.message)
-        } else {
-          toast.warning(res.message)
-        }
-      })
-    } catch (error) {
-      toast.warning('Failed to update the record. Please try again later.')
-    }
+    await updateRecordApi(endpoint, data).then((res: any) => {
+      if (res) {
+        toast.success(res.message)
+      } else {
+        toast.warning(res.message)
+      }
+    })
   }
   const handleDeleteRecord = async (id: any) => {
     await deleteRecordApi(`/${id}`).then((res: any) => {

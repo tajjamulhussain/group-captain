@@ -9,7 +9,7 @@ import { Input } from '@src/components/ui/input/Input'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
 import { tableHeadData } from '@src/components/userHomePage/userTable/data'
 
-export const UserTable = () => {
+export const UserTable = ({ header = true }: { header?: boolean }) => {
   const { history, fetchHistory, pagination } = useCheckin()
 
   const { user } = useAuth()
@@ -138,6 +138,7 @@ export const UserTable = () => {
         // Remarks: DEFAULT_VALUE,
       }
     }) || []
+
   function formatedDate(dateInput: Date) {
     const date = new Date(dateInput)
     const year = date.getFullYear()
@@ -180,12 +181,15 @@ export const UserTable = () => {
 
     fetchHistory(url)
   }
-  console.log('recordLength', recordLength)
+
   return (
     <div>
-      <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
-        Check in Check out History
-      </h3>
+      {header && (
+        <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
+          Check in Check out History
+        </h3>
+      )}
+
       {adminHrManagerrole && (
         <div className='mr-3 flex items-center justify-between'>
           <div className='my-4 flex items-end gap-4'>
@@ -231,6 +235,7 @@ export const UserTable = () => {
             </div>
           </div>
           <div className='flex max-w-24 items-center gap-3'>
+            {/*  */}
             <Input
               type='text'
               name='recordLength'
@@ -250,7 +255,7 @@ export const UserTable = () => {
         <TableHead data={tableHeadData} />
         <TableRow data={employeeData} rowClickNavigatePath='/attendance' searchQuery={''} tdPaddingSmall={true}></TableRow>
       </Table>
-      <div className='mt-4 flex justify-center gap-2 text-white'>
+      <div className='mt-5 flex justify-center gap-2 text-white'>
         <Button
           icon={'chevron-left'}
           size='xs'

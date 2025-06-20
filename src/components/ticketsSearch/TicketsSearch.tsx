@@ -1,16 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useTheme } from '@src/hooks'
+import { notResolveStatusSearchData, resolveStatusSearchData } from '@src/pages/(root)/ticketsManagement/data'
 
-export const statusSearchData = [
-  { id: 1, name: 'Pending', placeholder: 'search Pending' },
-  { id: 2, name: 'New', placeholder: 'search New' },
-  { id: 3, name: 'On Hold', placeholder: 'search On Hold' },
-  { id: 4, name: 'Closed', placeholder: 'search Closed' },
-  { id: 5, name: 'Resolved', placeholder: 'search Resolved' },
-  { id: 6, name: 'In progress', placeholder: 'search In progress' },
-  { id: 7, name: 'Cancelled', placeholder: 'search Cancelled' },
-  { id: 8, name: 'Awaiting Employee Response', placeholder: 'search Awaiting Employee Response' },
-]
+// export const statusSearchData = [
+//   { id: 1, name: 'Pending', placeholder: 'search Pending' },
+//   { id: 2, name: 'New', placeholder: 'search New' },
+//   { id: 3, name: 'On Hold', placeholder: 'search On Hold' },
+//   { id: 4, name: 'Closed', placeholder: 'search Closed' },
+//   { id: 5, name: 'Resolved', placeholder: 'search Resolved' },
+//   { id: 6, name: 'In progress', placeholder: 'search In progress' },
+//   { id: 7, name: 'Cancelled', placeholder: 'search Cancelled' },
+//   { id: 8, name: 'Awaiting Employee Response', placeholder: 'search Awaiting Employee Response' },
+// ]
 
 interface StatusSearchProps {
   onStatusSelect: (status: string | null) => void
@@ -24,6 +26,13 @@ const TicketsSearch: React.FC<StatusSearchProps> = ({ onStatusSelect, className 
   const dropdownRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const { theme } = useTheme()
+  const { pathname } = useLocation()
+  console.log('pathname', pathname)
+
+  let statusSearchData =
+    pathname === '/ticketsresolved' ? resolveStatusSearchData
+    : pathname === '/ticketsmanagement' ? notResolveStatusSearchData
+    : []
 
   const allStatuses = [{ id: 0, name: 'All', placeholder: 'Select all statuses' }, ...statusSearchData]
 

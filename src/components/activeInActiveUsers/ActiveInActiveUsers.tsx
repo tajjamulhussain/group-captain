@@ -31,7 +31,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
 
   let permision = user?.roles[0].permissions
 
-  const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
+  const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('dsc')
   const [isChecked, setIsChecked] = useState(false)
 
   const [searchParams, setSearchParams] = useState({
@@ -148,7 +148,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const handleCreateUser = () => {
     deptValue ? navigate('/users/create-user') : navigate('create-user')
   }
-  console.log('deptValue', deptValue)
+
   return (
     <div>
       {(viewUserAccess || viewDepartmentAccess) && (

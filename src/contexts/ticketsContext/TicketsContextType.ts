@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 
-interface ticketsHistoryDataType {
+export interface ticketsHistoryDataType {
   id: number
   title: string
   description: string

@@ -33,7 +33,26 @@ export const useUserData = () => {
         { id: 5, name: 'Date Of Birth', value: dateFormat(userData?.date_of_birth) },
       ],
     },
-
+    {
+      heading: 'Employment Performance',
+      userDetails: [],
+    },
+    {
+      heading: 'Employment History',
+      userDetails: [
+        { id: 1, name: 'Designation', value: userData?.designation },
+        // { id: 5, name: 'Employment Type', value: userData?.employment_type },
+        { id: 4, name: 'Joining Date', value: dateFormat(userData?.joining_date) || '-' },
+        // { id: 18, name: 'Last Date', value: formatDate(userData?.joining_date) },
+      ],
+    },
+    {
+      heading: 'Leaves Balance',
+      userDetails: [
+        { id: 1, name: 'Annual Leave Balance', value: userData?.annual_leave_balance },
+        { id: 2, name: 'Casual Leave Balance', value: userData?.casual_leave_balance },
+      ],
+    },
     {
       heading: 'Work Information',
       userDetails: [
@@ -52,26 +71,6 @@ export const useUserData = () => {
     },
 
     {
-      heading: 'Leaves Balance',
-      userDetails: [
-        { id: 1, name: 'Annual Leave Balance', value: userData?.annual_leave_balance },
-        { id: 2, name: 'Casual Leave Balance', value: userData?.casual_leave_balance },
-      ],
-    },
-    {
-      heading: 'Employment History',
-      userDetails: [
-        { id: 1, name: 'Designation', value: userData?.designation },
-        // { id: 5, name: 'Employment Type', value: userData?.employment_type },
-        { id: 4, name: 'Joining Date', value: dateFormat(userData?.joining_date) || '-' },
-        // { id: 18, name: 'Last Date', value: formatDate(userData?.joining_date) },
-      ],
-    },
-    {
-      heading: 'Employment Performance',
-      userDetails: [],
-    },
-    {
       heading: 'Equipment Information',
       type: 'equipment',
       userDetails: [
@@ -86,7 +85,20 @@ export const useUserData = () => {
         { id: 9, name: 'Mouse', value: userData?.equipment[0]?.mouse, type: 'boolean' },
         { id: 10, name: 'Keyboard', value: userData?.equipment[0]?.keyboard, type: 'boolean' },
         { id: 11, name: 'WebCam', value: userData?.equipment[0]?.web_cam, type: 'boolean' },
+        { id: 12, name: 'Extra Equipment', value: userData?.equipment[0]?.other, type: 'notBoolean' },
       ],
+    },
+    {
+      heading: 'Check in Check out History',
+      userDetails: [],
+    },
+    {
+      heading: 'Leaves History',
+      userDetails: [],
+    },
+    {
+      heading: 'Work From Home History',
+      userDetails: [],
     },
   ]
   return userInformation

@@ -55,7 +55,7 @@ export const WorkFromHomeHistory = () => {
       {wfhData.length === 0 ?
         <h6 className='text-center text-sm font-bold'> Empty </h6>
       : ''}
-      <div className='mt-4 flex justify-center gap-2 text-white'>
+      <div className='mt-3 flex justify-center gap-2 text-white'>
         <Button
           icon={'chevron-left'}
           size='xs'
