@@ -68,3 +68,7 @@ body {
 .flag-dropdown {
   @apply border-divider bg-content1 text-foreground !important;
 }
+
+.CircularProgressbar .CircularProgressbar-text {
+  @apply fill-foreground !important;
+}

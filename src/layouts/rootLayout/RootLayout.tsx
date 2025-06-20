@@ -3,6 +3,7 @@ import { LayoutGroup, motion as M } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useLeave } from '@src/hooks/useLeave'
+import { useTickets } from '@src/hooks/useTickets'
 import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
 import { type MainRoutes, generateRoutes } from '@src/layouts/rootLayout/generateRoutes'
 import { admin, employee, hr, manger, msiManger, teamLead } from '@src/layouts/rootLayout/sidebarData'
@@ -17,11 +18,14 @@ export function RootLayout() {
   const { user } = useAuth()
   const { fetchAllLeaveRecord } = useLeave()
   const { fetchAllRecord } = useWorkFromHome()
+  const { fetchAllTicketsRecord } = useTickets()
   // const a = user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI'7
 
   useEffect(() => {
     if (user?.roles.find((rol) => rol.name != 'employee')) fetchAllLeaveRecord('leaves/history')
     if (user?.roles.find((rol) => rol.name != 'employee')) fetchAllRecord('work-from-home/history')
+
+    fetchAllTicketsRecord('tickets')
   }, [])
 
   const role =

@@ -54,7 +54,7 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
       }
     }
   }
-  console.log(leaveForm)
+
   const handleJoinDate = (e: any) => {
     setLeaveForm({ ...leaveForm, startDate: formatDate(e) })
   }

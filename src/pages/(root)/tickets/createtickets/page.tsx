@@ -248,11 +248,11 @@ const Page = () => {
             <select
               value={selectedDepartment}
               onChange={(e) => setSelectedDepartment(e.target.value)}
-              className='w-full rounded border px-3 py-2'
+              className='w-full rounded border px-3 py-2 text-background'
             >
               <option value=''>Select Department</option>
               {Object.keys(departments).map((dept) => (
-                <option key={dept} value={dept}>
+                <option key={dept} value={dept} className='text-background'>
                   {dept}
                 </option>
               ))}
@@ -289,7 +289,7 @@ const Page = () => {
                   setTime('')
                   setuserTicketsHistory({ time: '' })
                 }}
-                className='w-full rounded border px-3 py-2'
+                className='w-full rounded border px-3 py-2 text-background'
                 required
               >
                 <option value=''>Select Request Type</option>

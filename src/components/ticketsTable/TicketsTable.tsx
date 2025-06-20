@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { useAuth } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
 import { dateFormat, formatTimeFromTimestamp } from '@src/components/functions/functions'
+import TicketsSearch from '@src/components/ticketsSearch/TicketsSearch'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
-import TicketsSearch from '../ticketsSearch/TicketsSearch'
 
 const TicketsTable = () => {
   const { user } = useAuth()
@@ -17,14 +17,15 @@ const TicketsTable = () => {
 
   const ticketsHistoryHeadData = {
     'Ticket Id': '',
-    'Created At': '',
     Name: '',
     Title: '',
     Department: '',
     Status: '',
     'Updated At': '',
     Remarks: '',
+    'Created At': '',
   }
+
   useEffect(() => {
     const ticketsHistoryData = singleUserTicketHistory
       .map(({ user, id, department, created_at, updated_at, status, title, approved_by }) => {
@@ -32,20 +33,19 @@ const TicketsTable = () => {
         return {
           id,
           ticketid: id,
-          created_at: dateFormat(created_at),
           name: user.first_name + ' ' + user.last_name,
           title,
           department,
           status,
           updated_at: dateFormat(updated_at),
           approved_by,
+          created_at: dateFormat(created_at),
         }
       })
       .filter((ticket) => (selectedStatus ? ticket.status === selectedStatus : true))
       .sort((a, b) => b.id - a.id)
 
     setFilteredTickets(ticketsHistoryData)
-    console.log('ticketsHistoryData', ticketsHistoryData)
   }, [selectedStatus, singleUserTicketHistory])
 
   return (

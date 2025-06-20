@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { motion as M } from 'framer-motion'
 import dynamicIconImports from 'lucide-react/dynamicIconImports'
 import { Link, LinkProps } from 'react-router-dom'
@@ -27,11 +26,7 @@ export const SidebarLink = ({
   const { open } = useSidebar()
   const { leaveHistory } = useLeave()
   const { wfhHistory } = useWorkFromHome()
-  const { ticketsHistory, fetchAllTicketsRecord } = useTickets()
-
-  useEffect(() => {
-    fetchAllTicketsRecord('tickets')
-  }, [])
+  const { ticketsHistory } = useTickets()
 
   const role =
     user?.roles[0].name === 'admin' ||

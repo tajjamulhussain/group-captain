@@ -25,7 +25,7 @@ export const router = (routes: GroupLayoutRoute) => {
       children: [...routesArray, { path: '*', element: React.createElement(NotFound) }],
     },
   ]
-
+  console.log('router')
   return createBrowserRouter(baseLayout, {
     future: {
       // v7_fetcherPersist: true,

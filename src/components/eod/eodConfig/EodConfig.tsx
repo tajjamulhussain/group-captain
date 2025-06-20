@@ -153,7 +153,7 @@ export const EodConfig = ({ onClose, setFields }: EodConfigProps) => {
             </div>
 
             {eodSections.map((check) => (
-              <div key={check.id} className='col-span-12 flex items-center sm:col-span-4'>
+              <div key={check.id} className='col-span-12 flex items-center text-foreground sm:col-span-4'>
                 <input
                   type='checkbox'
                   onChange={handleChange}
@@ -161,7 +161,7 @@ export const EodConfig = ({ onClose, setFields }: EodConfigProps) => {
                   name={check.name}
                   id={check.name}
                 />
-                <label htmlFor={check.name} className={`ms-2 text-nowrap font-primary text-sm !font-semibold !text-black`}>
+                <label htmlFor={check.name} className={`ms-2 text-nowrap font-primary text-sm !font-semibold`}>
                   {check.label}
                 </label>
               </div>

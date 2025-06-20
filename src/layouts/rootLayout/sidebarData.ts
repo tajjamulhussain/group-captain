@@ -19,6 +19,7 @@ export const admin: any = [
   { page: 'eod', icon: 'badge-check' },
   // { page: 'Tickets', icon: 'badge-check' },
   { page: 'TicketsManagement', icon: 'badge-check' },
+  { page: 'TicketsResolved', icon: 'badge-check' },
 ]
 export const teamLead: any = [
   { page: 'Dashboard', icon: 'layout-dashboard' },
@@ -44,6 +45,7 @@ export const hr: any = [
   { page: 'eod', icon: 'badge-check' },
   { page: 'Tickets', icon: 'badge-check' },
   { page: 'TicketsManagement', icon: 'badge-check' },
+  { page: 'TicketsResolved', icon: 'badge-check' },
 ]
 
 export const manger: any = [
