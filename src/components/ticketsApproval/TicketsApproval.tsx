@@ -36,7 +36,7 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
       .map(({ user, id, created_at, updated_at, department, status, title, approved_by }) => ({
         id,
         ticketid: id,
-        name: user.first_name + ' ' + user.last_name,
+        usernamee: user.first_name + ' ' + user.last_name,
         title,
         department,
         status,
