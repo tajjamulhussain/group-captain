@@ -10,6 +10,7 @@ interface TableRowProps {
   data: any[]
   searchQuery: string
   handleCheckboxChange?: (id: number, event: boolean) => void
+  handleDisableCheckboxChange?: (id: number, event: boolean) => void
   handleLeavesData?: () => void
   idColumn?: boolean
   employeeIdLink?: boolean
@@ -22,6 +23,7 @@ export const TableRow: React.FC<TableRowProps> = ({
   data,
   searchQuery,
   handleCheckboxChange,
+  handleDisableCheckboxChange,
   handleLeavesData,
   tdPaddingSmall = false,
   idColumn = true,
@@ -167,16 +169,33 @@ export const TableRow: React.FC<TableRowProps> = ({
                     case 'isCheckInEnabled':
                       return (
                         <div>
-                          <label htmlFor={`checkbox-${item?.id}`} className='flex cursor-pointer'>
+                          <label htmlFor={`checkbox-checkin-${item?.id}`} className='flex cursor-pointer'>
                             <input
                               type='checkbox'
-                              id={`checkbox-${item?.id}`}
+                              id={`checkbox-checkin-${item?.id}`}
                               checked={item.isCheckInEnabled}
                               className='peer sr-only'
                               onChange={(e) => handleCheckboxChange?.(item.id, e.target.checked)}
                             />
                             <div className="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"></div>
                             <p className='ms-3 text-sm font-medium'>{item.isCheckInEnabled ? 'Enable' : 'Disable'}</p>
+                          </label>
+                        </div>
+                      )
+
+                    case 'disableIp':
+                      return (
+                        <div>
+                          <label htmlFor={`checkbox-disableip-${item?.id}`} className='flex cursor-pointer'>
+                            <input
+                              type='checkbox'
+                              id={`checkbox-disableip-${item?.id}`}
+                              checked={item.disableIp}
+                              className='peer sr-only'
+                              onChange={(e) => handleDisableCheckboxChange?.(item.id, e.target.checked)}
+                            />
+                            <div className="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"></div>
+                            <p className='ms-3 text-sm font-medium'>{item.disableIp ? '' : ''}</p>
                           </label>
                         </div>
                       )

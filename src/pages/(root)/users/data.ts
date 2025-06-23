@@ -14,6 +14,7 @@ export const tableHeadData: any = {
   'Last Date': '',
   'Employee Status': '',
   'Enable Check In': false,
+  'Disable IP': false,
 }
 export const statusData = [
   { id: 1, name: 'Probation' },
