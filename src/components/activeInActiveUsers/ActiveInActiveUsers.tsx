@@ -140,6 +140,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       email: employee.email,
       designation: employee.designation,
       department: employee.department?.name || employee.department?.[0]?.name || user?.department?.name,
+      teams: employee.teams.name,
       joiningDate: employee.joining_date ? dateFormat(employee.joining_date) : null,
       lastDate: employee.last_date ? dateFormat(employee.last_date) : null,
       employeeStatus: employee.employee_status,

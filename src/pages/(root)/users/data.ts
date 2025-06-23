@@ -8,7 +8,9 @@ export const tableHeadData: any = {
   // Phone: '',
   Email: '',
   Designation: '',
+
   Department: { id: null, name: '' },
+  'Team Name': '',
   // 'Cnic Number': '',
   'Joining Date': '',
   'Last Date': '',
