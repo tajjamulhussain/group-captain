@@ -1,3 +1,5 @@
+import { useCheckin } from '@src/hooks/useCheckin'
+
 interface LimitFilterType {
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
   selectedOption: any
@@ -10,25 +12,27 @@ interface Option {
   value: string
 }
 export const LimitFilter = ({ setIsOpen, selectedOption, isOpen, handleshowRecord }: LimitFilterType) => {
+  const { pagination } = useCheckin()
   const toggleDropdown = () => {
     setIsOpen((prev) => !prev)
   }
 
   const options: Option[] = [
-    { label: '15 Per Page', value: '15' },
-    { label: '30 Per page', value: '30' },
-    { label: '60 Per Page', value: '60' },
-    { label: '100 Per Page', value: '100' },
+    { label: `15 per page `, value: '15' },
+    { label: `30 per page `, value: '30' },
+    { label: `60 per page `, value: '60' },
+    { label: `100 per page `, value: '100' },
   ]
   return (
-    <div className='relative'>
+    <div className='relative font-primary'>
       <button
         onClick={toggleDropdown}
         className='flex w-full items-center justify-between rounded-lg border px-4 py-2 text-left shadow-sm focus:outline-none'
       >
-        <span className='font-primary'>
-          {selectedOption ? options.find((option) => option.value === selectedOption)?.label : '7 Per Page'}
+        <span className=''>
+          {selectedOption ? options.find((option) => option.value === selectedOption)?.label : `7 per page  `}
         </span>
+        <span>&nbsp; | Total {pagination?.total}</span>
         <span className='ml-2'>
           {isOpen ?
             <svg
@@ -37,7 +41,7 @@ export const LimitFilter = ({ setIsOpen, selectedOption, isOpen, handleshowRecor
               viewBox='0 0 24 24'
               strokeWidth={2}
               stroke='currentColor'
-              className='h-5 w-5'
+              className='h-4 w-4'
             >
               <path strokeLinecap='round' strokeLinejoin='round' d='M5 15l7-7 7 7' />
             </svg>
@@ -47,7 +51,7 @@ export const LimitFilter = ({ setIsOpen, selectedOption, isOpen, handleshowRecor
               viewBox='0 0 24 24'
               strokeWidth={2}
               stroke='currentColor'
-              className='h-5 w-5'
+              className='h-4 w-4'
             >
               <path strokeLinecap='round' strokeLinejoin='round' d='M19 9l-7 7-7-7' />
             </svg>

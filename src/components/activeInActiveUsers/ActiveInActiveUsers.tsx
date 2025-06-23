@@ -33,6 +33,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
 
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('dsc')
   const [isChecked, setIsChecked] = useState(false)
+  const [isDisabled, setIsDisabled] = useState(false)
 
   const [searchParams, setSearchParams] = useState({
     category: 'searchTerm',
@@ -77,12 +78,21 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     } else if (searchParams.text === '' && user?.roles[0].name === 'manager') {
       fetchAllDepartments('/departments')
     }
-  }, [isChecked])
+  }, [isChecked, isDisabled])
 
   const handleCheckboxChange = async (userId: any, value: any) => {
     if (adminHr) {
-      await setIsChecked(value)
+      await setIsChecked(value) // For UI feedback (optional)
       await handleUpdateRecord(`/users/${userId}`, { isCheckInEnabled: value })
+      await fetchAllRecord(`/users${url}`)
+      await handleAuthentication()
+    }
+  }
+
+  const handleDisableCheckboxChange = async (userId: any, value: any) => {
+    if (adminHr) {
+      await setIsDisabled(value) // For UI feedback (optional)
+      await handleUpdateRecord(`/users/${userId}`, { disableIpRestriction: value })
       await fetchAllRecord(`/users${url}`)
       await handleAuthentication()
     }
@@ -130,10 +140,12 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       email: employee.email,
       designation: employee.designation,
       department: employee.department?.name || employee.department?.[0]?.name || user?.department?.name,
+      teams: employee.teams.name,
       joiningDate: employee.joining_date ? dateFormat(employee.joining_date) : null,
       lastDate: employee.last_date ? dateFormat(employee.last_date) : null,
       employeeStatus: employee.employee_status,
       isCheckInEnabled: employee.is_check_in_enabled,
+      disableIp: employee.disable_ip,
     }
   })
 
@@ -197,6 +209,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
                 data={sortedEmployees}
                 searchQuery={''}
                 handleCheckboxChange={handleCheckboxChange}
+                handleDisableCheckboxChange={handleDisableCheckboxChange}
                 idColumn={false}
               ></TableRow>
             </Table>

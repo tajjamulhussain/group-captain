@@ -8,12 +8,15 @@ export const tableHeadData: any = {
   // Phone: '',
   Email: '',
   Designation: '',
+
   Department: { id: null, name: '' },
+  'Team Name': '',
   // 'Cnic Number': '',
   'Joining Date': '',
   'Last Date': '',
   'Employee Status': '',
   'Enable Check In': false,
+  'Disable IP': false,
 }
 export const statusData = [
   { id: 1, name: 'Probation' },

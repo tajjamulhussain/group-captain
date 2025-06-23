@@ -20,7 +20,7 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   const [selectedOption, setSelectedOption] = useState<any>(null)
 
   const { user } = useAuth()
-  const { fetchHistory, pagination } = useCheckin()
+  const { fetchHistory } = useCheckin()
 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
@@ -58,7 +58,7 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   useEffect(() => {
     const url = getFetchUrl()
     if (url) fetchHistory(url)
-  }, [id, page, filter])
+  }, [id, page])
 
   const handleChangeSelect = (e: any) => {
     setFromDate(null)
@@ -103,12 +103,12 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   return (
     <>
       {adminHrManagerrole && (
-        <div className='mr-3 flex items-center justify-between'>
-          <div className='my-4 flex items-end gap-4'>
+        <div className='mr-3 flex flex-col flex-wrap items-center justify-between lg:flex-row lg:py-0'>
+          <div className='flex flex-col justify-center gap-4 lg:flex-row lg:items-end'>
             <select
               value={filter}
               onChange={handleChangeSelect}
-              className='rounded border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
+              className='h-10 rounded-lg border px-2 py-1 dark-theme:bg-black dark-theme:!text-white'
             >
               <option value='all'>All</option>
               <option value='check-in-missing'>Check-in Missing</option>
@@ -135,27 +135,28 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
                   name='toDate'
                 />
               </div>
-              <div className='space-x-1'>
-                <Button size='xs' onClick={handleRemoveSearch}>
-                  <X size={11} />
-                </Button>
 
-                <Button size='xs' onClick={handleDateSearch}>
-                  <Search size={11} />
-                </Button>
-              </div>
+              <Button size='xs' onClick={handleRemoveSearch}>
+                <X size={11} />
+              </Button>
+
+              <Button size='xs' onClick={handleDateSearch}>
+                <Search size={11} />
+              </Button>
             </div>
           </div>
-          <LimitFilter
-            selectedOption={selectedOption}
-            setIsOpen={setIsOpen}
-            handleshowRecord={handleshowRecord}
-            isOpen={isOpen}
-          />
+          <div className='flex items-center gap-3 py-4'>
+            <LimitFilter
+              selectedOption={selectedOption}
+              setIsOpen={setIsOpen}
+              handleshowRecord={handleshowRecord}
+              isOpen={isOpen}
+            />
 
-          <h4 className='space-x-1 font-sans text-lg'>
-            <span className='font-medium'>Total </span> <span className='font-bold'>{pagination?.total} </span>
-          </h4>
+            {/* <h4 className='space-x-1'>
+              <span className='font-medium'>Total </span> <span className='font-bold'>{pagination?.total} </span>
+            </h4> */}
+          </div>
         </div>
       )}
     </>
