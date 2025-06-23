@@ -58,7 +58,7 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   useEffect(() => {
     const url = getFetchUrl()
     if (url) fetchHistory(url)
-  }, [id, page, filter])
+  }, [id, page])
 
   const handleChangeSelect = (e: any) => {
     setFromDate(null)
@@ -103,7 +103,7 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   return (
     <>
       {adminHrManagerrole && (
-        <div className='mr-3 flex flex-col flex-wrap items-center justify-between lg:flex-row lg:py-4'>
+        <div className='mr-3 flex flex-col flex-wrap items-center justify-between lg:flex-row lg:py-0'>
           <div className='flex flex-col justify-center gap-4 lg:flex-row lg:items-end'>
             <select
               value={filter}
