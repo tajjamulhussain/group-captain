@@ -41,7 +41,7 @@ export const UserInformations = ({ endIndex, startIndex, width }: UserInformatio
       return newHiddenSections
     })
   }
-
+  console.log('singlEmpFeature', singlEmpFeature)
   return (
     <div className='flex flex-wrap justify-between'>
       {slicedArray.map((info) => (
@@ -57,43 +57,44 @@ export const UserInformations = ({ endIndex, startIndex, width }: UserInformatio
                 info.heading !== 'Work From Home History'
               ) ?
                 info.userDetails.map((details) => (
-                  <li
-                    className={`col-span-6 ${
-                      details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manager' ?
-                        'capitalize'
-                      : ''
-                    } ${
-                      (
-                        details.value ||
-                        details.value === 0 ||
-                        details.name === 'Team Name' ||
-                        details.name === 'Team Lead' ||
-                        details.name === 'Manager'
-                      ) ?
-                        ''
-                      : 'hidden'
-                    }`}
-                    key={details.id}
-                  >
-                    <div>
-                      <strong className='text-lg'> {details.name}</strong>
-                      <p className='break-words'>
-                        {(() => {
-                          if (details.type === 'boolean') {
-                            return details.value ? 'Allotted' : 'Not Allotted'
-                          }
-                          if (details.type === 'Enable Check') {
-                            return details.value ? 'Enable' : 'Disabled'
-                          }
+                  <>
+                    <li
+                      className={`col-span-6 ${
+                        details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manager' ?
+                          'capitalize'
+                        : ''
+                      } ${
+                        (
+                          details.value ||
+                          details.value === 0 ||
+                          details.name === 'Team Name' ||
+                          details.name === 'Team Lead' ||
+                          details.name === 'Manager'
+                        ) ?
+                          ''
+                        : 'hidden'
+                      }`}
+                      key={details.id}
+                    >
+                      <div>
+                        <strong className='text-lg'> {details.name}</strong>
+                        <p className='break-words'>
+                          {(() => {
+                            if (details.type === 'boolean') {
+                              return details.value ? 'Allotted' : 'Not Allotted'
+                            }
+                            if (details.type === 'Enable Check') {
+                              return details.value ? 'Enable' : 'Disabled'
+                            }
 
-                          return details.value
-                        })()}
-                      </p>
-                    </div>
-                  </li>
+                            return details.value
+                          })()}
+                        </p>
+                      </div>
+                    </li>
+                    {singlEmpFeature && info.heading.includes('Employment History') && <EmpFeature />}
+                  </>
                 ))
-              : singlEmpFeature && info.heading.includes('Employment History') ?
-                <EmpFeature />
               : info.heading === 'Employment Performance' ?
                 <OverallPerformance score={(PerformanceRecord?.finalScore as number) || 0} />
               : info.heading === 'Check in Check out History' ?
