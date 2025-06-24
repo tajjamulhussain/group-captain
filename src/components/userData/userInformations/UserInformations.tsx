@@ -61,9 +61,9 @@ export const UserInformations = ({ endIndex, startIndex, width }: UserInformatio
       }`}
       key={details.id}
     >
-      <div>
+      <div className=''>
         <strong className='text-lg'>{details.name}</strong>
-        <p className='break-words'>
+        <p className=''>
           {(() => {
             if (details.type === 'boolean') {
               return details.value ? 'Allotted' : 'Not Allotted'
