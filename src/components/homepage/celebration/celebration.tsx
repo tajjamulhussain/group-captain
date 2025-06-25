@@ -1,4 +1,5 @@
 // import { useEffect } from 'react'
+import { useEffect } from 'react'
 import { Cake, Calendar } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
@@ -6,11 +7,11 @@ import { useCelebration } from '@src/hooks/useCelebration'
 import dp from '@src/assets/images/dpp.webp'
 
 export const Celebration = () => {
-  const { celebrations } = useCelebration()
+  const { celebrations, fetchAllCelebrations } = useCelebration()
   const { user } = useAuth()
-  // useEffect(() => {
-  //   fetchAllCelebrations('users/celebration/recent')
-  // }, [])
+  useEffect(() => {
+    fetchAllCelebrations('users/celebration/recent')
+  }, [])
 
   return (
     <div className='col-span-12 w-full space-y-4 rounded-lg border p-5 shadow-lg sm:col-span-6'>
