@@ -61,8 +61,8 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   }, [id, page])
 
   const handleChangeSelect = (e: any) => {
-    setFromDate(null)
-    setToDate(null)
+    // setFromDate(null)
+    // setToDate(null)
     setPage(1)
     setFilter(e.target.value)
   }
