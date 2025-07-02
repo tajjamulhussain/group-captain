@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Calendar, Clock, User } from 'lucide-react'
+import {  User } from 'lucide-react'
 import 'react-datepicker/dist/react-datepicker.css'
 import 'react-phone-input-2/lib/style.css'
 import { useNavigate } from 'react-router-dom'
@@ -23,14 +23,8 @@ const page = ({ permissions }: PageProps) => {
   const { fetchAllRoles, roles } = useRoles()
   const { designations, fetchAllDesignation } = useDesignation()
   const { fetchAllDepartments, departments } = useDepartments()
-  const [isOpen, setIsOpen] = useState(false)
-  const [employeeHistoryData, setEmployeeHistoryData] = useState({
-    designation: false,
-    employeeStatus: false,
-    employmentType: false,
-    joiningDate: false,
-    lastDate: false,
-  })
+  // const [isOpen, setIsOpen] = useState(false)
+ 
  
   const [imageUrl, setImageUrl] = useState<string | null>('')
  
@@ -43,13 +37,7 @@ const page = ({ permissions }: PageProps) => {
  
   const navigate = useNavigate()
  
-  const options = [
-    { id: 1, label: 'designation', name: 'designation', icon: <User size={16} /> },
-    { id: 2, label: 'employeeStatus', name: 'employee Status', icon: <Clock size={16} /> },
-    { id: 3, label: 'employmentType', name: 'employment Type', icon: <User size={16} /> },
-    { id: 4, label: 'joiningDate', name: 'joining Date', icon: <Calendar size={16} /> },
-    { id: 5, label: 'lastDate', name: 'last Date', icon: <Calendar size={16} /> },
-  ]
+
  
   useEffect(() => {
     fetchAllRoles('roles')
@@ -178,33 +166,26 @@ const page = ({ permissions }: PageProps) => {
   }
   console.log('formData', formData)
  
-  const handleClick = () => {
-    setIsOpen(!isOpen)
-  }
-  type EmployeeHistoryKey = keyof typeof employeeHistoryData
- 
-  const handleOptionToggle = (label: EmployeeHistoryKey) => {
-    setEmployeeHistoryData((prevState) => ({
-      ...prevState,
-      [label]: !prevState[label],
-    }))
-  }
-  let filteredUserInputData = userInputData.filter(
-    (item) =>
-      item.name !== 'designation' &&
-      item.name !== 'employeeStatus' &&
-      item.name !== 'employmentType' &&
-      item.name !== 'joiningDate' &&
-      item.name !== 'lastDate',
-  )
-  let employeeHistroryFilteredData = userInputData.filter(
-    (item) =>
-      (item.name === 'designation' ) ||
-      (item.name === 'employeeStatus' ) ||
-      (item.name === 'employmentType' ) ||
-      (item.name === 'joiningDate' ) ||
-      (item.name === 'lastDate' ),
-  )
+  // const handleClick = () => {
+  //   setIsOpen(!isOpen)
+  // }
+
+  // let filteredUserInputData = userInputData.filter(
+  //   (item) =>
+  //     item.name !== 'designation' &&
+  //     item.name !== 'employeeStatus' &&
+  //     item.name !== 'employmentType' &&
+  //     item.name !== 'joiningDate' &&
+  //     item.name !== 'lastDate',
+  // )
+  // let employeeHistroryFilteredData = userInputData.filter(
+  //   (item) =>
+  //     (item.name === 'designation' ) ||
+  //     (item.name === 'employeeStatus' ) ||
+  //     (item.name === 'employmentType' ) ||
+  //     (item.name === 'joiningDate' ) ||
+  //     (item.name === 'lastDate' ),
+  // )
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {(createUsers || updateUsers) && (
@@ -215,7 +196,7 @@ const page = ({ permissions }: PageProps) => {
               <h3 className='text-center font-primary text-xl font-bold'>{id === null ? 'Create user' : 'Update user'}</h3>
             </div>
             <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-x-1 gap-y-5'>
-              {filteredUserInputData.map((userinput) => (
+              {userInputData.map((userinput) => (
                 <CreateUserComp userinput={userinput} handleDateChange={handleDateChange} handleChange={handleChange} />
               ))}
  
@@ -229,30 +210,16 @@ const page = ({ permissions }: PageProps) => {
                 />
               </div>
               {/*  */}
-              <div className='relative col-span-12 flex justify-end'>
-                <Button className='w-1' icon='ellipsis-vertical' onClick={handleClick} />
+              {/* <div className='relative col-span-12 flex justify-end'>
+                <Button className='w-1' icon='plus' onClick={handleClick} />
  
-                {isOpen && (
-                  <div className='absolute right-0 top-full z-10 w-56 rounded-md bg-white pb-4 shadow-lg'>
-                    <ul>
-                      {options.map((option) => (
-                        <li
-                          key={option.id}
-                          className={`flex w-full cursor-pointer items-center gap-2 px-4 py-2 font-primary font-semibold capitalize`}
-                          onClick={() => handleOptionToggle(option.label as any)}
-                        >
-                          {option.icon} {option.name}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
+            
+              </div> */}
  
               {/*  */}
-              {employeeHistroryFilteredData.map((userinput) => (
+              {/* { isOpen && employeeHistroryFilteredData.map((userinput) => (
                 <CreateUserComp userinput={userinput} handleDateChange={handleDateChange} handleChange={handleChange} />
-              ))}
+              ))} */}
               <div className={` ${id === null ? 'hidden' : 'col-span-12'}`}></div>
  
               <Button
