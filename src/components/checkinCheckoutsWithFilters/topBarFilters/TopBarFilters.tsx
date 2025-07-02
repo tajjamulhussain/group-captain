@@ -30,6 +30,11 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   let limitLength = recordLength ? recordLength : 7
 
   const getFetchUrl = () => {
+     if (!adminHrManagerrole) {
+    // Non-admin role gets default history
+    fetchHistory(`attendence/history/${user?.id}`)
+    return ''
+  }
     if (adminHrManagerrole) {
       if (filter === 'less_than_9_hours')
         return `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&less_than_9_hours=true&limit=${limitLength}&page=${page}`
@@ -38,7 +43,7 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
       if (filter === 'check-in-missing')
         return `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&status=check-in-missing&limit=${limitLength}&page=${page}`
     }
-    if (filter === 'all')
+    if (filter === 'all' &&  adminHrManagerrole)
       return `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&limit=${limitLength}&page=${page}`
     return ''
   }
@@ -61,8 +66,8 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   }, [id, page])
 
   const handleChangeSelect = (e: any) => {
-    setFromDate(null)
-    setToDate(null)
+    // setFromDate(null)
+    // setToDate(null)
     setPage(1)
     setFilter(e.target.value)
   }

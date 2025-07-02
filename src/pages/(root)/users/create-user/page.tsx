@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { User } from 'lucide-react'
+import {  User } from 'lucide-react'
 import 'react-datepicker/dist/react-datepicker.css'
-import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import { useNavigate } from 'react-router-dom'
 import { initialFormData } from '@src/contexts/checkinContext/initialData'
@@ -10,40 +9,42 @@ import { useDepartments } from '@src/hooks/useDepartments'
 import { useDesignation } from '@src/hooks/useDesignation'
 import { useRoles } from '@src/hooks/useRoles'
 import { useUserInput } from '@src/hooks/useUserInput'
+import { CreateUserComp } from '@src/components/createUserComp/CreateUserComp'
 import { Button } from '@src/components/ui/button'
-import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { FileUpload } from '@src/components/ui/fileUpload/FileUpload'
-import { Input } from '@src/components/ui/input/Input'
-import { Select } from '@src/components/ui/select/Select'
 import { hasPermission } from '@src/utils/validations/hasPermission'
-
+ 
 export const meta = {
   roles: ['admin', 'hr'],
 }
-
+ 
 const page = ({ permissions }: PageProps) => {
   const { fetchSingleRecord, handleUpdateRecord, handleDeleteRecord, createUser, formData, setFormData, userData } = useCheckin()
   const { fetchAllRoles, roles } = useRoles()
   const { designations, fetchAllDesignation } = useDesignation()
   const { fetchAllDepartments, departments } = useDepartments()
-
+  // const [isOpen, setIsOpen] = useState(false)
+ 
+ 
   const [imageUrl, setImageUrl] = useState<string | null>('')
-
+ 
   const createUsers = hasPermission(permissions, 'create:user')
   const updateUsers = hasPermission(permissions, 'update:user')
-
+ 
   const queryParams = new URLSearchParams(window.location.search)
   const id = queryParams.get('id')
   const userInputData = useUserInput(id)
-
+ 
   const navigate = useNavigate()
+ 
 
+ 
   useEffect(() => {
     fetchAllRoles('roles')
     fetchAllDesignation('designations')
     fetchAllDepartments('departments')
   }, [])
-
+ 
   useEffect(() => {
     if (id !== null) {
       fetchSingleRecord(`users/${id}`)
@@ -52,7 +53,7 @@ const page = ({ permissions }: PageProps) => {
       setFormData(initialFormData)
     }
   }, [id])
-
+ 
   useEffect(() => {
     if (userData && id !== null) {
       const [workFrom, workTo] = (userData?.add_working_days || '').split(' to ')
@@ -83,11 +84,11 @@ const page = ({ permissions }: PageProps) => {
       setFormData(initialFormData)
     }
   }, [userData, id])
-
+ 
   const handleChange = (e: { name: string; value: any } | React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     if ('name' in e) {
       const { name, value } = e
-
+ 
       if (name === 'phone') {
         setFormData((prevFormData) => ({
           ...prevFormData,
@@ -96,7 +97,7 @@ const page = ({ permissions }: PageProps) => {
       }
     } else {
       const { name, value } = e.target
-
+ 
       if (name === 'roleId' || name === 'department' || name === 'designation') {
         const roleDept =
           name === 'roleId' ? roles
@@ -117,11 +118,11 @@ const page = ({ permissions }: PageProps) => {
       }
     }
   }
-
+ 
   const handleJoinDate = (e: any) => {
     setFormData({ ...formData, joiningDate: e.toString() })
   }
-
+ 
   const handleLastDate = (e: any) => {
     setFormData({ ...formData, lastDate: e.toString() })
   }
@@ -139,19 +140,19 @@ const page = ({ permissions }: PageProps) => {
   }
   const handleSubmit = async (e: any) => {
     e.preventDefault()
-
+ 
     const updatedFormData: Record<string, any> = { ...formData }
-
+ 
     if (formData.workFrom && formData.workTo) {
       updatedFormData.addWorkingDays = `${formData.workFrom} to ${formData.workTo}`
     } else {
       delete updatedFormData.addWorkingDays
     }
-
+ 
     if (!formData.profilePic?.trim()) {
       delete updatedFormData.profilePic
     }
-
+ 
     if (id === null) {
       await createUser('auth/admin/register', updatedFormData)
       await setImageUrl('')
@@ -164,6 +165,27 @@ const page = ({ permissions }: PageProps) => {
     navigate('/users')
   }
   console.log('formData', formData)
+ 
+  // const handleClick = () => {
+  //   setIsOpen(!isOpen)
+  // }
+
+  // let filteredUserInputData = userInputData.filter(
+  //   (item) =>
+  //     item.name !== 'designation' &&
+  //     item.name !== 'employeeStatus' &&
+  //     item.name !== 'employmentType' &&
+  //     item.name !== 'joiningDate' &&
+  //     item.name !== 'lastDate',
+  // )
+  // let employeeHistroryFilteredData = userInputData.filter(
+  //   (item) =>
+  //     (item.name === 'designation' ) ||
+  //     (item.name === 'employeeStatus' ) ||
+  //     (item.name === 'employmentType' ) ||
+  //     (item.name === 'joiningDate' ) ||
+  //     (item.name === 'lastDate' ),
+  // )
   return (
     <div className='mx-auto w-[-webkit-fill-available] px-5'>
       {(createUsers || updateUsers) && (
@@ -174,65 +196,10 @@ const page = ({ permissions }: PageProps) => {
               <h3 className='text-center font-primary text-xl font-bold'>{id === null ? 'Create user' : 'Update user'}</h3>
             </div>
             <form onSubmit={handleSubmit} className='grid grid-cols-12 gap-x-1 gap-y-5'>
-              {userInputData.map((userinput) =>
-                userinput.inputType === 'input' ?
-                  <div
-                    key={userinput.id}
-                    className={`col-span-12 sm:col-span-6 ${!id && (userinput.name === 'annualLeaveBalance' || userinput.name === 'casualLeaveBalance') ? 'hidden' : ''} ${id && userinput.name === 'password' ? 'hidden' : ''}`}
-                  >
-                    <Input
-                      id={userinput.id}
-                      name={userinput.name}
-                      type={userinput.type}
-                      label={userinput.label}
-                      value={userinput.value}
-                      placeholder={userinput.placeholder}
-                      required={userinput.required}
-                      onChange={handleChange}
-                    />{' '}
-                  </div>
-                : userinput.inputType === 'select' ?
-                  <div className='col-span-12 sm:col-span-6'>
-                    <Select
-                      label={userinput.label}
-                      name={userinput.name}
-                      value={userinput.value}
-                      options={userinput.selectOptions}
-                      handleChange={handleChange}
-                      required={userinput.required}
-                      selectText={userinput.placeholder}
-                    />
-                  </div>
-                : userinput.inputType === 'datePicker' ?
-                  <div className='col-span-12 sm:col-span-6'>
-                    <DatePick
-                      handleChange={(date: Date) => handleDateChange(userinput.name, date)}
-                      label={userinput.label}
-                      placeholder={userinput.placeholder as string}
-                      selectedDate={userinput.selectedDate}
-                      name={userinput.name}
-                    />
-                  </div>
-                : <div className='col-span-12 sm:col-span-6'>
-                    <h4 className='mb-1 ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-                      Enter Your Phone Number
-                    </h4>
-                    <PhoneInput
-                      country={'Pakistan'}
-                      value={userinput.value}
-                      onChange={(value) => handleChange({ name: 'phone', value })}
-                      inputStyle={{
-                        width: '100%',
-                        // height: '40px',
-                        borderRadius: '6px',
-                      }}
-                      containerStyle={{
-                        width: '100%',
-                      }}
-                      enableSearch={true}
-                    />
-                  </div>,
-              )}
+              {userInputData.map((userinput) => (
+                <CreateUserComp userinput={userinput} handleDateChange={handleDateChange} handleChange={handleChange} />
+              ))}
+ 
               <div className='col-span-12'>
                 <FileUpload
                   name='profilePic'
@@ -242,8 +209,19 @@ const page = ({ permissions }: PageProps) => {
                   setImageUrl={setImageUrl}
                 />
               </div>
+              {/*  */}
+              {/* <div className='relative col-span-12 flex justify-end'>
+                <Button className='w-1' icon='plus' onClick={handleClick} />
+ 
+            
+              </div> */}
+ 
+              {/*  */}
+              {/* { isOpen && employeeHistroryFilteredData.map((userinput) => (
+                <CreateUserComp userinput={userinput} handleDateChange={handleDateChange} handleChange={handleChange} />
+              ))} */}
               <div className={` ${id === null ? 'hidden' : 'col-span-12'}`}></div>
-
+ 
               <Button
                 onClick={handleDeleteUser}
                 className={`text-sm ${id === null ? 'hidden' : 'col-span-6'}`}
@@ -253,7 +231,7 @@ const page = ({ permissions }: PageProps) => {
               >
                 Delete
               </Button>
-
+ 
               <Button
                 className={`text-sm ${id === null ? 'col-span-12 mx-auto max-w-max px-5' : 'col-span-6'}`}
                 shadow='sm'
@@ -269,5 +247,5 @@ const page = ({ permissions }: PageProps) => {
     </div>
   )
 }
-
+ 
 export default page
