@@ -9,6 +9,7 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
   const [userTicketsHistory, setuserTicketsHistory] = useState<any>({})
   const [singleUserTicketHistory, setSingleUserTicketHistory] = useState([])
   const [commentHistory, setComentHistory] = useState(null)
+  const [ticketsRead, setticketsRead] = useState<any>([])
 
   const fetchAllTicketsRecord = async (endpoint: string) => {
     try {
@@ -16,6 +17,17 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
 
       if (res.data) {
         setTicketsHistory(res.data)
+      }
+    } catch (error) {
+      toast.success((error as Error)?.message)
+    }
+  }
+  const fetchAllTicketsRead = async (endpoint: string) => {
+    try {
+      const res: any = await getRecordsApi(endpoint)
+      console.log('res??', res)
+      if (res.data) {
+        setticketsRead(res.data)
       }
     } catch (error) {
       toast.success((error as Error)?.message)
@@ -93,6 +105,8 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
         commentHistory,
         fetchAllCommentsRecord,
         ticketsHistory,
+        ticketsRead,
+        fetchAllTicketsRead,
         userTicketsHistory,
         setuserTicketsHistory,
         fetchSingleUserTicketsRecord,

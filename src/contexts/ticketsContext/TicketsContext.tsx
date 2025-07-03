@@ -5,6 +5,8 @@ export const TicketsContext = createContext<TicketsContextType>({
   commentHistory: null,
   fetchAllCommentsRecord: () => {},
   ticketsHistory: [],
+  ticketsRead: [],
+  fetchAllTicketsRead: () => {},
   userTicketsHistory: {},
   setuserTicketsHistory: () => {},
   singleUserTicketHistory: [],

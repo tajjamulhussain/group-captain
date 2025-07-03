@@ -28,6 +28,15 @@ export interface ticketsHistoryDataType {
 interface userTicketsHistoryDataType {
   time?: string
 }
+interface ticktesreadtype {
+  user_id: number
+  id: number
+  ticket_id: number
+  last_read_at: string
+  created_at: string
+  updated_at: string
+  status: boolean
+}
 interface commentHistoryType {
   id: number
   ticket_id: number
@@ -55,6 +64,8 @@ export interface TicketsContextType {
   commentHistory: commentTicketHistoryType | null
   fetchAllCommentsRecord: (endpoint: string, data?: any) => void
   ticketsHistory: ticketsHistoryDataType[]
+  ticketsRead: ticktesreadtype[]
+  fetchAllTicketsRead: (endpoint: string) => void
   singleUserTicketHistory: ticketsHistoryDataType[]
   setuserTicketsHistory: React.Dispatch<React.SetStateAction<userTicketsHistoryDataType>>
   userTicketsHistory: userTicketsHistoryDataType
