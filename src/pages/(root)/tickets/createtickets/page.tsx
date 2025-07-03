@@ -50,9 +50,15 @@ const Page = () => {
       : selectedDates ? [selectedDates]
       : []
 
-    // Use the spread operator correctly to update the state
-    setDates((prev) => [...prev, ...datesArray])
-    console.log('Selected dates:', datesArray)
+    // Filter out dates that are already in the state
+    const newDates = datesArray.filter((newDate) => !dates.some((existingDate) => existingDate.getTime() === newDate.getTime()))
+
+    if (newDates.length > 0) {
+      setDates((prev) => [...prev, ...newDates])
+      console.log('Selected dates:', newDates)
+    } else if (datesArray.length > 0) {
+      console.log('Some dates were already selected')
+    }
   }
 
   const handleInputChange = (e: any, name?: string) => {
@@ -135,9 +141,6 @@ const Page = () => {
                 required
               />
             : <div className='space-y-1.5'>
-                {/* <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-                  <span>{field.label1}</span>
-                </label> */}
                 <DatePicker
                   selected={null}
                   selectsMultiple

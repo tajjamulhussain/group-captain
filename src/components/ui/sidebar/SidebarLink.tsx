@@ -26,7 +26,13 @@ export const SidebarLink = ({
   const { open } = useSidebar()
   const { leaveHistory } = useLeave()
   const { wfhHistory } = useWorkFromHome()
-  const { ticketsHistory } = useTickets()
+  const { ticketsHistory, ticketsRead } = useTickets()
+
+  // toast.success('Click to dismiss me', {
+  //   autoClose: false, // ✅ Don't auto-dismiss
+  //   closeOnClick: true, // ✅ Allow user to close it on click
+  //   closeButton: true, // ✅ Show close "X" button
+  // })
 
   const role =
     user?.roles[0].name === 'admin' ||
@@ -37,7 +43,7 @@ export const SidebarLink = ({
   const leavesCount = leaveHistory?.filter((leave) => leave.status === 'pending')
   const WfhCount = wfhHistory?.filter((wfh) => wfh.status === 'pending')
   const ticketsCount = ticketsHistory?.filter((ticket) => ticket.status === 'New')
-
+  console.log('ticketsRead', ticketsRead)
   function addSpaceBeforeCapital(str: string) {
     return str.replace(/([A-Z])/g, ' $1')
   }
