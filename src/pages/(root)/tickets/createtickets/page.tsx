@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react'
+import { X } from 'lucide-react'
 import DatePicker from 'react-datepicker'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
@@ -50,9 +51,15 @@ const Page = () => {
       : selectedDates ? [selectedDates]
       : []
 
-    // Use the spread operator correctly to update the state
-    setDates((prev) => [...prev, ...datesArray])
-    console.log('Selected dates:', datesArray)
+    // Filter out dates that are already in the state
+    const newDates = datesArray.filter((newDate) => !dates.some((existingDate) => existingDate.getTime() === newDate.getTime()))
+
+    if (newDates.length > 0) {
+      setDates((prev) => [...prev, ...newDates])
+      console.log('Selected dates:', newDates)
+    } else if (datesArray.length > 0) {
+      console.log('Some dates were already selected')
+    }
   }
 
   const handleInputChange = (e: any, name?: string) => {
@@ -135,10 +142,34 @@ const Page = () => {
                 required
               />
             : <div className='space-y-1.5'>
-                {/* <label className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-                  <span>{field.label1}</span>
-                </label> */}
                 <DatePicker
+                  filterDate={(date) => {
+                    if (selectedField === 'extraWorkDay') {
+                      const now = new Date()
+                      const currentMonth = now.getMonth()
+                      const currentYear = now.getFullYear()
+
+                      // Allow dates only from the current month
+                      return date.getMonth() === currentMonth && date.getFullYear() === currentYear
+                    }
+
+                    return true
+                  }}
+                  dayClassName={(date) => {
+                    if (selectedField === 'extraWorkDay') {
+                      const today = new Date()
+                      today.setHours(0, 0, 0, 0) // remove time for accurate comparison
+                      const target = new Date(date)
+                      target.setHours(0, 0, 0, 0)
+
+                      if (target < new Date(today.getFullYear(), today.getMonth(), 1)) {
+                        // Only disable dates before this month
+                        return 'disabled-day'
+                      }
+                    }
+
+                    return ''
+                  }}
                   selected={null}
                   selectsMultiple
                   inline
@@ -147,12 +178,24 @@ const Page = () => {
                 />
                 <div>
                   <h3 className='mb-2 mt-3 text-lg font-medium'>Selected Dates:</h3>
-                  <p className='space-y-1'>
+                  <p className='space-y-2'>
                     {dates.length > 0 ?
                       dates.map((date, index) => (
-                        <span key={index} className='block'>
-                          {dateFormat(date)}
-                        </span>
+                        <div
+                          key={index}
+                          className='flex items-center justify-between rounded bg-gray-100 px-3 py-1 text-sm text-black'
+                        >
+                          <span>{dateFormat(date)}</span>
+                          <button
+                            type='button'
+                            className=''
+                            onClick={() => {
+                              setDates((prev) => prev.filter((d) => d.getTime() !== date.getTime()))
+                            }}
+                          >
+                            <X className='h-4 w-4 !text-black' />
+                          </button>
+                        </div>
                       ))
                     : <span>No dates selected.</span>}
                   </p>
