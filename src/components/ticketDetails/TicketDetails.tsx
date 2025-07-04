@@ -6,14 +6,18 @@ import { OldComments } from '@src/components/ticketDetails/oldComments/OldCommen
 import { TicketInfo } from '@src/components/ticketDetails/ticketInfo/TicketInfo'
 
 export const TicketDetails = () => {
-  const { fetchAllCommentsRecord, commentHistory, handleUpdateTicketRecord } = useTickets()
+  const {
+    fetchAllCommentsRecord,
+    commentHistory,
+    // , handleUpdateTicketRecord
+  } = useTickets()
   const { id } = useParams()
 
   console.log(console.log('commentHistory ????', commentHistory))
 
   useEffect(() => {
     fetchAllCommentsRecord(`tickets/comments/${id}`)
-    handleUpdateTicketRecord(`tickets/comment/${id}`)
+    // handleUpdateTicketRecord(`tickets/comment/${id}`)
   }, [])
 
   return (
