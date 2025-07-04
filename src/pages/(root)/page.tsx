@@ -1,22 +1,29 @@
-// import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import '@src/index.css'
-// import { Slide, toast } from 'react-toastify'
-// import { useTickets } from '@src/hooks/useTickets'
+import { useTickets } from '@src/hooks/useTickets'
 import { HomePagee } from '@src/components/homepage/HomePagee'
 import { UserHomePage } from '@src/components/userHomePage/UserHomePage'
+
+// import { useEffect, useRef } from 'react'
+// import { Slide, toast } from 'react-toastify'
+// import { useTickets } from '@src/hooks/useTickets'
 
 export const meta = {
   roles: ['manager', 'admin', 'employee', 'team', 'hr', 'accounts'],
 }
 
 export default function HomePage({ roles }: PageProps) {
-  // const { ticketsHistory, fetchAllTicketsRecord } = useTickets()
+  const { fetchAllTicketsRecord } = useTickets()
   const dashboardAcess = roles?.name === 'admin'
   // const totalReadCount =
   //   ticketsHistory?.reduce((acc, ticket) => {
   //     const count = ticket.comments?.filter((comment: any) => comment.commentread === 0).length || 0
   //     return acc + count
   //   }, 0) || 0
+
+  useEffect(() => {
+    fetchAllTicketsRecord('tickets')
+  }, [])
 
   // const hasRun = useRef(false)
 
