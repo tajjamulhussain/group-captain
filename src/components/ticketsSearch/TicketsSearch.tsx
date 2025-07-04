@@ -13,13 +13,8 @@ interface StatusSearchProps {
 const departmentOptions = [
   { id: 0, name: 'All' },
   { id: 1, name: 'Admin' },
-  { id: 2, name: 'Human Resource' },
-  { id: 3, name: 'Marketing' },
-  { id: 4, name: 'Sales' },
-  { id: 2, name: 'MERN' },
-  { id: 3, name: 'Shopify' },
-  { id: 4, name: 'CSR' },
-  { id: 4, name: 'MSI' },
+  { id: 2, name: 'HR' },
+  { id: 3, name: 'MSI' },
 ]
 
 const TicketsSearch: React.FC<StatusSearchProps> = ({ onStatusSelect, onDepartmentSelect, className = '' }) => {
