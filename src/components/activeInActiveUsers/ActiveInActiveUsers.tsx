@@ -90,7 +90,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   }
 
   const handleDisableCheckboxChange = async (userId: any, value: any) => {
-    if (adminHr) {
+    if (adminHr || user?.roles[0].name === 'manager') {
       await setIsDisabled(value) // For UI feedback (optional)
       await handleUpdateRecord(`/users/${userId}`, { disableIpRestriction: value })
       await fetchAllRecord(`/users${url}`)

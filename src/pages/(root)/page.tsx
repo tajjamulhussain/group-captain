@@ -1,4 +1,7 @@
+// import { useEffect, useRef } from 'react'
 import '@src/index.css'
+// import { Slide, toast } from 'react-toastify'
+// import { useTickets } from '@src/hooks/useTickets'
 import { HomePagee } from '@src/components/homepage/HomePagee'
 import { UserHomePage } from '@src/components/userHomePage/UserHomePage'
 
@@ -7,8 +10,30 @@ export const meta = {
 }
 
 export default function HomePage({ roles }: PageProps) {
+  // const { ticketsHistory, fetchAllTicketsRecord } = useTickets()
   const dashboardAcess = roles?.name === 'admin'
+  // const totalReadCount =
+  //   ticketsHistory?.reduce((acc, ticket) => {
+  //     const count = ticket.comments?.filter((comment: any) => comment.commentread === 0).length || 0
+  //     return acc + count
+  //   }, 0) || 0
 
+  // const hasRun = useRef(false)
+
+  // useEffect(() => {
+  //   if (!hasRun.current) {
+  //     hasRun.current = true
+  //     fetchAllTicketsRecord('tickets')
+  //     toast.success(`${totalReadCount} comments unread`, {
+  //       position: 'top-center',
+  //       autoClose: false,
+  //       hideProgressBar: true,
+  //       closeOnClick: true,
+  //       draggable: false,
+  //       transition: Slide,
+  //     })
+  //   }
+  // }, [fetchAllTicketsRecord, totalReadCount])
   return (
     <>
       {dashboardAcess && <HomePagee />}

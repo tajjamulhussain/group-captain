@@ -18,13 +18,12 @@ export function RootLayout() {
   const { user } = useAuth()
   const { fetchAllLeaveRecord } = useLeave()
   const { fetchAllRecord } = useWorkFromHome()
-  const { fetchAllTicketsRecord, fetchAllTicketsRead } = useTickets()
+  const { fetchAllTicketsRecord } = useTickets()
   // const a = user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI'7
 
   useEffect(() => {
     if (user?.roles.find((rol) => rol.name != 'employee')) fetchAllLeaveRecord('leaves/history')
     if (user?.roles.find((rol) => rol.name != 'employee')) fetchAllRecord('work-from-home/history')
-    if (user?.roles.find((rol) => rol.name === 'admin' || rol.name === 'hr')) fetchAllTicketsRead('ticket/readall')
 
     fetchAllTicketsRecord('tickets')
   }, [])
