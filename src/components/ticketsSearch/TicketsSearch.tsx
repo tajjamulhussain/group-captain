@@ -2,69 +2,76 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTheme } from '@src/hooks'
 import { notResolveStatusSearchData, resolveStatusSearchData } from '@src/pages/(root)/ticketsManagement/data'
-
-// export const statusSearchData = [
-//   { id: 1, name: 'Pending', placeholder: 'search Pending' },
-//   { id: 2, name: 'New', placeholder: 'search New' },
-//   { id: 3, name: 'On Hold', placeholder: 'search On Hold' },
-//   { id: 4, name: 'Closed', placeholder: 'search Closed' },
-//   { id: 5, name: 'Resolved', placeholder: 'search Resolved' },
-//   { id: 6, name: 'In progress', placeholder: 'search In progress' },
-//   { id: 7, name: 'Cancelled', placeholder: 'search Cancelled' },
-//   { id: 8, name: 'Awaiting Employee Response', placeholder: 'search Awaiting Employee Response' },
-// ]
+import { Button } from '../ui/button'
 
 interface StatusSearchProps {
   onStatusSelect: (status: string | null) => void
+  onDepartmentSelect: (dept: string | null) => void
   className?: string
 }
 
-const TicketsSearch: React.FC<StatusSearchProps> = ({ onStatusSelect, className = '' }) => {
+const departmentOptions = [
+  { id: 0, name: 'All' },
+  { id: 1, name: 'Admin' },
+  { id: 2, name: 'Human Resource' },
+  { id: 3, name: 'Marketing' },
+  { id: 4, name: 'Sales' },
+  { id: 2, name: 'MERN' },
+  { id: 3, name: 'Shopify' },
+  { id: 4, name: 'CSR' },
+  { id: 4, name: 'MSI' },
+]
+
+const TicketsSearch: React.FC<StatusSearchProps> = ({ onStatusSelect, onDepartmentSelect, className = '' }) => {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedStatus, setSelectedStatus] = useState<string | null>(null)
-  const [isOpen, setIsOpen] = useState(false)
-  const dropdownRef = useRef<HTMLDivElement>(null)
+  const [selectedDepartment, setSelectedDepartment] = useState<string | null>(null)
+
+  const [isStatusOpen, setIsStatusOpen] = useState(false)
+  const [isDeptOpen, setIsDeptOpen] = useState(false)
+
+  const statusDropdownRef = useRef<HTMLDivElement>(null)
+  const deptDropdownRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const { theme } = useTheme()
   const { pathname } = useLocation()
-  console.log('pathname', pathname)
 
-  let statusSearchData =
+  const statusSearchData =
     pathname === '/ticketsresolved' ? resolveStatusSearchData
     : pathname === '/ticketsmanagement' ? notResolveStatusSearchData
     : []
 
-  const allStatuses = [{ id: 0, name: 'All', placeholder: 'Select all statuses' }, ...statusSearchData]
-
+  const allStatuses = [{ id: 0, name: 'All' }, ...statusSearchData]
   const filteredStatuses =
-    searchTerm ? allStatuses.filter((status) => status.name.toLowerCase().includes(searchTerm.toLowerCase())) : allStatuses
+    searchTerm ? allStatuses.filter((s) => s.name.toLowerCase().includes(searchTerm.toLowerCase())) : allStatuses
 
-  const handleSelect = (name: string) => {
-    let newStatus: string | null = name
-
-    if (name === 'All') {
-      newStatus = selectedStatus === 'All' ? null : 'All'
-    } else {
-      // Deselect 'All' if a specific status is selected
-      newStatus = selectedStatus === name ? null : name
-    }
-
-    setSelectedStatus(newStatus)
-    onStatusSelect(newStatus === 'All' ? null : newStatus)
-    setIsOpen(false)
+  const handleStatusSelect = (name: string) => {
+    setSelectedStatus(name === 'All' ? null : name)
+    setIsStatusOpen(false)
     setSearchTerm('')
   }
 
-  // const clearSelection = (e: React.MouseEvent) => {
-  //   e.stopPropagation()
-  //   setSelectedStatus(null)
-  //   onStatusSelect(null)
-  // }
+  const handleDepartmentSelect = (name: string) => {
+    setSelectedDepartment(name === 'All' ? null : name)
+    setIsDeptOpen(false)
+  }
 
+  const handleSearchClick = () => {
+    onStatusSelect(selectedStatus)
+    onDepartmentSelect(selectedDepartment)
+  }
+
+  // Close dropdowns on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false)
+      if (
+        statusDropdownRef.current &&
+        !statusDropdownRef.current.contains(event.target as Node) &&
+        deptDropdownRef.current &&
+        !deptDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsStatusOpen(false)
+        setIsDeptOpen(false)
         setSearchTerm('')
       }
     }
@@ -75,70 +82,79 @@ const TicketsSearch: React.FC<StatusSearchProps> = ({ onStatusSelect, className 
   }, [])
 
   useEffect(() => {
-    if (isOpen && inputRef.current) {
+    if (isStatusOpen && inputRef.current) {
       inputRef.current.focus()
     }
-  }, [isOpen])
+  }, [isStatusOpen])
 
   return (
-    <div className={`relative ${className}`} ref={dropdownRef}>
-      <div
-        role='button'
-        aria-haspopup='listbox'
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex cursor-pointer items-center justify-between rounded-lg border px-4 py-2 transition-all duration-200 ${
-          isOpen ? '' : ''
-        }`}
-      >
-        <div className='flex items-center truncate'>
-          {selectedStatus ?
-            <>
-              <span className='truncate'>{selectedStatus === 'All' ? 'All' : selectedStatus}</span>
-              {/* <button
-                onClick={clearSelection}
-                className='ml-2 flex h-5 w-5 items-center justify-center rounded-full'
-                aria-label='Clear selection'
-              >
-                ×
-              </button> */}
-            </>
-          : <span className='font-primary text-sm italic text-gray-500'>Select Status to search</span>}
-        </div>
-        <span className={`text-gray-500 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>▼</span>
-      </div>
-
-      {isOpen && (
+    <div className={`flex w-full flex-col gap-4 md:flex-row md:items-center ${className}`}>
+      {/* Status Filter */}
+      <div className='relative w-full' ref={statusDropdownRef}>
         <div
-          className={`absolute z-10 mt-1 w-full rounded-lg border ${theme === 'light-theme' ? 'bg-white' : 'bg-black'} shadow-lg`}
+          role='button'
+          onClick={() => setIsStatusOpen((prev) => !prev)}
+          className='flex cursor-pointer items-center justify-between rounded-lg border px-4 py-2'
         >
-          {/* <div className='p-2'>
-            <input
-              ref={inputRef}
-              type='text'
-              placeholder='Search statuses...'
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className='w-full rounded-md border px-3 py-2 outline-none'
-            />
-          </div> */}
-          <ul className='max-h-60 overflow-auto py-1' role='listbox'>
-            {filteredStatuses.length > 0 ?
-              filteredStatuses.map((status) => (
+          <span className='truncate'>{selectedStatus || <span className='italic text-gray-500'>Select Status</span>}</span>
+          <span className={`text-gray-500 ${isStatusOpen ? 'rotate-180' : ''}`}>▼</span>
+        </div>
+
+        {isStatusOpen && (
+          <div
+            className={`absolute z-10 mt-1 w-full rounded-lg border ${
+              theme === 'light-theme' ? 'bg-white' : 'bg-black'
+            } shadow-lg`}
+          >
+            <ul className='max-h-60 overflow-auto py-1'>
+              {filteredStatuses.map((status) => (
                 <li
                   key={status.id}
-                  role='option'
-                  aria-selected={selectedStatus === status.name}
-                  onClick={() => handleSelect(status.name)}
-                  className={`cursor-pointer px-4 py-2 ${selectedStatus === status.name ? '' : ''}`}
+                  onClick={() => handleStatusSelect(status.name)}
+                  className='cursor-pointer px-4 py-2 hover:bg-gray-100'
                 >
                   {status.name}
                 </li>
-              ))
-            : <li className='px-4 py-2'>No statuses found</li>}
-          </ul>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {/* Department Filter */}
+      <div className='relative w-full' ref={deptDropdownRef}>
+        <div
+          role='button'
+          onClick={() => setIsDeptOpen((prev) => !prev)}
+          className='flex cursor-pointer items-center justify-between rounded-lg border px-4 py-2'
+        >
+          <span className='truncate'>
+            {selectedDepartment || <span className='italic text-gray-500'>Select Department</span>}
+          </span>
+          <span className={`text-gray-500 ${isDeptOpen ? 'rotate-180' : ''}`}>▼</span>
         </div>
-      )}
+
+        {isDeptOpen && (
+          <div
+            className={`absolute z-10 mt-1 w-full rounded-lg border ${theme === 'light-theme' ? 'bg-white' : 'bg-black'} shadow-lg`}
+          >
+            <ul className='max-h-60 overflow-auto py-1'>
+              {departmentOptions.map((dept) => (
+                <li
+                  key={dept.id}
+                  onClick={() => handleDepartmentSelect(dept.name)}
+                  className='cursor-pointer px-4 py-2 hover:bg-gray-100'
+                >
+                  {dept.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {/* Search Button */}
+      <Button onClick={handleSearchClick} icon='search' className='md:w-auto'></Button>
     </div>
   )
 }

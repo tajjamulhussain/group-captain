@@ -1,6 +1,7 @@
 import { ReactNode } from 'react'
 
 export interface ticketsHistoryDataType {
+  comments: any
   id: number
   title: string
   description: string
@@ -38,6 +39,7 @@ interface ticktesreadtype {
   status: boolean
 }
 interface commentHistoryType {
+  commentread: null
   id: number
   ticket_id: number
   user_id: number

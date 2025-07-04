@@ -10,11 +10,12 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
   const { ticketsHistory, fetchAllTicketsRecord } = useTickets()
   const [filteredTickets, setFilteredTickets] = useState<any>([])
   const [selectedStatus, setSelectedStatus] = useState<string | null>(null)
+  const [selectedDepartment, setSelectedDepartment] = useState()
 
   useEffect(() => {
     fetchAllTicketsRecord('tickets')
   }, [])
-
+  console.log('ticketsHistory', ticketsHistory)
   const ticketsHistoryHeadData = {
     'Ticket Id': '',
     Name: '',
@@ -34,7 +35,7 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
   useEffect(() => {
     const filtered = filterTicktesData
       .map(({ user, id, created_at, updated_at, department, status, title, approved_by }) => ({
-        id,
+        id: id,
         ticketid: id,
         usernamee: user.first_name + ' ' + user.last_name,
         title,
@@ -44,17 +45,26 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
         approved_by,
         created_at: formatDate(created_at),
       }))
-      .filter((ticket) => (selectedStatus ? ticket.status === selectedStatus : true))
+      .filter(
+        (ticket) =>
+          (selectedStatus ? ticket.status === selectedStatus : true) &&
+          (selectedDepartment ? ticket.department === selectedDepartment : true),
+      )
       .sort((a, b) => b.ticketid - a.ticketid)
 
     setFilteredTickets(filtered)
-  }, [ticketsHistory, selectedStatus])
-
+  }, [ticketsHistory, selectedStatus, selectedDepartment])
+  console.log('selectedDepartment', selectedDepartment)
   return (
     <>
       <div className='space-y-3'>
-        <div className='w-1/5'>
-          <TicketsSearch onStatusSelect={setSelectedStatus} />
+        <div className='md:w-2/5'>
+          <TicketsSearch
+            onStatusSelect={setSelectedStatus}
+            onDepartmentSelect={(dept) => {
+              setSelectedDepartment(dept as any)
+            }}
+          />
         </div>
 
         {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') && (

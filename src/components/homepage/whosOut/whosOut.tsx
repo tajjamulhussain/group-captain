@@ -1,14 +1,15 @@
 // import { useEffect } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useCelebration } from '@src/hooks/useCelebration'
 import dp from '@src/assets/images/dpp.webp'
 
 export const WhosOut = () => {
-  const { whosOut } = useCelebration()
+  const { whosOut, fetchAllWhosOut } = useCelebration()
 
-  // useEffect(() => {
-  //   fetchAllWhosOut('leaves/today-tomorrow')
-  // }, [])
+  useEffect(() => {
+    fetchAllWhosOut('leaves/today-tomorrow')
+  }, [])
 
   return (
     <div className='col-span-12 w-full rounded-lg border p-5 shadow-lg sm:col-span-6'>

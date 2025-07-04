@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import 'react-toastify/dist/ReactToastify.css'
 import { useCelebration } from '@src/hooks/useCelebration'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Celebration } from '@src/components/homepage/celebration/celebration'
@@ -13,12 +14,11 @@ export const HomePagee = () => {
   const { fetchAllRecord } = useCheckin()
   const { fetchAllCelebrations } = useCelebration()
   const { fetchAllWhosOut } = useCelebration()
-  console.log('HomePagee rendered')
+
   useEffect(() => {
     fetchAllRecord('users')
     fetchAllCelebrations('users/celebration/recent')
     fetchAllWhosOut('leaves/today-tomorrow')
-    console.log('testing')
   }, [])
 
   return (
