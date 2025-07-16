@@ -27,7 +27,9 @@ export const UserTable = ({ header = true }: { header?: boolean }) => {
         </h3>
       )}
       <TopBarFilters page={page} setPage={setPage} />
-      <CheckinCheckoutTable page={page} />
+      <CheckinCheckoutTable
+      //  page={page}
+      />
       <FooterButtons handlePageIncDec={handlePageIncDec} page={page} totalPages={totalPages} pagination={pagination} />
     </div>
   )
