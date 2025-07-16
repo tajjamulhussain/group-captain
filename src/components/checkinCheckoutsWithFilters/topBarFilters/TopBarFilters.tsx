@@ -36,7 +36,8 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   const getFetchUrl = () => {
     if (!adminHrManagerrole) {
       // Non-admin role gets default history
-      fetchHistory(`attendence/history/${user?.id}`)
+      // fetchHistory(`attendence/history/${user?.id}`)
+      fetchHistory(`attendence/history/${user?.id}&page=${page}`)
       return ''
     }
     if (adminHrManagerrole) {
