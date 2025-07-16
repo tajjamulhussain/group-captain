@@ -146,7 +146,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       lastDate: employee.last_date ? dateFormat(employee.last_date) : null,
       employeeStatus: employee.employee_status,
       isCheckInEnabled: employee.is_check_in_enabled,
-      disableIp: employee.disableIpRestriction,
+      disableIp: employee.disable_ip_restriction,
     }
   })
 
