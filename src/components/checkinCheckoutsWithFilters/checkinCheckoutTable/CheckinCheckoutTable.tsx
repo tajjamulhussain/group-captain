@@ -1,4 +1,5 @@
 // import { useEffect } from 'react'
+// import { useEffect } from 'react'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { dateFormat } from '@src/components/functions/functions'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
@@ -6,10 +7,13 @@ import { tableHeadData } from '@src/components/userHomePage/userTable/data'
 
 export const CheckinCheckoutTable = () => {
   const { history } = useCheckin()
+  // const { fetchHistory } = useCheckin()
+
   // const queryParams = new URLSearchParams(window.location.search)
   // const id = queryParams.get('id')
   // useEffect(() => {
   //   fetchHistory(`attendence/history/${id}`)
+  //   fetchHistory(`attendence/history/${id}?&page=${page} `)
   // }, [])
 
   const attendanceHistory = history?.attendanceHistory ?? []

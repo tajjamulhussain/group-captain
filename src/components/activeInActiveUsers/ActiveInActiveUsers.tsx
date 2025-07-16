@@ -94,7 +94,8 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       await setIsDisabled(value) // For UI feedback (optional)
       await handleUpdateRecord(`/users/${userId}`, { disableIpRestriction: value })
       // await fetchAllRecord(`/users${url}`)
-      await fetchAllRecord(`/users${url}`)
+      user?.roles[0].name === 'manager' ? await fetchAllRecord(`/departments/${url}`) : await fetchAllRecord(`/users/${url}`)
+      await fetchAllRecord(`/departments/${url}`)
       await handleAuthentication()
     }
   }
@@ -146,7 +147,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       lastDate: employee.last_date ? dateFormat(employee.last_date) : null,
       employeeStatus: employee.employee_status,
       isCheckInEnabled: employee.is_check_in_enabled,
-      disableIp: employee.disableIpRestriction,
+      disableIp: employee.disable_ip_restriction,
     }
   })
 
