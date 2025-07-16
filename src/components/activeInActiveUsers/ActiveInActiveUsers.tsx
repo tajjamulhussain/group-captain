@@ -94,7 +94,8 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       await setIsDisabled(value) // For UI feedback (optional)
       await handleUpdateRecord(`/users/${userId}`, { disableIpRestriction: value })
       // await fetchAllRecord(`/users${url}`)
-      await fetchAllRecord(`/users${url}`)
+      user?.roles[0].name === 'manager' ? await fetchAllRecord(`/departments/${url}`) : await fetchAllRecord(`/users/${url}`)
+      await fetchAllRecord(`/departments/${url}`)
       await handleAuthentication()
     }
   }
