@@ -16,7 +16,8 @@ export const DepartmentTable = () => {
       id,
       mame,
       description,
-      employees: employees.filter((emp) => emp?.employee_status === 'Probation' || emp?.employee_status === 'Permanent').length,
+      employeescount: employees.filter((emp) => emp?.employee_status === 'Probation' || emp?.employee_status === 'Permanent')
+        .length,
     }
   })
   return (

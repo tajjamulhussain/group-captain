@@ -136,7 +136,8 @@ export const TableRow: React.FC<TableRowProps> = ({
                       const link3 = key === 'Employee Id' ? `/users/user-data/?id=${item.id}` : ''
                       return <Link to={link3}>{highlightText(value) ?? '-'}</Link>
                     case 'mame':
-                      const link = key === 'mame' ? `users/?dept=${highlightText(value)}` : ''
+                    case 'employeescount':
+                      const link = key === 'mame' || key === 'employeescount' ? `users/?dept=${highlightText(item.mame)}` : ''
 
                       return <Link to={link}>{highlightText(value) ?? '-'}</Link>
 
