@@ -22,7 +22,9 @@ export function RootLayout() {
   // const a = user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI'7
 
   useEffect(() => {
-    if (user?.roles.find((rol) => rol.name != 'employee')) fetchAllLeaveRecord('leaves/history')
+    if (user?.roles.find((rol) => rol.name !== 'employee' && rol.name !== 'accounts')) {
+      fetchAllLeaveRecord('leaves/history')
+    }
     if (user?.roles.find((rol) => rol.name != 'employee')) fetchAllRecord('work-from-home/history')
 
     fetchAllTicketsRecord('tickets')
