@@ -9,9 +9,11 @@ export const RemoteOnsite = ({ text1, text2, showCount = false }: remoteOnsitePr
   const { allUsers } = useCheckin()
   const relevantUsers = allUsers.filter((user) => user.employee_status === 'Permanent' || user.employee_status === 'Probation')
 
-  const Enabled = relevantUsers.filter((user) => user.disable_ip)
+  const Enabled = relevantUsers.filter((user: any) => user.disable_ip_restriction)
 
-  const Disabled = relevantUsers.filter((user) => !user.disable_ip)
+  const Disabled = relevantUsers.filter((user: any) => !user.disable_ip_restriction)
+  console.log(Enabled, 'fasd')
+  console.log(Disabled, 'asdf')
   return (
     <div className='flex justify-center gap-7'>
       <div className='flex items-center gap-1'>

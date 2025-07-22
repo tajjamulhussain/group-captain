@@ -30,7 +30,8 @@ export const MsiTable = () => {
     }
   }, [searchParams.text])
 
-  const handleSearch = () => {
+  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
     fetchAllRecord(`/users/search?${searchParams.category}=${searchParams.text}`)
   }
 
