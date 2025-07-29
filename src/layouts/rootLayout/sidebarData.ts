@@ -73,3 +73,13 @@ export const msiManger: any = [
   { page: 'eod', icon: 'badge-check' },
   { page: 'Tickets', icon: 'badge-check' },
 ]
+export const Accounts: any = [
+  { page: 'Dashboard', icon: 'layout-dashboard' },
+  { page: 'Profile', icon: 'user' },
+  { page: 'Teams', icon: 'users-round' },
+  { page: 'users', icon: 'users' },
+  { page: 'leaves', icon: 'calendar-days' },
+  { page: 'wfhRequest', icon: 'house' },
+  { page: 'eod', icon: 'badge-check' },
+  { page: 'Tickets', icon: 'badge-check' },
+]

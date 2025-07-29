@@ -4,7 +4,7 @@ import { Button } from '@src/components/ui/button'
 import { hasPermission } from '@src/utils/validations/hasPermission'
 
 export const meta = {
-  roles: ['admin', 'manager', 'team', 'hr', 'employee'],
+  roles: ['admin', 'manager', 'team', 'hr', 'employee', 'accounts'],
 }
 
 const Teams = ({ permissions }: PageProps) => {

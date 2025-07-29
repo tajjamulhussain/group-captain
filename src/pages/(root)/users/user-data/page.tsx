@@ -27,7 +27,7 @@ const UserData = () => {
     fetchAllPerformanceRecord(`progress/${id}`)
   }, [])
 
-  const userDataAcess = user?.roles.find((rol) => ['admin', 'hr', 'team', 'manager'].includes(rol.name))
+  const userDataAcess = user?.roles.find((rol) => ['admin', 'hr', 'team', 'manager', 'accounts'].includes(rol.name))
 
   return (
     <div>
