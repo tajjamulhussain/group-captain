@@ -12,8 +12,6 @@ export const RemoteOnsite = ({ text1, text2, showCount = false }: remoteOnsitePr
   const Enabled = relevantUsers.filter((user: any) => user.disable_ip_restriction)
 
   const Disabled = relevantUsers.filter((user: any) => !user.disable_ip_restriction)
-  console.log(Enabled, 'fasd')
-  console.log(Disabled, 'asdf')
   return (
     <div className='flex justify-center gap-7'>
       <div className='flex items-center gap-1'>
