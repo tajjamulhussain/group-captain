@@ -23,6 +23,7 @@ export interface user {
   last_date: string | null
   add_working_days: string | null
   disable_ip?: boolean
+  disable_ip_restriction?: any
   department?: {
     id: null | number
     name?: string

@@ -53,7 +53,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const viewDepartmentAccess = permision?.find((perm) => perm.name === 'view:department')
   const createUserAcess = permision?.find((perm) => perm.name === 'create:user')
 
-  const adminHr = user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr'
+  const adminHr = user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' || user?.roles[0].name === 'accounts'
 
   useEffect(() => {
     if (searchParams.text === '' && adminHr) {
@@ -119,7 +119,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
 
   const usersTableData = (() => {
     if (user?.roles[0]?.name === 'manager') return departmentUsers
-    if (['admin', 'hr'].includes(user?.roles[0]?.name ?? '')) return rolee
+    if (['admin', 'hr', 'accounts'].includes(user?.roles[0]?.name ?? '')) return rolee
     return []
   })()
 
@@ -171,7 +171,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
             className={`flex flex-row flex-wrap items-center gap-4 ${user?.roles[0].name === 'admin' || 'hr' ? 'justify-center sm:justify-between' : 'justify-evenly'}`}
           >
             <div>
-              {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') && (
+              {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' || user?.roles[0].name === 'accounts') && (
                 <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
               )}
             </div>
