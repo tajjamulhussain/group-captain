@@ -171,7 +171,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
             className={`flex flex-row flex-wrap items-center gap-4 ${user?.roles[0].name === 'admin' || 'hr' ? 'justify-center sm:justify-between' : 'justify-evenly'}`}
           >
             <div>
-              {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') && (
+              {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' || user?.roles[0].name === 'accounts') && (
                 <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
               )}
             </div>
