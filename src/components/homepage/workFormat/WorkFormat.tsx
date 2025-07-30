@@ -9,7 +9,7 @@ export const WorkFormat = () => {
   const relevantUsers = allUsers.filter((user) => user.employee_status === 'Permanent' || user.employee_status === 'Probation')
 
   // const enabledUsers = relevantUsers.filter((user) => user.disable_ip)
-  const disabledUsers = relevantUsers.filter((user) => user?.disable_ip_restriction)
+  const disabledUsers = relevantUsers.filter((user) => user?.disable_ip_restriction == false)
 
   return (
     <div className='col-span-12 flex w-full flex-col justify-between rounded-lg border p-4 shadow-lg max-sm:gap-3 sm:col-span-6 lg:col-span-3'>
