@@ -30,13 +30,14 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
     user?.roles[0].name === 'admin' ||
     user?.roles[0].name === 'manager' ||
     user?.roles[0].name === 'hr' ||
-    user?.roles[0].name === 'team'
+    user?.roles[0].name === 'team' ||
+    user?.roles[0].name === 'accounts'
   let limitLength = recordLength ? recordLength : 7
 
   const getFetchUrl = () => {
     if (!adminHrManagerrole) {
       // Non-admin role gets default history
-      fetchHistory(`attendence/history/${user?.id}?&page=${page}`)
+      fetchHistory(`attendence/history/${idd}?&page=${page}`)
       return ''
     }
     if (adminHrManagerrole) {
