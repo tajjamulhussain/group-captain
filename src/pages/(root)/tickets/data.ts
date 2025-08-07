@@ -62,5 +62,6 @@ export const departments: Record<string, Field[]> = {
   Admin: [
     { label: 'Request for Chair', type: 'text', name: 'chair', value: 'chair' },
     { label: 'Request for Table', type: 'text', name: 'table', value: 'table' },
+    { label: 'Others', type: 'text', name: 'other', value: 'other' },
   ],
 }
