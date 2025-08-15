@@ -93,13 +93,15 @@ export const TableRow: React.FC<TableRowProps> = ({
       {data.map((item, idx) => (
         <tr
           key={`table-row-${idx}`}
-          className={`group/tr bg-bg-variant text-forground hover:bg-background-accent-400 border-b border-divider capitalize`}
+          className={`group/tr bg-bg-variant text-forground hover:bg-background-accent-400 border-b border-divider`}
         >
           {Object.entries(item).map(([key, value], i) => {
             if (key === 'id' || key === 'user_id' || key === 'roles') return null
 
             if (i === 0 && !idColumn) return null
 
+            // Always use lowercase for email column, otherwise no text transform
+            const isEmail = key.toLowerCase() === 'email'
             return (
               <td
                 key={`table-data-${key}-${i}`}
@@ -111,8 +113,7 @@ export const TableRow: React.FC<TableRowProps> = ({
                   : item?.status === 'on-leave' ? 'bg-yellow-200'
                   : item?.status === 'check-in-missing' ? 'bg-red-400'
                   : ''
-                  // bg-[#ff000057]
-                } ${tdPaddingSmall ? 'py-1' : 'py-3'} ${key === 'email' ? 'lowercase' : ''} ${
+                } ${tdPaddingSmall ? 'py-1' : 'py-3'} ${isEmail ? 'lowercase' : ''} ${
                   i !== Object.keys(item).length - 1 ?
                     'cs-transition border-divider-200 hover:border-forground-100 group-hover/tr:border-forground-100 border-r-2 border-double'
                   : ''
