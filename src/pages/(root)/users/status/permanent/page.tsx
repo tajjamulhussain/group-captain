@@ -39,7 +39,7 @@ const PermanentUsersPage = () => {
     Department: employee.department?.name || '',
     'Team Name': employee.teams?.name || '',
     'Joining Date': onlyDate(employee.joining_date),
-    'Last Date': employee.last_date || '',
+    'Last Date': onlyDate(employee.last_date) || '',
     'Employee Status': employee.employee_status,
     'Enable Check In': employee.is_check_in_enabled ? 'Yes' : 'No',
     'Disable IP': employee.disable_ip_restriction ? 'Yes' : 'No',
