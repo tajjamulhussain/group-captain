@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, BriefcaseMedical, Luggage, UserPen } from 'lucide-react'
+import { BriefcaseMedical, Clock, UserCheck, UserPen } from 'lucide-react'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { RequestComponent } from '@src/components/homepage/requests/requestComponent/RequestComponent'
 
@@ -15,12 +15,25 @@ export const Requests = () => {
     return false
   })
 
+  const probationCount = allUsers.filter((u) => u.employee_status?.toLowerCase() === 'probation').length
+  const permanentCount = allUsers.filter((u) => u.employee_status?.toLowerCase() === 'permanent').length
+
   return (
     <div className='col-span-12 flex flex-col justify-between rounded-lg border p-5 shadow-lg lg:col-span-3'>
       <h3 className='font-primary text-lg font-bold'>Requests</h3>
       <RequestComponent RequestName='Profile update' count={usersUpdatedToday.length} icon={<UserPen size={18} />} />
-      <RequestComponent RequestName='Bussiness trip' count='2' icon={<BriefcaseBusiness size={18} />} />
-      <RequestComponent RequestName='Vocation' count='16' icon={<Luggage size={18} />} />
+      <RequestComponent
+        RequestName='Probation'
+        count={probationCount}
+        icon={<Clock size={18} />}
+        path='/users/status/probation'
+      />
+      <RequestComponent
+        RequestName='Permanent'
+        count={permanentCount}
+        icon={<UserCheck size={18} />}
+        path='/users/status/permanent'
+      />
       <RequestComponent RequestName='Sick leave' count='5' icon={<BriefcaseMedical size={18} />} />
     </div>
   )
