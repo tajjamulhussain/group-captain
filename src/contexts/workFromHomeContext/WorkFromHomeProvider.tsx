@@ -21,6 +21,9 @@ export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) =>
       if (res.WorkFromHomeHistory) {
         setWfhHistory(res.WorkFromHomeHistory)
       }
+      if (res.data) {
+        setWfhHistory(res.data)
+      }
     } catch (error) {
       toast.success((error as Error)?.message)
     }
