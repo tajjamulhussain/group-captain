@@ -23,6 +23,7 @@ export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) =>
       }
       if (res.data) {
         setWfhHistory(res.data)
+        setPagination(res.meta)
       }
     } catch (error) {
       toast.success((error as Error)?.message)
