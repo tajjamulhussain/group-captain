@@ -29,7 +29,6 @@ const page = () => {
       ({ created_at, days_requested, start_date, end_date, equipment, reason, approved_by, rejected_by, status, user }) => {
         const formatDate = (dateStr: string) => {
           const date = new Date(dateStr)
-          // Format: Sat, Aug 30, 2025
           const weekday = date.toLocaleDateString('en-US', { weekday: 'short' })
           const month = date.toLocaleDateString('en-US', { month: 'short' })
           const day = date.getDate()
@@ -46,7 +45,7 @@ const page = () => {
           : rejected_by !== null ? getUserDisplay(rejected_by)
           : '—'
         return {
-          id: user.id,
+          id: user?.id,
           'Employee Id': user.employeeId,
           'Employee Name': `${user?.firstName ?? ''} ${user?.lastName ?? ''}`,
           'Start Date': formatDate(start_date),
