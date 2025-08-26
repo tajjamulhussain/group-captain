@@ -46,7 +46,7 @@ const page = () => {
           : '—'
         return {
           id: user?.id,
-          'Employee Id': user.employeeId,
+          'Employee Id': user?.employeeId,
           'Employee Name': `${user?.firstName ?? ''} ${user?.lastName ?? ''}`,
           'Start Date': formatDate(start_date),
           'End Date': formatDate(end_date),
