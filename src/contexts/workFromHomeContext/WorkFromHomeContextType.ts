@@ -24,9 +24,12 @@ export interface WorkFromHomeDataType {
   } | null
   created_at: any
   user: {
-    employee_id: number
-    first_name: string
-    last_name: string
+    employee_id?: number
+    employeeId?: number
+    first_name?: string
+    firstName?: string
+    last_name?: string
+    lastName?: string
     id: number
   }
 }
