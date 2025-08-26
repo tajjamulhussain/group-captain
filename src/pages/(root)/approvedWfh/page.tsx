@@ -60,8 +60,8 @@ const page = () => {
       },
     ) ?? []
 
-  const totalPages = pagination?.last_page ?? 1
-  const currentPage = pagination?.current_page ?? 1
+  const totalPages = pagination?.lastPage ?? 1
+  const currentPage = pagination?.currentPage ?? 1
 
   return (
     <div>

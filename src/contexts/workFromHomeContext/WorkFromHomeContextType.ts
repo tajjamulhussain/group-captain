@@ -36,8 +36,10 @@ export interface WorkFromHomeDataType {
 export interface wfhHistoryPagination {
   total: number
   per_page: number
-  current_page: number
-  last_page: number
+  current_page?: number
+  currentPage?: number
+  last_page?: number
+  lastPage?: number
   first_page: number
 }
 export interface WorkFromHomeContextType {
