@@ -19,7 +19,7 @@ const Page = () => {
   const [selectedField, setSelectedField] = useState<string>('')
   const [time, setTime] = useState<string>('')
   const [formData, setFormData] = useState<FormData>({})
-  const [dates, setDates] = useState<Date[]>([])
+  const [dates, setDates] = useState<string[]>([])
   console.log('dates', dates)
   const { handleAddTicketRecord, fetchSingleTicketRecord, userTicketsHistory, setuserTicketsHistory } = useTickets()
   const { user } = useAuth()
@@ -52,11 +52,11 @@ const Page = () => {
       : []
 
     // Filter out dates that are already in the state
-    const newDates = datesArray.filter((newDate) => !dates.some((existingDate) => existingDate.getTime() === newDate.getTime()))
+    const newDates = datesArray.filter((newDate) => !dates.some((existingDate) => existingDate === newDate.toString()))
 
     if (newDates.length > 0) {
-      setDates((prev) => [...prev, ...newDates])
-      console.log('Selected dates:', newDates)
+      // Store as local string format
+      setDates((prev) => [...prev, ...newDates.map((d) => d.toString())])
     } else if (datesArray.length > 0) {
       console.log('Some dates were already selected')
     }
@@ -190,7 +190,7 @@ const Page = () => {
                             type='button'
                             className=''
                             onClick={() => {
-                              setDates((prev) => prev.filter((d) => d.getTime() !== date.getTime()))
+                              setDates((prev) => prev.filter((d) => d !== date))
                             }}
                           >
                             <X className='h-4 w-4 !text-black' />
