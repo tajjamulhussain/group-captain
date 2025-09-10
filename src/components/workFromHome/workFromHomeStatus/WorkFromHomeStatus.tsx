@@ -17,27 +17,30 @@ export const WorkFromHomeStatus = () => {
     Status: '',
     Equipment: '',
     Reason: '',
+    File: '',
     Remarks: '',
   }
 
   const employeeUserFilteredData =
     workFromHome &&
-    workFromHome?.map(({ id, start_date, end_date, days_requested, approved_by, rejected_by, status, equipment, reason }) => {
-      let remarks = ''
-      if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
-      if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
-      return {
-        id,
-        start_date: dateFormat(start_date),
-        end_date: dateFormat(end_date),
-        days_requested,
-        status,
-        equipment: equipment ? 'True' : 'False',
-        reason,
-
-        remarks: remarks.trim(),
-      }
-    })
+    workFromHome?.map(
+      ({ id, start_date, end_date, days_requested, approved_by, rejected_by, status, equipment, reason, file }) => {
+        let remarks = ''
+        if (approved_by) remarks += `${approved_by.first_name} ${approved_by.last_name}`
+        if (rejected_by) remarks += `${rejected_by.first_name} ${rejected_by.last_name}`
+        return {
+          id,
+          start_date: dateFormat(start_date),
+          end_date: dateFormat(end_date),
+          days_requested,
+          status,
+          equipment: equipment ? 'True' : 'False',
+          reason,
+          file,
+          remarks: remarks.trim(),
+        }
+      },
+    )
 
   const sortedData = employeeUserFilteredData?.sort((a, b) => Number(b.id) - Number(a.id))
 

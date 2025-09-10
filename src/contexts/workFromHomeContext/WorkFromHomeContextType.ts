@@ -10,6 +10,7 @@ export interface WorkFromHomeDataType {
   reason: string
   status_button: string
   equipment: boolean
+  file?: string
   approved_by?: {
     id: number
     first_name: string

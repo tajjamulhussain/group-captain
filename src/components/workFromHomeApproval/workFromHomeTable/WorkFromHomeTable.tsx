@@ -34,11 +34,12 @@ export const WorkFromHomeTable = () => {
     Reason: '',
     Equipment: '',
     'Created At': '',
+    File: '',
     'Status Button': '',
   }
 
   const employeeUserFilteredData = wfhHistory?.map(
-    ({ user_id, id, user, start_date, equipment, end_date, days_requested, status, reason, created_at, status_button }) => {
+    ({ user_id, id, user, start_date, equipment, end_date, days_requested, status, reason, created_at, file, status_button }) => {
       return {
         id,
         user_id,
@@ -51,6 +52,7 @@ export const WorkFromHomeTable = () => {
         reason,
         equipment: equipment ? 'True' : 'False',
         created_at: dateFormat(created_at),
+        file,
         status_button,
       }
     },

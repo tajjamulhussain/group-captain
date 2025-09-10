@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react'
+import { ChangeEvent, useRef } from 'react'
+import { createRecordApi } from '@src/api/endpoints'
+import { Env } from '@src/constants/environments'
 import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
@@ -6,6 +9,29 @@ import { Input } from '@src/components/ui/input/Input'
 import { formatDate, wfhInitialData } from '@src/components/workFromHome/workFromHomeForm/data'
 
 export const WorkFromHomeForm = () => {
+  const [isUploading, setIsUploading] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const { files } = e.currentTarget
+    if (files?.[0]) {
+      setIsUploading(true)
+      try {
+        const response: any = await createRecordApi(
+          'https://upload-service.abendltd.com/api/v1/uploads',
+          { file: files[0], directory: 'wfh' },
+          {
+            headers: { 'Content-Type': 'multipart/form-data' },
+          },
+        )
+        const fullUrl = Env.uploadUrl + response.data
+        setWfhForm((prev) => ({ ...prev, file: fullUrl }))
+      } catch (err) {
+        console.error('Upload error:', err)
+      } finally {
+        setIsUploading(false)
+      }
+    }
+  }
   const [wfhForm, setWfhForm] = useState(wfhInitialData)
   const [daysCount, setDaysCount] = useState(0)
 
@@ -99,6 +125,17 @@ export const WorkFromHomeForm = () => {
             No of Days for work from home: <span className='font-bold'> {daysCount} </span>
           </p>
         </div>
+        <div className='col-span-12 sm:col-span-6'>
+          <input
+            type='file'
+            ref={fileInputRef}
+            accept='image/*'
+            onChange={handleFileChange}
+            className='mt-1 block w-full cursor-pointer text-sm text-gray-500 file:mr-4 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100'
+          />
+          {isUploading && <div className='mt-2 text-xs text-blue-600'>Uploading...</div>}
+          {wfhForm.file && !isUploading && <div className='mt-1 text-xs text-green-600'>File uploaded!</div>}
+        </div>
         <div className='col-span-12 mt-2 sm:col-span-6'>
           <label className='flex items-center space-x-3'>
             <span className=''>Equipment Required</span>
@@ -112,7 +149,7 @@ export const WorkFromHomeForm = () => {
           </label>
         </div>
         <div className='col-span-12 mx-auto'>
-          <Button shadow='sm' className='px-5' onClick={handleSubmit} size='xs'>
+          <Button shadow='sm' className='px-5' onClick={handleSubmit} size='xs' disabled={isUploading}>
             Apply Work From Home
           </Button>
         </div>
