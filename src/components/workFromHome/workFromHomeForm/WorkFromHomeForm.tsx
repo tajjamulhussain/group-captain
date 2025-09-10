@@ -14,11 +14,18 @@ export const WorkFromHomeForm = () => {
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const { files } = e.currentTarget
     if (files?.[0]) {
+      const file = files[0]
+      const validMime = file.type.startsWith('image/')
+      const validExt = /\.(jpg|jpeg|png|gif|bmp|webp)$/i.test(file.name)
+      if (!validMime || !validExt) {
+        alert('Please upload a valid image file (jpg, jpeg, png, gif, bmp, webp).')
+        return
+      }
       setIsUploading(true)
       try {
         const response: any = await createRecordApi(
           'https://upload-service.abendltd.com/api/v1/uploads',
-          { file: files[0], directory: 'wfh' },
+          { file, directory: 'wfh' },
           {
             headers: { 'Content-Type': 'multipart/form-data' },
           },

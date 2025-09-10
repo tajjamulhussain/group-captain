@@ -128,13 +128,17 @@ export const TableRow: React.FC<TableRowProps> = ({
                   switch (key) {
                     case 'file':
                       if (value && typeof value === 'string' && value.startsWith('http')) {
-                        return (
-                          <a href={value} download target='_blank' rel='noopener noreferrer'>
-                            <Button size='xs' className='font-primary'>
-                              Download
-                            </Button>
-                          </a>
-                        )
+                        // If it's an image, open in new tab
+                        const isImage = /\.(jpg|jpeg|png|gif|bmp|webp)$/i.test(value)
+                        if (isImage) {
+                          return (
+                            <a href={value} target='_blank' rel='noopener noreferrer'>
+                              <Button size='xs' className='font-primary'>
+                                View
+                              </Button>
+                            </a>
+                          )
+                        }
                       }
                       return value ? highlightText(value) : '-'
                     case 'usernamee':
