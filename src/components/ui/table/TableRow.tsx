@@ -126,6 +126,21 @@ export const TableRow: React.FC<TableRowProps> = ({
               >
                 {(() => {
                   switch (key) {
+                    case 'file':
+                      if (value && typeof value === 'string' && value.startsWith('http')) {
+                        // If it's an image, open in new tab
+                        const isImage = /\.(jpg|jpeg|png|gif|bmp|webp)$/i.test(value)
+                        if (isImage) {
+                          return (
+                            <a href={value} target='_blank' rel='noopener noreferrer'>
+                              <Button size='xs' className='font-primary'>
+                                View
+                              </Button>
+                            </a>
+                          )
+                        }
+                      }
+                      return value ? highlightText(value) : '-'
                     case 'usernamee':
                       const link9 = key === 'usernamee' ? `/ticketsmanagement/ticketdetails/${item.id}` : ''
                       return <Link to={link9}>{highlightText(value) ?? '-'}</Link>
@@ -204,7 +219,7 @@ export const TableRow: React.FC<TableRowProps> = ({
 
                     case 'status_button':
                       return (
-                        <div className='space-x-1'>
+                        <div className='flex space-x-1'>
                           <Button className='font-primary' onClick={() => handleStatusApprove(item?.id, 'approve')} size='xs'>
                             Accept
                           </Button>
