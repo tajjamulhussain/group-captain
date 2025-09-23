@@ -40,11 +40,12 @@ export const EodReport: React.FC<handleReportType> = ({ handleReportSave, fields
   }, [singleEod])
 
   const handleReport = async () => {
+    const { subject, ...formDataWithoutSubject } = eodForm
     if (eodForm.plan_for_tomorrow) {
-      await createEod(`eod-config/send-email`, eodForm)
+      await createEod(`eod-config/send-email`, formDataWithoutSubject)
     } else {
       await createEod(`eod-config/send-email`, {
-        ...eodForm,
+        ...formDataWithoutSubject,
         plan_for_tomorrow: fields.map((field) => field.value),
       })
     }
