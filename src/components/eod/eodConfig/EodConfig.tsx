@@ -35,7 +35,7 @@ export const EodConfig = ({ onClose, setFields }: EodConfigProps) => {
         from: singleEod.from,
         to: singleEod.to,
         cc: singleEod.cc,
-        subject: singleEod.subject,
+        // subject: singleEod.subject,
         general_worklogs: singleEod.general_worklogs,
         spent_hours: singleEod.spent_hours,
         // notes: singleEod.notes,
@@ -142,7 +142,7 @@ export const EodConfig = ({ onClose, setFields }: EodConfigProps) => {
             name='subject'
             type='text'
             label='Subject'
-            value={eodForm?.subject || ''}
+            value={generateInitialData().subject || ''}
             placeholder='Subject'
             required={true}
             onChange={handleChange}
