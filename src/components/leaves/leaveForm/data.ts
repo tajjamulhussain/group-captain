@@ -2,7 +2,8 @@ export const LeaveTypeData = [
   // { id: 1, name: 'Select leave type' },
   { id: 2, name: 'annual' },
   { id: 3, name: 'casual' },
-  { id: 4, name: 'umrah' },
+  { id: 4, name: 'unpaid' },
+  { id: 5, name: 'umrah' },
 ]
 export const leaveDurationData = [
   { id: 1, name: 'full day', value: 1.0 },

@@ -21,6 +21,11 @@ export const EodReport: React.FC<handleReportType> = ({ handleReportSave, fields
 
   let project_title = '<h2><strong>Today Activities :</strong></h2><p><br></p>'
 
+  const date = new Date()
+  const day = new Intl.DateTimeFormat('en-US', { weekday: 'long' }).format(date)
+  const month = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(date)
+  const formattedDate = `${date.getDate()}-${month}-${date.getFullYear()}`
+
   useEffect(() => {
     const savedData = localStorage.getItem('planTomorrowData')
     const sectionsContent = [
@@ -40,15 +45,22 @@ export const EodReport: React.FC<handleReportType> = ({ handleReportSave, fields
   }, [singleEod])
 
   const handleReport = async () => {
-    const { subject, ...formDataWithoutSubject } = eodForm
-    if (eodForm.plan_for_tomorrow) {
-      await createEod(`eod-config/send-email`, formDataWithoutSubject)
-    } else {
-      await createEod(`eod-config/send-email`, {
-        ...formDataWithoutSubject,
-        plan_for_tomorrow: fields.map((field) => field.value),
-      })
+    // Create the complete email data including subject
+    const emailData = {
+      to: eodForm.to,
+      from: eodForm.from,
+      cc: eodForm.cc,
+      bcc: eodForm.bcc,
+      subject: `Daily EOD Report |  ${day} ${formattedDate} | Abendsoft`,
+      report: eodForm.report,
+      greetings: eodForm.greetings,
+      signature: eodForm.signature,
+      ...(eodForm.plan_for_tomorrow ?
+        { plan_for_tomorrow: eodForm.plan_for_tomorrow }
+      : { plan_for_tomorrow: fields.map((field) => field.value) }),
     }
+
+    await createEod(`eod-config/send-email`, emailData)
   }
 
   return (
