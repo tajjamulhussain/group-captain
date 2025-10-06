@@ -6,7 +6,7 @@ export interface eodType {
   to: string
   cc: string
   bcc: string
-  subject: string
+  subject?: string
   general_worklogs: boolean
   spent_hours: boolean
   notes?: string
