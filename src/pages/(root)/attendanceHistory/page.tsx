@@ -11,10 +11,10 @@ export const meta = {
 }
 
 interface UserStats {
-  checkedOut: number
-  onLeave: number
+  workingDays: number
+  checkedOutMissing: number
   checkedInMissing: number
-  present: number
+  onLeave: number
 }
 
 interface ApiUser {
@@ -98,9 +98,9 @@ const Page = () => {
           firstName: user.firstName,
           lastName: user.lastName,
           email: user.email,
-          workingDays: user.stats.present,
+          workingDays: user.stats.workingDays,
           checkInMissing: user.stats.checkedInMissing,
-          checkOutMissing: user.stats.checkedOut,
+          checkOutMissing: user.stats.checkedOutMissing,
           onLeaveCount: user.stats.onLeave,
         }
       }) || []
