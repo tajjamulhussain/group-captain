@@ -70,8 +70,6 @@ export const SidebarLink = ({
               'WFH Request'
             : link.label === 'Eod' ?
               'EOD'
-            : link.label === 'Attendance Tracking' ?
-              'Attendance Tracking'
             : addSpaceBeforeCapital(link.label)}
           </M.span>
           {link.label === 'LeavesApproval' && role && leavesCount?.length > 0 && (
