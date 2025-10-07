@@ -16,6 +16,7 @@ export const admin: any = [
   { page: 'approvedWfh', icon: 'square-check' },
   { page: 'Departments', icon: 'building' },
   { page: 'Designation', icon: 'briefcase' },
+  { page: 'attendanceHistory', icon: 'clipboard-list' },
   { page: 'msi', icon: 'badge-check' },
   { page: 'eod', icon: 'badge-check' },
   // { page: 'Tickets', icon: 'badge-check' },
@@ -43,6 +44,7 @@ export const hr: any = [
   { page: 'wfhRequest', icon: 'house' },
   { page: 'wfhApproval', icon: 'square-check' },
   { page: 'approvedWfh', icon: 'square-check' },
+  { page: 'attendanceHistory', icon: 'clipboard-list' },
   { page: 'msi', icon: 'badge-check' },
   { page: 'eod', icon: 'badge-check' },
   { page: 'Tickets', icon: 'badge-check' },
@@ -82,6 +84,7 @@ export const Accounts: any = [
   { page: 'users', icon: 'users' },
   { page: 'leaves', icon: 'calendar-days' },
   { page: 'wfhRequest', icon: 'house' },
+  { page: 'attendanceHistory', icon: 'clipboard-list' },
   { page: 'eod', icon: 'badge-check' },
   { page: 'Tickets', icon: 'badge-check' },
 ]
