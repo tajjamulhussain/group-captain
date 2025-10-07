@@ -68,7 +68,7 @@ const Page = () => {
     try {
       const params: Record<string, unknown> = {
         page,
-        limit: 10,
+        limit: 20,
       }
       if (query) params.query = query
       if (empId) params.employeeId = empId
