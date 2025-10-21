@@ -11,6 +11,7 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
   const [filteredTickets, setFilteredTickets] = useState<any>([])
   const [selectedStatus, setSelectedStatus] = useState<string | null>(null)
   const [selectedDepartment, setSelectedDepartment] = useState()
+  const [selectedTicketId, setSelectedTicketId] = useState<number | null>(null)
 
   useEffect(() => {
     fetchAllTicketsRecord('tickets')
@@ -32,6 +33,9 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
 
   const filterTicktesData = resolved ? resolvedFilteredTicketes : notResolvedTickets
 
+  // Get HR department tickets for the dropdown (only for resolved page)
+  const hrTickets = resolved ? ticketsHistory.filter((ticket) => ticket.department === 'HR') : []
+
   useEffect(() => {
     const filtered = filterTicktesData
       .map(({ user, id, created_at, updated_at, department, status, title, approved_by }) => ({
@@ -48,12 +52,13 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
       .filter(
         (ticket) =>
           (selectedStatus ? ticket.status === selectedStatus : true) &&
-          (selectedDepartment ? ticket.department === selectedDepartment : true),
+          (selectedDepartment ? ticket.department === selectedDepartment : true) &&
+          (selectedTicketId ? ticket.id === selectedTicketId : true),
       )
       .sort((a, b) => b.ticketid - a.ticketid)
 
     setFilteredTickets(filtered)
-  }, [ticketsHistory, selectedStatus, selectedDepartment])
+  }, [ticketsHistory, selectedStatus, selectedDepartment, selectedTicketId])
   console.log('selectedDepartment', selectedDepartment)
   return (
     <>
@@ -64,10 +69,12 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
             onDepartmentSelect={(dept) => {
               setSelectedDepartment(dept as any)
             }}
+            onTicketSelect={resolved ? setSelectedTicketId : undefined}
+            hrTickets={resolved ? hrTickets : []}
           />
         </div>
 
-        {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr') && (
+        {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' || user?.roles[0].name === 'accounts') && (
           <Table>
             <TableHead data={ticketsHistoryHeadData} />
             <TableRow data={filteredTickets} maxwidth searchQuery={''}></TableRow>

@@ -2,11 +2,13 @@ import { useEffect } from 'react'
 import { useAuth } from '@src/hooks'
 import { usePerformance } from '@src/hooks/usePerformance'
 import { Card } from '@src/components/card/Card'
+import { Requests } from '@src/components/homepage/requests/Requests'
 import OverallPerformance from '@src/components/progressReport/overallPerformance/OverallPerformance'
 
 export const LeaveCards = () => {
   const { user } = useAuth()
   const { PerformanceRecord, fetchAllPerformanceRecord } = usePerformance()
+  const showWorkFormat = Array.isArray(user?.roles) && user.roles.some((r: any) => ['hr', 'accounts'].includes(r.name))
 
   useEffect(() => {
     fetchAllPerformanceRecord(`progress/${user?.id}`)
@@ -40,6 +42,13 @@ export const LeaveCards = () => {
             <OverallPerformance score={(PerformanceRecord?.finalScore as number) || 0} />
           </div>
         </div>
+        {showWorkFormat && (
+          <div className='rounded-xl border shadow-md'>
+            <div className='grid grid-cols-2'>
+              <Requests />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )
