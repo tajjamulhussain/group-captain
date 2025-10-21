@@ -87,4 +87,5 @@ export const Accounts: any = [
   { page: 'attendanceHistory', icon: 'clipboard-list' },
   { page: 'eod', icon: 'badge-check' },
   { page: 'Tickets', icon: 'badge-check' },
+  { page: 'TicketsResolved', icon: 'badge-check' },
 ]
