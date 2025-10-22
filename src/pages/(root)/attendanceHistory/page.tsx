@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getRecordsApi } from '@src/api/endpoints'
+import { Printer } from 'lucide-react'
 import { toast } from 'react-toastify'
 import { useAuth } from '@src/hooks'
 import { Button } from '@src/components/ui/button/Button'
@@ -51,6 +52,7 @@ interface PaginationData {
 const Page = () => {
   const { user } = useAuth()
   const [loading, setLoading] = useState(false)
+  const [printLoading, setPrintLoading] = useState(false)
   const [attendanceData, setAttendanceData] = useState<UserAttendanceStats[]>([])
   const [searchParams, setSearchParams] = useState({
     query: '',
@@ -140,6 +142,118 @@ const Page = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const handlePrint = async () => {
+    setPrintLoading(true)
+    try {
+      const response: any = await getRecordsApi('/attendence/print-all-user-history')
+      if (response.code === 200) {
+        const printData = response.data.users?.map((user: ApiUser) => ({
+          id: user.id,
+          employeeId: String(user.employeeId),
+          firstName: user.firstName,
+          lastName: user.lastName,
+          email: user.email,
+          workingDays: user.stats.workingDays,
+          checkInMissing: user.stats.checkedInMissing,
+          checkOutMissing: user.stats.checkedOutMissing,
+          onLeaveCount: user.stats.onLeave,
+        }))
+
+        openPrintWindow(printData || [])
+      } else {
+        toast.error('Failed to fetch print data')
+      }
+    } catch (error) {
+      console.error('Error fetching print data:', error)
+      toast.error('Error loading print data')
+    } finally {
+      setPrintLoading(false)
+    }
+  }
+
+  const openPrintWindow = (data: UserAttendanceStats[]) => {
+    const currentDate = new Date().toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
+
+    // Create print content
+    const printContent = `
+      <div style="font-family: Arial, sans-serif; padding: 20px;">
+        <h1 style="text-align: center; margin-bottom: 10px;">Attendance History Report</h1>
+        <p style="text-align: center; margin-bottom: 30px; color: #666;">Generated on: ${currentDate}</p>
+        
+        <div style="margin-top: 30px; padding: 15px; background-color: #f0f0f0; border-radius: 5px;">
+          <h3 style="margin-top: 0;">Summary</h3>
+          <p><strong>Total Users:</strong> ${data.length}</p>
+          <p><strong>Total Working Days:</strong> ${data.reduce((sum, u) => sum + u.workingDays, 0)}</p>
+          <p><strong>Total Check-In Missing:</strong> ${data.reduce((sum, u) => sum + u.checkInMissing, 0)}</p>
+          <p><strong>Total Check-Out Missing:</strong> ${data.reduce((sum, u) => sum + u.checkOutMissing, 0)}</p>
+          <p><strong>Total On Leave:</strong> ${data.reduce((sum, u) => sum + u.onLeaveCount, 0)}</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+          <thead>
+            <tr>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Employee ID</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">First Name</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Last Name</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Email</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Working Days</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Check-In Missing</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Check-Out Missing</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">On Leave</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data
+              .map(
+                (item, index) => `
+              <tr style="${index % 2 === 0 ? 'background-color: #f8f9fa;' : ''}">
+                <td style="border: 1px solid #ddd; padding: 12px;">${item.employeeId}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${item.firstName}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${item.lastName}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${item.email}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${item.workingDays}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${item.checkInMissing}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${item.checkOutMissing}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${item.onLeaveCount}</td>
+              </tr>
+            `,
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+    `
+
+    // Create iframe for printing
+    const iframe = document.createElement('iframe')
+    iframe.style.position = 'absolute'
+    iframe.style.width = '0'
+    iframe.style.height = '0'
+    iframe.style.border = 'none'
+
+    document.body.appendChild(iframe)
+
+    const iframeDoc = iframe.contentWindow?.document
+    if (iframeDoc) {
+      iframeDoc.open()
+      iframeDoc.write(printContent)
+      iframeDoc.close()
+
+      // Wait for content to load then print
+      iframe.contentWindow?.focus()
+      iframe.contentWindow?.print()
+
+      // Remove iframe after printing
+      setTimeout(() => {
+        document.body.removeChild(iframe)
+      }, 1000)
+    }
+  }
+
   const tableHeadData = {
     'Employee ID': '',
     'First Name': '',
@@ -183,6 +297,14 @@ const Page = () => {
                 </Button>
               </div>
             </form>
+          </div>
+          <div className='flex flex-wrap gap-3'>
+            <div>
+              <Button className='text-xs sm:text-sm' shadow='sm' size='xs' onClick={handlePrint} disabled={printLoading}>
+                <Printer size={11} />
+                {printLoading ? 'Loading...' : 'Print All'}
+              </Button>
+            </div>
           </div>
         </div>
 

@@ -7,8 +7,7 @@ import { Button } from '../ui/button'
 interface StatusSearchProps {
   onStatusSelect: (status: string | null) => void
   onDepartmentSelect: (dept: string | null) => void
-  onTicketSelect?: (ticketId: number | null) => void
-  hrTickets?: any[]
+  onTicketSelect?: (ticketTitle: string | null) => void
   className?: string
 }
 
@@ -19,17 +18,11 @@ const departmentOptions = [
   { id: 3, name: 'MSI' },
 ]
 
-const TicketsSearch: React.FC<StatusSearchProps> = ({
-  onStatusSelect,
-  onDepartmentSelect,
-  onTicketSelect,
-  hrTickets = [],
-  className = '',
-}) => {
+const TicketsSearch: React.FC<StatusSearchProps> = ({ onStatusSelect, onDepartmentSelect, onTicketSelect, className = '' }) => {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedStatus, setSelectedStatus] = useState<string | null>(null)
   const [selectedDepartment, setSelectedDepartment] = useState<string | null>(null)
-  const [selectedTicket, setSelectedTicket] = useState<number | null>(null)
+  const [selectedTicket, setSelectedTicket] = useState<string | null>(null)
 
   const [isStatusOpen, setIsStatusOpen] = useState(false)
   const [isDeptOpen, setIsDeptOpen] = useState(false)
@@ -67,8 +60,8 @@ const TicketsSearch: React.FC<StatusSearchProps> = ({
     }
   }
 
-  const handleTicketSelect = (ticketId: number | null) => {
-    setSelectedTicket(ticketId)
+  const handleTicketSelect = (ticketTitle: string | null) => {
+    setSelectedTicket(ticketTitle)
     setIsTicketOpen(false)
   }
 
@@ -78,14 +71,12 @@ const TicketsSearch: React.FC<StatusSearchProps> = ({
     onTicketSelect?.(selectedTicket)
   }
 
-  // Get HR ticket options
+  // HR ticket types (hardcoded - 3 types from create ticket form)
   const hrTicketOptions = [
-    { id: 0, ticketId: null, title: 'All Tickets' },
-    ...hrTickets.map((ticket) => ({
-      id: ticket.id,
-      ticketId: ticket.id,
-      title: ticket.title,
-    })),
+    { id: 0, title: 'All Tickets' },
+    { id: 1, title: 'Request for Offer Letter' },
+    { id: 2, title: 'Request for Employment Proof Letter' },
+    { id: 3, title: 'Request for Extra Work Day' },
   ]
 
   // Close dropdowns on outside click
@@ -191,11 +182,7 @@ const TicketsSearch: React.FC<StatusSearchProps> = ({
             onClick={() => setIsTicketOpen((prev) => !prev)}
             className='flex cursor-pointer items-center justify-between rounded-lg border px-4 py-2'
           >
-            <span className='truncate'>
-              {selectedTicket ?
-                hrTicketOptions.find((t) => t.ticketId === selectedTicket)?.title
-              : <span className='italic text-gray-500'>Select Ticket</span>}
-            </span>
+            <span className='truncate'>{selectedTicket || <span className='italic text-gray-500'>Select Ticket Type</span>}</span>
             <span className={`text-gray-500 ${isTicketOpen ? 'rotate-180' : ''}`}>▼</span>
           </div>
 
@@ -207,7 +194,7 @@ const TicketsSearch: React.FC<StatusSearchProps> = ({
                 {hrTicketOptions.map((ticket) => (
                   <li
                     key={ticket.id}
-                    onClick={() => handleTicketSelect(ticket.ticketId)}
+                    onClick={() => handleTicketSelect(ticket.id === 0 ? null : ticket.title)}
                     className='cursor-pointer px-4 py-2 hover:bg-gray-100'
                   >
                     {ticket.title}
