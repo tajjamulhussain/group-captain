@@ -11,7 +11,7 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
   const [filteredTickets, setFilteredTickets] = useState<any>([])
   const [selectedStatus, setSelectedStatus] = useState<string | null>(null)
   const [selectedDepartment, setSelectedDepartment] = useState()
-  const [selectedTicketId, setSelectedTicketId] = useState<number | null>(null)
+  const [selectedTicketTitle, setSelectedTicketTitle] = useState<string | null>(null)
 
   useEffect(() => {
     fetchAllTicketsRecord('tickets')
@@ -33,9 +33,6 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
 
   const filterTicktesData = resolved ? resolvedFilteredTicketes : notResolvedTickets
 
-  // Get HR department tickets for the dropdown (only for resolved page)
-  const hrTickets = resolved ? ticketsHistory.filter((ticket) => ticket.department === 'HR') : []
-
   useEffect(() => {
     const filtered = filterTicktesData
       .map(({ user, id, created_at, updated_at, department, status, title, approved_by }) => ({
@@ -53,12 +50,12 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
         (ticket) =>
           (selectedStatus ? ticket.status === selectedStatus : true) &&
           (selectedDepartment ? ticket.department === selectedDepartment : true) &&
-          (selectedTicketId ? ticket.id === selectedTicketId : true),
+          (selectedTicketTitle ? ticket.title === selectedTicketTitle : true),
       )
       .sort((a, b) => b.ticketid - a.ticketid)
 
     setFilteredTickets(filtered)
-  }, [ticketsHistory, selectedStatus, selectedDepartment, selectedTicketId])
+  }, [ticketsHistory, selectedStatus, selectedDepartment, selectedTicketTitle])
   console.log('selectedDepartment', selectedDepartment)
   return (
     <>
@@ -69,8 +66,7 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
             onDepartmentSelect={(dept) => {
               setSelectedDepartment(dept as any)
             }}
-            onTicketSelect={resolved ? setSelectedTicketId : undefined}
-            hrTickets={resolved ? hrTickets : []}
+            onTicketSelect={resolved ? setSelectedTicketTitle : undefined}
           />
         </div>
 
