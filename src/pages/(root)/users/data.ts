@@ -3,6 +3,7 @@ export const tableHeadData: any = {
   'Employee Id': undefined,
   'First Name': '',
   'Last Name': '',
+  'Cnic Number': '',
   Checkin: '',
   Checkout: '',
   // Phone: '',
