@@ -137,6 +137,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       employeeId: employee.employee_id,
       firstName: employee.first_name,
       lastName: employee.last_name,
+      cnicNumber: employee.cnic_number,
       Checkin: todayAttendance ? formatTimeFromTimestamp(todayAttendance.check_in_time) : '-',
       Checkout: todayAttendance?.check_out_time ? formatTimeFromTimestamp(todayAttendance.check_out_time) : '-',
       email: employee.email,

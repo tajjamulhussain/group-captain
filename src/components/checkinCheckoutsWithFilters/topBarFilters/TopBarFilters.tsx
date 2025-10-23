@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Search, X } from 'lucide-react'
+import { getRecordsApi } from '@src/api/endpoints'
+import { Printer, Search, X } from 'lucide-react'
+import { toast } from 'react-toastify'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { formatedDate } from '@src/components/functions/functions'
@@ -18,6 +20,7 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   const [fromDate, setFromDate] = useState<any>()
   const [recordLength, setRecordLength] = useState<any>(null)
   const [selectedOption, setSelectedOption] = useState<any>(null)
+  const [printLoading, setPrintLoading] = useState(false)
 
   const { user } = useAuth()
   const { fetchHistory } = useCheckin()
@@ -32,6 +35,9 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
     user?.roles[0].name === 'hr' ||
     user?.roles[0].name === 'team' ||
     user?.roles[0].name === 'accounts'
+
+  // Check if user has accounts role
+  const isAccountsRole = user?.roles.find((role) => role.name === 'accounts')
   let limitLength = recordLength ? recordLength : 7
 
   const getFetchUrl = () => {
@@ -110,6 +116,130 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
 
     fetchHistory(url)
   }
+
+  const handlePrint = async () => {
+    setPrintLoading(true)
+    try {
+      const response: any = await getRecordsApi(`/attendence/print-history/${idd}`)
+      if (response.code === 200) {
+        const { user, attendanceHistory, totalRecords, stats } = response.data
+        openPrintWindow({ user, attendanceHistory, totalRecords, stats })
+      } else {
+        toast.error('Failed to fetch print data')
+      }
+    } catch (error) {
+      console.error('Error fetching print data:', error)
+      toast.error('Error loading print data')
+    } finally {
+      setPrintLoading(false)
+    }
+  }
+
+  const openPrintWindow = (data: any) => {
+    const { user, attendanceHistory, totalRecords, stats } = data
+    const currentDate = new Date().toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
+
+    // Format time helper function
+    const formatTime = (dateString: string | null): string => {
+      if (!dateString) return '-'
+      const date = new Date(dateString)
+      return `${String(date.getUTCHours()).padStart(2, '0')}:${String(date.getUTCMinutes()).padStart(2, '0')}`
+    }
+
+    // Format date helper function
+    const formatDate = (dateString: string | null): string => {
+      if (!dateString) return '-'
+      const date = new Date(dateString)
+      return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      })
+    }
+
+    // Create print content
+    const printContent = `
+      <div style="font-family: Arial, sans-serif; padding: 20px;">
+        <h1 style="text-align: center; margin-bottom: 10px;">Check-in/Check-out History Report</h1>
+        <p style="text-align: center; margin-bottom: 30px; color: #666;">Generated on: ${currentDate}</p>
+        
+        <div style="margin-top: 30px; padding: 15px; background-color: #f0f0f0; border-radius: 5px;">
+          <h3 style="margin-top: 0;">Employee Information</h3>
+          <p><strong>Name:</strong> ${user.firstName} ${user.lastName}</p>
+          <p><strong>Employee ID:</strong> ${user.employeeId}</p>
+          <p><strong>Email:</strong> ${user.email}</p>
+          <p><strong>Phone:</strong> ${user.phone}</p>
+        </div>
+
+        <div style="margin-top: 20px; padding: 15px; background-color: #f0f0f0; border-radius: 5px;">
+          <h3 style="margin-top: 0;">Summary Statistics</h3>
+          <p><strong>Total Records:</strong> ${totalRecords}</p>
+          <p><strong>Working Days:</strong> ${stats.workingDays}</p>
+          <p><strong>Check-in Missing:</strong> ${stats.checkedInMissing}</p>
+          <p><strong>Check-out Missing:</strong> ${stats.checkedOutMissing}</p>
+          <p><strong>On Leave:</strong> ${stats.onLeave}</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+          <thead>
+            <tr>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Date</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Check In</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Check Out</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Break Out</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Break In</th>
+              <th style="border: 1px solid #ddd; padding: 12px; background-color: #4a5568; color: white;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${(attendanceHistory || [])
+              .map(
+                (item: any, index: number) => `
+              <tr style="${index % 2 === 0 ? 'background-color: #f8f9fa;' : ''}">
+                <td style="border: 1px solid #ddd; padding: 12px;">${formatDate(item.check_in_time || item.created_at)}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${formatTime(item.check_in_time)}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${formatTime(item.check_out_time)}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${formatTime(item.break_out_time)}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${formatTime(item.break_in_time)}</td>
+                <td style="border: 1px solid #ddd; padding: 12px;">${item.status || '-'}</td>
+              </tr>
+            `,
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+    `
+
+    // Create iframe for printing
+    const iframe = document.createElement('iframe')
+    iframe.style.position = 'absolute'
+    iframe.style.width = '0'
+    iframe.style.height = '0'
+    iframe.style.border = 'none'
+
+    document.body.appendChild(iframe)
+
+    const iframeDoc = iframe.contentWindow?.document
+    if (iframeDoc) {
+      iframeDoc.open()
+      iframeDoc.write(printContent)
+      iframeDoc.close()
+
+      // Wait for content to load then print
+      iframe.contentWindow?.focus()
+      iframe.contentWindow?.print()
+
+      // Remove iframe after printing
+      setTimeout(() => {
+        document.body.removeChild(iframe)
+      }, 1000)
+    }
+  }
   return (
     <>
       {adminHrManagerrole && (
@@ -162,6 +292,13 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
               handleshowRecord={handleshowRecord}
               isOpen={isOpen}
             />
+
+            {isAccountsRole && (
+              <Button className='text-xs sm:text-sm' shadow='sm' size='xs' onClick={handlePrint} disabled={printLoading}>
+                <Printer size={11} />
+                {printLoading ? 'Loading...' : 'Print History'}
+              </Button>
+            )}
 
             {/* <h4 className='space-x-1'>
               <span className='font-medium'>Total </span> <span className='font-bold'>{pagination?.total} </span>
