@@ -4,7 +4,7 @@ import { Printer, Search, X } from 'lucide-react'
 import { toast } from 'react-toastify'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
-import { formatedDate } from '@src/components/functions/functions'
+import { dateFormat, formatedDate } from '@src/components/functions/functions'
 import { Button } from '@src/components/ui/button'
 import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { LimitFilter } from './limitFilter/LimitFilter'
@@ -120,9 +120,27 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   const handlePrint = async () => {
     setPrintLoading(true)
     try {
-      const response: any = await getRecordsApi(`/attendence/print-history/${idd}`)
+      // Build the same query parameters that are used for the table
+      const queryParams = new URLSearchParams()
+
+      if (fromDate) queryParams.append('fromDate', fromDate)
+      if (toDate) queryParams.append('toDate', toDate)
+      if (filter !== 'all') queryParams.append('status', filter)
+      if (filter === 'less_than_9_hours') queryParams.append('less_than_9_hours', 'true')
+
+      const queryString = queryParams.toString()
+      const url = `/attendence/print-history/${idd}${queryString ? `?${queryString}` : ''}`
+
+      const response: any = await getRecordsApi(url)
       if (response.code === 200) {
-        const { user, attendanceHistory, totalRecords, stats } = response.data
+        const { user, attendanceHistory, totalRecords, stats } = response.data || {}
+
+        // Validate required data
+        if (!user || !attendanceHistory) {
+          toast.error('Invalid data received from server')
+          return
+        }
+
         openPrintWindow({ user, attendanceHistory, totalRecords, stats })
       } else {
         toast.error('Failed to fetch print data')
@@ -136,7 +154,7 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   }
 
   const openPrintWindow = (data: any) => {
-    const { user, attendanceHistory, totalRecords, stats } = data
+    const { user, attendanceHistory } = data
     const currentDate = new Date().toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
@@ -150,22 +168,35 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
       return `${String(date.getUTCHours()).padStart(2, '0')}:${String(date.getUTCMinutes()).padStart(2, '0')}`
     }
 
-    // Format date helper function
+    // Format date helper function - use same function as table
     const formatDate = (dateString: string | null): string => {
       if (!dateString) return '-'
-      const date = new Date(dateString)
-      return date.toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-      })
+      return dateFormat(new Date(dateString)) || '-'
+    }
+
+    // Get current filter info for the report
+    const getFilterInfo = () => {
+      let filterInfo = []
+      if (fromDate && toDate) {
+        filterInfo.push(`Date Range: ${fromDate} to ${toDate}`)
+      }
+      if (filter !== 'all') {
+        const filterLabels: Record<string, string> = {
+          'check-in-missing': 'Check-in Missing',
+          'checked-out-missing': 'Check-out Missing',
+          less_than_9_hours: 'Hours Not Completed',
+        }
+        filterInfo.push(`Filter: ${filterLabels[filter] || filter}`)
+      }
+      return filterInfo.length > 0 ? filterInfo.join(' | ') : 'All Records'
     }
 
     // Create print content
     const printContent = `
       <div style="font-family: Arial, sans-serif; padding: 20px;">
         <h1 style="text-align: center; margin-bottom: 10px;">Check-in/Check-out History Report</h1>
-        <p style="text-align: center; margin-bottom: 30px; color: #666;">Generated on: ${currentDate}</p>
+        <p style="text-align: center; margin-bottom: 10px; color: #666;">Generated on: ${currentDate}</p>
+        <p style="text-align: center; margin-bottom: 30px; color: #888; font-size: 14px;">${getFilterInfo()}</p>
         
         <div style="margin-top: 30px; padding: 15px; background-color: #f0f0f0; border-radius: 5px;">
           <h3 style="margin-top: 0;">Employee Information</h3>
@@ -173,15 +204,6 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
           <p><strong>Employee ID:</strong> ${user.employeeId}</p>
           <p><strong>Email:</strong> ${user.email}</p>
           <p><strong>Phone:</strong> ${user.phone}</p>
-        </div>
-
-        <div style="margin-top: 20px; padding: 15px; background-color: #f0f0f0; border-radius: 5px;">
-          <h3 style="margin-top: 0;">Summary Statistics</h3>
-          <p><strong>Total Records:</strong> ${totalRecords}</p>
-          <p><strong>Working Days:</strong> ${stats.workingDays}</p>
-          <p><strong>Check-in Missing:</strong> ${stats.checkedInMissing}</p>
-          <p><strong>Check-out Missing:</strong> ${stats.checkedOutMissing}</p>
-          <p><strong>On Leave:</strong> ${stats.onLeave}</p>
         </div>
 
         <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
