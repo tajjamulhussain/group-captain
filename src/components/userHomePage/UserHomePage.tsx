@@ -16,7 +16,7 @@ export const UserHomePage = () => {
     if (user?.roles.find((rol) => rol.name === 'hr' || rol.name === 'accounts')) {
       fetchAllRecord('users')
     }
-  }, [user, fetchAllRecord])
+  }, [user])
 
   return (
     <div className='space-y-10'>
