@@ -158,15 +158,11 @@ const Page = () => {
         ...prev,
         month: monthString,
       }))
-      // Fetch immediately when month changes
-      fetchAttendanceHistory(searchParams.query, searchParams.employeeId, 1, monthString)
     } else {
       setSearchParams((prev) => ({
         ...prev,
         month: '',
       }))
-      // Fetch immediately when month is cleared
-      fetchAttendanceHistory(searchParams.query, searchParams.employeeId, 1, '')
     }
   }
 
