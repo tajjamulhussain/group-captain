@@ -21,40 +21,41 @@ export const EmpFeatureProvider = ({ children }: empFeatureProviderProps) => {
 
   const fetchEmpFeature = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      console.log('res', res)
       if (res) {
         setSingleEmpFeature(res.data)
-      } else {
-        console.log('sasassa')
       }
     })
   }
 
   const createEmpFeature = async (endpoint: string, data?: any) => {
     try {
-      await createRecordApi(endpoint, data).then((res: any) => {
-        if (res.code === 200) {
-          toast.success(res.message)
-        }
-      })
-    } catch (error: any) {
-      if (error) {
-        toast.warning(error.message)
+      const res: any = await createRecordApi(endpoint, data)
+      if (res.code === 200 || res.statusCode === 201) {
+        toast.success(res.message || 'Employment history created successfully')
+        return res
+      } else {
+        toast.warning(res.message || 'Failed to create employment history')
+        return res
       }
+    } catch (error: any) {
+      toast.warning(error?.response?.data?.message || error?.message || 'Failed to create employment history')
+      throw error
     }
   }
 
   const handleUpdateEmpFeature = async (endpoint: string, data?: any) => {
     try {
-      await updateRecordApi(endpoint, data).then((res: any) => {
-        if (res.code === 200) {
-          toast.success(res.message)
-        } else {
-          toast.warning(res.message)
-        }
-      })
-    } catch (error) {
-      toast.warning('Failed to update the record. Please try again later.')
+      const res: any = await updateRecordApi(endpoint, data)
+      if (res.code === 200) {
+        toast.success(res.message)
+        return res
+      } else {
+        toast.warning(res.message)
+        return res
+      }
+    } catch (error: any) {
+      toast.warning(error?.response?.data?.message || error?.message || 'Failed to update the record. Please try again later.')
+      throw error
     }
   }
   const handleDeleteEmpFeature = async (id: any) => {

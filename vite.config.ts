@@ -1,11 +1,14 @@
-import MillionLint from '@million/lint'
+// import MillionLint from '@million/lint'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import { defineConfig } from 'vite'
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), MillionLint.vite()],
+    plugins: [
+      react(),
+      // MillionLint.vite() - Temporarily disabled due to compatibility issues with Hono
+    ],
     resolve: {
       alias: [
         {
