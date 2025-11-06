@@ -83,13 +83,14 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     }
   }
   const handleUpdateRecord = async (endpoint: string, data?: any) => {
-    await updateRecordApi(endpoint, data).then((res: any) => {
-      if (res) {
-        toast.success(res.message)
-      } else {
-        toast.warning(res.message)
-      }
-    })
+    const res: any = await updateRecordApi(endpoint, data)
+    if (res) {
+      toast.success(res.message)
+      return res
+    } else {
+      toast.warning(res.message)
+      return res
+    }
   }
   const handleDeleteRecord = async (id: any) => {
     await deleteRecordApi(`/${id}`).then((res: any) => {
