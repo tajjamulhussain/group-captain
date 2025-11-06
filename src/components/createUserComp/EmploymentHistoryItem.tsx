@@ -2,7 +2,6 @@ import { X } from 'lucide-react'
 import { DatePick } from '../ui/datePick/DatePick'
 import { Select } from '../ui/select/Select'
 import { Button } from '../ui/button'
-import { CreateUserComp } from './CreateUserComp'
 
 interface EmploymentHistoryItemProps {
   index: number // Display number (for label)
@@ -60,7 +59,7 @@ export const EmploymentHistoryItem = ({
           type='button'
           onClick={() => onRemove(arrayIndex)}
           className='h-8 w-8 rounded-full p-0'
-          variant='ghost'
+          variant='flat'
           size='xs'
         >
           <X size={16} />
@@ -111,7 +110,7 @@ export const EmploymentHistoryItem = ({
             handleChange={(date: Date) => handleDateChange('startDate', date)}
             label='Start Date'
             placeholder='Enter Start Date'
-            selectedDate={history.startDate}
+            selectedDate={history.startDate ? history.startDate.toISOString() : null}
             name='startDate'
           />
         </div>
@@ -120,7 +119,7 @@ export const EmploymentHistoryItem = ({
             handleChange={(date: Date) => handleDateChange('endDate', date)}
             label='End Date (Optional)'
             placeholder='Enter End Date'
-            selectedDate={history.endDate}
+            selectedDate={history.endDate ? history.endDate.toISOString() : null}
             name='endDate'
           />
         </div>

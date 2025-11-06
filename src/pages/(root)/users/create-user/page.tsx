@@ -36,14 +36,13 @@ interface EmploymentHistory {
 }
 
 const page = ({ permissions }: PageProps) => {
-  const { fetchSingleRecord, handleUpdateRecord, handleDeleteRecord, createUser, formData, setFormData, userData } = useCheckin()
+  const { fetchSingleRecord, handleUpdateRecord, handleDeleteRecord, formData, setFormData, userData } = useCheckin()
   const { fetchAllRoles, roles } = useRoles()
   const { designations, fetchAllDesignation } = useDesignation()
   const { fetchAllDepartments, departments } = useDepartments()
-  const { fetchEmpFeature, singlEmpFeature, createEmpFeature, handleUpdateEmpFeature, handleDeleteEmpFeature } = useEmpFeature()
+  const { fetchEmpFeature, singlEmpFeature, createEmpFeature } = useEmpFeature()
 
   const [imageUrl, setImageUrl] = useState<string | null>('')
-  const [originalEmploymentHistoryIds, setOriginalEmploymentHistoryIds] = useState<number[]>([]) // Track original DB IDs
   const [employmentHistories, setEmploymentHistories] = useState<(EmploymentHistory & { id: string })[]>([
     {
       id: `emp-${Date.now()}`,
@@ -124,8 +123,8 @@ const page = ({ permissions }: PageProps) => {
             id: `emp-${history.id || Date.now()}-${index}`,
             dbId: history.id, // Store the database ID
             designation:
-              designations.find((desig: any) => desig?.name === history.designation)?.id ||
-              (typeof history.designation === 'number' ? history.designation : currentDesignationId) ||
+              String(designations.find((desig: any) => desig?.name === history.designation)?.id || '') ||
+              (typeof history.designation === 'number' ? String(history.designation) : (currentDesignationId ? String(currentDesignationId) : '')) ||
               '',
             employmentType: history.employment_type || userData.employment_type || '',
             employeeStatus: isFirstHistory ? userData.employee_status || 'Probation' : 'Probation',
@@ -135,17 +134,13 @@ const page = ({ permissions }: PageProps) => {
             workTo: isFirstHistory ? (history.work_to || workToHist || '') : (history.work_to || ''),
           }
         })
-        // Store original DB IDs for tracking deletions
-        const originalIds = historiesFromDB.map((h) => h.dbId).filter((id): id is number => id !== undefined)
-        setOriginalEmploymentHistoryIds(originalIds)
         setEmploymentHistories(historiesFromDB)
       } else {
         // If no employment history in DB, create one from user's current data
-        setOriginalEmploymentHistoryIds([]) // No existing records
         setEmploymentHistories([
           {
             id: `emp-current-${Date.now()}`,
-            designation: currentDesignationId,
+            designation: typeof currentDesignationId === 'number' ? String(currentDesignationId) : (currentDesignationId || ''),
             employmentType: userData.employment_type || '',
             employeeStatus: userData.employee_status || 'Probation',
             startDate: userData.joining_date ? new Date(userData.joining_date) : null,
@@ -157,7 +152,6 @@ const page = ({ permissions }: PageProps) => {
       }
     } else if (id === null) {
       setFormData(initialFormData)
-      setOriginalEmploymentHistoryIds([]) // No existing records for new user
       setEmploymentHistories([
         {
           id: `emp-${Date.now()}`,
@@ -341,7 +335,7 @@ const page = ({ permissions }: PageProps) => {
             dbId: history.dbId || null,
             designation: designationName,
             employmentType: history.employmentType,
-            startDate: history.startDate.toISOString().split('T')[0],
+            startDate: history.startDate ? history.startDate.toISOString().split('T')[0] : '',
             endDate: history.endDate ? history.endDate.toISOString().split('T')[0] : null,
             workFrom: history.workFrom || null,
             workTo: history.workTo || null,
@@ -373,9 +367,6 @@ const page = ({ permissions }: PageProps) => {
             workTo: isFirstHistory ? (history.work_to || workToHist || '') : (history.work_to || ''),
           }
         })
-        // Store original DB IDs for tracking deletions
-        const originalIds = historiesFromResponse.map((h) => h.dbId).filter((id): id is number => id !== undefined)
-        setOriginalEmploymentHistoryIds(originalIds)
         setEmploymentHistories(historiesFromResponse)
       }
     }
