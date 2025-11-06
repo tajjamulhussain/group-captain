@@ -71,8 +71,17 @@ export const EmploymentHistoryItem = ({
             label='Designation'
             name='designation'
             value={
-              designations?.find((desig: any) => desig?.id === history.designation)?.name ||
-              (typeof history.designation === 'string' ? history.designation : '')
+              (() => {
+                // Convert history.designation to string for comparison
+                const designationId = String(history.designation || '')
+                // Find designation by matching ID (handle both string and number)
+                const foundDesignation = designations?.find((desig: any) => 
+                  String(desig?.id) === designationId || 
+                  desig?.id === Number(designationId) ||
+                  desig?.id === history.designation
+                )
+                return foundDesignation?.name || ''
+              })()
             }
             options={designations}
             handleChange={(e) => handleSelectChange('designation', e)}

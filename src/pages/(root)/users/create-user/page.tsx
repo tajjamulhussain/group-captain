@@ -119,17 +119,27 @@ const page = ({ permissions }: PageProps) => {
         const historiesFromDB = singlEmpFeature.map((history: any, index: number) => {
           // For the first history (newest/latest), merge with user's current data (employeeStatus and working days)
           const isFirstHistory = index === 0
+          
+          // Find designation by matching the name (case-insensitive, trimmed)
+          const designationName = history.designation ? String(history.designation).trim() : ''
+          const foundDesignation = designations.find((desig: any) => 
+            desig?.name && String(desig.name).trim().toLowerCase() === designationName.toLowerCase()
+          )
+          
+          // Only use currentDesignationId as fallback for the first (most recent) history
+          // For other histories, if designation not found, leave it empty
+          const designationId = foundDesignation?.id 
+            ? String(foundDesignation.id) 
+            : (isFirstHistory && currentDesignationId ? String(currentDesignationId) : '')
+          
           return {
             id: `emp-${history.id || Date.now()}-${index}`,
             dbId: history.id, // Store the database ID
-            designation:
-              String(designations.find((desig: any) => desig?.name === history.designation)?.id || '') ||
-              (typeof history.designation === 'number' ? String(history.designation) : (currentDesignationId ? String(currentDesignationId) : '')) ||
-              '',
-            employmentType: history.employment_type || userData.employment_type || '',
+            designation: designationId,
+            employmentType: history.employment_type || (isFirstHistory ? userData.employment_type : ''),
             employeeStatus: isFirstHistory ? userData.employee_status || 'Probation' : 'Probation',
-            startDate: history.start_date ? new Date(history.start_date) : userData.joining_date ? new Date(userData.joining_date) : null,
-            endDate: history.end_date ? new Date(history.end_date) : userData.last_date ? new Date(userData.last_date) : null,
+            startDate: history.start_date ? new Date(history.start_date) : (isFirstHistory && userData.joining_date ? new Date(userData.joining_date) : null),
+            endDate: history.end_date ? new Date(history.end_date) : (isFirstHistory && userData.last_date ? new Date(userData.last_date) : null),
             workFrom: isFirstHistory ? (history.work_from || workFromHist || '') : (history.work_from || ''),
             workTo: isFirstHistory ? (history.work_to || workToHist || '') : (history.work_to || ''),
           }
@@ -301,7 +311,20 @@ const page = ({ permissions }: PageProps) => {
           // Save employment histories for the new user
           for (const history of employmentHistories) {
             if (history.designation && history.startDate) {
-              const designationName = designations.find((d: any) => d.id === history.designation)?.name || history.designation
+              // Find designation name by ID - handle both string and number IDs
+              const designationId = typeof history.designation === 'string' ? parseInt(history.designation, 10) : history.designation
+              const foundDesignation = designations.find((d: any) => 
+                d.id === designationId || 
+                String(d.id) === String(history.designation) ||
+                d.id === Number(history.designation)
+              )
+              const designationName = foundDesignation?.name
+              
+              if (!designationName) {
+                toast.warning(`Designation not found for employment history. Please select a valid designation.`)
+                continue // Skip this history if designation not found
+              }
+              
               await createEmpFeature('employment-history', {
                 userId: createdUserId,
                 designation: designationName,
@@ -330,7 +353,20 @@ const page = ({ permissions }: PageProps) => {
       const employmentHistoriesData = employmentHistories
         .filter((history) => history.designation && history.startDate) // Only include valid entries
         .map((history) => {
-          const designationName = designations.find((d: any) => d.id === history.designation)?.name || history.designation
+          // Find designation name by ID - handle both string and number IDs
+          const designationId = typeof history.designation === 'string' ? parseInt(history.designation, 10) : history.designation
+          const foundDesignation = designations.find((d: any) => 
+            d.id === designationId || 
+            String(d.id) === String(history.designation) ||
+            d.id === Number(history.designation)
+          )
+          const designationName = foundDesignation?.name
+          
+          if (!designationName) {
+            toast.warning(`Designation not found for employment history. Please select a valid designation.`)
+            throw new Error(`Designation not found for ID: ${history.designation}`)
+          }
+          
           return {
             dbId: history.dbId || null,
             designation: designationName,
@@ -352,13 +388,18 @@ const page = ({ permissions }: PageProps) => {
         const historiesFromResponse = response.employmentHistories.map((history: any, index: number) => {
           const isFirstHistory = index === 0
           const [workFromHist, workToHist] = (userData?.add_working_days || '').split(' to ')
+          
+          // Find designation ID by matching the name from database (case-insensitive, trimmed)
+          const designationName = history.designation ? String(history.designation).trim() : ''
+          const foundDesignation = designations.find((desig: any) => 
+            desig?.name && String(desig.name).trim().toLowerCase() === designationName.toLowerCase()
+          )
+          const designationId = foundDesignation?.id ? String(foundDesignation.id) : ''
+          
           return {
             id: `emp-${history.id || Date.now()}-${index}`,
             dbId: history.id,
-            designation:
-              designations.find((desig: any) => desig?.name === history.designation)?.id ||
-              (typeof history.designation === 'number' ? history.designation : '') ||
-              '',
+            designation: designationId,
             employmentType: history.employment_type || '',
             employeeStatus: isFirstHistory ? (userData?.employee_status || 'Probation') : 'Probation',
             startDate: history.start_date ? new Date(history.start_date) : null,
