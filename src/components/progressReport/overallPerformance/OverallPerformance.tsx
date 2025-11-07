@@ -19,14 +19,19 @@ const OverallPerformance = ({ score }: { score: number }) => {
     <div className='flex w-full flex-col items-center justify-center'>
       {id === null && <h2 className='mb-4 text-lg font-semibold text-white'>Performance</h2>}
 
-      <div style={{ width: size, height: size }} className='[&_.CircularProgressbar-text]:!fill-white [&_.CircularProgressbar-text]:!font-semibold [&_.CircularProgressbar-text]:!tracking-tight'>
+      <div
+        style={{ width: size, height: size }}
+        className='relative [&_.CircularProgressbar-text]:!fill-black [&_.CircularProgressbar-text]:!font-semibold [&_.CircularProgressbar-text]:!tracking-tight'
+      >
+        <div className='absolute inset-0 rounded-full border border-slate-200/80' />
+        <div className='absolute inset-[12px] rounded-full border border-slate-200/80' />
         <CircularProgressbar
           value={score}
           text={`${score}%`}
           styles={buildStyles({
             pathColor: getScoreColor(score),
             trailColor: 'rgba(255, 255, 255, 0.1)',
-            textColor: '#ffffff',
+            textColor: '#0f172a',
             textSize: id === null ? '18px' : '24px',
           })}
         />

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { PerformanceContext } from '@src/contexts/performanceContext/PerformanceContext'
@@ -8,7 +8,7 @@ export const PerformanceProvider = ({ children }: PerformanceProviderProps) => {
   const [PerformanceRecord, setPerformanceRecord] = useState<PerformanceDataType | undefined>(undefined)
   const [singlePerformance, setSinglePerformanceMsi] = useState<PerformanceDataType | undefined>(undefined)
 
-  const fetchAllPerformanceRecord = async (endpoint: string) => {
+  const fetchAllPerformanceRecord = useCallback(async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
       if (res.data) {
@@ -17,15 +17,15 @@ export const PerformanceProvider = ({ children }: PerformanceProviderProps) => {
     } catch (error) {
       toast.success((error as Error)?.message)
     }
-  }
+  }, [])
 
-  const fetchSinglePerformanceRecord = async (endpoint: string) => {
+  const fetchSinglePerformanceRecord = useCallback(async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       if (res.code === 200) {
         setSinglePerformanceMsi(res.result)
       }
     })
-  }
+  }, [])
 
   const handleAddPerformanceRecord = async (endpoint: string, data?: any) => {
     try {

@@ -57,7 +57,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         }
       })
       .catch((error) => {
-        toast.error(error.message)
+        const message = error?.response?.data?.message || error?.message || 'Unable to login right now. Please try again later.'
+        toast.error(message)
       })
   }
 
