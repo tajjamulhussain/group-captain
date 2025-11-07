@@ -7,7 +7,6 @@ import { hasPermission } from '@src/utils/validations/hasPermission'
 import MultiSelect from '@src/components/ui/multiSelect/MultiSelect'
 import { useTeam } from '@src/hooks/useTeam'
 import { useCheckin } from '@src/hooks/useCheckin'
-import type { teamType, teamMembersType } from '@src/contexts/teamsContext/teamContextType'
 
 export const meta = {
   roles: ['admin', 'manager', 'team', 'hr', 'employee', 'accounts'],
@@ -77,7 +76,7 @@ const Teams = ({ permissions }: PageProps) => {
     const eligibleStatuses = ['Probation', 'Permanent']
     const baseUsers = (allUsers ?? []).filter((user) => eligibleStatuses.includes(user.employee_status))
     const teamUsers =
-      teamMembers?.users?.filter((user) => eligibleStatuses.includes(user.employee_status ?? user.employee_status)) ?? []
+      teamMembers?.users?.filter((user) => eligibleStatuses.includes((user as any)?.employee_status ?? '')) ?? []
 
     const merged = new Map<number, any>()
     baseUsers.forEach((user) => {
@@ -269,7 +268,7 @@ const Teams = ({ permissions }: PageProps) => {
                               variant={isActive ? 'solid' : 'outline'}
                               color={isActive ? 'secondary' : 'primary'}
                               className='rounded-full px-5'
-                              onClick={() => setSelectedTeamId(isActive ? null : id)}
+                              onClick={() => setSelectedTeamId(isActive ? null : id ?? null)}
                             >
                               {isActive ? 'Selected' : 'Manage'}
                             </Button>
