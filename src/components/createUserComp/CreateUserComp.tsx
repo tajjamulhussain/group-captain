@@ -54,7 +54,7 @@ export const CreateUserComp = ({ userinput, handleChange, handleDateChange }: Cr
         </div>
       : <div className='col-span-12 sm:col-span-6'>
           <h4 className='mb-1 ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-            Enter Your Phone Number
+            Employee Phone
           </h4>
           <PhoneInput
             country={'Pakistan'}

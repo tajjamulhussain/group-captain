@@ -9,10 +9,13 @@ export interface empFeatureType {
   endDate: string
 }
 export interface singleEmpFeatureType {
+  id?: number
   designation: string
   start_date: string
   end_date: string
   employment_type: string
+  work_from?: string | null
+  work_to?: string | null
 }
 
 export interface EmpFeatureContextType {

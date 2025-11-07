@@ -52,7 +52,6 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ roles = [], chil
   if (isAuthorized === null || isLoading) {
     return <Loader />
   }
-  console.log('protected routes')
   return (
     <Suspense fallback={<Loader />}>
       {!isAuthorized ?

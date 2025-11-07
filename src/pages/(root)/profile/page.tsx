@@ -1,4 +1,4 @@
-import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react'
+import { ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRecordApi } from '@src/api/endpoints'
 import { Check, X } from 'lucide-react'
 import { Env } from '@src/constants/environments'
@@ -9,15 +9,16 @@ import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Icon } from '@src/components/ui/icon'
 import { Loader } from '@src/components/ui/loader'
 import dp from '@src/assets/images/dpp.webp'
-
-// Assuming you have a Spinner component
+import { Heading } from '@src/components/userData/heading/Heading'
+import { formatDate, formatedDate } from '@src/components/functions/functions'
+import { toast } from 'react-toastify'
 
 const { uploadUrl } = Env
 
 const Page = () => {
   const [isUploading, setIsUploading] = useState(false)
   const [dob, setDob] = useState(false)
-  const [dateOfBirth, setDateOfBirth] = useState('')
+  const [dateOfBirth, setDateOfBirth] = useState<string>('')
   const { user, setUser } = useAuth()
   const { fetchSingleRecord, handleUpdateRecord } = useCheckin()
   const profileData = useProfile()
@@ -28,7 +29,13 @@ const Page = () => {
     if (user?.id) {
       fetchSingleRecord(`users/${user.id}`)
     }
-  }, [])
+  }, [fetchSingleRecord, user?.id])
+
+  useEffect(() => {
+    if (user?.dateOfBirth) {
+      setDateOfBirth(user.dateOfBirth)
+    }
+  }, [user?.dateOfBirth])
 
   const handleIconClick = () => {
     fileInputRef.current?.click()
@@ -54,142 +61,217 @@ const Page = () => {
             profilePic: fullUrl,
           })
 
-          setUser({
-            ...user!,
-            profilePic: fullUrl,
-          })
-        } catch (err) {
-          console.error('Upload error:', err)
+          setUser((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  profilePic: fullUrl,
+                }
+              : prev,
+          )
+          toast.success('Profile photo updated')
+        } catch (error: any) {
+          toast.error(error?.response?.data?.message || 'Failed to upload profile photo. Please try again.')
         } finally {
           setIsUploading(false)
         }
       }
     },
-    [setUser, user],
+    [handleUpdateRecord, setUser, user?.id],
   )
 
-  const handleDobChange = (date: any) => {
-    setDateOfBirth(date.toString())
+  const handleDobChange = (date: Date | null) => {
+    if (!date) {
+      setDateOfBirth('')
+      return
+    }
+    setDateOfBirth(formatedDate(date))
   }
 
   const handleSubmit = async () => {
     if (!dateOfBirth) {
-      console.error('Date of birth is required.')
+      toast.warning('Please select your date of birth before saving.')
       return
     }
 
-    const formattedDate = new Date(dateOfBirth).toString()
-    await handleUpdateRecord(`users/${user?.id}`, { dateOfBirth: formattedDate })
-    setUser({
-      ...user!,
-      dateOfBirth: formattedDate,
-    })
-    setDob(false)
+    try {
+      await handleUpdateRecord(`users/${user?.id}`, { dateOfBirth })
+      setUser((prev) =>
+        prev
+          ? {
+              ...prev,
+              dateOfBirth,
+            }
+          : prev,
+      )
+      toast.success('Date of birth updated successfully')
+      setDob(false)
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message || 'Unable to update date of birth. Please try again later.')
+    }
+  }
+
+  const profileHighlights = useMemo(
+    () => [
+      { label: 'Employee ID', value: user?.employeeId || '—' },
+      { label: 'Department', value: user?.department?.name || 'Not Assigned' },
+      { label: 'Employment Status', value: user?.employeeStatus || '—' },
+    ],
+    [user?.department?.name, user?.employeeId, user?.employeeStatus],
+  )
+
+  const employmentMilestones = useMemo(
+    () => [
+      { label: 'Designation', value: user?.designation || '—' },
+      { label: 'Employment Type', value: user?.employmentType || '—' },
+      { label: 'Joining Date', value: formatDate(user?.joiningDate) || '—' },
+      { label: 'Working Days', value: user?.addWorkingDays || '—' },
+    ],
+    [user?.addWorkingDays, user?.designation, user?.employmentType, user?.joiningDate],
+  )
+
+  const formatDetailValue = (details: (typeof profileData)[number]['userDetails'][number]) => {
+    if (details.type === 'boolean') {
+      return details.value ? 'Allotted' : 'Not Allotted'
+    }
+    if (details.type === 'Enable Check') {
+      return details.value ? 'Enable' : 'Disabled'
+    }
+    if (details.value === null || details.value === undefined || details.value === '') {
+      return '—'
+    }
+    return details.value
   }
 
   return (
-    <div className='rounded-lg default:bg-white'>
-      {/* Profile Header */}
-      <div className='relative flex items-center gap-4 px-2 py-5 sm:px-0'>
-        <div
-          className='absolute -left-2 top-3 z-10 cursor-pointer rounded-full bg-blue-700 p-1 text-white transition-all hover:scale-105'
-          onClick={handleIconClick}
-        >
-          <Icon name='pencil' size={14} />
-        </div>
-        <input type='file' ref={fileInputRef} style={{ display: 'none' }} accept='image/*' onChange={handleChange} />
-        <div className='relative h-32 w-32'>
-          {isUploading ?
-            <div className='flex h-full w-full items-center justify-center'>
-              <Loader />
-            </div>
-          : <img
-              src={user?.profilePic ? user?.profilePic : dp}
-              alt={`${user?.firstName} ${user?.lastName}'s Avatar`}
-              className='h-32 w-32 object-cover'
-            />
-          }
-        </div>
-        <div>
-          <h2 className='text-3xl font-semibold capitalize'>
-            {user?.firstName} {user?.lastName}
-          </h2>
-          <p className='capitalize'>{user?.designation}</p>
-        </div>
-      </div>
-
-      <div className=''>
-        {profileData.map((info) => (
-          <div key={info.heading} className='space-y-4 py-3'>
-            <h3 className='bg-black px-3 py-1 font-primary text-xl font-semibold text-white dark-theme:bg-white/95 dark-theme:text-black'>
-              {info.heading}
-            </h3>
-            <ul className='grid grid-cols-12 gap-5 px-3 sm:px-1'>
-              {info.userDetails.map((details) => (
-                <li
-                  className={` ${details.name === 'Date Of Birth' ? 'col-span-12' : 'col-span-6'} ${details.value || details.value === 'dateOfBirth' || details.value === 0 || details.name === 'Team Name' || details.name === 'Team Lead' || details.name === 'Manger' ? '' : 'hidden'}`}
-                  key={details.id}
+    <div className='min-h-screen bg-slate-100 pb-16 pt-8'>
+      <div className='mx-auto flex max-w-5xl flex-col gap-8 px-4 sm:px-6 lg:px-8'>
+        <section className='relative overflow-hidden rounded-3xl border border-slate-200/70 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 text-white shadow-xl shadow-slate-900/20 sm:p-8'>
+          <div className='absolute inset-0 opacity-40' style={{ backgroundImage: 'radial-gradient(circle at 20% 20%, rgba(255,255,255,0.18) 0, transparent 45%)' }} />
+          <div className='relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between'>
+            <div className='flex items-center gap-6'>
+              <div className='relative h-28 w-28 overflow-hidden rounded-2xl border-2 border-white/20 shadow-lg sm:h-32 sm:w-32'>
+                <input type='file' ref={fileInputRef} className='hidden' accept='image/*' onChange={handleChange} />
+                {isUploading ? (
+                  <div className='flex h-full w-full items-center justify-center bg-white/10'>
+                    <Loader />
+                  </div>
+                ) : (
+                  <img
+                    src={user?.profilePic ? user.profilePic : dp}
+                    alt={`${user?.firstName || ''} ${user?.lastName || ''}`.trim() || 'Employee portrait'}
+                    className='h-full w-full object-cover'
+                  />
+                )}
+                <button
+                  type='button'
+                  onClick={handleIconClick}
+                  className='absolute bottom-2 right-2 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 backdrop-blur transition hover:bg-white/40'
+                  aria-label='Update profile picture'
                 >
-                  <div>
-                    <strong className='text-lg'> {details.name}</strong>
-                    <div className={`flex items-center gap-2 ${details.name === 'Email' ? 'break-all' : ''}`}>
-                      {(() => {
-                        if (details.type === 'boolean') {
-                          return details.value ? 'Allotted' : 'Not Allotted'
-                        }
-                        if (details.type === 'Enable Check') {
-                          return details.value ? 'Enable' : 'Disabled'
-                        }
-                        return details.value
-                      })()}
+                  <Icon name='pencil' size={16} className='text-white' />
+                </button>
+              </div>
+              <div className='space-y-2'>
+                <p className='text-xs font-semibold uppercase tracking-[0.3em] text-white/70'>Employee Profile</p>
+                <h1 className='text-3xl font-semibold capitalize sm:text-4xl'>
+                  {user?.firstName} {user?.lastName}
+                </h1>
+                <p className='text-sm text-white/70'>{user?.designation || 'Team Member at Abendsoft'}</p>
+              </div>
+            </div>
+
+            <div className='grid gap-3 sm:grid-cols-3'>
+              {profileHighlights.map((item) => (
+                <div key={item.label} className='rounded-2xl border border-white/15 bg-white/10 p-4 text-left'>
+                  <p className='text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70'>{item.label}</p>
+                  <p className='mt-2 text-base font-semibold text-white'>{item.value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className='relative z-10 mt-6 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2'>
+            {employmentMilestones.map((item) => (
+              <div key={item.label} className='rounded-2xl border border-white/10 bg-white/5 p-4'>
+                <p className='text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70'>{item.label}</p>
+                <p className='mt-2 text-base font-semibold text-white'>{item.value}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {profileData.map((info) => (
+          <section
+            key={info.heading}
+            className='rounded-3xl border border-slate-200/70 bg-white/80 p-6 shadow-sm backdrop-blur transition-all duration-300 hover:border-slate-300 hover:shadow-lg'
+          >
+            <Heading heading={info.heading} />
+
+            <ul className='mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2'>
+              {info.userDetails.map((details) => (
+                <li key={details.id} className={details.name === 'Date Of Birth' ? 'sm:col-span-2' : ''}>
+                  <div className='group rounded-2xl border border-slate-200/60 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md'>
+                    <p className='text-xs font-semibold uppercase tracking-[0.2em] text-slate-500'>{details.name}</p>
+                    <div className={`mt-3 flex flex-col gap-3 text-lg font-semibold text-slate-900 ${details.name === 'Email' ? 'break-all' : ''}`}>
+                      <span>{formatDetailValue(details)}</span>
 
                       {details.name === 'Date Of Birth' && (
-                        <>
-                          {dob === false && (
-                            <span
-                              onClick={() => setDob(!dob)}
-                              className='-mt-1 cursor-pointer rounded-full bg-blue-700 p-1 text-white'
-                            >
-                              <Icon name='pencil' size={11} />
-                            </span>
-                          )}
+                        <div className='flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3 text-sm font-normal text-slate-600'>
+                          <div className='flex items-center justify-between'>
+                            <span className='text-xs font-semibold uppercase tracking-[0.3em] text-slate-500'>Update Date of Birth</span>
+                            {!dob && (
+                              <button
+                                type='button'
+                                onClick={() => setDob(true)}
+                                className='flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white transition hover:bg-slate-700'
+                              >
+                                <Icon name='pencil' size={12} />
+                                Edit
+                              </button>
+                            )}
+                          </div>
 
                           {dob && (
-                            <div className='-mt-2 flex items-center justify-center gap-1'>
+                            <div className='flex flex-col gap-3'>
                               <DatePick
-                                handleChange={(date: Date) => handleDobChange(date)}
+                                handleChange={handleDobChange}
                                 label=''
-                                placeholder=' Enter date of birth'
-                                selectedDate={dateOfBirth}
+                                placeholder='Select your date of birth'
+                                selectedDate={dateOfBirth || null}
                                 name='dateOfBirth'
                               />
-
-                              <span
-                                onClick={() => setDob(false)}
-                                className='-mb-1 cursor-pointer rounded-full bg-blue-700 p-1 text-white hover:bg-blue-800'
-                                aria-label='Cancel'
-                                title='Cancel'
-                              >
-                                <X size={12} />
-                              </span>
-                              <span
-                                onClick={handleSubmit}
-                                className='-mb-1 cursor-pointer rounded-full bg-blue-700 p-1 text-white hover:bg-blue-800'
-                                aria-label='Confirm'
-                                title='Confirm'
-                              >
-                                <Check size={12} />
-                              </span>
+                              <div className='flex items-center justify-end gap-2'>
+                                <button
+                                  type='button'
+                                  onClick={() => {
+                                    setDob(false)
+                                    setDateOfBirth(user?.dateOfBirth || '')
+                                  }}
+                                  className='flex items-center gap-1 rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900'
+                                >
+                                  <X size={12} />
+                                  Cancel
+                                </button>
+                                <button
+                                  type='button'
+                                  onClick={handleSubmit}
+                                  className='flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white transition hover:bg-slate-700'
+                                >
+                                  <Check size={12} />
+                                  Save
+                                </button>
+                              </div>
                             </div>
                           )}
-                        </>
+                        </div>
                       )}
                     </div>
                   </div>
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
         ))}
       </div>
     </div>
