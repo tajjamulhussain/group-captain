@@ -20,6 +20,7 @@ const ProbationUsersPage = () => {
     'Employee Id': employee.employee_id,
     'First Name': employee.first_name,
     'Last Name': employee.last_name,
+    'Cnic Number': employee.cnic_number || '',
     Checkin: formatTimeFromTimestamp(employee.check_in_time),
     Checkout: formatTimeFromTimestamp(employee.check_out_time),
     Email: employee.email,
