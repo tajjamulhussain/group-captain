@@ -5,7 +5,6 @@ import { useCheckin } from '@src/hooks/useCheckin'
 import { Celebration } from '@src/components/homepage/celebration/celebration'
 import { WhosOut } from '@src/components/homepage/whosOut/whosOut'
 import { LeaveCards } from '@src/components/leaves/leaveCards/LeaveCards'
-import { CheckInCheckOut } from '@src/components/userHomePage/checkInCheckOut/CheckInCheckOut'
 import { UserTable } from '@src/components/userHomePage/userTable/UserTable'
 
 export const UserHomePage = () => {
