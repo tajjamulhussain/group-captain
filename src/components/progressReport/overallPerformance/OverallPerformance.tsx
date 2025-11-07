@@ -19,7 +19,7 @@ const OverallPerformance = ({ score }: { score: number }) => {
     <div className='flex w-full flex-col items-center justify-center'>
       {id === null && <h2 className='mb-4 text-lg font-semibold text-white'>Performance</h2>}
 
-      <div style={{ width: size, height: size }} className='[&_.CircularProgressbar-text]:!fill-white [&_.CircularProgressbar-text]:!font-semibold'>
+      <div style={{ width: size, height: size }} className='[&_.CircularProgressbar-text]:!fill-white [&_.CircularProgressbar-text]:!font-semibold [&_.CircularProgressbar-text]:!tracking-tight'>
         <CircularProgressbar
           value={score}
           text={`${score}%`}
@@ -28,9 +28,6 @@ const OverallPerformance = ({ score }: { score: number }) => {
             trailColor: 'rgba(255, 255, 255, 0.1)',
             textColor: '#ffffff',
             textSize: id === null ? '18px' : '24px',
-            fontWeight: '700',
-            dominantBaseline: 'middle',
-            textAnchor: 'middle',
           })}
         />
       </div>
