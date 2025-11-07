@@ -26,16 +26,11 @@ export const useUserData = () => {
     {
       heading: 'Personal Information',
       userDetails: [
-        { id: 1, name: 'Employee Id', value: userData?.employee_Id },
+        { id: 1, name: 'Official Email', value: userData?.email },
         { id: 2, name: 'Phone', value: userData?.phone },
-        { id: 3, name: 'Email', value: userData?.email },
-        { id: 4, name: 'Cnic', value: userData?.cnic_number },
-        { id: 5, name: 'Date Of Birth', value: dateFormat(userData?.date_of_birth) },
+        { id: 3, name: 'Cnic', value: userData?.cnic_number },
+        { id: 4, name: 'Date Of Birth', value: dateFormat(userData?.date_of_birth) },
       ],
-    },
-    {
-      heading: 'Employment Performance',
-      userDetails: [],
     },
     {
       heading: 'Employment History',
@@ -56,13 +51,8 @@ export const useUserData = () => {
     {
       heading: 'Work Information',
       userDetails: [
-        // { id: 1, name: 'Designation', value: userData?.designation },
-        { id: 2, name: 'Department', value: userData?.department.name },
+        { id: 2, name: 'Department', value: userData?.department?.name },
         { id: 3, name: 'Working Days', value: userData?.add_working_days },
-        // { id: 4, name: 'Joining Date', value: formatDate(userData?.joining_date) },
-        { id: 5, name: 'Employment Type', value: userData?.employment_type },
-        { id: 10, name: ' Employment Status ', value: userData?.employee_status },
-        { id: 6, name: 'last Date', value: dateFormat(userData?.last_date) },
         { id: 7, name: 'Team Name', value: userData?.teams?.name || 'Not Assigned' },
         { id: 8, name: 'Team Lead', value: userData?.teams?.team_lead || 'Not Assigned' },
         { id: 9, name: 'Manager', value: userData?.teams?.manager || 'Not Assigned' },
@@ -88,18 +78,9 @@ export const useUserData = () => {
         { id: 12, name: 'Extra Equipment', value: userData?.equipment[0]?.other, type: 'notBoolean' },
       ],
     },
-    {
-      heading: 'Check in Check out History',
-      userDetails: [],
-    },
-    {
-      heading: 'Leaves History',
-      userDetails: [],
-    },
-    {
-      heading: 'Work From Home History',
-      userDetails: [],
-    },
+    { heading: 'Check in Check out History', userDetails: [] },
+    { heading: 'Leaves History', userDetails: [] },
+    { heading: 'Work From Home History', userDetails: [] },
   ]
   return userInformation
 }
