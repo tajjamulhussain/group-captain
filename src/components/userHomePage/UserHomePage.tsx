@@ -22,13 +22,18 @@ export const UserHomePage = () => {
     <div className='space-y-10'>
       <div className='space-y-10'>
         <LeaveCards />
-        <CheckInCheckOut />
         <div className='grid grid-cols-12 gap-6'>
-          <Celebration />
-          <WhosOut />
+          <Celebration className='col-span-12 xl:col-span-6' />
+          <WhosOut className='col-span-12 xl:col-span-6' />
         </div>
       </div>
-      <UserTable />
+      <section className='rounded-3xl border border-slate-200/70 bg-white/80 px-5 py-5 shadow-sm backdrop-blur'>
+        <div className='mb-4 flex items-end justify-between'>
+          <h4 className='text-sm font-semibold uppercase tracking-[0.3em] text-slate-500'>Recent Attendance Activity</h4>
+          <span className='text-xs font-medium uppercase tracking-[0.2em] text-slate-400'>Synced live</span>
+        </div>
+        <UserTable />
+      </section>
     </div>
   )
 }

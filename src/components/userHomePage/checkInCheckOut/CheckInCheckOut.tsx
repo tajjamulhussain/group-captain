@@ -69,29 +69,25 @@ export const CheckInCheckOut = () => {
   ]
 
   return (
-    <div>
-      <div className='m-auto grid grid-cols-12 gap-5 lg:max-w-[70%]'>
+    <section className='rounded-3xl border border-slate-200/70 bg-white/80 px-5 py-5 shadow-sm backdrop-blur'>
+      <div className='mb-4 flex items-center justify-between'>
+        <h4 className='text-sm font-semibold uppercase tracking-[0.3em] text-slate-500'>Attendance Actions</h4>
+        <span className='text-xs font-medium uppercase tracking-[0.2em] text-slate-400'>Real-time</span>
+      </div>
+      <div className='grid auto-rows-fr gap-4 sm:grid-cols-2'>
         {checkData.map((check) => (
-          <div
+          <CheckComponent
             key={check.id}
-            className={` ${
-              check.type === 'check' ? 'col-span-12 lg:col-span-4'
-              : check.type === 'break' ? 'col-span-8 max-lg:col-start-3 lg:col-span-2'
-              : ''
-            }`}
-          >
-            <CheckComponent
-              disabled={check.disabled}
-              labelText={check.labelText}
-              handleOnClick={() => handleAttendanceAction(check.value)}
-              textBeforeTime={check.textBeforeTime}
-              time={check.time}
-              timeDisplay={check.timeDisplay}
-              icon={check.icon}
-            />
-          </div>
+            disabled={check.disabled}
+            labelText={check.labelText}
+            handleOnClick={() => handleAttendanceAction(check.value)}
+            textBeforeTime={check.textBeforeTime}
+            time={check.time}
+            timeDisplay={check.timeDisplay}
+            icon={check.icon}
+          />
         ))}
       </div>
-    </div>
+    </section>
   )
 }
