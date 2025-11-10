@@ -10,7 +10,10 @@ const TicketsPage = () => {
 
   const ticketStats = useMemo(() => {
     const total = singleUserTicketHistory.length
-    const open = singleUserTicketHistory.filter((ticket: any) => ticket.status?.toLowerCase() === 'pending').length
+    const open = singleUserTicketHistory.filter((ticket: any) => {
+      const status = ticket.status?.toLowerCase()
+      return status === 'pending' || status === 'new'
+    }).length
     const resolved = singleUserTicketHistory.filter((ticket: any) => ticket.status?.toLowerCase() === 'resolved').length
     return { total, open, resolved }
   }, [singleUserTicketHistory])
