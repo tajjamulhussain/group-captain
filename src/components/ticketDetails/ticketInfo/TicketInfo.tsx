@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Check, Info, X } from 'lucide-react'
 import { useParams } from 'react-router-dom'
-import { useAuth, useTheme } from '@src/hooks'
+import { useAuth } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
 import { dateFormat, formatTimeFromTimestamp } from '@src/components/functions/functions'
 import { adminStatusOptions, userStatusOption } from '@src/components/ticketDetails/ticketInfo/data'
@@ -47,7 +47,6 @@ export const TicketInfo = ({
 }) => {
   const { commentHistory, handleUpdateTicketRecord, fetchAllCommentsRecord } = useTickets()
   const { user } = useAuth()
-  const { theme } = useTheme()
   const [isEditingStatus, setIsEditingStatus] = useState(false)
   const [selectedStatus, setSelectedStatus] = useState(commentHistory?.ticket.status)
   const [isUpdating, setIsUpdating] = useState(false)
