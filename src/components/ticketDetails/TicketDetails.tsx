@@ -69,7 +69,10 @@ export const TicketDetails = ({ variant = 'default' }: TicketDetailsProps) => {
   if (variant === 'management') {
     const ticketTitle = commentHistory?.ticket?.title || `Ticket #${id ?? '—'}`
     const department = commentHistory?.ticket?.department
-    const requesterName = commentHistory?.ticket?.employeeName || commentHistory?.ticket?.employee_name
+    const ticketUser = commentHistory?.ticket?.user
+    const requesterName = ticketUser
+      ? [ticketUser.first_name, ticketUser.last_name].filter(Boolean).join(' ')
+      : undefined
     const createdDate = commentHistory?.ticket?.created_at ? dateFormat(commentHistory.ticket.created_at) : undefined
 
     return (
