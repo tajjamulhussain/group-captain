@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { CelebrationContext } from '@src/contexts/celebrationContext/CelebrationContext'
@@ -11,7 +11,7 @@ export const CelebrationProvider = ({ children }: celebrationsProviderProps) => 
     tomorrowLeaves: [],
   })
 
-  const fetchAllCelebrations = async (endpoint: string) => {
+  const fetchAllCelebrations = useCallback(async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
 
@@ -21,9 +21,9 @@ export const CelebrationProvider = ({ children }: celebrationsProviderProps) => 
     } catch (error) {
       toast.success((error as Error)?.message)
     }
-  }
+  }, [])
 
-  const fetchAllWhosOut = async (endpoint: string) => {
+  const fetchAllWhosOut = useCallback(async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
 
@@ -33,7 +33,7 @@ export const CelebrationProvider = ({ children }: celebrationsProviderProps) => 
     } catch (error) {
       toast.success((error as Error)?.message)
     }
-  }
+  }, [])
 
   const createCelebrations = async (endpoint: string, data?: any) => {
     try {

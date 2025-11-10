@@ -3,71 +3,105 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useCelebration } from '@src/hooks/useCelebration'
 import dp from '@src/assets/images/dpp.webp'
+import { cn } from '@src/utils/styles'
 
-export const WhosOut = () => {
+interface WhosOutProps {
+  className?: string
+}
+
+export const WhosOut = ({ className }: WhosOutProps = {}) => {
   const { whosOut, fetchAllWhosOut } = useCelebration()
 
   useEffect(() => {
     fetchAllWhosOut('leaves/today-tomorrow')
   }, [])
 
-  return (
-    <div className='col-span-12 w-full rounded-lg border p-5 shadow-lg sm:col-span-6'>
-      <h4 className='font-primary text-lg font-bold'> Who's Out </h4>
+  const todayLeaves = Array.isArray(whosOut?.todayLeaves) ? whosOut.todayLeaves : []
+  const tomorrowLeaves = Array.isArray(whosOut?.tomorrowLeaves) ? whosOut.tomorrowLeaves : []
 
-      <div className='mt-3 flex h-full flex-col justify-between'>
+  return (
+    <section
+      className={cn(
+        'rounded-3xl border border-slate-200/70 bg-white/85 px-5 py-5 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg sm:px-6 sm:py-6',
+        className,
+      )}
+    >
+      <div className='flex items-center justify-between'>
+        <div>
+          <p className='text-xs font-semibold uppercase tracking-[0.3em] text-slate-500'>Attendance Snapshot</p>
+          <h3 className='mt-1 text-2xl font-semibold text-slate-900'>Who&apos;s Out</h3>
+        </div>
+        <Link
+          to='/calender'
+          className='rounded-full border border-slate-200/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900'
+        >
+          See Calendar
+        </Link>
+      </div>
+
+      <div className='mt-5 space-y-5'>
         <div className='space-y-3'>
-          <div className='space-y-3'>
-            <h3 className='font-primary text-base font-semibold'> Today ( {whosOut.todayLeaves.length} ) </h3>
-            <div className='flex flex-row gap-4'>
-              {whosOut.todayLeaves.slice(0, 4).map((todaydata) => (
-                <div className='space-y-2' key={todaydata.id}>
-                  <img
-                    src={todaydata.user.profile_pic ? todaydata.user.profile_pic : dp}
-                    alt=''
-                    className='m-auto h-10 w-10 rounded-lg object-cover'
-                  />
-                  <h3 className='text-center font-primary text-xs font-semibold capitalize'>
-                    {todaydata.user.first_name} {todaydata.user.last_name}
-                  </h3>
-                </div>
-              ))}
-              {whosOut.todayLeaves.length > 4 && (
-                <div className='mb-2 flex items-center justify-center gap-2 text-sm font-semibold text-gray-500'>
-                  +{whosOut.todayLeaves.length - 4} more
-                </div>
-              )}
-            </div>
+          <div className='flex items-center justify-between'>
+            <h4 className='text-sm font-semibold uppercase tracking-[0.25em] text-slate-500'>Today</h4>
+            <span className='text-sm font-semibold text-slate-900'>{todayLeaves.length}</span>
           </div>
-          <div className='space-y-3'>
-            <h3 className='font-primary text-base font-semibold'> Tomorrow ( {whosOut.tomorrowLeaves.length} )</h3>
-            <div className='flex flex-row gap-4'>
-              {whosOut.tomorrowLeaves.slice(0, 4).map((tomorrowdata) => (
-                <div className='space-y-2' key={tomorrowdata.id}>
-                  <img
-                    src={tomorrowdata.user?.profile_pic ? tomorrowdata.user?.profile_pic : dp}
-                    alt=''
-                    className='m-auto h-10 w-10 rounded-lg object-cover'
-                  />
-                  <h3 className='text-center font-primary text-xs font-semibold capitalize'>
-                    {tomorrowdata.user.first_name} {tomorrowdata.user.last_name}
-                  </h3>
-                </div>
-              ))}
-              {whosOut.tomorrowLeaves.length > 4 && (
-                <div className='mb-2 flex items-center justify-center gap-2 text-sm font-semibold text-gray-500'>
-                  +{whosOut.tomorrowLeaves.length - 4} more
-                </div>
-              )}
-            </div>
+          <div className='flex flex-wrap gap-3.5'>
+            {todayLeaves.slice(0, 4).map((todaydata) => (
+              <div key={todaydata.id} className='flex flex-col items-center gap-2 rounded-2xl border border-slate-200/70 bg-white/70 px-3 py-2.5 shadow-sm'>
+                <img
+                  src={todaydata.user.profile_pic ? todaydata.user.profile_pic : dp}
+                  alt=''
+                  className='h-12 w-12 rounded-xl object-cover'
+                />
+                <p className='text-xs font-semibold text-slate-700'>
+                  {todaydata.user.first_name} {todaydata.user.last_name}
+                </p>
+              </div>
+            ))}
+            {todayLeaves.length > 4 && (
+              <div className='flex items-center justify-center rounded-2xl border border-dashed border-slate-200/80 px-3.5 py-2.5 text-sm font-semibold text-slate-500'>
+                +{todayLeaves.length - 4} more
+              </div>
+            )}
+            {todayLeaves.length === 0 && (
+              <div className='rounded-2xl border border-dashed border-slate-200/80 bg-white/60 px-3.5 py-3 text-sm text-slate-500'>
+                Everyone&apos;s in today.
+              </div>
+            )}
           </div>
         </div>
-        <p className='pb-8 text-base font-semibold text-gray-600'>
-          <Link to='/calender' className='underline underline-offset-2'>
-            Full Calender
-          </Link>
-        </p>
+
+        <div className='space-y-3'>
+          <div className='flex items-center justify-between'>
+            <h4 className='text-sm font-semibold uppercase tracking-[0.25em] text-slate-500'>Tomorrow</h4>
+            <span className='text-sm font-semibold text-slate-900'>{tomorrowLeaves.length}</span>
+          </div>
+          <div className='flex flex-wrap gap-3.5'>
+            {tomorrowLeaves.slice(0, 4).map((tomorrowdata) => (
+              <div key={tomorrowdata.id} className='flex flex-col items-center gap-2 rounded-2xl border border-slate-200/70 bg-white/70 px-3 py-2.5 shadow-sm'>
+                <img
+                  src={tomorrowdata.user?.profile_pic ? tomorrowdata.user?.profile_pic : dp}
+                  alt=''
+                  className='h-12 w-12 rounded-xl object-cover'
+                />
+                <p className='text-xs font-semibold text-slate-700'>
+                  {tomorrowdata.user.first_name} {tomorrowdata.user.last_name}
+                </p>
+              </div>
+            ))}
+            {tomorrowLeaves.length > 4 && (
+              <div className='flex items-center justify-center rounded-2xl border border-dashed border-slate-200/80 px-3.5 py-2.5 text-sm font-semibold text-slate-500'>
+                +{tomorrowLeaves.length - 4} more
+              </div>
+            )}
+            {tomorrowLeaves.length === 0 && (
+              <div className='rounded-2xl border border-dashed border-slate-200/80 bg-white/60 px-3.5 py-3 text-sm text-slate-500'>
+                No planned leave tomorrow.
+              </div>
+            )}
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   )
 }

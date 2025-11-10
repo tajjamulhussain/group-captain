@@ -7,7 +7,8 @@ const OverallPerformance = ({ score }: { score: number }) => {
   const searchParams = new URLSearchParams(location.search)
   const id = searchParams.get('id')
 
-  const size = id === null ? 120 : 160
+  const isDashboardView = id === null
+  const size = isDashboardView ? 120 : 160
 
   const getScoreColor = (score: number) => {
     if (score >= 80) return '#10b981' // green
@@ -17,17 +18,24 @@ const OverallPerformance = ({ score }: { score: number }) => {
 
   return (
     <div className='flex w-full flex-col items-center justify-center'>
-      {id === null && <h2 className='mb-4 text-lg font-semibold text-white'>Performance</h2>}
+      {isDashboardView && <h2 className='mb-4 text-lg font-semibold text-white'>Performance</h2>}
 
-      <div style={{ width: size, height: size }} className='[&_.CircularProgressbar-text]:!fill-white [&_.CircularProgressbar-text]:!font-semibold [&_.CircularProgressbar-text]:!tracking-tight'>
+      <div
+        style={{ width: size, height: size }}
+        className={`relative ${
+          isDashboardView ? '[&_.CircularProgressbar-text]:!fill-black' : '[&_.CircularProgressbar-text]:!fill-white'
+        } [&_.CircularProgressbar-text]:!font-semibold [&_.CircularProgressbar-text]:!tracking-tight`}
+      >
+        <div className='absolute inset-0 rounded-full border border-slate-200/80' />
+        <div className='absolute inset-[12px] rounded-full border border-slate-200/80' />
         <CircularProgressbar
           value={score}
           text={`${score}%`}
           styles={buildStyles({
             pathColor: getScoreColor(score),
             trailColor: 'rgba(255, 255, 255, 0.1)',
-            textColor: '#ffffff',
-            textSize: id === null ? '18px' : '24px',
+            textColor: isDashboardView ? '#0f172a' : '#ffffff',
+            textSize: isDashboardView ? '18px' : '24px',
           })}
         />
       </div>

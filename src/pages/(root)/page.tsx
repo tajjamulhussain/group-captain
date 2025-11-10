@@ -14,7 +14,9 @@ export const meta = {
 
 export default function HomePage({ roles }: PageProps) {
   const { fetchAllTicketsRecord } = useTickets()
-  const dashboardAcess = roles?.name === 'admin'
+  const roleName = roles?.name || ''
+  const isAdmin = roleName === 'admin'
+  const isHr = roleName === 'hr'
   // const totalReadCount =
   //   ticketsHistory?.reduce((acc, ticket) => {
   //     const count = ticket.comments?.filter((comment: any) => comment.commentread === 0).length || 0
@@ -43,8 +45,8 @@ export default function HomePage({ roles }: PageProps) {
   // }, [fetchAllTicketsRecord, totalReadCount])
   return (
     <>
-      {dashboardAcess && <HomePagee />}
-      {dashboardAcess === false && <UserHomePage />}
+      {(isAdmin || isHr) && <HomePagee includeEmployeeWidgets={isHr} />}
+      {!isAdmin && !isHr && <UserHomePage />}
     </>
   )
 }

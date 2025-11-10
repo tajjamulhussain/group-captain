@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { createRecordApi, deleteRecordApi, getRecordsApi, updateRecordApi } from '@src/api/endpoints'
 import { toast } from 'react-toastify'
 import { CheckinContext } from '@src/contexts/checkinContext/CheckinContext'
@@ -20,7 +20,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const [history, setHistory] = useState<historyType | null>(null)
   const [pagination, setPagination] = useState<attendenceHistoryPagination | null>(null)
 
-  const fetchAllRecord = async (endpoint: string) => {
+  const fetchAllRecord = useCallback(async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
 
@@ -31,7 +31,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       toast.success((error as Error)?.message)
       setAllUsers([])
     }
-  }
+  }, [])
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
       setUserData(res.result)

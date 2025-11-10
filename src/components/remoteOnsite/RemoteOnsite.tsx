@@ -13,18 +13,16 @@ export const RemoteOnsite = ({ text1, text2, showCount = false }: remoteOnsitePr
 
   const Disabled = relevantUsers.filter((user: any) => !user.disable_ip_restriction)
   return (
-    <div className='flex justify-center gap-7'>
-      <div className='flex items-center gap-1'>
-        <p className='h-2 w-2 rounded-full bg-[#D6D6D6]'></p>
-        <span className='font-primary text-xs font-semibold'>
-          {text1} {showCount && <span className='font-primary text-medium font-semibold'> {Enabled.length}</span>}{' '}
-        </span>
+    <div className='flex flex-wrap items-center justify-center gap-4 text-xs font-semibold uppercase tracking-[0.25em] text-slate-500'>
+      <div className='inline-flex items-center gap-2 rounded-full border border-slate-200/70 bg-white/80 px-4 py-1.5 text-slate-700 shadow-sm'>
+        <span className='h-2 w-2 rounded-full bg-slate-400' />
+        {text1}
+        {showCount && <span className='text-slate-900'> {Enabled.length}</span>}
       </div>
-      <div className='flex items-center gap-1'>
-        <p className='h-2 w-2 rounded-full bg-[#4CAF50]'></p>
-        <span className='font-primary text-xs font-semibold'>
-          {text2} {showCount && <span className='font-primary text-medium font-semibold'> {Disabled.length} </span>}{' '}
-        </span>
+      <div className='inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-4 py-1.5 text-emerald-700 shadow-sm'>
+        <span className='h-2 w-2 rounded-full bg-emerald-500' />
+        {text2}
+        {showCount && <span className='text-emerald-800'> {Disabled.length} </span>}
       </div>
     </div>
   )

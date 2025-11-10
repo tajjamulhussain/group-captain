@@ -21,18 +21,16 @@ export const CheckComponent = ({
   handleOnClick,
 }: checkComponentPropsType) => {
   return (
-    <div className={`flex w-full flex-col space-y-4`}>
-      <Button shadow='sm' size='sm' onClick={handleOnClick} disabled={disabled}>
+    <div className='flex h-full w-full flex-col justify-between rounded-2xl border border-slate-200/70 bg-white px-4 py-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md'>
+      <Button
+        shadow='sm'
+        size='md'
+        className='w-full justify-center gap-2 text-sm font-semibold'
+        onClick={handleOnClick}
+        disabled={disabled}
+      >
         {icon === 'arrowLeft' && (
-          <svg
-            xmlns='http://www.w3.org/2000/svg'
-            width='17'
-            height='17'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-          >
+          <svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
             <path d='M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4' />
             <path d='M10 17l5-5-5-5' />
             <path d='M15 12H3' />
@@ -40,31 +38,24 @@ export const CheckComponent = ({
         )}
 
         {icon === 'arrowRight' && (
-          <svg
-            xmlns='http://www.w3.org/2000/svg'
-            width='17'
-            height='17'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='2'
-          >
+          <svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2'>
             <path d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4' />
             <path d='M16 17l-5-5 5-5' />
             <path d='M21 12H9' />
           </svg>
         )}
-
         {labelText}
       </Button>
 
-      <div>
-        {timeDisplay && (
-          <div className={`rounded-3xl border bg-success-400 py-2 text-center font-primary font-semibold dark-theme:bg-black`}>
-            {textBeforeTime} <span className='font-bold'> {time} </span>
-          </div>
-        )}
-      </div>
+      {timeDisplay ? (
+        <div className='rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-emerald-600'>
+          {textBeforeTime} <span className='font-bold text-emerald-700'>{time}</span>
+        </div>
+      ) : (
+        <div className='rounded-xl border border-dashed border-slate-200 px-3 py-2 text-xs font-medium uppercase tracking-[0.25em] text-slate-400'>
+          No record yet
+        </div>
+      )}
     </div>
   )
 }

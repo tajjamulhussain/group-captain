@@ -37,7 +37,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ options, onChange, teamStateU
         onChange={(e) => setSearchQuery(e.target.value)}
         className='placeholder:text-foreground-varient block w-full rounded-md border bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'
       />
-      <div className='mt-2 space-y-3'>
+      <div className='mt-2 max-h-64 space-y-3 overflow-y-auto pr-1'>
         {filteredOptions.length > 0 ?
           filteredOptions.map((option) => (
             <div
