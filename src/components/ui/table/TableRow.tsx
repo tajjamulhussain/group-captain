@@ -35,6 +35,7 @@ export const TableRow: React.FC<TableRowProps> = ({
   const { handleUpdateRecord } = useCheckin()
   const { handleUpdateTicketRecord, fetchAllTicketsRecord } = useTickets()
   const { pathname } = useLocation()
+  const normalizedPath = pathname.toLowerCase()
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -60,13 +61,13 @@ export const TableRow: React.FC<TableRowProps> = ({
   // Handle approval and rejection of statuses
   const handleStatusApprove = async (id: any, status: string) => {
     try {
-      if (pathname === '/leavesapproval') {
+      if (normalizedPath === '/leavesapproval') {
         const endpoint = status === 'approve' ? `leaves/approve/${id}` : `leaves/reject/${id}`
         await handleUpdateRecord(endpoint)
-      } else if (pathname === '/wfhapproval') {
+      } else if (normalizedPath === '/wfhapproval') {
         const endpoint = status === 'approve' ? `work-from-home/approve/${id}` : `work-from-home/reject/${id}`
         await handleUpdateRecord(endpoint)
-      } else if (pathname === '/ticketsapproval') {
+      } else if (normalizedPath === '/ticketsmanagement') {
         const endpoint = status === 'approve' ? `approved` : `rejected`
         await handleUpdateTicketRecord(`tickets/${id}/resolve`, { status: endpoint })
         await fetchAllTicketsRecord('tickets')
@@ -141,9 +142,12 @@ export const TableRow: React.FC<TableRowProps> = ({
                         }
                       }
                       return value ? highlightText(value) : '-'
-                    case 'usernamee':
-                      const link9 = key === 'usernamee' ? `/ticketsmanagement/ticketdetails/${item.id}` : ''
+                    case 'usernamee': {
+                      const baseTicketPath =
+                        normalizedPath.startsWith('/ticketsresolved') ? '/ticketsResolved' : '/ticketsManagement'
+                      const link9 = key === 'usernamee' ? `${baseTicketPath}/ticketdetails/${item.id}` : ''
                       return <Link to={link9}>{highlightText(value) ?? '-'}</Link>
+                    }
                     case 'name':
                       const link2 = key === 'name' ? `ticketdetails/${item.id}` : ''
 

@@ -25,7 +25,8 @@ export const generateRoutes = (routes: any): MainRoutes[] => {
       .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' ')
 
-    const path: string = index === 0 ? '/' : `/${routePage.replace(/_/g, '-').toLowerCase()}`
+    const normalizedRoutePage = routePage.replace(/_/g, '-')
+    const path: string = index === 0 ? '/' : `/${normalizedRoutePage.charAt(0).toLowerCase()}${normalizedRoutePage.slice(1)}`
 
     return {
       id,

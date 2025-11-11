@@ -34,10 +34,11 @@ const TicketsSearch: React.FC<StatusSearchProps> = ({ onStatusSelect, onDepartme
   const inputRef = useRef<HTMLInputElement>(null)
   const { theme } = useTheme()
   const { pathname } = useLocation()
+  const normalizedPath = pathname.toLowerCase()
 
   const statusSearchData =
-    pathname === '/ticketsresolved' ? resolveStatusSearchData
-    : pathname === '/ticketsmanagement' ? notResolveStatusSearchData
+    normalizedPath === '/ticketsresolved' ? resolveStatusSearchData
+    : normalizedPath === '/ticketsmanagement' ? notResolveStatusSearchData
     : []
 
   const allStatuses = [{ id: 0, name: 'All' }, ...statusSearchData]
@@ -175,7 +176,7 @@ const TicketsSearch: React.FC<StatusSearchProps> = ({ onStatusSelect, onDepartme
       </div>
 
       {/* HR Tickets Filter - Only shown when HR department is selected AND on tickets resolved page */}
-      {selectedDepartment === 'HR' && pathname === '/ticketsresolved' && (
+      {selectedDepartment === 'HR' && normalizedPath === '/ticketsresolved' && (
         <div className='relative w-full' ref={ticketDropdownRef}>
           <div
             role='button'
