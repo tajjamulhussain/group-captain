@@ -11,7 +11,7 @@ export const groupRoutes = (pages: Pages): Route[] => {
     let currentPath = ''
 
     segments.forEach((segment) => {
-      if (segment.startsWith('(') && segment.endsWith(')')) {
+      if (!segment || (segment.startsWith('(') && segment.endsWith(')'))) {
         return
       }
       currentPath += `/${segment}`
