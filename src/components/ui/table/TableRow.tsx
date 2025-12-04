@@ -96,13 +96,16 @@ export const TableRow: React.FC<TableRowProps> = ({
           key={`table-row-${idx}`}
           className={`group/tr bg-bg-variant text-forground hover:bg-background-accent-400 border-b border-divider`}
         >
-          {Object.entries(item).map(([key, value], i) => {
+            {Object.entries(item).map(([key, value], i) => {
             if (key === 'id' || key === 'user_id' || key === 'roles') return null
 
             if (i === 0 && !idColumn) return null
 
             // Always use lowercase for email column, otherwise no text transform
             const isEmail = key.toLowerCase() === 'email'
+            const isLastColumn = i === Object.keys(item).length - 1
+            const isStatusButton = key === 'Status Button' || key === 'status_button'
+            
             return (
               <td
                 key={`table-data-${key}-${i}`}
@@ -115,7 +118,9 @@ export const TableRow: React.FC<TableRowProps> = ({
                   : item?.status === 'check-in-missing' ? 'bg-red-400'
                   : ''
                 } ${tdPaddingSmall ? 'py-1' : 'py-3'} ${isEmail ? 'lowercase' : ''} ${
-                  i !== Object.keys(item).length - 1 ?
+                  isStatusButton ? 'sticky right-0 z-10 bg-white group-hover/tr:bg-slate-50 shadow-[inset_1px_0_0_0_rgb(226,232,240)]' : ''
+                } ${
+                  !isLastColumn ?
                     'cs-transition border-divider-200 hover:border-forground-100 group-hover/tr:border-forground-100 border-r-2 border-double'
                   : ''
                 }`}
@@ -231,6 +236,29 @@ export const TableRow: React.FC<TableRowProps> = ({
                             Reject
                           </Button>
                         </div>
+                      )
+
+                    case 'Status':
+                    case 'status':
+                      const statusValue = String(value || '').toLowerCase()
+                      const getStatusBadgeClass = () => {
+                        if (statusValue === 'approved' || statusValue === 'accept') {
+                          return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200'
+                        }
+                        if (statusValue === 'rejected' || statusValue === 'reject') {
+                          return 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200'
+                        }
+                        if (statusValue === 'pending' || statusValue === 'new') {
+                          return 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-200'
+                        }
+                        return 'bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-200'
+                      }
+                      return (
+                        <span
+                          className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold capitalize ${getStatusBadgeClass()}`}
+                        >
+                          {value || '-'}
+                        </span>
                       )
 
                     default:

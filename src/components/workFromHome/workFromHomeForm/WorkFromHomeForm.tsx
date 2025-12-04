@@ -8,7 +8,11 @@ import { DatePick } from '@src/components/ui/datePick/DatePick'
 import { Input } from '@src/components/ui/input/Input'
 import { formatDate, wfhInitialData } from '@src/components/workFromHome/workFromHomeForm/data'
 
-export const WorkFromHomeForm = () => {
+interface WorkFromHomeFormProps {
+  handleWfhData?: () => void
+}
+
+export const WorkFromHomeForm = ({ handleWfhData }: WorkFromHomeFormProps) => {
   const [isUploading, setIsUploading] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -86,12 +90,14 @@ export const WorkFromHomeForm = () => {
   const handleSubmit = async () => {
     await handleAddRecord('work-from-home/apply', wfhForm)
     await fetchSingleRecord(`work-from-home/my-work-from-home`)
+    handleWfhData?.()
+    setWfhForm(wfhInitialData)
   }
 
   return (
-    <div className='px-2 md:px-0'>
-      <div className='grid grid-cols-12 gap-4'>
-        <div className='col-span-12 sm:col-span-6'>
+    <div className='space-y-6'>
+      <div className='grid grid-cols-12 gap-6'>
+        <div className='col-span-12 sm:col-span-6 lg:col-span-4'>
           <DatePick
             handleChange={handleJoinDate}
             label='Start Date *'
@@ -101,7 +107,7 @@ export const WorkFromHomeForm = () => {
           />
         </div>
 
-        <div className='col-span-12 sm:col-span-6'>
+        <div className='col-span-12 sm:col-span-6 lg:col-span-4'>
           <DatePick
             handleChange={handleLastDate}
             label='End Date *'
@@ -110,56 +116,74 @@ export const WorkFromHomeForm = () => {
             name='endDate'
           />
         </div>
-        <div className='col-span-12 sm:col-span-6'>
+
+        <div className='col-span-12 lg:col-span-4'>
+          <div className='space-y-2'>
+            <label className='text-xs font-semibold uppercase tracking-[0.3em] text-slate-500'>Days Count</label>
+            <div className='rounded-2xl border border-slate-200/70 bg-slate-50/80 px-4 py-3.5'>
+              <p className='text-sm font-medium text-slate-600'>
+                No of Days for WFH{' '}
+                <span className='ml-2 text-lg font-semibold text-slate-900'>{daysCount}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className='col-span-12 sm:col-span-6 lg:col-span-6'>
           <Input
             id='reason'
             name='reason'
             label='Reason'
             value={wfhForm.reason}
             required={true}
-            placeholder='Select Reason'
+            placeholder='Enter reason for work from home'
             onChange={handleChange}
             maxLength={256}
           />
-          <p className='mt-1 text-right font-sans text-sm italic text-gray-500'> {wfhForm?.reason?.length}/256</p>
+          <p className='mt-1 text-right text-xs italic text-slate-500'>{wfhForm?.reason?.length}/256</p>
         </div>
 
-        <div className='col-span-12 space-y-1.5 sm:col-span-6'>
-          <h5 className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-            Days Count
-          </h5>
-          <p className='text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'>
-            No of Days for work from home: <span className='font-bold'> {daysCount} </span>
-          </p>
+        <div className='col-span-12 sm:col-span-6 lg:col-span-6'>
+          <div className='space-y-2'>
+            <label className='text-xs font-semibold uppercase tracking-[0.3em] text-slate-500'>Upload File</label>
+            <input
+              type='file'
+              ref={fileInputRef}
+              accept='image/*'
+              onChange={handleFileChange}
+              className='block w-full cursor-pointer rounded-2xl border border-slate-200/70 bg-white px-3 py-2.5 text-sm text-slate-600 file:mr-4 file:rounded-full file:border-0 file:bg-slate-100 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-slate-700 hover:file:bg-slate-200'
+            />
+            {isUploading && <div className='mt-2 text-xs text-blue-600'>Uploading...</div>}
+            {wfhForm.file && !isUploading && <div className='mt-1 text-xs text-emerald-600'>File uploaded successfully!</div>}
+          </div>
         </div>
+
         <div className='col-span-12 sm:col-span-6'>
-          <input
-            type='file'
-            ref={fileInputRef}
-            accept='image/*'
-            onChange={handleFileChange}
-            className='mt-1 block w-full cursor-pointer text-sm text-gray-500 file:mr-4 file:rounded-full file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100'
-          />
-          {isUploading && <div className='mt-2 text-xs text-blue-600'>Uploading...</div>}
-          {wfhForm.file && !isUploading && <div className='mt-1 text-xs text-green-600'>File uploaded!</div>}
-        </div>
-        <div className='col-span-12 mt-2 sm:col-span-6'>
-          <label className='flex items-center space-x-3'>
-            <span className=''>Equipment Required</span>
+          <div className='flex items-center space-x-3 rounded-2xl border border-slate-200/70 bg-slate-50/80 px-4 py-3'>
             <input
               type='checkbox'
               name='equipment'
               checked={wfhForm.equipment}
               onChange={handleChange}
-              className='h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary'
+              className='h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary'
             />
-          </label>
+            <label className='text-sm font-medium text-slate-700'>Equipment Required</label>
+          </div>
         </div>
-        <div className='col-span-12 mx-auto'>
-          <Button shadow='sm' className='px-5' onClick={handleSubmit} size='xs' disabled={isUploading}>
-            Apply Work From Home
-          </Button>
-        </div>
+      </div>
+
+      <div className='flex items-center justify-end border-t border-slate-200/70 pt-6'>
+        <Button
+          shadow='sm'
+          className='rounded-full px-8 py-2.5 text-sm font-semibold shadow-md shadow-slate-900/10'
+          onClick={handleSubmit}
+          size='xs'
+          disabled={isUploading}
+          icon='check'
+          iconPlacement='start'
+        >
+          Apply Work From Home
+        </Button>
       </div>
     </div>
   )

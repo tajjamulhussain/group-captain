@@ -74,12 +74,11 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
     handleLeavesData?.()
     setLeaveForm(leaveInitialData)
   }
-  console.log('leaveForm', leaveForm)
 
   return (
-    <div className='px-2 md:px-0'>
-      <div className='grid grid-cols-12 gap-4'>
-        <div className='col-span-12 sm:col-span-3'>
+    <div className='space-y-6'>
+      <div className='grid grid-cols-12 gap-6'>
+        <div className='col-span-12 sm:col-span-6 lg:col-span-4'>
           <Select
             label='Leave Type'
             name='leaveType'
@@ -90,7 +89,7 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
             selectText='Select leave type'
           />
         </div>
-        <div className='col-span-12 sm:col-span-3'>
+        <div className='col-span-12 sm:col-span-6 lg:col-span-4'>
           <Select
             label='Leave Duration'
             name='leaveDuration'
@@ -102,7 +101,7 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
             leaveduration
           />
         </div>
-        <div className='col-span-12 sm:col-span-6'>
+        <div className='col-span-12 lg:col-span-4'>
           <Select
             label='Reason'
             name='reason'
@@ -113,7 +112,7 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
             selectText='Select Reason'
           />
         </div>
-        <div className='col-span-12 sm:col-span-6'>
+        <div className='col-span-12 sm:col-span-6 lg:col-span-4'>
           <DatePick
             handleChange={handleJoinDate}
             label={`${leaveForm.leaveDuration !== 0.5 ? 'Start Date *' : 'Date'}`}
@@ -124,7 +123,7 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
         </div>
 
         {leaveForm.leaveDuration !== 0.5 && (
-          <div className='col-span-12 sm:col-span-6'>
+          <div className='col-span-12 sm:col-span-6 lg:col-span-4'>
             <DatePick
               handleChange={handleLastDate}
               label='End Date *'
@@ -135,19 +134,30 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
           </div>
         )}
 
-        <div className='col-span-12 space-y-1.5 sm:col-span-6'>
-          <h5 className='ml-1 flex items-center justify-between text-nowrap font-sans text-sm tracking-wide text-foreground'>
-            Days Count
-          </h5>
-          <p className='text-foreground-varient block w-full rounded-md border border-divider bg-content1 px-2 py-1.5 pl-4 capitalize text-foreground outline-none sm:text-sm sm:leading-6'>
-            No of Days for leave <span className='font-bold'> {daysCount} </span>
-          </p>
+        <div className='col-span-12 sm:col-span-6 lg:col-span-4'>
+          <div className='space-y-2'>
+            <label className='text-xs font-semibold uppercase tracking-[0.3em] text-slate-500'>Days Count</label>
+            <div className='rounded-2xl border border-slate-200/70 bg-slate-50/80 px-4 py-3.5'>
+              <p className='text-sm font-medium text-slate-600'>
+                No of Days for leave{' '}
+                <span className='ml-2 text-lg font-semibold text-slate-900'>{daysCount}</span>
+              </p>
+            </div>
+          </div>
         </div>
-        <div className='col-span-12 mx-auto'>
-          <Button shadow='sm' className='px-5' onClick={handleSubmit} size='xs'>
-            Apply Leave
-          </Button>
-        </div>
+      </div>
+
+      <div className='flex items-center justify-end border-t border-slate-200/70 pt-6'>
+        <Button
+          shadow='sm'
+          className='rounded-full px-8 py-2.5 text-sm font-semibold shadow-md shadow-slate-900/10'
+          onClick={handleSubmit}
+          size='xs'
+          icon='check'
+          iconPlacement='start'
+        >
+          Apply Leave
+        </Button>
       </div>
     </div>
   )
