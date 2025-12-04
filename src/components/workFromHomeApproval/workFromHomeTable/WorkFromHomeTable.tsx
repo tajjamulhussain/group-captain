@@ -58,7 +58,7 @@ export const WorkFromHomeTable = () => {
     },
   )
 
-  const filteredData = employeeUserFilteredData?.filter((request) => request.status === 'pending') || []
+  const filteredData = employeeUserFilteredData?.filter((request) => request.Status === 'pending') || []
 
   return (
     <div className='space-y-4'>

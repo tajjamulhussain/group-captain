@@ -1,11 +1,9 @@
 import { useEffect, useMemo } from 'react'
-import { useAuth } from '@src/hooks'
 import { WorkFromHomeForm } from './workFromHomeForm/WorkFromHomeForm'
 import { WorkFromHomeStatus } from './workFromHomeStatus/WorkFromHomeStatus'
 import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
 
 export const WorkFromHome = () => {
-  const { user } = useAuth()
   const { fetchSingleRecord, workFromHome } = useWorkFromHome()
 
   useEffect(() => {

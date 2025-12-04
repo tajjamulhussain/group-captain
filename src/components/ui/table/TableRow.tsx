@@ -257,7 +257,7 @@ export const TableRow: React.FC<TableRowProps> = ({
                         <span
                           className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold capitalize ${getStatusBadgeClass()}`}
                         >
-                          {value || '-'}
+                          {String(value || '-')}
                         </span>
                       )
 
