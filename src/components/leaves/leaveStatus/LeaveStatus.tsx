@@ -36,7 +36,7 @@ export const LeaveStatus = () => {
           start_date: dateFormat(start_date),
           end_date: dateFormat(end_date),
           days_requested: leave_duration === 0.5 ? '0.5' : days_requested,
-          status,
+          Status: status, // Changed to uppercase to match table header
           reason,
           remarks: remarks.trim(),
         }
@@ -46,12 +46,20 @@ export const LeaveStatus = () => {
   const sortedData = employeeUserFilteredData?.sort((a, b) => Number(b.id) - Number(a.id))
 
   return (
-    <div className='space-y-3 px-2 md:px-0'>
-      <h1 className='text-center font-primary text-lg font-bold'> Leaves Status </h1>
-      <Table>
-        <TableHead data={tableHeadData} />
-        <TableRow data={sortedData} searchQuery={''}></TableRow>
-      </Table>
+    <div className='space-y-4'>
+      {sortedData && sortedData.length > 0 ? (
+        <div className='overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm'>
+          <Table>
+            <TableHead data={tableHeadData} />
+            <TableRow data={sortedData} searchQuery={''}></TableRow>
+          </Table>
+        </div>
+      ) : (
+        <div className='rounded-2xl border border-slate-200/70 bg-slate-50/50 px-6 py-12 text-center'>
+          <p className='text-sm font-medium text-slate-500'>No leave records found</p>
+          <p className='mt-1 text-xs text-slate-400'>Your leave history will appear here once you apply for leaves.</p>
+        </div>
+      )}
     </div>
   )
 }

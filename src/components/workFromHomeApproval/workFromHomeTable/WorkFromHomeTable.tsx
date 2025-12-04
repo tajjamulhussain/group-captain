@@ -48,7 +48,7 @@ export const WorkFromHomeTable = () => {
         start_date: dateFormat(start_date),
         end_date: dateFormat(end_date),
         days_requested,
-        status,
+        Status: status, // Changed to uppercase to match table header
         reason,
         equipment: equipment ? 'True' : 'False',
         created_at: dateFormat(created_at),
@@ -58,16 +58,23 @@ export const WorkFromHomeTable = () => {
     },
   )
 
-  const filteredData = employeeUserFilteredData.filter((request) => request.status === 'pending')
+  const filteredData = employeeUserFilteredData?.filter((request) => request.Status === 'pending') || []
+
   return (
-    <div className='px-2 md:px-0'>
-      <Table>
-        <TableHead data={tableHeadData} />
-        <TableRow handleLeavesData={handleWfhData} data={filteredData} idColumn={false} maxwidth searchQuery={''}></TableRow>
-      </Table>
-      {filteredData.length === 0 ?
-        <h6 className='text-center text-sm font-bold'> Empty </h6>
-      : ''}
+    <div className='space-y-4'>
+      {filteredData && filteredData.length > 0 ? (
+        <div className='overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm'>
+          <Table>
+            <TableHead data={tableHeadData} />
+            <TableRow handleLeavesData={handleWfhData} data={filteredData} idColumn={false} maxwidth searchQuery={''}></TableRow>
+          </Table>
+        </div>
+      ) : (
+        <div className='rounded-2xl border border-slate-200/70 bg-slate-50/50 px-6 py-12 text-center'>
+          <p className='text-sm font-medium text-slate-500'>No pending WFH requests</p>
+          <p className='mt-1 text-xs text-slate-400'>All work from home requests have been processed.</p>
+        </div>
+      )}
     </div>
   )
 }

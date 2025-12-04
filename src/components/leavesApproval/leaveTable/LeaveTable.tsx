@@ -70,17 +70,23 @@ export const LeaveTable = () => {
       }
     },
   )
-  const filteredData = employeeUserFilteredData.filter((request) => request.status === 'pending')
-  return (
-    <div className='px-2 md:px-0'>
-      <Table>
-        <TableHead data={tableHeadData} />
-        <TableRow handleLeavesData={handleLeavesData} data={filteredData} idColumn={false} searchQuery={''}></TableRow>
-      </Table>
+  const filteredData = employeeUserFilteredData?.filter((request) => request.status === 'pending') || []
 
-      {filteredData.length === 0 ?
-        <h6 className='text-center text-sm font-bold'> Empty </h6>
-      : ''}
+  return (
+    <div className='space-y-4'>
+      {filteredData && filteredData.length > 0 ? (
+        <div className='overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm'>
+          <Table>
+            <TableHead data={tableHeadData} />
+            <TableRow handleLeavesData={handleLeavesData} data={filteredData} idColumn={false} searchQuery={''}></TableRow>
+          </Table>
+        </div>
+      ) : (
+        <div className='rounded-2xl border border-slate-200/70 bg-slate-50/50 px-6 py-12 text-center'>
+          <p className='text-sm font-medium text-slate-500'>No pending leave requests</p>
+          <p className='mt-1 text-xs text-slate-400'>All leave requests have been processed.</p>
+        </div>
+      )}
     </div>
   )
 }

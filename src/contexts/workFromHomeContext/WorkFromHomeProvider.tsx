@@ -44,7 +44,6 @@ export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) =>
 
   const fetchSingleRecord = async (endpoint: string) => {
     await getRecordsApi(endpoint).then((res: any) => {
-      console.log('res', res)
       if (res.myWorkFromHomeRequests || res.result) {
         setWorkFromHome(res.myWorkFromHomeRequests || res.result)
       }
