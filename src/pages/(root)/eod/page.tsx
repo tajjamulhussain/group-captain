@@ -4,7 +4,6 @@ import { EodConfig } from '@src/components/eod/eodConfig/EodConfig'
 import { EodWizard } from '@src/components/eod/eodWizard/EodWizard'
 import { Button } from '@src/components/ui/button'
 import { Modal } from '@src/components/ui/modal/Modal'
-import { toast } from 'react-toastify'
 
 const Page = () => {
   const [isConfigModalOpen, setIsConfigModalOpen] = useState(false)
@@ -61,7 +60,7 @@ const Page = () => {
               className='uppercase'
               variant='flat'
               onClick={() => setIsConfigModalOpen(true)}
-              icon='Settings'
+              icon='settings'
             >
               EOD Configurations
             </Button>

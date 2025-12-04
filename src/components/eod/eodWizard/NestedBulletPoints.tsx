@@ -1,8 +1,7 @@
-import { useState } from 'react'
 import { v4 as uuidv4 } from 'uuid'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
-import { FaPlus, FaTrash, FaChevronRight } from 'react-icons/fa'
+import { FaTrash, FaChevronRight } from 'react-icons/fa'
 
 export interface BulletPoint {
   id: string
@@ -189,7 +188,7 @@ export const NestedBulletPoints: React.FC<NestedBulletPointsProps> = ({
         variant='flat'
         onClick={handleAddPoint}
         className='mt-4'
-        icon='Plus'
+        icon='plus'
       >
         Add Item
       </Button>

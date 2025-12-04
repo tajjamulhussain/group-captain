@@ -10,7 +10,7 @@ interface EodWizardProps {
 }
 
 export const EodWizard: React.FC<EodWizardProps> = ({ onComplete }) => {
-  const { eodForm, setEodForm, singleEod, createEod } = useEod()
+  const { eodForm, createEod } = useEod()
   const [currentStep, setCurrentStep] = useState(1)
   const [whatDidYouDoToday, setWhatDidYouDoToday] = useState<BulletPoint[]>([
     { id: '1', value: '', children: [] },
@@ -319,7 +319,7 @@ export const EodWizard: React.FC<EodWizardProps> = ({ onComplete }) => {
             variant='flat'
             onClick={handlePrevious}
             disabled={currentStep === 1}
-            icon='ChevronLeft'
+            icon='chevron-left'
           >
             Previous
           </Button>
@@ -329,7 +329,7 @@ export const EodWizard: React.FC<EodWizardProps> = ({ onComplete }) => {
               variant='solid'
               onClick={handleNext}
               disabled={!canProceed()}
-              icon='ChevronRight'
+              icon='chevron-right'
               iconPlacement='end'
             >
               Next
@@ -340,7 +340,7 @@ export const EodWizard: React.FC<EodWizardProps> = ({ onComplete }) => {
                 variant='flat'
                 onClick={() => setShowPreview(true)}
                 disabled={!canProceed()}
-                icon='Eye'
+                icon='eye'
               >
                 Preview
               </Button>
