@@ -5,7 +5,6 @@ import { generateInitialData } from '@src/contexts/eodContext/initialData'
 import { useAuth } from '@src/hooks'
 // import { initialData } from '@src/contexts/eodContext/initialData'
 import { useEod } from '@src/hooks/useEod'
-import { eodSections } from '@src/components/eod/eodConfig/data'
 import { Button } from '@src/components/ui/button'
 import { Input } from '@src/components/ui/input/Input'
 
@@ -147,26 +146,6 @@ export const EodConfig = ({ onClose, setFields }: EodConfigProps) => {
             required={true}
             onChange={handleChange}
           />
-          <div className='!mt-9 grid grid-cols-12 gap-4'>
-            <div className='col-span-12 flex items-center'>
-              <h3 className='font-primary text-lg font-semibold'>Select Section to add to EOD</h3>
-            </div>
-
-            {eodSections.map((check) => (
-              <div key={check.id} className='col-span-12 flex items-center text-foreground sm:col-span-4'>
-                <input
-                  type='checkbox'
-                  onChange={handleChange}
-                  checked={eodForm?.[check?.name as keyof eodType] as boolean}
-                  name={check.name}
-                  id={check.name}
-                />
-                <label htmlFor={check.name} className={`ms-2 text-nowrap font-primary text-sm !font-semibold`}>
-                  {check.label}
-                </label>
-              </div>
-            ))}
-          </div>
         </div>
         <div className='col-span-12 space-y-6 lg:col-span-6'>
           <div className='space-y-3 overflow-hidden'>
