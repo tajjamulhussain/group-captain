@@ -15,7 +15,6 @@ export const MsiTable = () => {
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('asc')
 
   const [searchParams, setSearchParams] = useState({
-    category: 'searchTerm',
     text: '',
   })
 
@@ -32,7 +31,11 @@ export const MsiTable = () => {
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    fetchAllRecord(`/users/search?${searchParams.category}=${searchParams.text}`)
+    if (searchParams.text.trim()) {
+      fetchAllRecord(`/users/search?query=${encodeURIComponent(searchParams.text.trim())}`)
+    } else {
+      fetchAllRecord(`/users`)
+    }
   }
 
   const employeeUserFilteredData = allUsers?.map((employee: any) => ({
