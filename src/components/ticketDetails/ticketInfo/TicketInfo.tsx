@@ -22,21 +22,44 @@ const InfoBlock = ({
   children,
   tone = 'default',
   className = '',
+  variant = 'default',
 }: {
   label: string
   children: ReactNode
   tone?: 'default' | 'highlight'
   className?: string
-}) => (
-  <div
-    className={`rounded-2xl border p-4 shadow-sm transition dark:border-slate-800 ${
-      tone === 'highlight' ? 'border-blue-200 bg-blue-50 dark:bg-blue-500/10' : 'border-slate-200 bg-white dark:bg-slate-900'
-    } ${className}`}
-  >
-    <span className='text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500'>{label}</span>
-    <div className='mt-2 text-sm font-medium text-slate-900 dark:text-slate-100'>{children}</div>
-  </div>
-)
+  variant?: 'default' | 'management'
+}) => {
+  const baseClasses =
+    tone === 'highlight'
+      ? variant === 'management'
+        ? 'border-blue-200 bg-blue-50'
+        : 'border-blue-200 bg-blue-50 dark:bg-blue-500/10'
+      : variant === 'management'
+        ? 'border-slate-200 bg-white'
+        : 'border-slate-200 bg-white dark:bg-slate-900'
+
+  const labelClasses =
+    variant === 'management'
+      ? 'text-xs font-semibold uppercase tracking-wide text-slate-500'
+      : 'text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500'
+
+  const contentClasses =
+    variant === 'management'
+      ? 'mt-2 text-sm font-medium text-slate-900'
+      : 'mt-2 text-sm font-medium text-slate-900 dark:text-slate-100'
+
+  return (
+    <div
+      className={`rounded-2xl border p-4 shadow-sm transition ${
+        variant === 'management' ? 'border-slate-200' : 'dark:border-slate-800'
+      } ${baseClasses} ${className}`}
+    >
+      <span className={labelClasses}>{label}</span>
+      <div className={contentClasses}>{children}</div>
+    </div>
+  )
+}
 
 export const TicketInfo = ({
   variant = 'default',
@@ -113,7 +136,8 @@ export const TicketInfo = ({
       <div className='grid grid-cols-1 gap-4 text-sm'>
         <InfoBlock
           label='Applied By'
-          className={variant === 'management' ? 'bg-white shadow-sm text-slate-900' : ''}
+          className={variant === 'management' ? 'shadow-sm' : ''}
+          variant={variant}
         >
           {user?.roles?.[0]?.name === 'admin' || user?.roles?.[0]?.name === 'hr' ? (
             <a
@@ -130,7 +154,7 @@ export const TicketInfo = ({
         </InfoBlock>
 
         {appliedForMatches && (
-          <InfoBlock label='Applied For' tone='highlight'>
+          <InfoBlock label='Applied For' tone='highlight' variant={variant}>
             {commentHistory?.ticket?.title === 'Request for Extra Work Day' && commentHistory?.ticket?.dates ? (
               <div className='mt-1 flex flex-wrap gap-2'>
                 {commentHistory?.ticket?.dates?.map((date: string) => (
@@ -150,10 +174,10 @@ export const TicketInfo = ({
 
         {commentHistory?.ticket?.checkin_time && (
           <>
-            <InfoBlock label='Previous Check-in Time'>
+            <InfoBlock label='Previous Check-in Time' variant={variant}>
               {commentHistory?.checkinTime ? formatTimeFromTimestamp(commentHistory?.checkinTime) : 'No previous check-in'}
             </InfoBlock>
-            <InfoBlock label='Applied Check-in Time'>
+            <InfoBlock label='Applied Check-in Time' variant={variant}>
               {formatTimeFromTimestamp(commentHistory?.ticket?.checkin_time) || 'Not checked in'}
             </InfoBlock>
           </>
@@ -161,10 +185,10 @@ export const TicketInfo = ({
 
         {commentHistory?.ticket?.checkout_time && (
           <>
-            <InfoBlock label='Previous Check-out Time'>
+            <InfoBlock label='Previous Check-out Time' variant={variant}>
               {commentHistory?.checkoutTime ? formatTimeFromTimestamp(commentHistory?.checkoutTime) : 'No previous check-out'}
             </InfoBlock>
-            <InfoBlock label='Applied Check-out Time'>
+            <InfoBlock label='Applied Check-out Time' variant={variant}>
               {formatTimeFromTimestamp(commentHistory?.ticket?.checkout_time) || 'Not checked out'}
             </InfoBlock>
           </>
@@ -172,10 +196,10 @@ export const TicketInfo = ({
 
         {commentHistory?.ticket?.break_in_time && (
           <>
-            <InfoBlock label='Previous Break-in Time'>
+            <InfoBlock label='Previous Break-in Time' variant={variant}>
               {commentHistory?.breakinTime ? formatTimeFromTimestamp(commentHistory?.breakinTime) : 'No previous break-in'}
             </InfoBlock>
-            <InfoBlock label='Applied Break-in Time'>
+            <InfoBlock label='Applied Break-in Time' variant={variant}>
               {formatTimeFromTimestamp(commentHistory?.ticket?.break_in_time) || 'Not break in'}
             </InfoBlock>
           </>
@@ -183,10 +207,10 @@ export const TicketInfo = ({
 
         {commentHistory?.ticket?.break_out_time && (
           <>
-            <InfoBlock label='Previous Break-out Time'>
+            <InfoBlock label='Previous Break-out Time' variant={variant}>
               {commentHistory?.breakoutTime ? formatTimeFromTimestamp(commentHistory?.breakoutTime) : 'No previous break-out'}
             </InfoBlock>
-            <InfoBlock label='Applied Break-out Time'>
+            <InfoBlock label='Applied Break-out Time' variant={variant}>
               {formatTimeFromTimestamp(commentHistory?.ticket?.break_out_time) || 'Not break out'}
             </InfoBlock>
           </>
