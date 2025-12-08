@@ -53,7 +53,7 @@ export const Select = ({
             className='!capitalize'
             value={
               id ? option.employee_id
-              : leaveduration ?
+              : (leaveduration || option.value !== undefined) ?
                 option.value
               : option.name
             }

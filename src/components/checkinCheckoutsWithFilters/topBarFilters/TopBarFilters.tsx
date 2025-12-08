@@ -41,12 +41,32 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   let limitLength = recordLength ? recordLength : 7
 
   const getFetchUrl = () => {
+    // Don't fetch if user ID is not available
+    if (!idd) {
+      return ''
+    }
+    
     if (!adminHrManagerrole) {
       // Non-admin role gets default history
       fetchHistory(`attendence/history/${idd}?&page=${page}`)
       return ''
     }
+    
+    // For admin/manager roles
     if (adminHrManagerrole) {
+      // For 'all' filter, if dates are not set, fetch without date filters
+      if (filter === 'all') {
+        if (!fromDate || !toDate) {
+          return `attendence/history/${idd}?limit=${limitLength}&page=${page}`
+        }
+        return `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&limit=${limitLength}&page=${page}`
+      }
+      
+      // For other filters, dates are required
+      if (!fromDate || !toDate) {
+        return '' // Don't fetch if dates are not set for filtered queries
+      }
+      
       if (filter === 'less_than_9_hours')
         return `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&less_than_9_hours=true&limit=${limitLength}&page=${page}`
       if (filter === 'checked-out-missing')
@@ -54,12 +74,15 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
       if (filter === 'check-in-missing')
         return `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&status=check-in-missing&limit=${limitLength}&page=${page}`
     }
-    if (filter === 'all' && adminHrManagerrole)
-      return `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&limit=${limitLength}&page=${page}`
     return ''
   }
 
   const handleDateSearch = () => {
+    // Don't fetch if user ID is not available
+    if (!idd) {
+      return
+    }
+    
     filter === 'less_than_9_hours' ?
       fetchHistory(
         `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&less_than_9_hours=true&limit=${limitLength}&page=${page} `,
@@ -72,9 +95,13 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   }
 
   useEffect(() => {
+    // Only fetch if user ID is available
+    if (!idd) {
+      return
+    }
     const url = getFetchUrl()
     if (url) fetchHistory(url)
-  }, [id, page])
+  }, [id, page, idd, filter, fromDate, toDate, limitLength])
 
   const handleChangeSelect = (e: any) => {
     // setFromDate(null)
@@ -84,6 +111,10 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   }
 
   const handleRemoveSearch = () => {
+    // Don't fetch if user ID is not available
+    if (!idd) {
+      return
+    }
     setFromDate(null)
     setToDate(null)
     const url = getFetchUrl()
@@ -99,6 +130,11 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
   }
 
   const fetchFilteredHistory = (limit: number) => {
+    // Don't fetch if user ID is not available
+    if (!idd) {
+      return
+    }
+    
     const baseURL = `attendence/history/${idd}?fromDate=${fromDate}&toDate=${toDate}&limit=${limit}&page=${page}`
 
     let url
@@ -146,7 +182,6 @@ export const TopBarFilters = ({ page, setPage }: TopBarFiltersType) => {
         toast.error('Failed to fetch print data')
       }
     } catch (error) {
-      console.error('Error fetching print data:', error)
       toast.error('Error loading print data')
     } finally {
       setPrintLoading(false)

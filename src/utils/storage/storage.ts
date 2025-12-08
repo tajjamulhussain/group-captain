@@ -18,7 +18,29 @@ export default class Storage {
   }
 
   public isAuthenticated(key: string): boolean {
-    return !!localStorage.getItem(key)
+    const item = this.storage.getItem(this.getKey(key))
+    if (!item) return false
+    
+    try {
+      const data = JSON.parse(item)
+      const { value, expire } = data
+      
+      // Check if token exists and is not expired
+      if (value && (expire === null || expire > Date.now())) {
+        return true
+      }
+      
+      // Token expired, remove it
+      if (expire !== null && expire < Date.now()) {
+        this.remove(key)
+      }
+      
+      return false
+    } catch (e) {
+      // Invalid format, remove it
+      this.remove(key)
+      return false
+    }
   }
 
   public set<T>(key: string, value: T, expire: number | null = DEFAULT_CACHE_TIME): void {

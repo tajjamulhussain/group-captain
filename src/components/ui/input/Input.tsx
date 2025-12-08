@@ -111,12 +111,20 @@ export const Input: React.FC<InputProps> = ({
             name={name}
             type={type}
             onChange={onChange}
-            checked={checked}
-            className='h-4 w-4 appearance-none border border-primary'
+            checked={checked || false}
+            className={`h-4 w-4 cursor-pointer appearance-none rounded border-2 transition-all ${
+              checked ? 'border-primary bg-primary' : 'border-slate-300 bg-white'
+            }`}
+            style={{
+              backgroundImage: checked ? 'url("data:image/svg+xml,%3csvg viewBox=\'0 0 16 16\' fill=\'white\' xmlns=\'http://www.w3.org/2000/svg\'%3e%3cpath d=\'M12.207 4.793a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L4 12.586l7.793-7.793a1 1 0 011.414 0z\'/%3e%3c/svg%3e")' : 'none',
+              backgroundSize: '75%',
+              backgroundRepeat: 'no-repeat',
+              backgroundPosition: 'center',
+            }}
           />
           <label
             htmlFor={id}
-            className={`ms-2 text-nowrap font-primary !text-base !font-semibold !text-black ${state ? 'text-foreground' : 'text-foreground/10'} text-sm`}
+            className={`ms-2 cursor-pointer text-nowrap font-primary text-base font-medium text-slate-700 ${state ? 'text-foreground' : 'text-foreground/10'}`}
           >
             {label}
           </label>

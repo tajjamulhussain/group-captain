@@ -1,15 +1,17 @@
 import { useEffect, useState, useMemo, useRef } from 'react'
-import { ArrowDown01, ArrowDown10, Plus } from 'lucide-react'
+import { ArrowDown01, ArrowDown10, Plus, ChevronDown, ChevronUp } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useDepartments } from '@src/hooks/useDepartments'
+import { useTeam } from '@src/hooks/useTeam'
 import { tableHeadData } from '@src/pages/(root)/users/data'
 import { dateFormat, formatTimeFromTimestamp } from '@src/components/functions/functions'
 import { Search } from '@src/components/search/Search'
 import { Button } from '@src/components/ui/button/Button'
 import { Sorting } from '@src/components/ui/sorting/Sorting'
 import { Table, TableHead, TableRow } from '@src/components/ui/table'
+import { AdvanceFilters } from './AdvanceFilters'
 
 interface propsType {
   employeeStatus: string[]
@@ -17,7 +19,8 @@ interface propsType {
 
 const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const { fetchAllDepartments, departments } = useDepartments()
-  const { handleAuthentication, user } = useAuth()
+  const { fetchAllTeam, team } = useTeam()
+  const { user } = useAuth()
 
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -26,14 +29,14 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const location = useLocation()
   const department = location.state?.department
 
+  // Only get deptValue if we're NOT on the departments/users route
+  // The departments/users route has its own component now
   const params = new URLSearchParams(window.location.search)
-  const deptValue = params.get('dept') // Returns "MERN"
+  const deptValue = pathname.startsWith('/departments/users') ? null : params.get('dept')
 
   let permision = user?.roles[0].permissions
 
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('dsc')
-  const [isChecked, setIsChecked] = useState(false)
-  const [isDisabled, setIsDisabled] = useState(false)
   const [isSearching, setIsSearching] = useState(false)
   const [hasSearched, setHasSearched] = useState(false)
   const [isInitialLoading, setIsInitialLoading] = useState(true)
@@ -43,19 +46,88 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     text: '',
   })
 
-  const { fetchAllRecord, allUsers, handleUpdateRecord, fetchHistory, history } = useCheckin()
+  const [isFiltersAccordionOpen, setIsFiltersAccordionOpen] = useState(false)
+  const [filters, setFilters] = useState({
+    checkinMissing: false,
+    checkoutMissing: false,
+    enableCheckin: undefined as boolean | undefined,
+    disableIp: undefined as boolean | undefined,
+    teamId: '',
+    departmentId: '',
+    sortBy: '',
+    sortOrder: 'desc',
+  })
 
-  // Use new 'query' parameter for smart search
-  const url = searchParams.text ? `/search?query=${encodeURIComponent(searchParams.text.trim())}` : ''
+  const { fetchAllRecord, allUsers, handleUpdateRecord, fetchHistory, history, setAllUsers } = useCheckin()
 
   const viewUserAccess = permision?.find((perm) => perm.name === 'view:user')
   const viewDepartmentAccess = permision?.find((perm) => perm.name === 'view:department')
   const createUserAcess = permision?.find((perm) => perm.name === 'create:user')
 
   const adminHr = user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' || user?.roles[0].name === 'accounts'
+  const isManager = user?.roles[0].name === 'manager'
+  const isTeamLead = user?.roles[0].name === 'team'
+
+  // Build URL with search query and filters
+  const buildSearchUrl = () => {
+    const params = new URLSearchParams()
+    
+    if (searchParams.text.trim()) {
+      params.append('query', searchParams.text.trim())
+    }
+    
+    if (filters.checkinMissing) {
+      params.append('checkinMissing', 'true')
+    }
+    
+    if (filters.checkoutMissing) {
+      params.append('checkoutMissing', 'true')
+    }
+    
+    if (filters.enableCheckin !== undefined) {
+      params.append('enableCheckin', filters.enableCheckin.toString())
+    }
+    
+    if (filters.disableIp !== undefined) {
+      params.append('disableIp', filters.disableIp.toString())
+    }
+    
+    if (filters.teamId) {
+      params.append('teamId', filters.teamId)
+    }
+    
+    // For Manager, always include their department ID in filters
+    if (isManager && user?.department) {
+      const deptId = typeof user.department === 'object' && user.department !== null && 'id' in user.department
+        ? String(user.department.id)
+        : String(user.department)
+      if (deptId) {
+        params.append('departmentId', deptId)
+      }
+    } else if (filters.departmentId) {
+      params.append('departmentId', filters.departmentId)
+    }
+    
+    if (filters.sortBy) {
+      params.append('sortBy', filters.sortBy)
+    }
+    
+    if (filters.sortOrder) {
+      params.append('sortOrder', filters.sortOrder)
+    }
+    
+    const queryString = params.toString()
+    return queryString ? `/search?${queryString}` : ''
+  }
+
+  const url = buildSearchUrl()
 
   // Filter users based on department only if department is specified in location state
-  let filterDepartmentUser = department ? allUsers.filter((useer) => useer.department?.name === department) : allUsers
+  // Use useMemo to ensure it updates when allUsers changes
+  const filterDepartmentUser = useMemo(() => {
+    const filtered = department ? allUsers.filter((useer) => useer.department?.name === department) : allUsers
+    return filtered
+  }, [allUsers, department])
 
   useEffect(() => {
     // Skip on initial mount - let the mount useEffect handle it
@@ -66,32 +138,94 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     // Only fetch all users if search text is empty AND user hasn't performed a search
     // This prevents automatic fetch after search completes
     // IMPORTANT: Don't fetch if search is currently active (hasSearched && searchParams.text)
-    if (hasSearched && searchParams.text) {
-      // Search is active, don't interfere
+    // IMPORTANT: Don't fetch if filters are applied (hasSearched will be true when filters are applied)
+    if (hasSearched) {
+      // Search or filters are active, don't interfere
       return
     }
     
-    if (searchParams.text === '' && !hasSearched && adminHr) {
-      setIsSearching(false)
-      fetchAllRecord('/users')
-    } else if (searchParams.text === '' && !hasSearched && user?.roles[0].name === 'manager') {
-      setIsSearching(false)
-      fetchAllDepartments('/departments')
-    } else if (searchParams.text === '') {
-      // Reset hasSearched when search is cleared
-      setHasSearched(false)
+    // If search text is cleared (empty), show loader and fetch all users
+    if (searchParams.text === '' && !hasSearched) {
+      const fetchAllUsers = async () => {
+        setIsSearching(true)
+        try {
+          if (adminHr) {
+            await fetchAllRecord('/users')
+          } else if (isManager) {
+            // Manager: Use /users/search with departmentId to get all users from their department
+            const managerDeptId = isManager && user?.department
+              ? (typeof user.department === 'object' && user.department !== null && 'id' in user.department
+                  ? String(user.department.id)
+                  : String(user.department))
+              : ''
+            if (managerDeptId) {
+              await fetchAllRecord(`/users/search?departmentId=${managerDeptId}`)
+            }
+          } else if (isTeamLead) {
+            // Team Lead: Use /users/search with empty query to get all users from their teams
+            await fetchAllRecord('/users/search')
+          }
+        } finally {
+          setIsSearching(false)
+        }
+      }
+      fetchAllUsers()
     }
   }, [searchParams.text, adminHr, user?.roles, hasSearched])
 
-  const handleSearch = async (event: any) => {
-    event.preventDefault()
-    if (!searchParams.text.trim()) {
-      // If search is empty, reset to show all users
+  const handleSearch = async (event?: any) => {
+    if (event) {
+      event.preventDefault()
+    }
+    
+    // Check if we have search text or filters
+    const hasSearchText = searchParams.text.trim()
+    const hasFilters = filters.checkinMissing || filters.checkoutMissing || 
+                       filters.enableCheckin !== undefined || filters.disableIp !== undefined || 
+                       filters.teamId || filters.departmentId
+    const hasSorting = filters.sortBy // Sorting alone is allowed
+    
+    // If only sorting is selected (no search, no filters), allow it
+    if (!hasSearchText && !hasFilters && hasSorting) {
+      // Apply sorting to all users
+      setIsSearching(true)
+      setHasSearched(true) // Mark as searched so filtered results are used
+      try {
+        if (adminHr) {
+          await fetchAllRecord(`/users${url}`)
+        } else if (isManager || isTeamLead) {
+          // Manager and Team Lead: Use /users/search (backend will filter by role)
+          await fetchAllRecord(`/users${url}`)
+        }
+      } finally {
+        setIsSearching(false)
+      }
+      return
+    }
+    
+    if (!hasSearchText && !hasFilters && !hasSorting) {
+      // If search is empty and no filters and no sorting, reset to show all users
+      setIsSearching(true)
       setHasSearched(false)
-      if (adminHr) {
-        await fetchAllRecord('/users')
-      } else if (user?.roles[0].name === 'manager') {
-        await fetchAllDepartments('/departments')
+      try {
+        if (adminHr) {
+          await fetchAllRecord('/users')
+        } else if (isManager) {
+          // Manager: Use /users/search with departmentId to get all users from their department
+          const managerDeptId = isManager && user?.department
+            ? (typeof user.department === 'object' && user.department !== null && 'id' in user.department
+                ? String(user.department.id)
+                : String(user.department))
+            : ''
+          if (managerDeptId) {
+            await fetchAllRecord(`/users/search?departmentId=${managerDeptId}`)
+          }
+        } else if (isTeamLead) {
+          // Team Lead: Use /users/search with empty query to get all users from their teams
+          await fetchAllRecord('/users/search')
+        }
+      } finally {
+        setIsSearching(false)
       }
       return
     }
@@ -101,53 +235,152 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     try {
       if (adminHr) {
         await fetchAllRecord(`/users${url}`)
-      } else if (user?.roles[0].name === 'manager') {
-        await fetchAllDepartments(`/users${url}`)
+      } else if (isManager || isTeamLead) {
+        // Manager and Team Lead: Use /users/search (backend will filter by role automatically)
+        await fetchAllRecord(`/users${url}`)
       }
     } finally {
       setIsSearching(false)
     }
   }
 
-  useEffect(() => {
-    // Skip on initial mount
-    if (isInitialMount.current) {
-      return
-    }
+  const handleApplyFilters = () => {
+    handleSearch()
+  }
+
+
+  const handleResetFilters = async () => {
+    // For Manager, always keep their department fixed
+    const managerDeptId = isManager && user?.department
+      ? (typeof user.department === 'object' && user.department !== null && 'id' in user.department
+          ? String(user.department.id)
+          : String(user.department))
+      : ''
     
-    // Only refetch when checkboxes change if we're not in search mode
-    if (searchParams.text === '' && !hasSearched && adminHr) {
-      fetchAllRecord(`/users`)
-    } else if (searchParams.text === '' && !hasSearched && user?.roles[0].name === 'manager') {
-      fetchAllDepartments('/departments')
-    } else if (hasSearched && searchParams.text) {
-      // If search is active and checkbox changes, refetch with current search
-      const currentUrl = searchParams.text ? `/search?query=${encodeURIComponent(searchParams.text.trim())}` : ''
+    setFilters({
+      checkinMissing: false,
+      checkoutMissing: false,
+      enableCheckin: undefined,
+      disableIp: undefined,
+      teamId: '',
+      departmentId: managerDeptId, // Keep Manager's department fixed
+      sortBy: '',
+      sortOrder: 'desc',
+    })
+    // Reset search state and fetch all users with loader
+    setIsSearching(true)
+    setHasSearched(false)
+    try {
       if (adminHr) {
-        fetchAllRecord(`/users${currentUrl}`)
-      } else if (user?.roles[0].name === 'manager') {
-        fetchAllDepartments(`/users${currentUrl}`)
+        await fetchAllRecord('/users')
+      } else if (isManager) {
+        // Manager: Use /users/search with departmentId to get all users from their department
+        const managerDeptId = isManager && user?.department
+          ? (typeof user.department === 'object' && user.department !== null && 'id' in user.department
+              ? String(user.department.id)
+              : String(user.department))
+          : ''
+        if (managerDeptId) {
+          await fetchAllRecord(`/users/search?departmentId=${managerDeptId}`)
+        }
+      } else if (isTeamLead) {
+        // Team Lead: Use /users/search with empty query to get all users from their teams
+        await fetchAllRecord('/users/search')
+      }
+    } finally {
+      setIsSearching(false)
+    }
+  }
+
+  // Fetch departments and teams on mount for filters
+  useEffect(() => {
+    if (adminHr) {
+      // Admin/HR/Accounts: Fetch all departments and teams
+      fetchAllDepartments('departments')
+      fetchAllTeam('teams')
+    } else if (isManager) {
+      // Manager: Fetch departments (will be filtered to their dept) and their teams
+      fetchAllDepartments('departments')
+      fetchAllTeam('teams')
+      // Auto-set Manager's department in filters (fix it)
+      if (user?.department) {
+        const deptId = typeof user.department === 'object' && user.department !== null && 'id' in user.department
+          ? user.department.id
+          : user.department
+        if (deptId && !filters.departmentId) {
+          setFilters((prev) => ({
+            ...prev,
+            departmentId: String(deptId),
+          }))
+        }
       }
     }
-  }, [isChecked, isDisabled])
+  }, [adminHr, isManager, user?.department])
+
+  // Remove this useEffect - it's causing unwanted refetches
+  // Filters should only trigger search when "Apply Filters" is clicked
 
   const handleCheckboxChange = async (userId: any, value: any) => {
     if (adminHr) {
-      await setIsChecked(value) // For UI feedback (optional)
-      await handleUpdateRecord(`/users/${userId}`, { isCheckInEnabled: value })
-      await fetchAllRecord(`/users${url}`)
-      await handleAuthentication()
+      // Convert value to boolean to ensure consistency
+      const boolValue = Boolean(value)
+      
+      // Optimistic update - update local state immediately without refetching
+      // Use functional update to ensure we get the latest state
+      if (setAllUsers) {
+        setAllUsers((prevUsers: any[]) => {
+          const updatedUsers = prevUsers.map((user: any) =>
+            user.id === userId ? { ...user, is_check_in_enabled: boolValue } : user
+          )
+          // Force React to recognize this as a new array reference
+          return [...updatedUsers]
+        })
+      }
+      
+      try {
+        await handleUpdateRecord(`/users/${userId}`, { isCheckInEnabled: boolValue })
+        // Removed handleAuthentication() and fetchHistory() to prevent table reload
+        // Optimistic update already handles the UI change
+      } catch (error) {
+        // Revert on error - refetch all data
+        if (adminHr) {
+          await fetchAllRecord(`/users${url}`)
+        } else if (isManager || isTeamLead) {
+          await fetchAllRecord(`/users${url}`)
+        }
+      }
     }
   }
 
   const handleDisableCheckboxChange = async (userId: any, value: any) => {
     if (adminHr || user?.roles[0].name === 'manager') {
-      await setIsDisabled(value) // For UI feedback (optional)
-      await handleUpdateRecord(`/users/${userId}`, { disableIpRestriction: value })
-      // await fetchAllRecord(`/users${url}`)
-      user?.roles[0].name === 'manager' ? await fetchAllRecord(`/departments/${url}`) : await fetchAllRecord(`/users/${url}`)
-      await fetchAllRecord(`/departments/${url}`)
-      await handleAuthentication()
+      // Convert value to boolean to ensure consistency
+      const boolValue = Boolean(value)
+      
+      // Optimistic update - update local state immediately without refetching
+      // Use functional update to ensure we get the latest state
+      if (setAllUsers) {
+        setAllUsers((prevUsers: any[]) => {
+          const updatedUsers = prevUsers.map((user: any) =>
+            user.id === userId ? { ...user, disable_ip_restriction: boolValue } : user
+          )
+          // Force React to recognize this as a new array reference
+          return [...updatedUsers]
+        })
+      }
+      
+      try {
+        await handleUpdateRecord(`/users/${userId}`, { disableIpRestriction: boolValue })
+        // Removed handleAuthentication() to prevent table reload
+        // Optimistic update already handles the UI change
+      } catch (error) {
+        // Revert on error - refetch all data
+        if (adminHr) {
+          await fetchAllRecord(`/users${url}`)
+        } else if (isManager || isTeamLead) {
+          await fetchAllRecord(`/users${url}`)
+        }
+      }
     }
   }
 
@@ -156,14 +389,40 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
     if (isInitialMount.current) {
       setIsInitialLoading(true)
       const loadInitialData = async () => {
+        // Don't fetch if user is not authenticated
+        if (!user) {
+          setIsInitialLoading(false)
+          isInitialMount.current = false
+          return
+        }
+        
         try {
           if (adminHr) {
             await fetchAllRecord('/users')
-          } else if (user?.roles[0].name === 'manager') {
+            // Fetch departments and teams for filters
+            await fetchAllDepartments('departments')
+            await fetchAllTeam('teams')
+          } else if (isManager) {
+            // Manager: Use /users/search with departmentId to get all users from their department
+            const managerDeptId = isManager && user?.department
+              ? (typeof user.department === 'object' && user.department !== null && 'id' in user.department
+                  ? String(user.department.id)
+                  : String(user.department))
+              : ''
+            if (managerDeptId) {
+              await fetchAllRecord(`/users/search?departmentId=${managerDeptId}`)
+            }
             await fetchAllDepartments('/departments')
+            await fetchAllTeam('teams')
+          } else if (isTeamLead) {
+            // Team Lead: Use /users/search with empty query to get all users from their teams
+            await fetchAllRecord('/users/search')
+            await fetchAllDepartments('departments')
+            await fetchAllTeam('teams')
           }
           
-          if (user?.roles[0]?.name == 'manager' || 'hr') {
+          // Fixed condition: check if user role is 'manager' OR 'hr'
+          if (user?.roles[0]?.name === 'manager' || user?.roles[0]?.name === 'hr') {
             await fetchHistory('/attendence/history')
           }
         } finally {
@@ -173,26 +432,59 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       }
       loadInitialData()
     }
-  }, []) // Only run on mount
+  }, [user]) // Run when user changes
 
-  const employeesUser = filterDepartmentUser?.filter(
-    (user) => Array.isArray(user.roles) && !user.roles.some((role) => role.name == 'admin'),
-  )
-  // When search is active (hasSearched), use filterDepartmentUser (which contains search results)
-  // When no search, use employeesUser (filtered to exclude admins)
-  const rolee = hasSearched && searchParams.text ? filterDepartmentUser : employeesUser
+  // Filter out admins from allUsers
+  const employeesUser = useMemo(() => {
+    return filterDepartmentUser?.filter((user) => {
+      if (!user.roles) return true
+      if (!Array.isArray(user.roles)) return true
+      
+      // Check if user has admin role (case-insensitive)
+      return !user.roles.some((role: any) => {
+        const roleName = role?.name || role?.role?.name || role
+        return String(roleName).toLowerCase() === 'admin'
+      })
+    }) || []
+  }, [filterDepartmentUser])
+  
+  // When search/filters are active (hasSearched), use filterDepartmentUser (which contains search/filter results)
+  // But still filter out admins since API might return them
+  // When no search/filters, use employeesUser (already filtered to exclude admins)
+  const rolee = useMemo(() => {
+    if (hasSearched) {
+      const filtered = filterDepartmentUser?.filter((user) => {
+        // Check if roles exist and is an array
+        if (!user.roles) {
+          return true // Include users without roles
+        }
+        
+        if (!Array.isArray(user.roles)) {
+          return true // Include users with non-array roles
+        }
+        
+        // Check if user has admin role (case-insensitive)
+        const hasAdminRole = user.roles.some((role: any) => {
+          const roleName = role?.name || role?.role?.name || role
+          return String(roleName).toLowerCase() === 'admin'
+        })
+        
+        return !hasAdminRole
+      }) || []
+      
+      return filtered
+    } else {
+      return employeesUser
+    }
+  }, [hasSearched, filterDepartmentUser, employeesUser])
 
-  const managerDept = user?.department?.name?.toLowerCase()
-
-  const departmentUsers = departments?.flatMap((dept: any) =>
-    dept?.name?.toLowerCase() === managerDept ? dept?.employees?.map((employee: any) => ({ ...employee })) : [],
-  )
-
-  const usersTableData = (() => {
-    if (user?.roles[0]?.name === 'manager') return departmentUsers
+  // Manager and Team Lead: Use search results (already filtered by backend)
+  // Admin/HR/Accounts: Use allUsers
+  const usersTableData = useMemo(() => {
+    if (isManager || isTeamLead) return rolee // Manager and Team Lead: Use search results (already filtered by backend)
     if (['admin', 'hr', 'accounts'].includes(user?.roles[0]?.name ?? '')) return rolee
     return []
-  })()
+  }, [user?.roles, rolee, isManager, isTeamLead])
 
   const employeeUserFilteredData = useMemo(() => {
     if (!usersTableData || usersTableData.length === 0) {
@@ -203,10 +495,42 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
       // Get today's date in YYYY-MM-DD format for comparison
       const today = new Date().toISOString().split('T')[0]
 
-      // Find today's attendance record
-      const todayAttendance = history?.attendanceHistory?.find(
-        (a: any) => a.user_id === employee?.id && new Date(a.check_in_time).toISOString().split('T')[0] === today,
-      )
+      // Use check_in_time and check_out_time directly from employee object if they exist
+      // The API returns these fields directly on the user object
+      const checkInTime = employee.check_in_time
+      const checkOutTime = employee.check_out_time
+      
+      // Check if check_in_time is from today
+      const isToday = checkInTime ? new Date(checkInTime).toISOString().split('T')[0] === today : false
+      
+      // Use employee's check_in_time and check_out_time if they exist and are from today
+      // Otherwise, fallback to attendance history
+      let checkinValue = '-'
+      let checkoutValue = '-'
+      
+      if (isToday && checkInTime) {
+        checkinValue = formatTimeFromTimestamp(checkInTime)
+      } else {
+        // Fallback to attendance history if available
+        const todayAttendance = history?.attendanceHistory?.find(
+          (a: any) => a.user_id === employee?.id && new Date(a.check_in_time).toISOString().split('T')[0] === today,
+        )
+        if (todayAttendance?.check_in_time) {
+          checkinValue = formatTimeFromTimestamp(todayAttendance.check_in_time)
+        }
+      }
+      
+      if (isToday && checkOutTime) {
+        checkoutValue = formatTimeFromTimestamp(checkOutTime)
+      } else {
+        // Fallback to attendance history if available
+        const todayAttendance = history?.attendanceHistory?.find(
+          (a: any) => a.user_id === employee?.id && new Date(a.check_in_time).toISOString().split('T')[0] === today,
+        )
+        if (todayAttendance?.check_out_time) {
+          checkoutValue = formatTimeFromTimestamp(todayAttendance.check_out_time)
+        }
+      }
 
       return {
         id: employee?.id,
@@ -214,8 +538,8 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
         firstName: employee.first_name,
         lastName: employee.last_name,
         cnicNumber: employee.cnic_number,
-        Checkin: todayAttendance ? formatTimeFromTimestamp(todayAttendance.check_in_time) : '-',
-        Checkout: todayAttendance?.check_out_time ? formatTimeFromTimestamp(todayAttendance.check_out_time) : '-',
+        Checkin: checkinValue,
+        Checkout: checkoutValue,
         email: employee.email,
         designation: employee.designation,
         department: employee.department?.name || employee.department?.[0]?.name || user?.department?.name,
@@ -223,8 +547,8 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
         joiningDate: employee.joining_date ? dateFormat(employee.joining_date) : null,
         lastDate: employee.last_date ? dateFormat(employee.last_date) : null,
         employeeStatus: employee.employee_status,
-        isCheckInEnabled: employee.is_check_in_enabled,
-        disableIp: employee.disable_ip_restriction,
+        isCheckInEnabled: Boolean(employee.is_check_in_enabled),
+        disableIp: Boolean(employee.disable_ip_restriction),
       }
     })
   }, [usersTableData, history, user?.department?.name])
@@ -232,28 +556,88 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const activeEmployees = employeeUserFilteredData.filter((activeUsers) => employeeStatus?.includes(activeUsers?.employeeStatus))
   const activeEmployessDepartment = activeEmployees.filter((employe) => employe.department === deptValue)
 
-  const sortedEmployees = Sorting({ sortOrder, data: deptValue ? activeEmployessDepartment : activeEmployees })
+  // If backend sorting is applied (hasSearched and sortBy in filters), use data as-is from backend
+  // Otherwise, apply frontend sorting by employeeId using the "Sorting" button
+  const isBackendSortingActive = hasSearched && filters.sortBy
+  
+  // Separate useMemo for backend sorted data (doesn't depend on sortOrder)
+  const backendSortedData = useMemo(() => {
+    if (isBackendSortingActive) {
+      return deptValue ? activeEmployessDepartment : activeEmployees
+    }
+    return null
+  }, [isBackendSortingActive, deptValue, activeEmployessDepartment, activeEmployees])
+  
+  // Separate useMemo for frontend sorted data (depends on sortOrder)
+  const frontendSortedData = useMemo(() => {
+    if (!isBackendSortingActive) {
+      return Sorting({ sortOrder, data: deptValue ? activeEmployessDepartment : activeEmployees })
+    }
+    return null
+  }, [isBackendSortingActive, sortOrder, deptValue, activeEmployessDepartment, activeEmployees])
+  
+  // Final sorted employees - use backend sorted if available, otherwise frontend sorted
+  const sortedEmployees = backendSortedData !== null ? backendSortedData : frontendSortedData
 
   // Calculate user statistics
-  const userStats = useMemo(() => {
-    const totalUsers = employeeUserFilteredData?.length || 0
-    const activeUsers = employeeUserFilteredData?.filter((user) => 
-      ['Probation', 'Permanent'].includes(user.employeeStatus)
-    ).length || 0
-    const inactiveUsers = employeeUserFilteredData?.filter((user) => 
-      ['Resigned', 'Terminated'].includes(user.employeeStatus)
-    ).length || 0
-    const currentViewCount = sortedEmployees?.length || 0
+  // Total counts from allUsers (DB total, independent of search/filter)
+  const totalStats = useMemo(() => {
+    // Get all users from DB (excluding admins)
+    const allEmployees = allUsers?.filter(
+      (user) => Array.isArray(user.roles) && !user.roles.some((role) => role.name == 'admin'),
+    ) || []
+
+    const totalUsers = allEmployees.length
+    const activeUsers = allEmployees.filter((user) => {
+      const status = user.employee_status
+      return ['Probation', 'Permanent'].includes(status)
+    }).length
+    const inactiveUsers = allEmployees.filter((user) => {
+      const status = user.employee_status
+      return ['Resigned', 'Terminated'].includes(status)
+    }).length
 
     return {
       totalUsers,
       activeUsers,
       inactiveUsers,
-      currentViewCount,
     }
-  }, [employeeUserFilteredData, sortedEmployees])
+  }, [allUsers])
+
+  // Current view count (changes with search/filter)
+  const currentViewCount = sortedEmployees?.length || 0
+
+  const userStats = {
+    ...totalStats,
+    currentViewCount,
+  }
 
   const toggleSortOrder = () => {
+    // If backend sorting is active, disable it first and reset to all users
+    if (hasSearched && filters.sortBy) {
+      // Clear backend sorting filters
+      setFilters((prev) => ({
+        ...prev,
+        sortBy: '',
+        sortOrder: 'desc',
+      }))
+      // Reset to show all users without backend sorting
+      setHasSearched(false)
+      if (adminHr) {
+        fetchAllRecord('/users')
+      } else if (user?.roles[0].name === 'manager') {
+        // Manager: Use /users/search with departmentId to get all users from their department
+        const managerDeptId = user?.department
+          ? (typeof user.department === 'object' && user.department !== null && 'id' in user.department
+              ? String(user.department.id)
+              : String(user.department))
+          : ''
+        if (managerDeptId) {
+          fetchAllRecord(`/users/search?departmentId=${managerDeptId}`)
+        }
+      }
+    }
+    // Toggle frontend sort order (by employeeId)
     setSortOrder((prev) => (prev === 'asc' ? 'dsc' : 'asc'))
   }
   const handleCreateUser = () => {
@@ -334,6 +718,39 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
             </div>
           </section>
 
+          {/* Advance Filters Accordion */}
+          {(adminHr || isManager) && (
+            <section className='rounded-2xl border border-slate-200/70 bg-white/85 shadow-sm backdrop-blur transition-all duration-200 hover:border-slate-300'>
+              <div 
+                className='flex cursor-pointer items-center justify-between px-4 py-3 transition-colors duration-200 hover:bg-slate-50/50'
+                onClick={() => setIsFiltersAccordionOpen(!isFiltersAccordionOpen)}
+              >
+                <div className='flex items-center gap-3'>
+                  <div className={`transition-transform duration-200 ${isFiltersAccordionOpen ? 'rotate-180' : ''}`}>
+                    {isFiltersAccordionOpen ? <ChevronUp size={16} className='text-slate-600' /> : <ChevronDown size={16} className='text-slate-600' />}
+                  </div>
+                  <h2 className='text-base font-semibold text-slate-900'>Advance Filters</h2>
+                </div>
+              </div>
+              
+              {isFiltersAccordionOpen && (
+                <div className='border-t border-slate-200/70 px-4 py-3'>
+                  <AdvanceFilters
+                    filters={filters}
+                    onFiltersChange={setFilters}
+                    onApply={handleApplyFilters}
+                    onReset={handleResetFilters}
+                    departments={departments || []}
+                    teams={team || []}
+                    userRole={user?.roles[0]?.name}
+                    userDepartment={user?.department?.name}
+                    userTeams={user?.teams ? (Array.isArray(user.teams) ? user.teams : [user.teams]) : []}
+                  />
+                </div>
+              )}
+            </section>
+          )}
+
           {/* Users Table Section */}
           <section className='rounded-3xl border border-slate-200/70 bg-white/85 px-6 py-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg sm:px-8 sm:py-8'>
             <div className='mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
@@ -351,7 +768,14 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
                     <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
                   </div>
                 )}
-                <Button className='text-xs sm:text-sm' shadow='sm' size='xs' onClick={toggleSortOrder}>
+                <Button 
+                  className='text-xs sm:text-sm' 
+                  shadow='sm' 
+                  size='xs' 
+                  onClick={toggleSortOrder}
+                  disabled={hasSearched && filters.sortBy} // Disable if backend sorting is active
+                  title={hasSearched && filters.sortBy ? 'Clear backend sorting first to use this button' : 'Sort by Employee ID'}
+                >
                   {sortOrder === 'asc' ?
                     <ArrowDown10 size={11} />
                   : <ArrowDown01 size={11} />}
@@ -365,7 +789,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
                 <div className='flex flex-col items-center gap-4'>
                   <div className='h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-slate-600'></div>
                   <p className='text-sm font-medium text-slate-500'>
-                    {isInitialLoading ? 'Loading users...' : 'Searching...'}
+                    {isInitialLoading ? 'Loading users...' : hasSearched ? 'Searching...' : 'Loading all users...'}
                   </p>
                 </div>
               </div>
@@ -393,12 +817,13 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
                     : 'Inactive users will appear here once employees are resigned or terminated.'}
                 </p>
               </div>
-            )}
-          </section>
-        </div>
-      )}
-    </div>
-  )
+          )}
+        </section>
+      </div>
+    )}
+
+  </div>
+)
 }
 
 export default ActiveInActiveUsers

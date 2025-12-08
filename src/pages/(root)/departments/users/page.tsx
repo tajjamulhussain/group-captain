@@ -1,8 +1,8 @@
-import ActiveInActiveUsers from '@src/components/activeInActiveUsers/ActiveInActiveUsers'
+import DepartmentUsers from '@src/components/departmentUsers/DepartmentUsers'
 
 const page = () => {
   const employeeStatus = ['Probation', 'Permanent']
-  return <ActiveInActiveUsers employeeStatus={employeeStatus} />
+  return <DepartmentUsers employeeStatus={employeeStatus} />
 }
 
 export default page
