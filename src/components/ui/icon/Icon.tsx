@@ -26,6 +26,12 @@ const FALLBACK_ICON_MAP: Record<string, IconKey> = {
 
 const resolveIconName = (iconName: string): IconKey | null => {
   if (!iconName) return null
+  
+  // Ensure iconName is a string
+  if (typeof iconName !== 'string') {
+    console.warn(`Icon name must be a string, received: ${typeof iconName}`)
+    return null
+  }
 
   if (iconName in dynamicIconImports) {
     return iconName as IconKey
