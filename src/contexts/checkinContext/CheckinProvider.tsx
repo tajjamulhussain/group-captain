@@ -23,12 +23,35 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
   const fetchAllRecord = useCallback(async (endpoint: string) => {
     try {
       const res: any = await getRecordsApi(endpoint)
-
-      if (res.users || res.result) {
-        setAllUsers(res.users || res.result)
+      
+      // Axios interceptor already returns res.data, so res is the actual response object
+      // API returns: { code: 200, message: '...', result: [...] }
+      // So we need to check res.result directly
+      
+      // Check for users in various possible response structures
+      const users = res?.users || res?.result || res?.data
+      
+      // Ensure it's an array
+      if (Array.isArray(users) && users.length > 0) {
+        setAllUsers(users)
+      } else if (Array.isArray(users) && users.length === 0) {
+        setAllUsers([])
+      } else {
+        setAllUsers([])
       }
-    } catch (error) {
-      toast.success((error as Error)?.message)
+    } catch (error: any) {
+      // Silently handle 401/403 errors to prevent logout on expected failures
+      const errorCode = error?.code || error?.response?.status
+      if (errorCode === 401 || errorCode === 403) {
+        // Silently ignore authentication errors
+        setAllUsers([])
+        return
+      }
+      // Only show toast for meaningful errors
+      if (error && (error.message || error.response || errorCode)) {
+        const errorMessage = error?.response?.data?.message || error?.message || 'Failed to fetch records'
+        toast.error(errorMessage)
+      }
       setAllUsers([])
     }
   }, [])
@@ -38,15 +61,23 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
     })
   }
   const fetchHistory = async (endpoint: string) => {
-    await getRecordsApi(endpoint).then((res: any) => {
-      if (res.data) {
-        setHistory(res.data)
-        setPagination(res.meta)
-      }
-    })
+    // Don't fetch if endpoint contains undefined
+    if (!endpoint || endpoint.includes('undefined')) {
+      return
+    }
+    
+    try {
+      await getRecordsApi(endpoint).then((res: any) => {
+        if (res.data) {
+          setHistory(res.data)
+          setPagination(res.meta)
+        }
+      })
+    } catch (error) {
+      // Silently handle errors to prevent logout on expected failures
+    }
   }
   const handleAddRecord = async (endpoint: string, data?: any) => {
-    console.log(data)
     try {
       await createRecordApi(endpoint).then((res: any) => {
         if (res.code === 200 && res.message === 'User checked in successfully') {

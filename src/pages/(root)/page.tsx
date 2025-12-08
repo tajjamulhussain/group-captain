@@ -24,8 +24,12 @@ export default function HomePage({ roles }: PageProps) {
   //   }, 0) || 0
 
   useEffect(() => {
+    // Only fetch if user is authenticated
+    if (!roles) {
+      return
+    }
     fetchAllTicketsRecord('tickets')
-  }, [])
+  }, [roles])
 
   // const hasRun = useRef(false)
 

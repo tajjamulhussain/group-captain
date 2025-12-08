@@ -18,8 +18,17 @@ export const CelebrationProvider = ({ children }: celebrationsProviderProps) => 
       if (res.data) {
         setCelebrations(res.data)
       }
-    } catch (error) {
-      toast.success((error as Error)?.message)
+    } catch (error: any) {
+      // Silently handle 401/403 errors to prevent logout on expected permission failures
+      const errorCode = error?.code || error?.response?.status
+      if (errorCode === 401 || errorCode === 403) {
+        // Silently ignore authentication/permission errors
+        return
+      }
+      // Only show toast for other errors
+      if (error?.message) {
+        toast.error(error.message)
+      }
     }
   }, [])
 
@@ -30,8 +39,17 @@ export const CelebrationProvider = ({ children }: celebrationsProviderProps) => 
       if (res.data) {
         setWhosOut(res.data)
       }
-    } catch (error) {
-      toast.success((error as Error)?.message)
+    } catch (error: any) {
+      // Silently handle 401/403 errors to prevent logout on expected permission failures
+      const errorCode = error?.code || error?.response?.status
+      if (errorCode === 401 || errorCode === 403) {
+        // Silently ignore authentication/permission errors
+        return
+      }
+      // Only show toast for other errors
+      if (error?.message) {
+        toast.error(error.message)
+      }
     }
   }, [])
 

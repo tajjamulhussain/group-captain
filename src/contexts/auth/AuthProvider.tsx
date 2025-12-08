@@ -41,25 +41,44 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
   // handle login
   const handleLogin = async (data: Login) => {
-    await authApi('/login', data)
-      .then((res: any) => {
-        if (res.code === 200) {
-          const token = res.result.token
-          dispatch({
-            type: auth_action.USER_LOGIN,
-            payload: { token: token },
-          })
-          toast.success(res.message)
-          storage.set(ACCESS_TOKEN, token)
-          navigate('/')
-        } else {
-          toast.error(res.message || 'Login failed. Please try again.')
+    try {
+      const res: any = await authApi('/login', data)
+      if (res.code === 200) {
+        const token = res.result.token
+        if (!token) {
+          toast.error('Token not received. Please try again.')
+          return
         }
-      })
-      .catch((error) => {
-        const message = error?.response?.data?.message || error?.message || 'Unable to login right now. Please try again later.'
-        toast.error(message)
-      })
+        
+        // Save token first, then navigate
+        storage.set(ACCESS_TOKEN, token)
+        
+        // Wait a bit to ensure token is saved (especially for slow internet)
+        await new Promise(resolve => setTimeout(resolve, 100))
+        
+        // Verify token was saved
+        if (!storage.isAuthenticated(ACCESS_TOKEN)) {
+          toast.error('Failed to save authentication token. Please try again.')
+          return
+        }
+        
+        dispatch({
+          type: auth_action.USER_LOGIN,
+          payload: { token: token },
+        })
+        
+        // Set user immediately after token is saved
+        await handleAuthentication()
+        
+        toast.success(res.message)
+        navigate('/')
+      } else {
+        toast.error(res.message || 'Login failed. Please try again.')
+      }
+    } catch (error: any) {
+      const message = error?.response?.data?.message || error?.message || 'Unable to login right now. Please try again later.'
+      toast.error(message)
+    }
   }
 
   // handle logout

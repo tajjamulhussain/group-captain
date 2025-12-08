@@ -6,7 +6,15 @@ import { ACCESS_TOKEN } from '@src/utils/storage/variables'
 export const handleStatusCodes = (code: Code): void => {
   switch (code.code) {
     case ResponseStatusCode.UNAUTHORIZED:
-      storage.remove(ACCESS_TOKEN)
+      // Only remove token if it actually exists (avoid removing on expected permission failures)
+      // This prevents logout on slow internet when token is still being saved
+      if (storage.isAuthenticated(ACCESS_TOKEN)) {
+        storage.remove(ACCESS_TOKEN)
+        // Reload page to clear state and redirect to login
+        if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
+          window.location.href = '/login'
+        }
+      }
       break
     case ResponseStatusCode.FORBIDDEN:
       // window.showToast(code.message, 'error');

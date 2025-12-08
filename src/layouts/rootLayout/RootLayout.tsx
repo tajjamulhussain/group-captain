@@ -22,13 +22,43 @@ export function RootLayout() {
   // const a = user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI'7
 
   useEffect(() => {
-    if (user?.roles.find((rol) => rol.name !== 'employee' && rol.name !== 'accounts')) {
-      fetchAllLeaveRecord('leaves/history')
+    // Only fetch if user is authenticated
+    if (!user) {
+      return
     }
-    if (user?.roles.find((rol) => rol.name != 'employee')) fetchAllRecord('work-from-home/history')
+    
+    // Only fetch leaves/history for roles that have permission (admin, hr, manager, team)
+    const canViewLeaveHistory = user?.roles.find((rol) => 
+      rol.name === 'admin' || 
+      rol.name === 'hr' || 
+      rol.name === 'manager' || 
+      rol.name === 'team'
+    )
+    if (canViewLeaveHistory) {
+      fetchAllLeaveRecord('leaves/history').catch(() => {
+        // Silently handle 401/403 errors for managers who might not have permission
+      })
+    }
+    
+    // Only fetch work-from-home/history for roles that have permission
+    const canViewWfhHistory = user?.roles.find((rol) => 
+      rol.name !== 'employee' && 
+      rol.name !== 'accounts'
+    )
+    if (canViewWfhHistory) {
+      fetchAllRecord('work-from-home/history').catch(() => {
+        // Silently handle 401/403 errors
+      })
+    }
 
-    fetchAllTicketsRecord('tickets')
-  }, [])
+    // Tickets - all non-employee roles can view
+    const canViewTickets = user?.roles.find((rol) => rol.name !== 'employee')
+    if (canViewTickets) {
+      fetchAllTicketsRecord('tickets').catch(() => {
+        // Silently handle 401/403 errors
+      })
+    }
+  }, [user])
 
   const role =
     user?.roles.find((rol) => rol.name === 'admin') ? admin

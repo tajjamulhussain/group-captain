@@ -27,8 +27,17 @@ export const LeaveProvider = ({ children }: LeaveProviderProps) => {
         setApprovedLeaves(res.data)
         setPagination(res.meta)
       }
-    } catch (error) {
-      toast.success((error as Error)?.message)
+    } catch (error: any) {
+      // Silently handle 401/403 errors to prevent logout on expected permission failures
+      const errorCode = error?.code || error?.response?.status
+      if (errorCode === 401 || errorCode === 403) {
+        // Silently ignore authentication/permission errors
+        return
+      }
+      // Only show toast for other errors
+      if (error?.message) {
+        toast.error(error.message)
+      }
     }
   }
   const fetchUsersLeaveRecords = async (endpoint: string) => {

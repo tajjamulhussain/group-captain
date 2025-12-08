@@ -5,6 +5,7 @@ import { useCheckin } from '@src/hooks/useCheckin'
 import { useRoles } from '@src/hooks/useRoles'
 import { useTickets } from '@src/hooks/useTickets'
 import { Button } from '@src/components/ui/button'
+import { ToggleSwitch } from '@src/components/ui/toggleSwitch/ToggleSwitch'
 
 interface TableRowProps {
   data: any[]
@@ -160,6 +161,21 @@ export const TableRow: React.FC<TableRowProps> = ({
                     case 'Employee Id':
                       const link3 = key === 'Employee Id' ? `/users/user-data/?id=${item.id}` : ''
                       return <Link to={link3}>{highlightText(value) ?? '-'}</Link>
+                    case 'First Name':
+                    case 'Last Name':
+                      const linkName = `/users/user-data/?id=${item?.user_id ?? item?.id}`
+                      return (
+                        <Link
+                          onClick={(e) => {
+                            if (roleCheck(item.roles)) {
+                              e.preventDefault()
+                            }
+                          }}
+                          to={linkName}
+                        >
+                          {highlightText(value) ?? '-'}
+                        </Link>
+                      )
                     case 'mame':
                     case 'employeescount':
                       const link = key === 'mame' || key === 'employeescount' ? `users/?dept=${highlightText(item.mame)}` : ''
@@ -193,37 +209,31 @@ export const TableRow: React.FC<TableRowProps> = ({
                         </Link>
                       )
                     case 'isCheckInEnabled':
+                    case 'Enable Check In':
+                      const checkInValue = item.isCheckInEnabled !== undefined ? item.isCheckInEnabled : item['Enable Check In']
+                      // Ensure boolean value for toggle switch
+                      const checkInBool = Boolean(checkInValue)
                       return (
-                        <div>
-                          <label htmlFor={`checkbox-checkin-${item?.id}`} className='flex cursor-pointer'>
-                            <input
-                              type='checkbox'
-                              id={`checkbox-checkin-${item?.id}`}
-                              checked={item.isCheckInEnabled}
-                              className='peer sr-only'
-                              onChange={(e) => handleCheckboxChange?.(item.id, e.target.checked)}
-                            />
-                            <div className="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"></div>
-                            <p className='ms-3 text-sm font-medium'>{item.isCheckInEnabled ? 'Enable' : 'Disable'}</p>
-                          </label>
-                        </div>
+                        <ToggleSwitch
+                          key={`toggle-checkin-${item?.id}-${checkInBool}`}
+                          id={`checkbox-checkin-${item?.id}`}
+                          checked={checkInBool}
+                          onChange={(checked) => handleCheckboxChange?.(item.id, checked)}
+                        />
                       )
 
                     case 'disableIp':
+                    case 'Disable IP':
+                      const disableIpValue = item.disableIp !== undefined ? item.disableIp : item['Disable IP']
+                      // Ensure boolean value for toggle switch
+                      const disableIpBool = Boolean(disableIpValue)
                       return (
-                        <div>
-                          <label htmlFor={`checkbox-disableip-${item?.id}`} className='flex cursor-pointer'>
-                            <input
-                              type='checkbox'
-                              id={`checkbox-disableip-${item?.id}`}
-                              checked={item.disableIp}
-                              className='peer sr-only'
-                              onChange={(e) => handleDisableCheckboxChange?.(item.id, e.target.checked)}
-                            />
-                            <div className="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:start-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rtl:peer-checked:after:-translate-x-full dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"></div>
-                            <p className='ms-3 text-sm font-medium'>{item.disableIp ? '' : ''}</p>
-                          </label>
-                        </div>
+                        <ToggleSwitch
+                          key={`toggle-disableip-${item?.id}-${disableIpBool}`}
+                          id={`checkbox-disableip-${item?.id}`}
+                          checked={disableIpBool}
+                          onChange={(checked) => handleDisableCheckboxChange?.(item.id, checked)}
+                        />
                       )
 
                     case 'status_button':

@@ -11,8 +11,14 @@ axios.defaults.headers['Content-Type'] = 'application/json;'
 
 instance.interceptors.request.use(
   (req: InternalAxiosRequestConfig) => {
-    if (storage.isAuthenticated(ACCESS_TOKEN)) {
-      req.headers.Authorization = storage.getAuthorization(ACCESS_TOKEN)
+    // Always try to get token, even if isAuthenticated check fails (for slow internet scenarios)
+    try {
+      const token = storage.get<string>(ACCESS_TOKEN)
+      if (token) {
+        req.headers.Authorization = `Bearer ${token}`
+      }
+    } catch (error) {
+      // Silently fail if token retrieval fails
     }
     return req
   },
