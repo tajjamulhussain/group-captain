@@ -18,8 +18,14 @@ export const TicketsProvider = ({ children }: TicketsProviderProps) => {
       if (res.data) {
         setTicketsHistory(res.data)
       }
-    } catch (error) {
-      toast.success((error as Error)?.message)
+    } catch (error: any) {
+      // Silently handle 401/403 errors to prevent logout on expected failures
+      const errorCode = error?.code || error?.response?.status
+      if (errorCode === 401 || errorCode === 403) {
+        // Silently ignore authentication errors
+        return
+      }
+      // Silently handle errors
     }
   }
   const fetchAllTicketsRead = async (endpoint: string) => {

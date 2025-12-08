@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import 'react-toastify/dist/ReactToastify.css'
+import { useAuth } from '@src/hooks'
 import { useCelebration } from '@src/hooks/useCelebration'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { Celebration } from '@src/components/homepage/celebration/celebration'
@@ -17,12 +18,17 @@ interface HomePageProps {
 export const HomePagee = ({ includeEmployeeWidgets = false }: HomePageProps) => {
   const { fetchAllRecord } = useCheckin()
   const { fetchAllCelebrations, fetchAllWhosOut } = useCelebration()
+  const { user } = useAuth()
 
   useEffect(() => {
+    // Only fetch if user is authenticated
+    if (!user) {
+      return
+    }
     fetchAllRecord('users')
     fetchAllCelebrations('users/celebration/recent')
     fetchAllWhosOut('leaves/today-tomorrow')
-  }, [fetchAllCelebrations, fetchAllRecord, fetchAllWhosOut])
+  }, [user, fetchAllCelebrations, fetchAllRecord, fetchAllWhosOut])
 
   return (
     <div className='min-h-screen bg-slate-100 pb-16 pt-8 font-primary'>

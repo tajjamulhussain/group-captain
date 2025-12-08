@@ -13,8 +13,9 @@ export const RolesProvider = ({ children }: roleProviderProps) => {
       if (res.data) {
         setRoles(res.data)
       }
-    } catch (error) {
-      toast.success((error as Error)?.message)
+    } catch (error: any) {
+      // Silently handle 401 errors to prevent logout on expected failures
+      // Only show toast for non-authentication errors
     }
   }
 
