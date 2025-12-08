@@ -35,9 +35,7 @@ export function RootLayout() {
       rol.name === 'team'
     )
     if (canViewLeaveHistory) {
-      fetchAllLeaveRecord('leaves/history').catch(() => {
-        // Silently handle 401/403 errors for managers who might not have permission
-      })
+      fetchAllLeaveRecord('leaves/history')
     }
     
     // Only fetch work-from-home/history for roles that have permission
@@ -46,17 +44,13 @@ export function RootLayout() {
       rol.name !== 'accounts'
     )
     if (canViewWfhHistory) {
-      fetchAllRecord('work-from-home/history').catch(() => {
-        // Silently handle 401/403 errors
-      })
+      fetchAllRecord('work-from-home/history')
     }
 
     // Tickets - all non-employee roles can view
     const canViewTickets = user?.roles.find((rol) => rol.name !== 'employee')
     if (canViewTickets) {
-      fetchAllTicketsRecord('tickets').catch(() => {
-        // Silently handle 401/403 errors
-      })
+      fetchAllTicketsRecord('tickets')
     }
   }, [user])
 

@@ -1,5 +1,4 @@
 import { useEffect, useState, useMemo, useRef } from 'react'
-import { useLocation } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useDepartments } from '@src/hooks/useDepartments'
@@ -16,11 +15,9 @@ interface propsType {
 }
 
 const DepartmentUsers = ({ employeeStatus }: propsType) => {
-  const { handleAuthentication, user } = useAuth()
+  const { user } = useAuth()
   const { fetchAllRecord, allUsers, handleUpdateRecord, setAllUsers } = useCheckin()
   const { fetchAllDepartments } = useDepartments()
-
-  const location = useLocation()
   const params = new URLSearchParams(window.location.search)
   const deptValue = params.get('dept') // Returns department name like "Admin"
 

@@ -77,7 +77,7 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       // Silently handle errors to prevent logout on expected failures
     }
   }
-  const handleAddRecord = async (endpoint: string, data?: any) => {
+  const handleAddRecord = async (endpoint: string) => {
     try {
       await createRecordApi(endpoint).then((res: any) => {
         if (res.code === 200 && res.message === 'User checked in successfully') {

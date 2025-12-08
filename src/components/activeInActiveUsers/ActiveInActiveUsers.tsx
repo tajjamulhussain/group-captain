@@ -20,7 +20,7 @@ interface propsType {
 const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const { fetchAllDepartments, departments } = useDepartments()
   const { fetchAllTeam, team } = useTeam()
-  const { handleAuthentication, user } = useAuth()
+  const { user } = useAuth()
 
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -37,8 +37,6 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   let permision = user?.roles[0].permissions
 
   const [sortOrder, setSortOrder] = useState<'asc' | 'dsc'>('dsc')
-  const [isChecked, setIsChecked] = useState(false)
-  const [isDisabled, setIsDisabled] = useState(false)
   const [isSearching, setIsSearching] = useState(false)
   const [hasSearched, setHasSearched] = useState(false)
   const [isInitialLoading, setIsInitialLoading] = useState(true)
@@ -746,7 +744,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
                     teams={team || []}
                     userRole={user?.roles[0]?.name}
                     userDepartment={user?.department?.name}
-                    userTeams={user?.teams}
+                    userTeams={user?.teams ? (Array.isArray(user.teams) ? user.teams : [user.teams]) : []}
                   />
                 </div>
               )}
