@@ -16,34 +16,20 @@ export const Leave = () => {
     fetchAllLeaveRecord(`leaves/my-leaves`)
   }
 
-  // Calculate leave statistics
+  // Calculate leave statistics (matching dashboard logic)
   const leaveStats = useMemo(() => {
     const casualBalance = Number(user?.casualLeaveBalance || 0)
     const annualBalance = Number(user?.annualLeaveBalance || 0)
-    const totalBalance = casualBalance + annualBalance
-
-    // Count approved leaves (only approved status)
-    const approvedLeaves = Array.isArray(myLeaves)
-      ? myLeaves.filter((leave) => {
-          const status = String(leave.status || '').toLowerCase()
-          return status === 'approved' || status === 'accept'
-        })
-      : []
-
-    // Calculate total days used from approved leaves
-    const usedDays = approvedLeaves.reduce((total, leave) => {
-      const days = leave.leave_duration === 0.5 ? 0.5 : Number(leave.days_requested || 0)
-      return total + days
-    }, 0)
-
-    const remainingBalance = totalBalance - usedDays
+    const totalLeaves = 20 // Total entitlement (10 casual + 10 annual)
+    const remainingBalance = casualBalance + annualBalance
+    const usedLeaves = totalLeaves - remainingBalance
 
     return {
-      totalBalance: totalBalance < 0 ? 0 : totalBalance,
-      usedDays: usedDays < 0 ? 0 : usedDays,
+      totalBalance: totalLeaves < 0 ? 0 : totalLeaves,
+      usedDays: usedLeaves < 0 ? 0 : usedLeaves,
       remainingBalance: remainingBalance < 0 ? 0 : remainingBalance,
     }
-  }, [user?.casualLeaveBalance, user?.annualLeaveBalance, myLeaves])
+  }, [user?.casualLeaveBalance, user?.annualLeaveBalance])
 
   return (
     <div className='min-h-screen bg-slate-100'>
