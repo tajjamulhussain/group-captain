@@ -6,7 +6,7 @@ import { LeaveStatus } from '@src/components/leaves/leaveStatus/LeaveStatus'
 
 export const Leave = () => {
   const { user } = useAuth()
-  const { fetchAllLeaveRecord, myLeaves } = useLeave()
+  const { fetchAllLeaveRecord } = useLeave()
 
   useEffect(() => {
     fetchAllLeaveRecord(`leaves/my-leaves`)
