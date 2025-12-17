@@ -34,11 +34,15 @@ export const MsiTable = () => {
           // Use retry logic for better resilience on slow internet
           await Promise.all([
             retryRequest(
-              () => fetchAllMsiRecord('/equipments'),
+              async () => {
+                await fetchAllMsiRecord('/equipments')
+              },
               { maxRetries: 2, retryDelay: 1000 }
             ),
             retryRequest(
-              () => fetchAllRecord('/users'),
+              async () => {
+                await fetchAllRecord('/users')
+              },
               { maxRetries: 2, retryDelay: 1000 }
             )
           ])
@@ -74,12 +78,16 @@ export const MsiTable = () => {
     try {
       if (searchParams.text.trim()) {
         await retryRequest(
-          () => fetchAllRecord(`/users/search?query=${encodeURIComponent(searchParams.text.trim())}`),
+          async () => {
+            await fetchAllRecord(`/users/search?query=${encodeURIComponent(searchParams.text.trim())}`)
+          },
           { maxRetries: 2, retryDelay: 1000 }
         )
       } else {
         await retryRequest(
-          () => fetchAllRecord('/users'),
+          async () => {
+            await fetchAllRecord('/users')
+          },
           { maxRetries: 2, retryDelay: 1000 }
         )
       }
@@ -169,11 +177,15 @@ export const MsiTable = () => {
               try {
                 await Promise.all([
                   retryRequest(
-                    () => fetchAllMsiRecord('/equipments'),
+                    async () => {
+                      await fetchAllMsiRecord('/equipments')
+                    },
                     { maxRetries: 2, retryDelay: 1000 }
                   ),
                   retryRequest(
-                    () => fetchAllRecord('/users'),
+                    async () => {
+                      await fetchAllRecord('/users')
+                    },
                     { maxRetries: 2, retryDelay: 1000 }
                   )
                 ])

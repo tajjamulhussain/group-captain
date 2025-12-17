@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { useAuth } from '@src/hooks'
 import { useCheckin } from '@src/hooks/useCheckin'
 import { useMsi } from '@src/hooks/useMsi'
@@ -6,8 +6,8 @@ import { MsiTable } from '@src/components/msi/msiTable/MsiTable'
 
 const page = () => {
   const { user } = useAuth()
-  const { allUsers, fetchAllRecord } = useCheckin()
-  const { MsiRecord, fetchAllMsiRecord } = useMsi()
+  const { allUsers } = useCheckin()
+  const { MsiRecord } = useMsi()
 
   const MsiTableAcess =
     user?.roles[0]?.name === 'admin' ||
