@@ -4,6 +4,6 @@ const { apiUrl, apiPrefix } = Env
 
 export const axiosConfig = {
   baseURL: apiUrl + apiPrefix,
-  timeout: 30000,
+  timeout: 60000, // Increased to 60 seconds for slow internet connections
   withCredentials: true,
 }
