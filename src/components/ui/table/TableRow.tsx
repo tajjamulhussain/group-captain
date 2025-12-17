@@ -225,8 +225,9 @@ export const TableRow: React.FC<TableRowProps> = ({
                     case 'disableIp':
                     case 'Disable IP':
                       const disableIpValue = item.disableIp !== undefined ? item.disableIp : item['Disable IP']
-                      // Ensure boolean value for toggle switch
-                      const disableIpBool = Boolean(disableIpValue)
+                      // Properly handle boolean value - only true, 1, 'true', '1' should be true
+                      // Everything else (0, false, null, undefined, '0', 'false') should be false
+                      const disableIpBool = disableIpValue === true || disableIpValue === 1 || disableIpValue === 'true' || disableIpValue === '1'
                       return (
                         <ToggleSwitch
                           key={`toggle-disableip-${item?.id}-${disableIpBool}`}
