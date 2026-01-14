@@ -22,7 +22,7 @@ export const BirthdayCalendar = () => {
   
   const [birthdays, setBirthdays] = useState<any[]>([])
   const [events, setEvents] = useState<
-    { id?: any; title: string; start: string; extendedProps?: any }[]
+    { id?: any; title: string; start: string; allDay?: boolean; extendedProps?: any }[]
   >([])
   const [currentMonth, setCurrentMonth] = useState(
     monthParam ? parseInt(monthParam) : currentMonthNum
@@ -299,7 +299,7 @@ export const BirthdayCalendar = () => {
           eventChange={() => {
             console.log('📅 Events changed on calendar')
           }}
-          eventSourceSuccess={(content, response) => {
+          eventSourceSuccess={(content) => {
             console.log('📅 Event source success:', content?.length || 0, 'events')
           }}
           datesSet={(dateInfo) => {
