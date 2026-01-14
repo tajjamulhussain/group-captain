@@ -5,8 +5,9 @@ export const LeaveTypeData = [
   { id: 4, name: 'umrah' },
 ]
 export const leaveDurationData = [
-  { id: 1, name: 'full day', value: 1.0 },
-  { id: 2, name: 'half day', value: 0.5 },
+  { id: 1, name: 'Full Day', value: 1.0 },
+  { id: 2, name: 'First Half', value: 0.5 },
+  { id: 3, name: 'Second Half', value: 0.25 },
 ]
 export const ReasonTypeData = [
   // { id: 1, name: 'Select reason' },

@@ -54,7 +54,10 @@ const page = () => {
           'Leave Type': leaveType,
           'Start Date': formatDate(startDate),
           'End Date': formatDate(endDate),
-          'No of Days': leaveDuration ?? daysRequested,
+          'No of Days': 
+            leaveDuration === 0.5 ? 'First Half (0.5)' : 
+            leaveDuration === 0.25 ? 'Second Half (0.5)' : 
+            leaveDuration ?? daysRequested,
           Status: status, // Changed to uppercase to match table header
           Remarks: remarks,
         }

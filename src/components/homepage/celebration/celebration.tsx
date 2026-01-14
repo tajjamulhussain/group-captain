@@ -31,7 +31,7 @@ export const Celebration = ({ className }: CelebrationProps = {}) => {
           <h3 className='mt-1 text-2xl font-semibold text-slate-900'>Birthdays & Anniversaries</h3>
         </div>
         <Link
-          to='/calender'
+          to={`/calender?view=birthdays&month=${new Date().getMonth() + 1}&year=${new Date().getFullYear()}`}
           className='rounded-full border border-slate-200/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900'
         >
           View Calendar

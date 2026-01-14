@@ -35,7 +35,10 @@ export const LeaveStatus = () => {
           // leave_duration: leave_duration === 0.5 ? 'Half Day' : '',
           start_date: dateFormat(start_date),
           end_date: dateFormat(end_date),
-          days_requested: leave_duration === 0.5 ? '0.5' : days_requested,
+          days_requested: 
+            leave_duration === 0.5 ? 'First Half (0.5)' : 
+            leave_duration === 0.25 ? 'Second Half (0.5)' : 
+            days_requested,
           Status: status, // Changed to uppercase to match table header
           reason,
           remarks: remarks.trim(),

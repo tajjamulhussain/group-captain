@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import interactionPlugin from '@fullcalendar/interaction'
 import FullCalendar from '@fullcalendar/react'
@@ -7,6 +7,7 @@ import { toast } from 'react-toastify'
 import { useAuth } from '@src/hooks'
 import { useHoliday } from '@src/hooks/useHoliday'
 import { useLeave } from '@src/hooks/useLeave'
+import { getRecordsApi } from '@src/api/endpoints'
 
 export const Calender = () => {
   const { user } = useAuth()
@@ -16,15 +17,38 @@ export const Calender = () => {
   const [events, setEvents] = useState<
     { id?: any; userid?: any; title: string; start: string; end?: string; backgroundColor?: string; extendedProps?: any }[]
   >([])
+  const [birthdays, setBirthdays] = useState<any[]>([])
+  const [currentMonth, setCurrentMonth] = useState(new Date().getMonth() + 1)
+  const [currentYear, setCurrentYear] = useState(new Date().getFullYear())
 
   const navigate = useNavigate()
 
   const adminRole = user?.roles?.[0]?.name === 'admin' || user?.roles?.[0]?.name === 'hr'
 
+  const fetchBirthdays = useCallback(async (month: number, year: number) => {
+    try {
+      const res: any = await getRecordsApi(`users/celebration/birthdays?month=${month}&year=${year}`)
+      console.log('Birthdays API response:', res)
+      // Axios interceptor returns res.data directly, so res is { code: 200, message: "...", data: [...] }
+      const birthdaysData = res?.data || []
+      if (Array.isArray(birthdaysData)) {
+        setBirthdays(birthdaysData)
+        console.log(`✅ Loaded ${birthdaysData.length} birthdays for month ${month}, year ${year}`)
+      } else {
+        console.warn('Birthdays data is not an array:', birthdaysData)
+        setBirthdays([])
+      }
+    } catch (error: any) {
+      console.error('Failed to fetch birthdays:', error)
+      setBirthdays([])
+    }
+  }, [])
+
   useEffect(() => {
     fetchAllHolidayRecord('/holidays')
     fetchAllLeaveRecord('leaves/allleavehistory')
-  }, [])
+    fetchBirthdays(currentMonth, currentYear)
+  }, [fetchBirthdays, currentMonth, currentYear])
 
   useEffect(() => {
     const holidayEvents = holidayHistory.map((holiday) => ({
@@ -52,8 +76,25 @@ export const Calender = () => {
       },
     }))
 
-    setEvents([...holidayEvents, ...leaveEvents])
-  }, [adminRole, holidayHistory, allLeaveHistory])
+    const birthdayEvents = birthdays
+      .filter((birthday) => birthday.birthdayDate && birthday.firstName && birthday.lastName)
+      .map((birthday) => ({
+        id: `birthday-${birthday.id}`,
+        title: `${birthday.firstName} ${birthday.lastName}'s Birthday`,
+        start: birthday.birthdayDate,
+        extendedProps: {
+          type: 'birthday',
+          userId: birthday.id,
+          firstName: birthday.firstName,
+          lastName: birthday.lastName,
+          employeeId: birthday.employeeId,
+          profilePic: birthday.profilePic,
+        },
+        className: 'birthday-event',
+      }))
+
+    setEvents([...holidayEvents, ...leaveEvents, ...birthdayEvents])
+  }, [adminRole, holidayHistory, allLeaveHistory, birthdays])
 
   const handleAction = async (action: 'add' | 'delete' | 'update', eventId?: string, newTitle?: string) => {
     if (!adminRole) return
@@ -88,6 +129,15 @@ export const Calender = () => {
           >
             {eventInfo.event.title}
           </span>
+        </div>
+      )
+    }
+
+    if (extendedProps?.type === 'birthday') {
+      return (
+        <div className='flex items-center truncate rounded bg-pink-100 pl-2 pr-2 text-black'>
+          <span className='mr-1 text-sm'>🎂</span>
+          <span className='text-xs font-medium'>{extendedProps.firstName} {extendedProps.lastName}</span>
         </div>
       )
     }
@@ -132,6 +182,16 @@ export const Calender = () => {
           events={events}
           dateClick={(info) => handleAction('add', info.dateStr)}
           eventContent={renderEventContent}
+          datesSet={(dateInfo) => {
+            // Update birthdays when calendar month/year changes
+            const month = dateInfo.start.getMonth() + 1
+            const year = dateInfo.start.getFullYear()
+            if (month !== currentMonth || year !== currentYear) {
+              setCurrentMonth(month)
+              setCurrentYear(year)
+              fetchBirthdays(month, year)
+            }
+          }}
           headerToolbar={{
             start: 'prev,next today',
             center: 'title',
