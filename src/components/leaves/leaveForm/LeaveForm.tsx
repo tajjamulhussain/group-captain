@@ -64,13 +64,13 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
   }
 
   const handleSubmit = async () => {
-    if (leaveForm.leaveDuration === 0.5) {
+    // For half-day leaves (first half: 0.5 or second half: 0.25), omit endDate
+    if (leaveForm.leaveDuration === 0.5 || leaveForm.leaveDuration === 0.25) {
       const { endDate, ...updatedLeaveForm } = leaveForm // Omit endDate
       await handleAddRecord('leaves/apply', updatedLeaveForm)
     } else {
       await handleAddRecord('leaves/apply', leaveForm)
     }
-    // await handleAddRecord('leaves/apply', leaveForm)
     handleLeavesData?.()
     setLeaveForm(leaveInitialData)
   }
@@ -115,14 +115,14 @@ export const LeaveForm = ({ handleLeavesData }: leaveFormPropsType) => {
         <div className='col-span-12 sm:col-span-6 lg:col-span-4'>
           <DatePick
             handleChange={handleJoinDate}
-            label={`${leaveForm.leaveDuration !== 0.5 ? 'Start Date *' : 'Date'}`}
+            label={`${leaveForm.leaveDuration === 1.0 ? 'Start Date *' : 'Date'}`}
             placeholder='Start Date'
             selectedDate={leaveForm?.startDate}
             name='startDate'
           />
         </div>
 
-        {leaveForm.leaveDuration !== 0.5 && (
+        {leaveForm.leaveDuration === 1.0 && (
           <div className='col-span-12 sm:col-span-6 lg:col-span-4'>
             <DatePick
               handleChange={handleLastDate}

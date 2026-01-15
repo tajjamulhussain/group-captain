@@ -61,7 +61,10 @@ export const LeaveTable = () => {
         leave_type,
         start_date: dateFormat(start_date),
         end_date: dateFormat(end_date),
-        days_requested: leave_duration === 0.5 ? '0.5' : days_requested,
+        days_requested: 
+          leave_duration === 0.5 ? 'First Half (0.5)' : 
+          leave_duration === 0.25 ? 'Second Half (0.5)' : 
+          days_requested,
         // leave_duration,
         status,
         reason,
