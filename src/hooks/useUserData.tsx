@@ -78,6 +78,17 @@ export const useUserData = () => {
         { id: 12, name: 'Extra Equipment', value: userData?.equipment[0]?.other, type: 'notBoolean' },
       ],
     },
+    {
+      heading: 'Bank Information',
+      userDetails: [
+        { id: 1, name: 'Bank Name', value: userData?.bank_name },
+        { id: 2, name: 'Account Number', value: userData?.account_number },
+        { id: 3, name: 'Account Title', value: userData?.account_title },
+        { id: 4, name: 'IBAN', value: userData?.iban },
+        { id: 5, name: 'Branch Code', value: userData?.branch_code },
+        { id: 6, name: 'Branch Name', value: userData?.branch_name },
+      ],
+    },
     { heading: 'Check in Check out History', userDetails: [] },
     { heading: 'Leaves History', userDetails: [] },
     { heading: 'Work From Home History', userDetails: [] },

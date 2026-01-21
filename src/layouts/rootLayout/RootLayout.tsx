@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useState, useRef } from 'react'
 import { LayoutGroup, motion as M } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '@src/hooks'
@@ -21,12 +21,18 @@ export function RootLayout() {
   const { fetchAllTicketsRecord } = useTickets()
   // const a = user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI'7
 
+  // Use ref to prevent duplicate fetches on re-renders
+  const hasFetchedRef = useRef(false)
+
   useEffect(() => {
-    // Only fetch if user is authenticated
-    if (!user) {
+    // Only fetch if user is authenticated and we haven't fetched yet
+    if (!user || hasFetchedRef.current) {
       return
     }
     
+    hasFetchedRef.current = true
+    
+    // Execute all API calls in parallel (they're async, so they'll run concurrently)
     // Only fetch leaves/history for roles that have permission (admin, hr, manager, team)
     const canViewLeaveHistory = user?.roles.find((rol) => 
       rol.name === 'admin' || 

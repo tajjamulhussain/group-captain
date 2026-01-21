@@ -69,6 +69,12 @@ export interface User {
   equipment: msiDataType[]
   dateOfBirth: string | null
   teams?: teamType | null
+  bankName?: string | null
+  accountNumber?: string | null
+  accountTitle?: string | null
+  iban?: string | null
+  branchCode?: string | null
+  branchName?: string | null
 }
 
 export interface AuthContextType {

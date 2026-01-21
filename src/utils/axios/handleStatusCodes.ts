@@ -6,12 +6,20 @@ import { ACCESS_TOKEN } from '@src/utils/storage/variables'
 export const handleStatusCodes = (code: Code): void => {
   switch (code.code) {
     case ResponseStatusCode.UNAUTHORIZED:
-      // Only remove token if it actually exists (avoid removing on expected permission failures)
-      // This prevents logout on slow internet when token is still being saved
-      if (storage.isAuthenticated(ACCESS_TOKEN)) {
+      const currentPath = typeof window !== 'undefined' ? window.location.pathname : ''
+      
+      // Don't logout on tickets pages - 401 errors there are likely permission-based, not auth failures
+      // This prevents repeated logouts when users don't have permission to access certain ticket endpoints
+      if (currentPath.includes('/tickets')) {
+        // Silently handle 401 on tickets pages - don't logout
+        return
+      }
+      
+      // Only logout if token exists and we're not on login page
+      if (storage.isAuthenticated(ACCESS_TOKEN) && currentPath !== '/login') {
         storage.remove(ACCESS_TOKEN)
         // Reload page to clear state and redirect to login
-        if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
+        if (typeof window !== 'undefined') {
           window.location.href = '/login'
         }
       }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { useAuth } from '@src/hooks'
 import { useTickets } from '@src/hooks/useTickets'
 import { dateFormat } from '@src/components/functions/functions'
@@ -8,13 +8,15 @@ import { Table, TableHead, TableRow } from '@src/components/ui/table'
 const TicketsTable = () => {
   const { user } = useAuth()
   const { singleUserTicketHistory, fetchSingleUserTicketsRecord } = useTickets()
-  const [filteredTickets, setFilteredTickets] = useState<any>([])
   const [selectedStatus, setSelectedStatus] = useState<string | null>(null)
   const [selectedDepartment, setSelectedDepartment] = useState()
 
+  // Only fetch once when component mounts and user ID is available
   useEffect(() => {
-    fetchSingleUserTicketsRecord(`tickets/${user?.id}`)
-  }, [])
+    if (user?.id) {
+      fetchSingleUserTicketsRecord(`tickets/${user.id}`)
+    }
+  }, [user?.id, fetchSingleUserTicketsRecord])
 
   const ticketsHistoryHeadData = {
     'Ticket Id': '',
@@ -26,8 +28,13 @@ const TicketsTable = () => {
     Remarks: '',
     'Created At': '',
   }
-  useEffect(() => {
-    const filtered = singleUserTicketHistory
+  // Optimize filtering with useMemo - only recalculate when dependencies change
+  const filteredTickets = useMemo(() => {
+    if (!Array.isArray(singleUserTicketHistory) || singleUserTicketHistory.length === 0) {
+      return []
+    }
+
+    return singleUserTicketHistory
       .map(({ user, id, department, created_at, updated_at, status, title, approved_by }) => ({
         id,
         ticketid: id,
@@ -45,8 +52,6 @@ const TicketsTable = () => {
         return true
       })
       .sort((a, b) => b.id - a.id)
-
-    setFilteredTickets(filtered)
   }, [selectedStatus, selectedDepartment, singleUserTicketHistory])
 
   return (

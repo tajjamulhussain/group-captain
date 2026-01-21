@@ -60,6 +60,17 @@ export const useProfile = () => {
         { id: 11, name: 'WebCam', value: user?.equipment[0]?.web_cam, type: 'boolean' },
       ],
     },
+    {
+      heading: 'Bank Information',
+      userDetails: [
+        { id: 1, name: 'Bank Name', value: user?.bankName },
+        { id: 2, name: 'Account Number', value: user?.accountNumber },
+        { id: 3, name: 'Account Title', value: user?.accountTitle },
+        { id: 4, name: 'IBAN', value: user?.iban },
+        { id: 5, name: 'Branch Code', value: user?.branchCode },
+        { id: 6, name: 'Branch Name', value: user?.branchName },
+      ],
+    },
   ]
   return personalInformation
 }

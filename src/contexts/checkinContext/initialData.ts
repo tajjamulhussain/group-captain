@@ -18,4 +18,10 @@ export const initialFormData = {
   joiningDate: null,
   lastDate: null,
   addWorkingDays: '',
+  bankName: '',
+  accountNumber: '',
+  accountTitle: '',
+  iban: '',
+  branchCode: '',
+  branchName: '',
 }
