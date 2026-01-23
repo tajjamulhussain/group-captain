@@ -19,8 +19,17 @@ const Page = () => {
   const [isUploading, setIsUploading] = useState(false)
   const [dob, setDob] = useState(false)
   const [dateOfBirth, setDateOfBirth] = useState<string>('')
+  const [isEditingBankInfo, setIsEditingBankInfo] = useState(false)
+  const [bankInfo, setBankInfo] = useState({
+    bankName: '',
+    accountNumber: '',
+    accountTitle: '',
+    iban: '',
+    branchCode: '',
+    branchName: '',
+  })
   const { user, setUser } = useAuth()
-  const { fetchSingleRecord, handleUpdateRecord } = useCheckin()
+  const { fetchSingleRecord, handleUpdateRecord, userData } = useCheckin()
   const profileData = useProfile()
 
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -31,11 +40,43 @@ const Page = () => {
     }
   }, [fetchSingleRecord, user?.id])
 
+  // Sync userData from API with user in auth context to include bank info
+  useEffect(() => {
+    if (userData && user) {
+      setUser((prev) =>
+        prev
+          ? {
+              ...prev,
+              bankName: userData.bank_name || prev.bankName,
+              accountNumber: userData.account_number || prev.accountNumber,
+              accountTitle: userData.account_title || prev.accountTitle,
+              iban: userData.iban || prev.iban,
+              branchCode: userData.branch_code || prev.branchCode,
+              branchName: userData.branch_name || prev.branchName,
+            }
+          : prev,
+      )
+    }
+  }, [userData, setUser])
+
   useEffect(() => {
     if (user?.dateOfBirth) {
       setDateOfBirth(user.dateOfBirth)
     }
   }, [user?.dateOfBirth])
+
+  useEffect(() => {
+    if (user) {
+      setBankInfo({
+        bankName: user.bankName || '',
+        accountNumber: user.accountNumber || '',
+        accountTitle: user.accountTitle || '',
+        iban: user.iban || '',
+        branchCode: user.branchCode || '',
+        branchName: user.branchName || '',
+      })
+    }
+  }, [user])
 
   const handleIconClick = () => {
     fileInputRef.current?.click()
@@ -109,6 +150,55 @@ const Page = () => {
     } catch (error: any) {
       toast.error(error?.response?.data?.message || 'Unable to update date of birth. Please try again later.')
     }
+  }
+
+  const handleBankInfoChange = (field: string, value: string) => {
+    setBankInfo((prev) => ({
+      ...prev,
+      [field]: value,
+    }))
+  }
+
+  const handleBankInfoSubmit = async () => {
+    try {
+      await handleUpdateRecord(`users/${user?.id}`, {
+        bankName: bankInfo.bankName || null,
+        accountNumber: bankInfo.accountNumber || null,
+        accountTitle: bankInfo.accountTitle || null,
+        iban: bankInfo.iban || null,
+        branchCode: bankInfo.branchCode || null,
+        branchName: bankInfo.branchName || null,
+      })
+      setUser((prev) =>
+        prev
+          ? {
+              ...prev,
+              bankName: bankInfo.bankName || null,
+              accountNumber: bankInfo.accountNumber || null,
+              accountTitle: bankInfo.accountTitle || null,
+              iban: bankInfo.iban || null,
+              branchCode: bankInfo.branchCode || null,
+              branchName: bankInfo.branchName || null,
+            }
+          : prev,
+      )
+      toast.success('Bank information updated successfully')
+      setIsEditingBankInfo(false)
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message || 'Unable to update bank information. Please try again later.')
+    }
+  }
+
+  const handleBankInfoCancel = () => {
+    setBankInfo({
+      bankName: user?.bankName || '',
+      accountNumber: user?.accountNumber || '',
+      accountTitle: user?.accountTitle || '',
+      iban: user?.iban || '',
+      branchCode: user?.branchCode || '',
+      branchName: user?.branchName || '',
+    })
+    setIsEditingBankInfo(false)
   }
 
   const profileHighlights = useMemo(
@@ -270,6 +360,110 @@ const Page = () => {
                   </div>
                 </li>
               ))}
+              {info.heading === 'Bank Information' && (
+                <li className='sm:col-span-2'>
+                  <div className='flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-3 text-sm font-normal text-slate-600'>
+                    <div className='flex items-center justify-between'>
+                      <span className='text-xs font-semibold uppercase tracking-[0.3em] text-slate-500'>Update Bank Information</span>
+                      {!isEditingBankInfo && (
+                        <button
+                          type='button'
+                          onClick={() => setIsEditingBankInfo(true)}
+                          className='flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white transition hover:bg-slate-700'
+                        >
+                          <Icon name='pencil' size={12} />
+                          Edit
+                        </button>
+                      )}
+                    </div>
+
+                    {isEditingBankInfo && (
+                      <div className='flex flex-col gap-3'>
+                        <div className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
+                          <div>
+                            <label className='mb-1 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500'>Bank Name</label>
+                            <input
+                              type='text'
+                              value={bankInfo.bankName}
+                              onChange={(e) => handleBankInfoChange('bankName', e.target.value)}
+                              className='w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none'
+                              placeholder='Enter bank name'
+                            />
+                          </div>
+                          <div>
+                            <label className='mb-1 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500'>Account Number</label>
+                            <input
+                              type='text'
+                              value={bankInfo.accountNumber}
+                              onChange={(e) => handleBankInfoChange('accountNumber', e.target.value)}
+                              className='w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none'
+                              placeholder='Enter account number'
+                            />
+                          </div>
+                          <div>
+                            <label className='mb-1 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500'>Account Title</label>
+                            <input
+                              type='text'
+                              value={bankInfo.accountTitle}
+                              onChange={(e) => handleBankInfoChange('accountTitle', e.target.value)}
+                              className='w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none'
+                              placeholder='Enter account title'
+                            />
+                          </div>
+                          <div>
+                            <label className='mb-1 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500'>IBAN</label>
+                            <input
+                              type='text'
+                              value={bankInfo.iban}
+                              onChange={(e) => handleBankInfoChange('iban', e.target.value)}
+                              className='w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none'
+                              placeholder='Enter IBAN'
+                            />
+                          </div>
+                          <div>
+                            <label className='mb-1 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500'>Branch Code</label>
+                            <input
+                              type='text'
+                              value={bankInfo.branchCode}
+                              onChange={(e) => handleBankInfoChange('branchCode', e.target.value)}
+                              className='w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none'
+                              placeholder='Enter branch code'
+                            />
+                          </div>
+                          <div>
+                            <label className='mb-1 block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500'>Branch Name</label>
+                            <input
+                              type='text'
+                              value={bankInfo.branchName}
+                              onChange={(e) => handleBankInfoChange('branchName', e.target.value)}
+                              className='w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-slate-400 focus:outline-none'
+                              placeholder='Enter branch name'
+                            />
+                          </div>
+                        </div>
+                        <div className='flex items-center justify-end gap-2'>
+                          <button
+                            type='button'
+                            onClick={handleBankInfoCancel}
+                            className='flex items-center gap-1 rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900'
+                          >
+                            <X size={12} />
+                            Cancel
+                          </button>
+                          <button
+                            type='button'
+                            onClick={handleBankInfoSubmit}
+                            className='flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white transition hover:bg-slate-700'
+                          >
+                            <Check size={12} />
+                            Save
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </li>
+              )}
             </ul>
           </section>
         ))}

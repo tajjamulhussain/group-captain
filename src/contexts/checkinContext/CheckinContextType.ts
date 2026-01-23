@@ -78,6 +78,12 @@ export interface userDataType {
   add_working_days: string | null
   workFrom?: string | null
   workTo?: string | null
+  bank_name?: string | null
+  account_number?: string | null
+  account_title?: string | null
+  iban?: string | null
+  branch_code?: string | null
+  branch_name?: string | null
 }
 interface permission {
   id: number
@@ -109,6 +115,12 @@ export interface formDataType {
   addWorkingDays?: string | null
   workFrom?: string | null
   workTo?: string | null
+  bankName?: string | null
+  accountNumber?: string | null
+  accountTitle?: string | null
+  iban?: string | null
+  branchCode?: string | null
+  branchName?: string | null
 }
 export interface attendenceHistory {
   id: number

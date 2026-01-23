@@ -15,7 +15,8 @@ export const PerformanceProvider = ({ children }: PerformanceProviderProps) => {
         setPerformanceRecord(res.data)
       }
     } catch (error) {
-      toast.success((error as Error)?.message)
+      // Don't show error toast if it's just missing data
+      console.error('Performance fetch error:', error)
     }
   }, [])
 

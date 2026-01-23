@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { User, Plus, UserCircle, Briefcase, Phone, Shield } from 'lucide-react'
+import { User, Plus, UserCircle, Briefcase, Phone, Shield, CreditCard } from 'lucide-react'
 import 'react-datepicker/dist/react-datepicker.css'
 import 'react-phone-input-2/lib/style.css'
 import { useNavigate } from 'react-router-dom'
@@ -107,6 +107,12 @@ const page = ({ permissions }: PageProps) => {
         addWorkingDays: userData?.add_working_days,
         workFrom,
         workTo,
+        bankName: userData?.bank_name || '',
+        accountNumber: userData?.account_number || '',
+        accountTitle: userData?.account_title || '',
+        iban: userData?.iban || '',
+        branchCode: userData?.branch_code || '',
+        branchName: userData?.branch_name || '',
       }))
 
       // Load employment histories from database
@@ -446,6 +452,10 @@ const page = ({ permissions }: PageProps) => {
 
   const contactInfoFields = userInputData.filter((field) => field.name === 'phone')
 
+  const bankInfoFields = userInputData.filter((field) =>
+    ['bankName', 'accountNumber', 'accountTitle', 'iban', 'branchCode', 'branchName'].includes(field.name)
+  )
+
   const rolesPermissionsFields = userInputData.filter(
     (field) =>
       ['department', 'roleId', 'annualLeaveBalance', 'casualLeaveBalance'].includes(field.name)
@@ -541,6 +551,19 @@ const page = ({ permissions }: PageProps) => {
                 </div>
                 <div className='grid grid-cols-12 gap-4'>
                   {contactInfoFields.map((userinput) => (
+                    <CreateUserComp key={userinput.id} userinput={userinput} handleDateChange={handleDateChange} handleChange={handleChange} />
+                  ))}
+                </div>
+              </div>
+
+              {/* Bank Information Section */}
+              <div className='rounded-lg border border-divider bg-content1 p-6'>
+                <div className='mb-6 flex items-center gap-2'>
+                  <CreditCard className='h-5 w-5' />
+                  <h4 className='font-primary text-lg font-semibold'>Bank Information</h4>
+                </div>
+                <div className='grid grid-cols-12 gap-4'>
+                  {bankInfoFields.map((userinput) => (
                     <CreateUserComp key={userinput.id} userinput={userinput} handleDateChange={handleDateChange} handleChange={handleChange} />
                   ))}
                 </div>

@@ -9,7 +9,9 @@ export interface PerformanceDataType {
     dateRange: string
     checkinCheckout: {
       weight: string
+      expectedWorkDays: number
       checkedOutMissingCount: number
+      checkedInMissingCount: number
       msiTicketsCount: number
       successfulCheckinsCount: number
       score: number
@@ -23,6 +25,15 @@ export interface PerformanceDataType {
       excessLeaves: number
       score: number
       weightedScore: number
+    }
+    eod: {
+      weight: string
+      actualWorkDays: number
+      eodEmailsSent: number
+      missedEodEmails: number
+      score: number
+      weightedScore: number
+      note?: string
     }
     workingHours: {
       weight: string
