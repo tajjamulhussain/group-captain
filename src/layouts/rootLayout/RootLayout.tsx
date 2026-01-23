@@ -6,7 +6,7 @@ import { useLeave } from '@src/hooks/useLeave'
 import { useTickets } from '@src/hooks/useTickets'
 import { useWorkFromHome } from '@src/hooks/useWorkFromHome'
 import { type MainRoutes, generateRoutes } from '@src/layouts/rootLayout/generateRoutes'
-import { Accounts, admin, employee, hr, manger, msiManger, teamLead } from '@src/layouts/rootLayout/sidebarData'
+import { Accounts, admin, employee, hr, manger, msi, msiManger, teamLead, ticketsAdmin } from '@src/layouts/rootLayout/sidebarData'
 import { Logo, LogoIcon } from '@src/components/logo/logo'
 import { Navbar } from '@src/components/ui/navbar'
 import { Sidebar, SidebarBody, SidebarLink } from '@src/components/ui/sidebar'
@@ -68,6 +68,8 @@ export function RootLayout() {
     : user?.roles.find((rol) => rol.name === 'manager') && user.department.name !== 'MSI' ? manger
     : user?.roles.find((rol) => rol.name === 'accounts') ? Accounts
     : user?.roles.find((rol) => rol.name === 'manager') && user.department.name === 'MSI' ? msiManger
+    : user?.roles.find((rol) => rol.name === 'tickets_admin') ? ticketsAdmin
+    : user?.roles.find((rol) => rol.name === 'msi') ? msi
     : employee
 
   const sidebarData: MainRoutes[] = generateRoutes(role)

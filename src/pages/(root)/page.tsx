@@ -9,7 +9,7 @@ import { UserHomePage } from '@src/components/userHomePage/UserHomePage'
 // import { useTickets } from '@src/hooks/useTickets'
 
 export const meta = {
-  roles: ['manager', 'admin', 'employee', 'team', 'hr', 'accounts'],
+  roles: ['manager', 'admin', 'employee', 'team', 'hr', 'accounts', 'msi'],
 }
 
 export default function HomePage({ roles }: PageProps) {
@@ -30,6 +30,7 @@ export default function HomePage({ roles }: PageProps) {
     }
     fetchAllTicketsRecord('tickets')
   }, [roles])
+  console.log('roles', roles)
 
   // const hasRun = useRef(false)
 

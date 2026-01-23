@@ -34,30 +34,45 @@ const Page = () => {
 
   const fileInputRef = useRef<HTMLInputElement>(null)
 
+  // Fetch user data only once when component mounts or user.id changes
   useEffect(() => {
     if (user?.id) {
       fetchSingleRecord(`users/${user.id}`)
     }
-  }, [fetchSingleRecord, user?.id])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]) // Only depend on user.id, not fetchSingleRecord (it's stable now)
 
   // Sync userData from API with user in auth context to include bank info
+  // Only update if bank data actually changed to prevent infinite loops
   useEffect(() => {
     if (userData && user) {
-      setUser((prev) =>
-        prev
-          ? {
-              ...prev,
-              bankName: userData.bank_name || prev.bankName,
-              accountNumber: userData.account_number || prev.accountNumber,
-              accountTitle: userData.account_title || prev.accountTitle,
-              iban: userData.iban || prev.iban,
-              branchCode: userData.branch_code || prev.branchCode,
-              branchName: userData.branch_name || prev.branchName,
-            }
-          : prev,
-      )
+      // Check if bank data actually changed before updating
+      const bankDataChanged =
+        userData.bank_name !== user.bankName ||
+        userData.account_number !== user.accountNumber ||
+        userData.account_title !== user.accountTitle ||
+        userData.iban !== user.iban ||
+        userData.branch_code !== user.branchCode ||
+        userData.branch_name !== user.branchName
+
+      if (bankDataChanged) {
+        setUser((prev) =>
+          prev
+            ? {
+                ...prev,
+                bankName: userData.bank_name || prev.bankName,
+                accountNumber: userData.account_number || prev.accountNumber,
+                accountTitle: userData.account_title || prev.accountTitle,
+                iban: userData.iban || prev.iban,
+                branchCode: userData.branch_code || prev.branchCode,
+                branchName: userData.branch_name || prev.branchName,
+              }
+            : prev,
+        )
+      }
     }
-  }, [userData, setUser])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userData]) // Remove setUser from dependencies (it's stable from useState)
 
   useEffect(() => {
     if (user?.dateOfBirth) {
@@ -66,7 +81,8 @@ const Page = () => {
   }, [user?.dateOfBirth])
 
   useEffect(() => {
-    if (user) {
+    // Only update bankInfo when not editing to prevent resetting form while user is typing
+    if (user && !isEditingBankInfo) {
       setBankInfo({
         bankName: user.bankName || '',
         accountNumber: user.accountNumber || '',
@@ -76,7 +92,7 @@ const Page = () => {
         branchName: user.branchName || '',
       })
     }
-  }, [user])
+  }, [user, isEditingBankInfo])
 
   const handleIconClick = () => {
     fileInputRef.current?.click()
@@ -182,7 +198,7 @@ const Page = () => {
             }
           : prev,
       )
-      toast.success('Bank information updated successfully')
+      // Message is already shown by handleUpdateRecord from backend response
       setIsEditingBankInfo(false)
     } catch (error: any) {
       toast.error(error?.response?.data?.message || 'Unable to update bank information. Please try again later.')
@@ -368,7 +384,18 @@ const Page = () => {
                       {!isEditingBankInfo && (
                         <button
                           type='button'
-                          onClick={() => setIsEditingBankInfo(true)}
+                          onClick={() => {
+                            // Initialize form with current user bank info when starting to edit
+                            setBankInfo({
+                              bankName: user?.bankName || '',
+                              accountNumber: user?.accountNumber || '',
+                              accountTitle: user?.accountTitle || '',
+                              iban: user?.iban || '',
+                              branchCode: user?.branchCode || '',
+                              branchName: user?.branchName || '',
+                            })
+                            setIsEditingBankInfo(true)
+                          }}
                           className='flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white transition hover:bg-slate-700'
                         >
                           <Icon name='pencil' size={12} />

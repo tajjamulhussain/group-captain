@@ -7,22 +7,23 @@ import { Loader2 } from 'lucide-react'
 import { useAuth } from '@src/hooks'
 
 export const meta = {
-  roles: ['admin', 'manager'],
+  roles: ['admin', 'manager', 'msi'],
 }
 
 export default function SettingsPage() {
   const { user } = useAuth()
   
-  // Check if user is admin or MSI manager
+  // Check if user is admin, MSI manager, or msi role
   const isAdmin = user?.roles.some((role) => role.name === 'admin')
   const isMSIManager = user?.roles.some((role) => role.name === 'manager') && 
     user?.department && 
     (typeof user.department === 'object' && user.department !== null && 'name' in user.department
       ? user.department.name === 'MSI'
       : false)
+  const isMSIRole = user?.roles.some((role) => role.name === 'msi')
   
-  // Only allow admin or MSI manager
-  if (!isAdmin && !isMSIManager) {
+  // Only allow admin, MSI manager, or msi role
+  if (!isAdmin && !isMSIManager && !isMSIRole) {
     return (
       <div className='flex min-h-screen items-center justify-center bg-slate-100'>
         <div className='text-center'>
