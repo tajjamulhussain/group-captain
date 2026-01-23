@@ -55,81 +55,94 @@ export const CheckinProvider = ({ children }: CheckinProviderProps) => {
       setAllUsers([])
     }
   }, [])
-  const fetchSingleRecord = async (endpoint: string) => {
-    await getRecordsApi(endpoint).then((res: any) => {
-      setUserData(res.result)
-    })
-  }
-  const fetchHistory = async (endpoint: string) => {
+  const fetchSingleRecord = useCallback(async (endpoint: string) => {
+    try {
+      const res: any = await getRecordsApi(endpoint)
+      if (res?.result) {
+        setUserData(res.result)
+      }
+    } catch (error) {
+      // Silently handle errors to prevent logout on expected failures
+      console.error('Error fetching single record:', error)
+    }
+  }, [])
+  const fetchHistory = useCallback(async (endpoint: string) => {
     // Don't fetch if endpoint contains undefined
     if (!endpoint || endpoint.includes('undefined')) {
       return
     }
     
     try {
-      await getRecordsApi(endpoint).then((res: any) => {
-        if (res.data) {
-          setHistory(res.data)
-          setPagination(res.meta)
-        }
-      })
+      const res: any = await getRecordsApi(endpoint)
+      if (res.data) {
+        setHistory(res.data)
+        setPagination(res.meta)
+      }
     } catch (error) {
       // Silently handle errors to prevent logout on expected failures
     }
-  }
-  const handleAddRecord = async (endpoint: string) => {
+  }, [])
+  const handleAddRecord = useCallback(async (endpoint: string) => {
     try {
-      await createRecordApi(endpoint).then((res: any) => {
-        if (res.code === 200 && res.message === 'User checked in successfully') {
-          toast.success('Check in successful')
-        }
-        if (res.code === 200 && res.message === 'User checked out successfully') {
-          toast.success('Check out successful')
-        }
-      })
+      const res: any = await createRecordApi(endpoint)
+      if (res.code === 200 && res.message === 'User checked in successfully') {
+        toast.success('Check in successful')
+      }
+      if (res.code === 200 && res.message === 'User checked out successfully') {
+        toast.success('Check out successful')
+      }
     } catch (error: any) {
       if (error?.code === 400) {
         toast.warning(error.message)
       }
     }
-  }
-  const createUser = async (endpoint: string, data: any) => {
+  }, [])
+  const createUser = useCallback(async (endpoint: string, data: any) => {
     try {
-      await createRecordApi(endpoint, data).then((res: any) => {
+      const res: any = await createRecordApi(endpoint, data)
+      toast.success(res.message)
+
+      if (res.code === 200) {
+        setFormData(initialFormData)
+        setUserResponse(res.result)
+      }
+
+      if (res.statusCode === 201) {
         toast.success(res.message)
-
-        if (res.code === 200) {
-          setFormData(initialFormData)
-          setUserResponse(res.result)
-        }
-
-        if (res.statusCode === 201) {
-          toast.success(res.message)
-        }
-      })
+      }
     } catch (error: any) {
       if (error?.code) {
         toast.warning(error.message)
       }
     }
-  }
-  const handleUpdateRecord = async (endpoint: string, data?: any) => {
-    const res: any = await updateRecordApi(endpoint, data)
-    if (res) {
-      toast.success(res.message)
-      return res
-    } else {
-      toast.warning(res.message)
-      return res
+  }, [])
+  const handleUpdateRecord = useCallback(async (endpoint: string, data?: any) => {
+    try {
+      const res: any = await updateRecordApi(endpoint, data)
+      if (res) {
+        toast.success(res.message)
+        return res
+      } else {
+        toast.warning(res.message)
+        return res
+      }
+    } catch (error: any) {
+      const errorMessage = error?.response?.data?.message || error?.message || 'Failed to update record'
+      toast.error(errorMessage)
+      throw error
     }
-  }
-  const handleDeleteRecord = async (id: any) => {
-    await deleteRecordApi(`/${id}`).then((res: any) => {
+  }, [])
+  const handleDeleteRecord = useCallback(async (id: any) => {
+    try {
+      const res: any = await deleteRecordApi(`/${id}`)
       if (res.code === 200) {
         toast.success(res.message)
       }
-    })
-  }
+    } catch (error: any) {
+      const errorMessage = error?.response?.data?.message || error?.message || 'Failed to delete record'
+      toast.error(errorMessage)
+    }
+  }, [])
 
   return (
     <CheckinContext.Provider

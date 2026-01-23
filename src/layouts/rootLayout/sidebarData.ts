@@ -92,3 +92,19 @@ export const Accounts: any = [
   { page: 'TicketsManagement', icon: 'badge-check' },
   { page: 'TicketsResolved', icon: 'badge-check' },
 ]
+export const ticketsAdmin: any = [
+  { page: 'Dashboard', icon: 'layout-dashboard' },
+  { page: 'Profile', icon: 'user' },
+  { page: 'Settings', icon: 'cog' },
+  { page: 'TicketsManagement', icon: 'badge-check' },
+]
+export const msi: any = [
+  { page: 'Dashboard', icon: 'layout-dashboard' },
+  { page: 'Profile', icon: 'user' },
+  { page: 'leaves', icon: 'calendar-days' },
+  { page: 'wfhRequest', icon: 'house' },
+  { page: 'eod', icon: 'badge-check' },
+  { page: 'Tickets', icon: 'badge-check' },
+  { page: 'Settings', icon: 'cog' },
+  { page: 'TicketsManagement', icon: 'badge-check' },
+]

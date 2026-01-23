@@ -11,7 +11,12 @@ export const RolesProvider = ({ children }: roleProviderProps) => {
     try {
       const res: any = await getRecordsApi(endpoint)
       if (res.data) {
-        setRoles(res.data)
+        // Remove duplicates based on role id
+        const uniqueRoles = res.data.filter(
+          (role: any, index: number, self: any[]) =>
+            index === self.findIndex((r: any) => r.id === role.id)
+        )
+        setRoles(uniqueRoles)
       }
     } catch (error: any) {
       // Silently handle 401 errors to prevent logout on expected failures

@@ -46,23 +46,34 @@ export const Select = ({
       )}
     >
       {selectText && <option value=''>{selectText}</option>}
-      {options?.map((option: any, index: any) => {
-        return (
-          <option
-            key={`${name}-${index}`}
-            className='!capitalize'
-            value={
-              id ? option.employee_id
-              : (leaveduration || option.value !== undefined) ?
-                option.value
-              : option.name
-            }
-          >
-            {id && option.employee_id} &nbsp;
-            {formatName(option.name)}
-          </option>
-        )
-      })}
+      {options
+        ?.filter((option: any, index: number, self: any[]) => {
+          // Remove duplicates based on id or name
+          if (option.id !== undefined) {
+            return index === self.findIndex((o: any) => o.id === option.id)
+          }
+          if (option.name !== undefined) {
+            return index === self.findIndex((o: any) => o.name === option.name)
+          }
+          return true
+        })
+        ?.map((option: any, index: any) => {
+          return (
+            <option
+              key={`${name}-${option.id || option.name || index}`}
+              className='!capitalize'
+              value={
+                id ? option.employee_id
+                : (leaveduration || option.value !== undefined) ?
+                  option.value
+                : option.name
+              }
+            >
+              {id && option.employee_id} &nbsp;
+              {formatName(option.name)}
+            </option>
+          )
+        })}
     </select>
   </div>
 )
