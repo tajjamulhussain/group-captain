@@ -30,6 +30,7 @@ export default function HomePage({ roles }: PageProps) {
     }
     fetchAllTicketsRecord('tickets')
   }, [roles])
+  console.log('roles', roles)
 
   // const hasRun = useRef(false)
 

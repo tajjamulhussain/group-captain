@@ -29,7 +29,18 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ roles = [], chil
       if (token) {
         setIsLoading(true)
         await handleAuthentication()
-        setIsLoading(false)
+
+        if (roles.length > 0 && user && user?.roles.length > 0) {
+          const hasAccess = roles.some((role) => user.roles.some((userRole: Role) => userRole.name === role))
+          const userPermissions = user.roles.map((role: Role) => role.permissions || []).flat()
+          setPermissions(userPermissions as unknown as Permission[])
+
+          setIsAuthorized(hasAccess)
+          setIsLoading(false)
+        } else {
+          setIsLoading(false)
+          setIsAuthorized(true)
+        }
       } else {
         setIsAuthorized(true)
         navigate('/login', { state: { from: location } })
@@ -37,31 +48,6 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ roles = [], chil
     }
     check()
   }, [location.pathname, token])
-
-  // Separate effect to check authorization when user is loaded
-  useEffect(() => {
-    if (!token) return
-
-    if (roles.length > 0) {
-      if (user && user?.roles?.length > 0) {
-        // Case-insensitive role comparison for production compatibility
-        const hasAccess = roles.some((role) => 
-          user.roles.some((userRole: Role) => 
-            userRole.name?.toLowerCase() === role.toLowerCase()
-          )
-        )
-        const userPermissions = user.roles.map((role: Role) => role.permissions || []).flat()
-        setPermissions(userPermissions as unknown as Permission[])
-        setIsAuthorized(hasAccess)
-      } else {
-        // Has role restrictions but user not loaded or has no roles - deny access
-        setIsAuthorized(false)
-      }
-    } else {
-      // No role restrictions, allow access
-      setIsAuthorized(true)
-    }
-  }, [user, roles, token])
 
   if (isAuthorized === null || isLoading) {
     return <Loader />
