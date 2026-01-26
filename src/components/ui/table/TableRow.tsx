@@ -262,7 +262,7 @@ export const TableRow: React.FC<TableRowProps> = ({
                         if (statusValue === 'pending' || statusValue === 'new') {
                           return 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-200'
                         }
-                        return 'bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-200'
+                        return 'bg-slate-100 text-primary'
                       }
                       return (
                         <span
