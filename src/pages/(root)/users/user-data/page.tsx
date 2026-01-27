@@ -58,7 +58,7 @@ const UserData = () => {
   }, [id, selectedMonth, selectedYear, canApplyPerformanceFilter, fetchAllPerformanceRecord])
 
   return (
-    <div className='min-h-screen bg-slate-100'>
+    <div className='min-h-auto bg-slate-100'>
       {userDataAcess && (
         <div className='mx-auto flex max-w-7xl flex-col gap-8 px-4 pb-16 pt-10 sm:px-6 lg:px-8'>
           <div className='flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between'>

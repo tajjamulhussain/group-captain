@@ -19,7 +19,7 @@ const TicketsPage = () => {
   }, [singleUserTicketHistory])
 
   return (
-    <div className='min-h-screen bg-slate-100'>
+    <div className='min-h-auto bg-slate-100'>
       <div className='mx-auto flex max-w-7xl flex-col gap-8 px-4 pb-16 pt-10 sm:px-6 lg:px-8'>
         <section className='overflow-hidden rounded-3xl border border-slate-200/60 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8 shadow-xl shadow-slate-900/20 sm:p-10'>
           <div className='flex flex-col gap-6 text-white lg:flex-row lg:items-center lg:justify-between'>

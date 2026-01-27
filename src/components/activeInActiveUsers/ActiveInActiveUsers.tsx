@@ -647,7 +647,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const isActiveUsersPage = !inActiveUserPath
 
   return (
-    <div className='min-h-screen bg-slate-100'>
+    <div className='min-h-auto bg-slate-100'>
       {(viewUserAccess || viewDepartmentAccess) && (
         <div className='mx-auto flex max-w-7xl flex-col gap-8 px-4 pb-16 pt-10 sm:px-6 lg:px-8'>
           {/* Header Section with Stats */}

@@ -31,7 +31,7 @@ export const HomePagee = ({ includeEmployeeWidgets = false }: HomePageProps) => 
   }, [user, fetchAllCelebrations, fetchAllRecord, fetchAllWhosOut])
 
   return (
-    <div className='min-h-screen bg-slate-100 pb-16 pt-8 font-primary'>
+    <div className='min-h-auto bg-slate-100 pb-16 pt-8 font-primary'>
       <div className='mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8'>
         <Header />
 
