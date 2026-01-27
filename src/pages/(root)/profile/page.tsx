@@ -250,7 +250,7 @@ const Page = () => {
   }
 
   return (
-    <div className='min-h-screen bg-slate-100 pb-16 pt-8'>
+    <div className='min-h-auto bg-slate-100 pb-16 pt-8'>
       <div className='mx-auto flex max-w-5xl flex-col gap-8 px-4 sm:px-6 lg:px-8'>
         <section className='relative overflow-hidden rounded-3xl border border-slate-200/70 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 text-white shadow-xl shadow-slate-900/20 sm:p-8'>
           <div className='absolute inset-0 opacity-40' style={{ backgroundImage: 'radial-gradient(circle at 20% 20%, rgba(255,255,255,0.18) 0, transparent 45%)' }} />

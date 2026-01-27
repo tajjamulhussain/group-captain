@@ -32,7 +32,7 @@ export const Leave = () => {
   }, [user?.casualLeaveBalance, user?.annualLeaveBalance])
 
   return (
-    <div className='min-h-screen bg-slate-100'>
+    <div className='min-h-auto bg-slate-100'>
       <div className='mx-auto flex max-w-7xl flex-col gap-8 px-4 pb-16 pt-10 sm:px-6 lg:px-8'>
         {/* Header Section with Stats */}
         <section className='overflow-hidden rounded-3xl border border-slate-200/60 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8 shadow-xl shadow-slate-900/20 sm:p-10'>
@@ -66,7 +66,7 @@ export const Leave = () => {
         </section>
 
         {/* Leave Form Section */}
-        <section className='relative z-0 rounded-3xl border border-slate-200/70 bg-white/85 px-6 py-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg sm:px-8 sm:py-8'>
+        <section className='relative z-[1] rounded-3xl border border-slate-200/70 bg-white/85 px-6 py-6 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg sm:px-8 sm:py-8'>
           <div className='mb-6'>
             <p className='text-xs font-semibold uppercase tracking-[0.3em] text-slate-500'>New Request</p>
             <h2 className='mt-1 text-2xl font-semibold text-slate-900'>Leave Application Form</h2>

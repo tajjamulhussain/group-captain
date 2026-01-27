@@ -20,7 +20,7 @@ const page = () => {
   }, [viewParam])
 
   return (
-    <div className='min-h-screen bg-slate-100'>
+    <div className='min-h-auto bg-slate-100'>
       <div className='mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 lg:px-8'>
         {/* Tab Navigation */}
         <div className='mb-6 flex gap-4 border-b border-slate-200'>
