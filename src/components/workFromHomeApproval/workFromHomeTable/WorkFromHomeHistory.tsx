@@ -31,7 +31,7 @@ export const WorkFromHomeHistory = () => {
     if (!userHistory || userHistory.length === 0) return []
     
     return userHistory.map(
-      ({ user_id, id, start_date, end_date, days_requested, status, reason, approved_by, rejected_by, file, created_at, equipment }) => {
+      ({ user_id, id, start_date, end_date, days_requested, status, reason, approved_by, rejected_by, created_at, equipment }) => {
         const getUserDisplay = (userObj: any) => {
           if (!userObj) return '—'
           if (userObj.first_name || userObj.last_name) {
