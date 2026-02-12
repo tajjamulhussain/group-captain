@@ -20,10 +20,15 @@ export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) =>
 
       if (res.WorkFromHomeHistory) {
         setWfhHistory(res.WorkFromHomeHistory)
-      }
-      if (res.data) {
+        // Set pagination from meta if available
+        if (res.meta) {
+          setPagination(res.meta)
+        }
+      } else if (res.data) {
         setWfhHistory(res.data)
-        setPagination(res.meta)
+        if (res.meta) {
+          setPagination(res.meta)
+        }
       }
     } catch (error: any) {
       // Silently handle 401/403 errors to prevent logout on expected permission failures
@@ -44,10 +49,27 @@ export const WorkFromHomeProvider = ({ children }: WorkFromHomeProviderProps) =>
 
       if (res.WorkFromHomeHistory) {
         setUserHistory(res.WorkFromHomeHistory)
-        setPagination(res.meta)
+        // Set pagination from meta if available
+        if (res.meta) {
+          setPagination(res.meta)
+        }
+      } else if (res.data) {
+        setUserHistory(res.data)
+        if (res.meta) {
+          setPagination(res.meta)
+        }
       }
-    } catch (error) {
-      toast.success((error as Error)?.message)
+    } catch (error: any) {
+      // Silently handle 401/403 errors to prevent logout on expected permission failures
+      const errorCode = error?.code || error?.response?.status
+      if (errorCode === 401 || errorCode === 403) {
+        // Silently ignore authentication/permission errors
+        return
+      }
+      // Only show toast for other errors
+      if (error?.message) {
+        toast.error(error.message)
+      }
     }
   }
 
