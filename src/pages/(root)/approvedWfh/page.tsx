@@ -26,11 +26,15 @@ const page = () => {
 
   // Calculate stats for approved WFH requests
   const wfhStats = useMemo(() => {
-    const total = wfhHistory?.length || 0
+    // Use pagination.total if available, otherwise fallback to array length
+    const total = pagination?.total || wfhHistory?.length || 0
+    // Handle both camelCase and snake_case pagination properties
+    const currentPage = pagination?.current_page || pagination?.currentPage || 1
+    const totalPages = pagination?.last_page || pagination?.lastPage || 1
     return {
       total,
-      currentPage: pagination?.currentPage || 1,
-      totalPages: pagination?.lastPage || 1,
+      currentPage,
+      totalPages,
     }
   }, [wfhHistory, pagination])
 
@@ -110,7 +114,7 @@ const page = () => {
 
               {/* Pagination */}
               {wfhStats.totalPages > 1 && (
-                <div className='mt-6 flex justify-center gap-2'>
+                <div className='mt-6 flex justify-center gap-2 text-white'>
                   <Button
                     icon={'chevron-left'}
                     size='xs'
@@ -122,13 +126,13 @@ const page = () => {
                   />
 
                   <Button
-                    className='cursor-default rounded-full border-none bg-slate-900 px-4 py-2 text-white transition'
+                    className='cursor-default rounded border-none bg-foreground px-3 py-1 text-background transition'
                     size='xs'
                     shadow='md'
                     variant='flat'
                     rounded='full'
                   >
-                    {wfhStats.currentPage} / {wfhStats.totalPages}
+                    {pagination?.current_page || pagination?.currentPage || wfhStats.currentPage}
                   </Button>
 
                   <Button
