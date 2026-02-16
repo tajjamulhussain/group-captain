@@ -63,7 +63,7 @@ const TicketsApproval = ({ resolved }: { resolved?: boolean }) => {
       .sort((a, b) => b.ticketid - a.ticketid)
   }, [resolved, resolvedFilteredTickets, notResolvedTickets, selectedStatus, selectedDepartment, selectedTicketTitle])
 
-  const canViewTable = ['admin', 'hr', 'accounts'].includes(user?.roles?.[0]?.name ?? '')
+  const canViewTable = ['admin', 'hr', 'accounts', 'msi'].includes(user?.roles?.[0]?.name ?? '')
 
   return (
     <div className='flex flex-col gap-6'>
