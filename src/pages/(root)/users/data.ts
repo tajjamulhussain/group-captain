@@ -21,11 +21,11 @@ export const tableHeadData: any = {
 }
 export const statusData = [
   { id: 1, name: 'Probation' },
-  { id: 3, name: 'Permanent' },
+  { id: 2, name: 'Permanent' },
   { id: 3, name: 'Resigned' },
-  { id: 3, name: 'Terminated' },
-  // { id: 3, name: 'Inactive' },
-  // { id: 1, name: 'Active' },
+  { id: 4, name: 'Terminated' },
+  // { id: 5, name: 'Inactive' },
+  // { id: 6, name: 'Active' },
 ]
 export const searchData = [
   { id: 2, name: 'searchTerm' },
