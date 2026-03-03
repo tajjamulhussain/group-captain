@@ -101,6 +101,7 @@ export const ticketsAdmin: any = [
 export const msi: any = [
   { page: 'Dashboard', icon: 'layout-dashboard' },
   { page: 'Profile', icon: 'user' },
+  { page: 'users', icon: 'users' },
   { page: 'leaves', icon: 'calendar-days' },
   { page: 'wfhRequest', icon: 'house' },
   { page: 'eod', icon: 'badge-check' },

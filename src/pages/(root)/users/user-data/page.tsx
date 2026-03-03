@@ -20,9 +20,9 @@ const UserData = () => {
   const { fetchEmpFeature } = useEmpFeature()
 
   // Define role-based access checks
-  const userDataAcess = user?.roles.find((rol) => ['admin', 'hr', 'team', 'manager', 'accounts'].includes(rol.name))
+  const userDataAcess = user?.roles.find((rol) => ['admin', 'hr', 'team', 'manager', 'accounts', 'msi'].includes(rol.name))
   const canApplyPerformanceFilter = user?.roles.find((rol) =>
-    ['admin', 'hr', 'manager', 'team', 'accounts'].includes(rol.name)
+    ['admin', 'hr', 'manager', 'team', 'accounts', 'msi'].includes(rol.name)
   )
   const hasPerformanceScore = typeof PerformanceRecord?.finalScore === 'number'
 

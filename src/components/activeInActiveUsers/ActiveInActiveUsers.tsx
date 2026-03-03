@@ -64,7 +64,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   const viewDepartmentAccess = permision?.find((perm) => perm.name === 'view:department')
   const createUserAcess = permision?.find((perm) => perm.name === 'create:user')
 
-  const adminHr = user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' || user?.roles[0].name === 'accounts'
+  const adminHr = user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' || user?.roles[0].name === 'accounts' || user?.roles[0].name === 'msi'
   const isManager = user?.roles[0].name === 'manager'
   const isTeamLead = user?.roles[0].name === 'team'
 
@@ -482,7 +482,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
   // Admin/HR/Accounts: Use allUsers
   const usersTableData = useMemo(() => {
     if (isManager || isTeamLead) return rolee // Manager and Team Lead: Use search results (already filtered by backend)
-    if (['admin', 'hr', 'accounts'].includes(user?.roles[0]?.name ?? '')) return rolee
+    if (['admin', 'hr', 'accounts', 'msi'].includes(user?.roles[0]?.name ?? '')) return rolee
     return []
   }, [user?.roles, rolee, isManager, isTeamLead])
 
@@ -763,7 +763,7 @@ const ActiveInActiveUsers = ({ employeeStatus }: propsType) => {
                 </h2>
               </div>
               <div className='flex flex-wrap items-center gap-3'>
-                {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' || user?.roles[0].name === 'accounts') && (
+                {(user?.roles[0].name === 'admin' || user?.roles[0].name === 'hr' || user?.roles[0].name === 'accounts' || user?.roles[0].name === 'msi') && (
                   <div className='w-full sm:w-auto'>
                     <Search searchParams={searchParams} setSearchParams={setSearchParams} handleSearch={handleSearch} />
                   </div>
