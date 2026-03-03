@@ -83,7 +83,7 @@ export const TicketInfo = ({
   }, [commentHistory?.ticket?.status])
 
   const correctStatusOption = useMemo(
-    () => (user?.roles?.[0]?.name === 'admin' || user?.roles?.[0]?.name === 'hr' ? adminStatusOptions : userStatusOption),
+    () => (user?.roles?.[0]?.name === 'admin' || user?.roles?.[0]?.name === 'hr' || user?.roles?.[0]?.name === 'msi' ? adminStatusOptions : userStatusOption),
     [user?.roles]
   )
 
@@ -104,7 +104,7 @@ export const TicketInfo = ({
   }
 
   const canEditStatus =
-    commentHistory?.ticket.status !== 'Resolved' || user?.roles?.[0]?.name === 'admin' || user?.roles?.[0]?.name === 'hr'
+    commentHistory?.ticket.status !== 'Resolved' || user?.roles?.[0]?.name === 'admin' || user?.roles?.[0]?.name === 'hr' || user?.roles?.[0]?.name === 'msi'
 
   const appliedForMatches = [
     'Request for Extra Work Day',
